@@ -295,10 +295,10 @@
  },
  "soroll": {
   "estat": "ok",
-  "intent": "2026-12-01T14:44:41Z",
-  "ok": "2026-12-01T14:44:41Z",
-  "durada": 32,
-  "resum": "12 aglomeraciones; MCA: 216 municipios (164 aprobados); aglomeració t: ok, v: ok, f: ok, i: ok, o: ok; 77 secciones; Generalitat: 32 tramos; Estado: 17 tramos de la memoria, 0 con geometría; reparto en 105 municipios"
+  "intent": "2026-12-01T14:46:04Z",
+  "ok": "2026-12-01T14:46:04Z",
+  "durada": 28,
+  "resum": "12 aglomeraciones; MCA: 216 municipios (164 aprobados); aglomeració t: ok, v: ok, f: ok, i: ok, o: ok; 77 secciones; Generalitat: 32 tramos; Estado: 17 tramos de la memoria, 17 con geometría; reparto en 93 municipios"
  },
  "territorio": {
   "estat": "ok",
