@@ -1,0 +1,338 @@
+    
+  
+  
+      
+Mapa de perill bàsic 
+d’incendis forestals 
+Consideracions, capes prèvies i mapes finals 
+Mapa publicat primavera 2024 pendent de revisió 
+
+
+       
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Introducció 
+El perill bàsic d’incendi forestal no és només un indicador estàtic: és el resultat de la interacció de múltiples components territorials, 
+climàtics i històrics que defineixen la predisposició intrínseca d’un territori a patir incendis. Analitzant els factors que intervenen, podem 
+extreure conclusions més complexes: 
+1. Com es forma el perill bàsic:
+El perill bàsic es construeix a partir de dos eixos principals: 
+• Factors del terreny i clima: La morfologia del terreny (pendent, altitud, orientació, curvatura) modula la radiació solar i la retenció
+d’humitat, afectant directament la sequedat i inflamabilitat de la vegetació. Zones amb pendents pronunciats i orientació sud-oest
+solen ser més vulnerables. Els patrons climàtics històrics (temperatura, precipitació, vent i sequera) defineixen la predisposició
+regional al foc, creant una base per a la probabilitat de combustió.
+• Factors de vegetació i ús del sòl: La densitat, continuïtat i càrrega de biomassa dels boscos, arbustos i cultius determina la
+quantitat de combustible disponible.
+A aquests factors estàtics se suma la informació històrica d’incendis: zones amb alta densitat d’ignicions o amb superfícies 
+cremades significatives mostren un patró reiteratiu que reforça la percepció de risc. 
+2. Utilitat del perill bàsic:
+• Planificació i gestió preventiva: El perill bàsic permet identificar les zones més susceptibles a incendis abans que aquests
+succeeixin, facilitant la planificació de mesures preventives com tallafocs, manteniment de pistes forestals, regulació de l’ús del
+foc, ajuts municipals, control de franges de protecció...
+• Base per a models dinàmics: És el punt de partida per al càlcul del perill real d’incendi, que integra factors meteorològics
+actuals i l’estat de la vegetació entre d’altres.
+• Valor científic i comparatiu: Permet estudiar la relació entre morfologia, vegetació i incidència històrica d’incendis, ajudant a
+validar models i a identificar àrees on les intervencions humanes poden reduir el risc.
+Factors estructurals > Perill d’incendis forestals > El mapa bàsic de perill d’incendis forestals I 2 
+
+             
+              
+       
+                
+  
+       
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Introducció 
+3. Factors que poden afectar al canvi de paradigma en l’avaluació del perill d’incendi forestal:
+• Alteració de patrons climàtics: L’augment de temperatures, la reducció de precipitacions i l’increment de la sequera prolongada
+poden incrementar la inflamabilitat de la vegetació en zones tradicionalment menys susceptibles, modificant el mapa de perill
+bàsic.
+• Canvis en la vegetació: La migració d’espècies, l’augment de matolls o la desaparició de boscos per sequeres severes poden
+alterar la continuïtat de combustibles, canviant la probabilitat de propagació dels incendis.
+• Increment de les ignicions: El canvi climàtic pot incrementar l’activitat humana en zones sensibles o augmentar el nombre de
+llamps en episodis extrems, elevant la densitat d’ignicions.
+• Acumulació de combustible: Quan els camps de conreu i pastures deixen de ser gestionats, la vegetació creix sense control,
+incrementant la càrrega de biomassa. Arbustos, matolls i herba seca poden acumular-se, creant una connectivitat de
+combustible que facilita la propagació ràpida del foc.
+• Canvi en el tipus de vegetació: L’abandonament pot generar una transició cap a matollars o boscos joves, que sovint tenen
+combustibles més inflamables que les zones cultivades o pastures gestionades.
+• Feedbacks històrics vs. futurs: Els mapes basats en incendis històrics poden subestimar el risc futur, ja que el comportament
+del foc podria superar les àrees tradicionalment afectades a causa de condicions més extremes.
+4. Conclusió:
+El perill bàsic d’incendi és un indicador dinàmic en termes conceptuals, encara que derivat de dades estàtiques. Proporciona una 
+comprensió profunda de la predisposició territorial i ecològica al foc, sent essencial per a la gestió preventiva i la planificació de 
+recursos. Amb el canvi climàtic, la seva utilitat s’haurà d’adaptar contínuament, incorporant nous models predictius que integrin 
+noves condicions climàtiques i ecològiques, ja que zones amb baix perill històric podrien convertir-se en punts crítics en el 
+futur. 
+Factors estructurals > Perill d’incendis forestals > El mapa bàsic de perill d’incendis forestals I 3 
+
+     
+      
+      
+           
+ 
+     
+     
+        
+            
+             
+    
+ 
+Mapa de perill bàsic d’incendis forestals v.2024 
+Objectius 
+1) Classificar els municipis en funció del nivell de perill. 
+ Mitjançant una classificació ordinal basada en una suma ponderada dels valors de percentils. 
+2) Donar suport*: 
+ A la planificació territorial i sectorial 
+ A l’avaluació d’activitats de risc i les mesures d’autoprotecció 
+ A l’elaboració del mapa de perill diari d’incendi forestal 
+*Per a aquestes accions es poden usar tant al ràster final com les capes prèvies. 
+3) Difondre un mapa coherent amb el canvi de paradigma en l’avaluació del perill d’incendi 
+forestal derivat de tres realitats sobrevingudes (clima desbocat, incendis desconeguts, 
+perill discordant) 
+Mapa de perill bàsic d’incendis forestals v.2024 > Objectius 4 
+
+      
+     
+Mapa de perill bàsic d’incendis forestals v.2024 
+Novetats 
+1) Es proposa una classificació municipal ordinal enlloc de dicotòmica. 
+ Canvia l’antiga variable qualitativa (alt risc: si/no) per a una de contínua on, arribat el cas, es poden establir punts de tall per a 
+convertir-la en dicotòmica. 
+2) El mapa perd el caràcter “estàtic” d’aquest tipus de cartografia i es preveuen revisions i actualitzacions per a evitar que 
+perdin vigència en el context actual de canvi global: 
+ Les revisions impliquen recalcular les capes degut a actualitzacions d’alguna d’elles però sense canviar els criteris de càlcul. Seria el 
+cas, per exemple, de l’actualització de la capa de vegetació amb la superfície cremada per incendis recents. Les revisions suposen 
+doncs versions noves del mateix mapa. 
+ Les actualizacions, en canvi, sí que implica un mapa nou. Això pot succeir amb la incorporació de capes noves o qualsevol altra 
+circumstància que impliqui canvis substancials en la metodologia d’avaluació del perill. 
+3) S’assumeix canvi climàtic com a una realitat que implica: 
+ Agreujament del clima amb dificultats per a quantificar-lo donada la falta de dades representatives dels episodis crítics de foc i de les 
+sequeres futures. Això ha obligat a atorgar a les capes climàtiques un pes significativament baix en la quantificació final de perill. 
+ Agreujament del decaïment forestal inevitable en un context tèrmicament més càlid i pluviomètricament més erràtic. Per tant, la 
+hipòtesi que les carregues de vegetació actual, relativament conegudes, són insostenibles s’emporta un pes significatiu en l’avaluació 
+del perill. 
+4) Es fa un canvi conceptual en la definició del perill d’incendi de manera que factor determinant és el potencial destructiu 
+de l’incendi enlloc de la seva freqüència. 
+Mapa de perill bàsic d’incendis forestals v.2024 > Novetats 5 
+
+   
+      
+             
+       
+       
+            
+       
+     
+  
+      
+Mapa de perill bàsic d’incendis forestals v.2024 
+Definició de perill usada 
+1) Es dona més pes a la probabilitat de danys irreversibles en el paisatge que a la recurrència d’incendis. 
+2) Perill = probabilitat x intensitat 
+(període retorn) (temps de recuperació de la forest per a permetre el mateix incendi) 
+ Probabilitat = cada quants any es cremarà 
+ Intensitat = temps (en anys) que triga a cicatritzar completament el paisatge 
+ Exemples: - Matollar del Cap de Creus (sense i amb canvi climàtic) 
+- Pinassa de la Catalunya central (sense canvi climàtic) 
+- Pinassa de la Catalunya central (amb canvi climàtic) 
++ freqüència - Intensitat  degradació lenta - freqüència + Intensitat  degradació ràpida 
+Portbou Pinell del Solsonès 
+Baix potencial de les mesures preventives Elevat potencial de les mesures preventives 
+Mapa de perill bàsic d’incendis forestals v.2024 > Definició perill 6 
+
+        
+   
+      
+ 
+ 
+ 
+ 
+  
+  
+    
+ 
+Mapa de perill bàsic d’incendis forestals v.2024 
+Esquema de capes intervinents i pesos assignats 
+0.6 0.2 0.1 0.1 
+meteorologia 
+desfavorable 
+densitat 
+ignicions 
+continuïtat 
+global rugositat terreny 
+continuïtat forestal 
+sequera projectada* 
+càrrega vegetació* 
+Perill incendi forestal 
+Perill incendi municipal 
+avaluació 
+vegetació 
+temp.* hum.rel.* vent 
++ + 
+7Mapa de perill bàsic d’incendis forestals v.2024 > Esquema de capes intervinents i pesos assignats 
+
+    
+      
+     
+  
+       
+Mapa de perill bàsic d’incendis forestals v.2024 
+Càrrega de vegetació*modificada amb els boscos caducifolis madurs 
+= (arbrat + arbustiu + herbaci) 
+- boscos caducifolis madurs 
+8Mapa de perill bàsic d’incendis forestals v.2024 > Càrrega de vegetació 
+
+     
+   
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Boscos caducifolis madurs*capa experimental usant les variables biofísiques arbrat 
+Mapa de perill bàsic d’incendis forestals v.2024 > Boscos caducifolis madurs 9 
+
+      
+      
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Sequera projectada (2020-2050)*modificada amb vegetació zones humides i radiació 
+10 Mapa de perill bàsic d’incendis forestals v.2024 > Sequera projectada 
+
+          
+     
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Capa final d’avaluació de la vegetació 
+11 Mapa de perill bàsic d’incendis forestals v.2024 > Capa final d’avaluació de la vegetació 
+
+       
+        
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Percentil 99 temperatura - 5 anys model Arome*modificat amb radiació 
+12 Mapa de perill bàsic d’incendis forestals v.2024 > Percentil 99 temperatura 
+
+        
+        
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Percentil 10 humitat relativa - 5 anys model Arome*modificat amb radiació 
+13 Mapa de perill bàsic d’incendis forestals v.2024 > Percentil 10 humitat relativa 
+
+         
+      
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Percentil 90 velocitat vent - 5 anys model Arome 
+14 Mapa de perill bàsic d’incendis forestals v.2024 > Percentil 90 velocitat del vent 
+
+        
+    
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Capa final de meteorologia desfavorable 
+15 Mapa de perill bàsic d’incendis forestals v.2024 > Capa final meteorologia desfavorable 
+
+      
+  
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Densitat d’ignicions (2000-2021) 
+16 Mapa de perill bàsic d’incendis forestals v.2024 > Densitat ignicions (2000-2021) 
+
+      
+       
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Continuïtat forestal*el darrer nivell correspon a >5k ha 
+17 Mapa de perill bàsic d’incendis forestals v.2024 > Continuïtat forestal 
+
+         
+      
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Rugositat*desviació estàndard de la curvatura amb un veïnatge de 5k ha 
+18 Mapa de perill bàsic d’incendis forestals v.2024 > Escenari geogràfic > Rugositat terreny 
+
+        
+    
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Capa final de continuïtat global 
+19 Mapa de perill bàsic d’incendis forestals v.2024 > Capa final continuïtat global 
+
+      
+ 
+      
+    
+ 
+ 
+  
+(Càrrega X Sequera)*0.6 +
+meteorologia*0.2 +
+ignicions*0.1 +
+(Continuïtat X Rugositat)*0.1)reclassificat
+Mapa de perill bàsic d’incendis forestals v.2024 
+Mapa bàsic final 
+= 
+20 Mapa de perill bàsic d’incendis forestals v.2024 > Mapa bàsic final 
+
+        
+    
+      
+          
+ 
+ 
+               
+Mapa de perill bàsic d’incendis forestals v.2024 
+Mapa bàsic de perill municipal agrupat 
+A. Suma ponderada (nombre de píxels de cada nivell) x (nivell de perill) 
+B. MitjanaForestal = SumaPonderada/SumaForestal 
+C. MitjanaTotal = SumaPonderada/SumaTotalMunicipal 
+Valor de perill final = Percentil de la mitjana dels valors percentils de A, B i C 
+21 Mapa de perill bàsic d’incendis forestals v.2024 > Mapa bàsic perill municipal agrupat 
+
+     
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Futuribles 
+1) Tot i que s'incorpora del canvi climàtic caldrà quantificar-lo millor tan aviat com sigui possible. Exemples: 
+ Millorar la capa de sequera perquè malgrat ser una projecció climàtica iniciada pel 2020 no ha reflectit correctament la sequera actual. 
+ Incorporar les simulacions d’alguns dels macroicnendis registrats en àmbits mediterranis i d’altres de propers o similars perquè no deixen de ser una 
+senyal del canvi climàtic. 
+2) Aquesta és la darrera versió “analògica” independentment de possibles revisions. 
+ Amb l’arribada del big data i la intel·ligència artificial, aquest serà la darrera versió en les variables que intervenen i el seus pesos encara es trien per criteri 
+expert. De fet, es pot considerar com un mapa necessari per a contrastar amb les propostes automàtiques que hauran de venir en endavant. 
+3) S’incremetarà la cooperació amb centres de recerca, universitats i, especialment, amb el Servei Meteorològic de Catalunya i amb l’Oficina 
+del Canvi climàtic, per a futures actualitzacions: 
+ L’SMC com a subministrador de les capes meteorològiques i climàtiques on poder començar a incorporar probabilitat de fenòmens episodis extrems (p.ex. 
+esclafits càlids i tempestes seques que poden disparar les ignicions) o probabilitat de coincidències de fenòmens combinats (p.ex. sequera i onada de 
+calor). 
+ L’OCC pe a una millor aproximació als escenaris climàtics de futur i les seves conseqüències forestals. 
+ Centres de recerca i universitats per a millorar general de la metodologia d’avaluació del perill i també com a possibles subministradors de capes 
+d’informació millorades o innovadores. 
+4) Cal incorporar un nou LIDAR quan estigui disponible per part de l’ICGC ja que d’ell en deriva la informació de la càrrega de vegetació, 
+actualment la capa més determinant del perill final. 
+Mapa de perill bàsic d’incendis forestals v.2024 > Futuribles 22 
+
+     
+ 
+      Mapa de perill bàsic d’incendis forestals v.2024 
+Consideracions finals 
+1) El mapa de perill bàsic no pot ser estàtic perquè tant els factors que els determinen com les eines per a elaborar-lo han deixat de ser-ho. 
+Per tant, cal assumir: 
+ Revisions continues de les capes que intervenen. 
+ Actualitzacions periòdiques del mapa final. 
+2) Si es consensua una llista de municipis d’alt risc, advertir que ni els municipi pocs forestals queden exclosos de la possibilitat de ser origen 
+o víctimes d’incendis o grans incendis. 
+ Això és perfectament compatible amb ordenar els municipis de manera diferent en cada actualització i en decidir un punt de tall en funció del pressupost o 
+qualsevol altre criteri. 
+3) Les limitacions dels mapa fa recomanable fer un ús crític tant del producte final com de les capes prèvies, sempre que sigui possible. 
+ Tots els comentaris i crítiques són necessaris i seran ben rebuts. 
+ No obstant, en alguns casos el compliment de la legislació pot no permetrà desconsiderar el mapa. 
+4) La definició del perill que prioritza la irreversibilitat per damunt de la freqüència condiciona dràsticament la distribució final del perill i la 
+classificació municipal que en deriva. 
+ Això significa que la distribució final del perill pot diferir molt de propostes esperables basades en incendis històrics o amb climatologia. 
+5) Insistir que el valor de perill és més relatiu que absolut. 
+ La metodologia d’obtenció del nivell de perill final no permet una quantificació definitiva i indiscutible del perill. Per tant, en els mapes finals el més adient 
+serà considerar el perill en termes més relatius que absoluts. Això és, serà adequat dir “aquest píxel, o aquest municipi, té més perill que aquell altre”. I no 
+serà tan adient dir que “aquest píxel o municipi té perill moderat, molt alt, etc.” D’altra banda, el context actual cada cop és més difícil parlar amb seguretat 
+de municipis amb baix perill d’incendi. 
+6) Última versió disponible: 
+• https://agricultura.gencat.cat/ca/serveis/cartografia-sig/bases-cartografiques/boscos/mapa-perill-incendi-forestal/mapa-perill-basic-incendi-forestal-2024 
+Mapa de perill bàsic d’incendis forestals v.2024 > Consideracions finals 23 
+
+       
+     
+     
+Servei d’Anàlisi de Perill d’Incendis Forestals 
+Direcció General de Boscos i Gestió del Medi 
+Departament d’Agricultura, Ramaderia, Pesca i Alimentació 
+agricultura.gencat.cat 
+perillincendis.agricultura@gencat.cat 
