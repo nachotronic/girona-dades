@@ -1,0 +1,55 @@
+1246 elementos; error: 
+[
+ {
+  "id": "18156",
+  "umes_id": "11896",
+  "fase_id": "4",
+  "GPolyline_points": "None",
+  "GPolyline_levels": "None",
+  "GPoint_X": "None",
+  "GPoint_Y": "None",
+  "geoJson": "{\"type\":\"Feature\",\"properties\":{\"popupContent\":\"C_VAL_03_CV-731\"},\"geometry\":[{\"type\":\"LineString\",\"coordinates\":[[\"0.012604961772182\",\"38.8245471079249\",\"0\"],[\"0.012438664813249\",\"38.8243882960902\",\"0\"],[\"0.012342105288681\",\"38.8241918704363\",\"0\"],[\"0.012352834124738\",\"38.824112464167\",\"0\"],[\"0.012",
+  "created_at": "2022-11-28T11:02:23.000000Z",
+  "updated_at": "2022-11-28T11:02:23.000000Z",
+  "ume": "{'id': 11896, 'estudios_id': 2164, 'fase_id': 4, 'nombre': 'CV-731', 'fuentes_id': '10832', 'codigo': None, 'codigo_ume': 'C_VAL_03_CV-731', 'created_at': '2022-11-28T11:02:23.000000Z', 'updated_at': '2022-11-28T11:02:23.000000Z'}"
+ },
+ {
+  "id": "18157",
+  "umes_id": "11897",
+  "fase_id": "4",
+  "GPolyline_points": "None",
+  "GPolyline_levels": "None",
+  "GPoint_X": "None",
+  "GPoint_Y": "None",
+  "geoJson": "{\"type\":\"Feature\",\"properties\":{\"popupContent\":\"C_VAL_03_CV-735\"},\"geometry\":[{\"type\":\"LineString\",\"coordinates\":[[\"0.157818875174161\",\"38.7873506452299\",\"0\"],[\"0.157517126660076\",\"38.7873182390887\",\"0\"],[\"0.156969956021203\",\"38.7872638803671\",\"0\"],[\"0.156106284718669\",\"38.787199067991\",\"0\"],[\"0.154",
+  "created_at": "2022-11-28T11:02:23.000000Z",
+  "updated_at": "2022-11-28T11:02:23.000000Z",
+  "ume": "{'id': 11897, 'estudios_id': 2164, 'fase_id': 4, 'nombre': 'CV-735', 'fuentes_id': '10833', 'codigo': None, 'codigo_ume': 'C_VAL_03_CV-735', 'created_at': '2022-11-28T11:02:23.000000Z', 'updated_at': '2022-11-28T11:02:23.000000Z'}"
+ },
+ {
+  "id": "19008",
+  "umes_id": "12748",
+  "fase_id": "4",
+  "GPolyline_points": "None",
+  "GPolyline_levels": "None",
+  "GPoint_X": "None",
+  "GPoint_Y": "None",
+  "geoJson": "{\"type\":\"Feature\",\"properties\":{\"popupContent\":\"C_AGE_17_A-2_008\"},\"geometry\":[{\"type\":\"LineString\",\"coordinates\":[[\"2.75742510756265\",\"41.7861229554379\",\"0\"],[\"2.7573195327875\",\"41.7865806209226\",\"0\"],[\"2.75724409972012\",\"41.7868193507602\",\"0\"],[\"2.75717370630431\",\"41.7871142125204\",\"0\"],[\"2.757115",
+  "created_at": "2024-10-16T17:04:29.000000Z",
+  "updated_at": "2024-10-16T17:04:29.000000Z",
+  "ume": "{'id': 12748, 'estudios_id': 2234, 'fase_id': 4, 'nombre': 'A-2_008', 'fuentes_id': '11398', 'codigo': None, 'codigo_ume': 'C_AGE_17_A-2_008', 'created_at': '2024-10-16T17:04:29.000000Z', 'updated_at': '2024-10-16T17:04:29.000000Z'}"
+ },
+ {
+  "id": "19009",
+  "umes_id": "12749",
+  "fase_id": "4",
+  "GPolyline_points": "None",
+  "GPolyline_levels": "None",
+  "GPoint_X": "None",
+  "GPoint_Y": "None",
+  "geoJson": "{\"type\":\"Feature\",\"properties\":{\"popupContent\":\"C_AGE_17_A-2_009\"},\"geometry\":[{\"type\":\"LineString\",\"coordinates\":[[\"2.88683347681472\",\"42.0719737020131\",\"0\"],[\"2.88709407536741\",\"42.0728207313709\",\"0\"],[\"2.88751034223961\",\"42.0739352590416\",\"0\"],[\"2.88780339084725\",\"42.0748865824678\",\"0\"],[\"2.88785",
+  "created_at": "2024-10-16T17:04:29.000000Z",
+  "updated_at": "2024-10-16T17:04:29.000000Z",
+  "ume": "{'id': 12749, 'estudios_id': 2234, 'fase_id': 4, 'nombre': 'A-2_009', 'fuentes_id': '11398', 'codigo': None, 'codigo_ume': 'C_AGE_17_A-2_009', 'created_at': '2024-10-16T17:04:29.000000Z', 'updated_at': '2024-10-16T17:04:29.000000Z'}"
+ }
+]

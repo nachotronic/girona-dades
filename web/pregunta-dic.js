@@ -527,6 +527,23 @@ window.PREGUNTA_DIC = {
     ins_ombra: "sombra de las montañas, ombra de les muntanyes, sombra del relieve, ombra del relleu, montañas que tapan el sol, muntanyes que tapen el sol, obaga, umbria, pueblos con sombra, pobles amb ombra, horizonte, horitzo, valle sin sol, vall sense sol",
     ins_med: "radiacion solar medida, radiacio solar mesurada, radiacion medida, radiacio mesurada, radiacion de la estacion, radiacio de l estacio, piranometro, piranometre, radiacion del meteocat, radiacio del meteocat",
     ins_prod: "electricidad de las placas, electricitat de les plaques, cuanto producen las placas instaladas, quant produeixen les plaques instal lades, produccion de autoconsumo, produccio d autoconsum, kwh de las placas",
+    // Mapes de soroll (fase 4, 2022) i mapes de capacitat acústica
+    sor_car55_p: "ruido de carreteras, soroll de carreteres, ruido de la carretera, soroll de la carretera, ruido del trafico, soroll del transit, ruido de coches, soroll de cotxes, ruido de la autopista, soroll de l autopista, ruido de la ap 7, soroll de l ap 7, ruido de la n ii, soroll de la n ii, ruido de la nacional, soroll de la nacional, contaminacion acustica, contaminacio acustica, ruido, soroll, ruidoso, sorollos, decibelios, decibels, db, pueblos con mas ruido, pobles amb mes soroll, vivir al lado de la autopista, viure al costat de l autopista",
+    sor_car65_p: "ruido muy alto, soroll molt alt, mas de 65 decibelios, mes de 65 decibels, ruido fuerte de carreteras, soroll fort de carreteres",
+    sor_carn_p: "ruido de noche, soroll de nit, ruido nocturno, soroll nocturn, no se puede dormir por el ruido, no es pot dormir pel soroll, ruido por la noche, soroll a la nit",
+    sor_car55: "personas con ruido, persones amb soroll, cuantas personas sufren ruido, quantes persones pateixen soroll, vecinos con ruido, veins amb soroll, poblacion expuesta al ruido, poblacio exposada al soroll",
+    sor_t55: "ruido en girona, soroll a girona, ruido en salt, soroll a salt, barrios con mas ruido, barris amb mes soroll, barrio ruidoso, barri sorollos, calles con ruido, carrers amb soroll, mapa de ruido, mapa de soroll, mapa estrategico de ruido, mapa estrategic de soroll, ruido ambiental, soroll ambiental",
+    sor_t65: "barrios con mucho ruido, barris amb molt soroll, ruido muy alto en girona, soroll molt alt a girona",
+    sor_t75: "mas de 75 decibelios, mes de 75 decibels, ruido extremo, soroll extrem",
+    sor_tn50: "ruido de noche en girona, soroll de nit a girona, ruido nocturno en girona, soroll nocturn a girona, barrios con ruido de noche, barris amb soroll de nit",
+    sor_tn55: "ruido nocturno fuerte, soroll nocturn fort",
+    sor_v55: "ruido del trafico en girona, soroll del transit a girona, ruido de los coches en la ciudad, soroll dels cotxes a la ciutat, ruido de la calle, soroll del carrer",
+    sor_f55: "ruido del tren, soroll del tren, ruido de los trenes, soroll dels trens, ruido del ave, soroll de l ave, ruido del ferrocarril, soroll del ferrocarril, vias del tren, vies del tren",
+    sor_i55: "ruido industrial, soroll industrial, ruido de las fabricas, soroll de les fabriques, ruido de la industria, soroll de la industria",
+    sor_o55: "ruido del ocio, soroll de l oci, ruido de los bares, soroll dels bars, ruido de las terrazas, soroll de les terrasses, ruido nocturno de bares, ocio nocturno, oci nocturn, botellon",
+    sor_tr_p55: "carreteras mas ruidosas, carreteres mes sorolloses, tramos con mas ruido, trams amb mes soroll, que carretera hace mas ruido, quina carretera fa mes soroll, tramo de carretera, tram de carretera",
+    sor_tr_imd: "trafico de la carretera, transit de la carretera, coches al dia, cotxes al dia, intensidad media diaria, intensitat mitjana diaria, imd, vehiculos al dia, vehicles al dia",
+    sor_mca: "mapa de capacidad acustica, mapa de capacitat acustica, capacidad acustica, capacitat acustica, ordenanza del ruido, ordenanca del soroll, zonificacion acustica, zonificacio acustica, limites de ruido, limits de soroll",
     // ---------------------------------------------------------------- Diners públics
     dp_contr_hab: "gasta en contratos, gasta en contractes, gasto en contratos, despesa en contractes, contratos, contractes, contratos del ayuntamiento, contractes de l ajuntament, contratacion, contractacio, contratacion publica, contractacio publica, adjudicaciones, adjudicacions, licitaciones, licitacions, gasto en contratos, despesa en contractes",
     dp_menor: "contratos menores, contractes menors, contrato menor, contracte menor, a dedo, a dit, contratos a dedo, contractes a dit, a mano, sin concurso, sense concurs",
@@ -728,6 +745,11 @@ window.PREGUNTA_DIC = {
   // Gràfics de les seccions (pregunta.js els troba sols pel títol; aquí, frases de més en tots dos idiomes).
   // Clau: «secció/id» o id del figure[data-id], o la secció sencera (llavors porta al primer gràfic).
   GRAFICS: {
+    "s-amb/sor_fonts": "de donde viene el ruido, d on ve el soroll, fuentes de ruido, fonts de soroll, ruido del trafico del tren y del ocio, soroll del transit del tren i de l oci",
+    "s-amb/sor_seccions": "barrios con mas ruido, barris amb mes soroll, secciones con mas ruido, seccions amb mes soroll, barrio mas ruidoso de girona, barri mes sorollos de girona",
+    "s-amb/sor_trams": "carreteras mas ruidosas, carreteres mes sorolloses, carreteras que molestan, carreteres que molesten, ruido de la ap 7, soroll de l ap 7, tramos con mas ruido, trams amb mes soroll",
+    "s-amb/sor_munis": "pueblos con mas ruido de carreteras, pobles amb mes soroll de carreteres, municipios con mas ruido, municipis amb mes soroll",
+    "s-amb/sor_mca": "mapas de capacidad acustica, mapes de capacitat acustica, cuantos municipios tienen mapa de ruido, quants municipis tenen mapa de soroll",
     "s-amb/inc_anys": "hectareas quemadas cada ano, hectarees cremades cada any, incendios cada ano, incendis cada any, ano con mas incendios, any amb mes incendis, peor ano de incendios, pitjor any d incendis, evolucion de los incendios, evolucio dels incendis",
     "s-amb/inc_grans": "incendios mas grandes, incendis mes grans, mayor incendio, incendi mes gran, grandes incendios de girona, grans incendis de girona, peores incendios, pitjors incendis, incendio de la jonquera, incendi de la jonquera",
     "s-amb/inc_wui_mun": "municipios con mas casas junto al bosque, municipis amb mes cases tocant al bosc, donde hay mas casas junto al bosque, on hi ha mes cases tocant al bosc",
