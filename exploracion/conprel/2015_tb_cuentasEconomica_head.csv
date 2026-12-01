@@ -1,0 +1,16 @@
+tipreig,cdcta,nombre
+G,1     ,CAP. I GASTOS DE PERSONAL                                                                                                    
+G,10    ,Órganos de gobierno y personal directivo                                                                                     
+G,100   ,Retribuciones básicas y otras remuneraciones de los miembros de los órganos de gobierno                                      
+G,100.00,Retribuciones básicas                                                                                                        
+G,100.01,Otras remuneraciones                                                                                                         
+G,101   ,Retribuciones básicas y otras remuneraciones del personal directivo                                                          
+G,101.00,Retribuciones básicas                                                                                                        
+G,101.01,Otras remuneraciones                                                                                                         
+G,107   ,Contribuciones a planes y fondos de pensiones                                                                                
+G,107.00,De los miembros de los órganos de gobierno                                                                                   
+G,107.01,Del personal directivo                                                                                                       
+G,11    ,Personal eventual                                                                                                            
+G,110   ,Retribuciones básicas y otras remuneraciones de personal eventual                                                            
+G,110.00,Retribuciones básicas                                                                                                        
+G,110.01,Retribuciones complementarias                                                                                                
