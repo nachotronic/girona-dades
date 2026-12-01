@@ -181,6 +181,13 @@
   "durada": 60,
   "resum": "10 tablas del Atlas para Girona\n31016 Indicadores de renta media y mediana: 60840 filas\n31017 Distribución por fuente de ingresos: 50700 filas\n31018 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo: 91260 filas\n31019 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad: 273780 filas\n31020 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad: 182520 filas\n31021 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo: 182520 filas\n31022 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad: 547560 filas\n31023 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad: 365040 filas\n37697 Índice de Gini y Distribución de la renta P80/P20: 20280 filas\n31024 Indicadores demográficos: 70980 filas"
  },
+ "insolacio": {
+  "estat": "ok",
+  "intent": "2026-12-01T10:22:30Z",
+  "ok": "2026-12-01T10:22:30Z",
+  "durada": 320,
+  "resum": "PVGIS: 536/536 secciones, 10 referencias\nPVGIS anual: 2005-2023, 3 puntos\nmeteocat: variables 1400=Irradiació solar global diària, 1401=Irradiació neta diària; 35 estaciones, 9719 filas"
+ },
  "interior": {
   "estat": "ok",
   "intent": "2026-11-30T15:41:10Z",
