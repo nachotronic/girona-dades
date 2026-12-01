@@ -96,6 +96,7 @@
     { id: "soc", ca: "Social", es: "Social" },
     { id: "cad", ca: "Cadastre", es: "Catastro" },
     { id: "tri", ca: "Impostos locals", es: "Impuestos locales" },
+    { id: "aig", ca: "Aigua i escombraries", es: "Agua y basura" },
     { id: "ene", ca: "Energia", es: "Energía" },
     { id: "urb", ca: "Ciutats (INE)", es: "Ciudades (INE)" },
     { id: "ele", ca: "Eleccions", es: "Elecciones" },
@@ -735,6 +736,22 @@
     ["dic", ["Sol al desembre", "Hores de sol al mes de desembre"], ["Sol en diciembre", "Horas de sol en el mes de diciembre"], N0],
     ["ombra", ["Ombra de les muntanyes", "Producció solar que es perd perquè el relleu tapa el sol (%)"], ["Sombra de las montañas", "Producción solar que se pierde porque el relieve tapa el sol (%)"], P1],
   ];
+  // Aigua i escombraries (m.aig: {clau: {any: valor}}): preu de l'aigua (ACA) i taxa d'escombraries (Hisenda)
+  const AGV = (k) => (m, a) => (a != null && m.aig && m.aig[k] && m.aig[k][a] != null ? m.aig[k][a] : null);
+  const AGR = (k, z) => (a) => { const r = D.aig && D.aig.ref && D.aig.ref[k] && D.aig.ref[k][a]; return r && r[z] != null ? r[z] : null; };
+  const NOTA_AIG = { ca: "Agència Catalana de l'Aigua: tarifes vigents l'1 de gener de cada any, sense IVA, per a un habitatge de tres persones al nucli urbà que gasta 12 m³ al mes (144 m³ l'any). Inclou subministrament, clavegueram, cànon de l'aigua i quotes de servei i comptador, repartides per metre cúbic. Si al municipi hi ha més d'una empresa, és la del nucli urbà amb més abonats. Província i Catalunya: mitjanes ponderades per població.", es: "Agència Catalana de l'Aigua: tarifas vigentes el 1 de enero de cada año, sin IVA, para una vivienda de tres personas en el núcleo urbano que gasta 12 m³ al mes (144 m³ al año). Incluye suministro, alcantarillado, canon del agua y cuotas de servicio y contador, repartidas por metro cúbico. Si en el municipio hay más de una empresa, es la del núcleo urbano con más abonados. Provincia y Cataluña: medias ponderadas por población." };
+  const NOTA_ESC = { ca: "Ministeri d'Hisenda, liquidació dels pressupostos dels ajuntaments: drets reconeguts per les taxes de recollida (302) i tractament (303) de residus. No és el rebut d'una casa: inclou el que paguen comerços, hotels i segones residències, i on el tractament el cobra el consell comarcal no hi és. Per habitatge: dividit entre els habitatges del Cadastre (també els buits i les segones residències). L'últim any són dades d'avanç.", es: "Ministerio de Hacienda, liquidación de los presupuestos de los ayuntamientos: derechos reconocidos por las tasas de recogida (302) y tratamiento (303) de residuos. No es el recibo de una casa: incluye lo que pagan comercios, hoteles y segundas residencias, y donde el tratamiento lo cobra el consejo comarcal no está. Por vivienda: dividido entre las viviendas del Catastro (también las vacías y las segundas residencias). El último año son datos de avance." };
+  const EUR2 = { f: (v) => `${fmt(v, 2)} €`, c: (v) => fmt(v, 2) };
+  const AIGI = [
+    ["fact", ["Factura de l'aigua", "Factura anual de l'aigua d'una llar de 3 persones (144 m³, €)"], ["Factura del agua", "Factura anual del agua de un hogar de 3 personas (144 m³, €)"], "aig", NOTA_AIG, EU],
+    ["preu", ["Preu de l'aigua", "Preu de l'aigua per a ús domèstic, tot inclòs (€/m³)"], ["Precio del agua", "Precio del agua para uso doméstico, todo incluido (€/m³)"], "aig", NOTA_AIG, EUR2],
+    ["subm", ["Subministrament d'aigua", "Tarifa del subministrament d'aigua (€/m³)"], ["Suministro de agua", "Tarifa del suministro de agua (€/m³)"], "aig", NOTA_AIG, EUR2],
+    ["clav", ["Clavegueram", "Taxa o tarifa de clavegueram (€/m³)"], ["Alcantarillado", "Tasa o tarifa de alcantarillado (€/m³)"], "aig", NOTA_AIG, EUR2],
+    ["canon", ["Cànon de l'aigua", "Cànon de l'aigua de la Generalitat (€/m³)"], ["Canon del agua", "Canon del agua de la Generalitat (€/m³)"], "aig", NOTA_AIG, EUR2],
+    ["esc_v", ["Taxa d'escombraries per habitatge", "Taxa de recollida i tractament de residus cobrada per l'ajuntament, per habitatge (€ l'any)"], ["Tasa de basura por vivienda", "Tasa de recogida y tratamiento de residuos cobrada por el ayuntamiento, por vivienda (€ al año)"], "esc", NOTA_ESC, EU],
+    ["esc_h", ["Taxa d'escombraries per habitant", "Taxa de recollida i tractament de residus cobrada per l'ajuntament, per habitant (€ l'any)"], ["Tasa de basura por habitante", "Tasa de recogida y tratamiento de residuos cobrada por el ayuntamiento, por habitante (€ al año)"], "esc", NOTA_ESC, EU],
+    ["llar", ["Aigua i escombraries d'una llar", "Factura de l'aigua (144 m³) més la taxa d'escombraries per habitatge (€ l'any)"], ["Agua y basura de un hogar", "Factura del agua (144 m³) más la tasa de basura por vivienda (€ al año)"], "esc", { ca: NOTA_AIG.ca + " " + NOTA_ESC.ca, es: NOTA_AIG.es + " " + NOTA_ESC.es }, EU],
+  ];
   // Impuestos municipales (m.trib: {clave: {año: valor}})
   const TV = (k) => (m, a) => (a != null && m.trib && m.trib[k] && m.trib[k][a] != null ? m.trib[k][a] : null);
   const NOTA_TRIB = { ca: "Ministeri d'Hisenda, consulta de tipus impositius municipals (ordenances fiscals que envien els ajuntaments). Les referències són mitjanes ponderades per població; Espanya sense el País Basc ni Navarra.", es: "Ministerio de Hacienda, consulta de tipos impositivos municipales (ordenanzas fiscales que envían los ayuntamientos). Las referencias son medias ponderadas por población; España sin el País Vasco ni Navarra." };
@@ -1141,6 +1158,8 @@
       v: (m) => { const v = CV("ibi_desoc")(m, CADA("ibi_desoc")); return v == null ? null : v >= 50 ? DESOC[LANG][0] : v > 0 ? DESOC[LANG][1] : DESOC[LANG][2]; },
       f: (v) => v, c: (v) => v, color: (v) => (v === DESOC[LANG][0] ? "#0b4f4b" : v === DESOC[LANG][1] ? "#5fae9f" : "#e2e5e8"),
       nota: { ca: "Direcció General del Cadastre. Recàrrec (fins al 50 %) que l'ajuntament pot cobrar sobre la quota de l'IBI dels habitatges desocupats amb caràcter permanent.", es: "Dirección General del Catastro. Recargo (hasta el 50 %) que el ayuntamiento puede cobrar sobre la cuota del IBI de las viviendas desocupadas con carácter permanente." }, notaCat: { ca: "Nombre de municipis de la província en cada cas (últim any amb dades).", es: "Número de municipios de la provincia en cada caso (último año con datos)." } },
+    ...AIGI.map(([k, ca, es, a, nota, fmtk]) => ({ id: "aig_" + k, tema: "aig", ca, es, a, ak: k, sumable: false, v: (m) => AGV(k)(m, D.anys && D.anys[a]), t: AGV(k), pv: AGR(k, "gi"),
+      ref: () => { const y = (ind && ind.ak === k && anyActiu()) || (D.anys && D.anys[a]); return { cat: AGR(k, "cat")(y), esp: AGR(k, "esp")(y) }; }, nota, ...fmtk })),
     ...TRIB.map(([k, ca, es, ext]) => ({ id: "trib_" + k, tema: "tri", ca, es, a: k === "ibi_coef" ? "trib_coef" : "trib", v: (m) => TV(k)(m, D.anys && (k === "ibi_coef" ? D.anys.trib_coef : D.anys.trib)), t: TV(k), nota: ext.nota || NOTA_TRIB, ...ext })),
     { id: "trib_max", sumable: false, tema: "tri", ca: ["Impostos al màxim", "Impostos al màxim legal (dels 5 principals)"], es: ["Impuestos al máximo", "Impuestos al máximo legal (de los 5 principales)"], a: "trib",
       v: (m) => tribMax(m, D.anys && D.anys.trib), t: tribMax, nota: { ca: "Quants d'aquests cinc impostos té l'ajuntament al màxim que permet la llei: IBI urbà (1,10 %, sense increments), IAE (coeficient 3,8), impost de circulació (el doble de la quota mínima), plusvàlua (30 %) i ICIO (4 %). Ministeri d'Hisenda.", es: "Cuántos de estos cinco impuestos tiene el ayuntamiento al máximo que permite la ley: IBI urbano (1,10 %, sin incrementos), IAE (coeficiente 3,8), impuesto de circulación (el doble de la cuota mínima), plusvalía (30 %) e ICIO (4 %). Ministerio de Hacienda." }, f: (v) => `${fmt(v)} / 5`, c: (v) => fmt(v) },
@@ -1359,6 +1378,7 @@
     }
     if (!cacheAnys[i.id]) {
       const tots = new Set(); D.municipios.forEach((m) => ["alquiler", "compraventas", "renta_persona", "renta_hogar", "gini", "renda_bruta", "renda_bruta_llar", "renda_mediana"].forEach((k) => Object.keys(m[k] || {}).forEach((a) => tots.add(a))));
+      if (i.tema === "aig") D.municipios.forEach((m) => Object.keys((m.aig || {})[i.ak] || {}).forEach((a) => tots.add(a)));
       if (i.tema === "tri") D.municipios.forEach((m) => Object.values(m.trib || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (i.tema === "acc") D.municipios.forEach((m) => Object.values(m.acc || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (i.tema === "cul") D.municipios.forEach((m) => Object.values(m.cul || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
