@@ -20,7 +20,7 @@ Escribe en data/processed/soroll/:
   aglo_seccions.csv   cusec, ine, viviendas y % de viviendas en cada umbral por capa
   trams.csv           tramos de carretera (Generalitat y Estado): titular, carretera, tráfico, personas Lden/Ln
   trams.geojson       líneas de los tramos (WGS84, simplificadas)
-  trams_municipis.csv reparto de las personas expuestas de cada tramo entre municipios (viviendas a ≤ 300 m)
+  trams_seccions.csv.gz reparto de las personas expuestas de cada tramo entre secciones (viviendas a ≤ 300 m)
   mca.csv             ine, estado y fecha de aprobación del mapa de capacidad acústica
   aglomeracions.csv   aglomeraciones de la 4.ª fase con municipios de Girona
 """
@@ -152,6 +152,9 @@ def _trams_generalitat():
     clau = ["carretera", "pkinici", "minici", "pkfi", "mfi"]
     cols_ln = [c for c in ln.columns if c.startswith("pob_ln") or c.startswith("ptotal_ln")]
     t = lden.merge(ln[clau + cols_ln], on=clau, how="left")
+    import geopandas as gpd
+    prov = gpd.read_file(PROC / "geo" / "municipis.geojson").to_crs(25831).union_all()
+    t = t[t.intersects(prov)].copy()
     t["titular"] = "Generalitat"
     t["id"] = "G_" + t["carretera"].astype(str) + "_" + t["pkinici"].astype(str) + "_" + t["minici"].astype(str)
     ren = {"trafic_anual_veh_any": "transit", "longitud": "km", "pob_lden_55_59_fora_aglom": "lden_55", "pob_lden_60_64_fora_aglom": "lden_60",
@@ -177,36 +180,66 @@ def _sica(path: str, params=None):
     return r.json()
 
 
-def _ints_finals(trosset: str, n: int = 5):
-    nums = re.findall(r"(?<![\d,.])(\d+)(?![\d,.])", trosset)
-    return [int(x) for x in nums[-n:]] if len(nums) >= n else None
+RANG = r"(?:\d{2}-\d{2}|>\s?\d{2})"
 
 
-def _taula_memoria(text: str, titol: str) -> dict:
-    """Filas de una tabla de personas expuestas de la memoria (código UME -> 5 valores en centenas)."""
-    out = {}
-    for m in re.finditer(titol, text):
-        bloc = text[m.end(): m.end() + 20000]
-        fi = re.search(r"Tabla \d+\.", bloc)
-        bloc = bloc[: fi.start()] if fi else bloc
-        codis = list(re.finditer(r"C_[A-Z]{2,4}_17_[A-Za-z0-9\-_]+", bloc))
-        for i, c in enumerate(codis):
-            tros = bloc[c.end(): codis[i + 1].start() if i + 1 < len(codis) else len(bloc)]
-            tros = re.sub(r"Diputaci[^\n]*\d+\s*$|\n\s*\d+\s*\n\s*$", "", tros)
-            v = _ints_finals(tros)
-            if v is not None and c.group(0) not in out:
-                out[c.group(0)] = v
-    return out
+def _ordre(codi: str):
+    """Orden natural de los códigos (N-2_004 < N-2A_001 < N-152 < N-260_001)."""
+    return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", codi.replace("_", " "))]
+
+
+def _memoria_estat(text: str) -> pd.DataFrame:
+    """Tramos de la memoria de las carreteras del Estado: tabla 4.1 (código, IMD, km, PK) y fichas del anejo 1
+    (personas expuestas en unidades, fuera y dentro de las aglomeraciones, y municipios por los que pasa)."""
+    a, b = text.find("Tabla 4.1"), text.find("Tabla 4.2")
+    t41 = re.sub(r"(C_AGE_17_[A-Z0-9]+-)\s+", r"\1", text[a:b])
+    taula = {}
+    for car, codi, imd, km, pki, pkf in re.findall(r"17 Girona ES512 (\S+) .*?(C_AGE_17_\S+) (\d+) ([\d,]+) (\d+\+\d+) (\d+\+\d+)", t41):
+        taula[codi] = {"carretera": car, "imd": int(imd), "km": float(km.replace(",", ".")), "pk": f"{pki} - {pkf}"}
+    ordre = sorted(taula, key=_ordre)
+    per_imd = {}
+    for c, x in taula.items():
+        per_imd.setdefault(x["imd"], []).append(c)
+    usats, files = set(), []
+    parts = re.split(r"UME Carretera Provincia P\.K\. inicio P\.K\. final Tipo\s*\n", text)[1:]
+    for n, p in enumerate(parts):
+        m = re.match(r"\s*(C_AGE_17_[A-Za-z0-9\-\s_]+?)\s+[A-Z]+-\d+[A-Z]?\s+Girona", p)
+        cand = []
+        if m:
+            cand.append(re.sub(r"\s+", "", m.group(1)))
+        mi = re.search(r"IMD\s+(\d+)\s+Longitud", p)
+        if mi:
+            cand += per_imd.get(int(mi.group(1)), [])
+        if n < len(ordre):
+            cand.append(ordre[n])  # las fichas van en orden natural de código
+        codi = next((c for c in cand if c in taula and c not in usats), None)
+        if not codi:
+            continue
+        usats.add(codi)
+        j = p.find("Ln \nRango dB \nLden")
+        rows = re.findall(rf"({RANG})\s+(\d+)\s+(\d+)\s+(\d+)\s+({RANG})\s+(\d+)\s+(\d+)\s+(\d+)", p[j: j + 900]) if j >= 0 else []
+        if len(rows) < 5:
+            continue
+        f = {"codi": codi, **taula[codi]}
+        for i, u in enumerate((50, 55, 60, 65, 70)):
+            f[f"ln_{u}"] = int(rows[i][1])
+            f[f"ln_{u}_aglo"] = int(rows[i][2])
+        for i, u in enumerate((55, 60, 65, 70, 75)):
+            f[f"lden_{u}"] = int(rows[i][5])
+            f[f"lden_{u}_aglo"] = int(rows[i][6])
+        f["munis"] = ";".join(dict.fromkeys(re.findall(r"\((17\d{3})\)", p[: p.find("Número de personas")])))
+        files.append(f)
+    return pd.DataFrame(files)
 
 
 def _trams_estat(d):
-    """Carreteras del Estado en Girona (SICA, 4.ª fase): geometría y personas expuestas de la memoria."""
+    """Carreteras del Estado en Girona (SICA, 4.ª fase): personas expuestas de la memoria y geometría de la consulta gráfica."""
     import geopandas as gpd
     import pypdf
     import requests
     from shapely.geometry import LineString
     est = _sica("/buscar/institucion", {"mapa": "Carretera", "consulta": "1", "id": 905})
-    est = [e for e in est or [] if re.search("Giron", e["nombre"])]
+    est = [e for e in est or [] if re.search("sin peaje.*Giron", e["nombre"])]
     if not est:
         return None, "Estado: sin estudio de Girona"
     umes = _sica("/buscar/estudio", {"mapa": "Carretera", "consulta": "1", "estudio": est[0]["id"], "id": 905})
@@ -216,59 +249,59 @@ def _trams_estat(d):
     r.raise_for_status()
     text = "\n".join(p.extract_text() or "" for p in pypdf.PdfReader(io.BytesIO(r.content)).pages)
     (d / "memoria_estat.txt").write_text(text)
-    lden = _taula_memoria(text, r"personas expuestas[^\n]*indicador Lden")
-    ln = _taula_memoria(text, r"personas[^\n]*expuestas a los intervalos Ln")
-    ids = {u["id"]: u["nombre"] for u in umes}
-    car = _sica("/mapa/cargar", {"mapa": "Carretera"})
-    files = []
-    for x in car:
+    mem = _memoria_estat(text)
+    if not len(mem):
+        return None, "Estado: ERROR no se han podido leer las fichas de la memoria"
+    # Geometría: polilíneas de la consulta gráfica del SICA (nombre de UME = código sin «C_AGE_17_»)
+    geo = {}
+    noms = {u["id"]: u["nombre"] for u in umes}
+    for _ in range(3):
+        try:
+            car = _sica("/mapa/cargar", {"mapa": "Carretera"})
+            break
+        except Exception:  # noqa: BLE001
+            car = []
+    for x in car or []:
         u = x.get("ume") or {}
-        if u.get("id") not in ids or not x.get("GPolyline_points"):
-            continue
-        nom = ids[u["id"]]
-        codi = next((c for c in lden if c.endswith(nom) or nom in c), None)
-        coords = _decode_polyline(x["GPolyline_points"])
-        if len(coords) < 2:
-            continue
-        f = {"id": "E_" + nom, "titular": "Estat", "carretera": re.sub(r"_\d+$", "", nom), "pk": None, "km": None, "transit": None,
-             "geometry": LineString(coords)}
-        if codi:
-            for i, u_ in enumerate((55, 60, 65, 70, 75)):
-                f[f"lden_{u_}"] = lden[codi][i] * 100
-            if codi in ln:
-                for i, u_ in enumerate((50, 55, 60, 65, 70)):
-                    f[f"ln_{u_}"] = ln[codi][i] * 100
-        files.append(f)
-    if not files:
-        return None, f"Estado: {len(umes)} tramos sin geometría"
-    g = gpd.GeoDataFrame(files, crs=4326).to_crs(25831)
-    g["km"] = (g.length / 1000).round(2)
-    amb = int(g["lden_55"].notna().sum()) if "lden_55" in g else 0
-    return g, f"Estado: {len(g)} tramos ({amb} con personas expuestas; tabla Lden {len(lden)}, Ln {len(ln)})"
+        if u.get("id") in noms and x.get("GPolyline_points"):
+            c = _decode_polyline(x["GPolyline_points"])
+            if len(c) >= 2:
+                geo["C_AGE_17_" + noms[u["id"]]] = LineString(c)
+    mem["geometry"] = mem["codi"].map(geo)
+    mem["id"] = "E_" + mem["codi"].str.replace("C_AGE_17_", "", regex=False)
+    mem["titular"] = "Estat"
+    mem["transit"] = mem["imd"] * 365
+    g = gpd.GeoDataFrame(mem, geometry="geometry", crs=4326).to_crs(25831)
+    return g, f"Estado: {len(g)} tramos de la memoria, {int(g.geometry.notna().sum())} con geometría"
 
 
 def _reparteix(trams, ed, d) -> str:
-    """Reparte las personas expuestas de cada tramo entre municipios según las viviendas a ≤ DIST_TRAM m."""
+    """Reparte las personas expuestas de cada tramo (fuera de Girona y Salt) entre municipios y secciones,
+    en proporción a las viviendas a ≤ DIST_TRAM m del tramo. Sin geometría, entre los municipios de la ficha."""
     import geopandas as gpd
     files = []
-    pts = ed[["ine", "cusec", "viviendas", "geometry"]]
+    pts = ed[~ed["ine"].isin(["17079", "17155"])][["ine", "cusec", "viviendas", "geometry"]]
     for _, t in trams.iterrows():
-        tot55 = sum(t.get(f"lden_{u}") or 0 for u in (55, 60, 65, 70, 75) if pd.notna(t.get(f"lden_{u}")))
-        tot65 = sum(t.get(f"lden_{u}") or 0 for u in (65, 70, 75) if pd.notna(t.get(f"lden_{u}")))
-        totn = sum(t.get(f"ln_{u}") or 0 for u in (50, 55, 60, 65, 70) if pd.notna(t.get(f"ln_{u}")))
+        val = lambda pre, us: sum(float(t.get(f"{pre}_{u}")) for u in us if pd.notna(t.get(f"{pre}_{u}")))  # noqa: E731
+        tot55, tot65, totn = val("lden", (55, 60, 65, 70, 75)), val("lden", (65, 70, 75)), val("ln", (50, 55, 60, 65, 70))
         if not (tot55 or totn):
             continue
-        b = gpd.GeoDataFrame(geometry=[t.geometry.buffer(DIST_TRAM)], crs=25831)
-        dins = gpd.sjoin(pts, b, predicate="within", how="inner")
-        dins = dins[~dins["ine"].isin(["17079", "17155"])] if t["titular"] != "Estat" else dins
+        if t.geometry is not None and not t.geometry.is_empty:
+            b = gpd.GeoDataFrame(geometry=[t.geometry.buffer(DIST_TRAM)], crs=25831)
+            dins = gpd.sjoin(pts, b, predicate="within", how="inner")
+            metode = "geo"
+        else:
+            dins = pts[pts["ine"].isin(str(t.get("munis") or "").split(";"))]
+            metode = "munis"
         if not len(dins):
             continue
-        w = dins.groupby("ine")["viviendas"].sum()
+        w = dins.groupby(["ine", "cusec"])["viviendas"].sum()
         w = w / w.sum()
-        for ine, p in w.items():
-            files.append({"id": t["id"], "ine": ine, "pes": round(p, 4), "lden_55": tot55 * p, "lden_65": tot65 * p, "ln_50": totn * p})
+        for (ine, cusec), p in w.items():
+            files.append({"id": t["id"], "ine": ine, "cusec": cusec, "pes": round(p, 5), "metode": metode,
+                          "lden_55": round(tot55 * p, 2), "lden_65": round(tot65 * p, 2), "ln_50": round(totn * p, 2)})
     df = pd.DataFrame(files)
-    df.to_csv(d / "trams_municipis.csv", index=False)
+    df.to_csv(d / "trams_seccions.csv.gz", index=False)
     return f"reparto en {df['ine'].nunique() if len(df) else 0} municipios"
 
 
@@ -321,7 +354,7 @@ def ejecutar() -> str:
             res.append(_reparteix(t, ed, d))
         except Exception as e:  # noqa: BLE001
             res.append(f"reparto: ERROR {type(e).__name__} {e}")
-        w = t[["id", "geometry"]].copy()
+        w = t[t.geometry.notna()][["id", "geometry"]].copy()
         w["geometry"] = w.geometry.simplify(15)
         w.to_crs(4326).to_file(d / "trams.geojson", driver="GeoJSON", COORDINATE_PRECISION=5)
     return "; ".join(res)
