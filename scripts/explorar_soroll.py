@@ -20,7 +20,12 @@ for mapa, inst in (("Carretera", 905), ("Ferrocarril", 915), ("Ferrocarril", 936
         out[f"{mapa}_{inst}_{e['id']}_umes"] = um
         if re.search(r"Giron", e["nombre"]) and um:
             out[f"{mapa}_{inst}_{e['id']}_ume0"] = api("/buscar/ume", {"ume": um[0]["id"]})
-car = api("/mapa/cargar", {"mapa": "Carretera"})
+(S / "out0.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+car = None
+for _ in range(3):
+    car = api("/mapa/cargar", {"mapa": "Carretera"})
+    if car: break
+car = car or []
 ids = set()
 for k, v in out.items():
     if k.endswith("_umes") and v:
@@ -29,7 +34,7 @@ sel = [x for x in car if x.get("ume", {}).get("id") in ids]
 out["car_mostra"] = [{k: (v if k != "GPolyline_points" else (v or "")[:80]) for k, v in x.items()} for x in sel[:5]]
 out["car_keys"] = list(car[0].keys()) if car else None
 out["car_n_sel"] = len(sel)
-fer = api("/mapa/cargar", {"mapa": "Ferrocarril"})
+fer = api("/mapa/cargar", {"mapa": "Ferrocarril"}) or []
 out["fer_mostra"] = [{k: (v if k not in ("GPolyline_points", "geoJson") else str(v)[:120]) for k, v in x.items()} for x in fer[:3]]
 (S / "out.json").write_text(json.dumps(out, ensure_ascii=False, indent=1)[:5_000_000])
 # Memoria de carreteras del Estado en Girona
