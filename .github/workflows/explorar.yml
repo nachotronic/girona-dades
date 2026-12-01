@@ -14,13 +14,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: for i in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q mdbtools && break; sleep 30; done; true  # Access de Hisenda (fuente liquidacions); si falla, solo esa fuente da error
-      - run: pip install -r requirements.txt
-      - run: python scripts/actualizar.py aigua liquidacions
+      - run: pip install requests pypdf
+      - run: python scripts/explorar.py
       - name: Guardar resultados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add exploracion data/processed data/estado.md data/estado.json
+          git add exploracion
           git commit -m "Exploración de fuentes" || echo "Sin cambios"
           git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"

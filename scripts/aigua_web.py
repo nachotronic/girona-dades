@@ -20,6 +20,7 @@ import pandas as pd
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 P = RAIZ / "data" / "processed"
+MIN_ESC = 20  # € per habitatge: per sota, la taxa la cobra un altre ens (consell comarcal) o és residual
 M3 = 144  # 12 m³ al mes: el consum de referència de l'ACA (habitatge de 3 persones)
 AIG = {"preu": "preu_aigua", "subm": "subministrament", "clav": "clavegueram", "canon": "canon_aigua"}
 
@@ -27,6 +28,14 @@ AIG = {"preu": "preu_aigua", "subm": "subministrament", "clav": "clavegueram", "
 def _nom(n: str) -> str:
     m = re.match(r"^(.*), (el|la|els|les|l')$", n)
     return (m.group(2) + ("" if m.group(2).endswith("'") else " ") + m.group(1)) if m else n
+
+
+def _gestora(n: str) -> str:
+    """«Cicle De L'Aigua Del Ter, Sa» -> «Cicle de l'Aigua del Ter, SA»."""
+    n = re.sub(r"\s+", " ", str(n)).strip()
+    n = re.sub(r"(?<=\s)(De|Del|Dels|La|Les|El|Els|I|D'|L')(?=\s|[A-ZÀ-Ú])", lambda m: m.group(1).lower(), n)
+    n = re.sub(r",? (Sa|Sl|Slu|Sau|Sau\.)\.?$", lambda m: ", " + m.group(1).upper(), n)
+    return n
 
 
 def _r(v, d=2):
@@ -92,7 +101,7 @@ def construir(municipios) -> dict:
         u = aig[(aig["any"] == ult) & aig["ine"].str.startswith("17")]
         for _, r in u.iterrows():
             if r["ine"] in noms:
-                res["info"][r["ine"]] = {"g": str(r["gestora"]).strip() if pd.notna(r["gestora"]) else None,
+                res["info"][r["ine"]] = {"g": _gestora(r["gestora"]) if pd.notna(r["gestora"]) else None,
                                         "gs": r["gestio_subm"] if pd.notna(r["gestio_subm"]) else None,
                                         "gc": r["gestio_clav"] if pd.notna(r["gestio_clav"]) else None,
                                         "ts": r["tarifes_socials"] if pd.notna(r["tarifes_socials"]) else None}
@@ -112,6 +121,7 @@ def construir(municipios) -> dict:
         esc["esc"] = esc[["t302", "t303"]].sum(axis=1, min_count=1)
         esc = esc[esc["esc"].notna() & (esc["esc"] > 0)]
         esc["hab"] = [_proper(habs.get(i, {}), int(a)) for i, a in zip(esc["ine"], esc["any"])]
+        esc = esc[~(esc["hab"].notna() & (esc["esc"] / esc["hab"] < MIN_ESC))]
         for _, r in esc.iterrows():
             if r["pob"] > 0:
                 posa(r["ine"], "esc_h", r["any"], r["esc"] / r["pob"], 0)
