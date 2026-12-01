@@ -1,0 +1,15 @@
+# Dades noves: risc d'inundació (zones inundables de l'ACA creuades amb els habitatges del Cadastre)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+riesgo de inundación en Girona	inu_p100	Girona	mun
+viviendas en zona inundable en Figueres	inu_p100|inu_v100	Figueres	mun
+quants habitatges inundables hi ha a Salt	inu_v100	Salt	mun
+zones inundables a Castelló d'Empúries	inu_p100	Castelló d'Empúries	mun
+municipios con más riesgo de inundación	inu_p100		rank
+on hi ha més habitatges en zona inundable	inu_v100|inu_p100		rank
+se inunda Torroella de Montgrí	inu_p100	Torroella de Montgrí	mun
+inundación cada 10 años en Blanes	inu_p10	Blanes	mun
+zona de flujo preferente en Sant Pere Pescador	inu_zfp	Sant Pere Pescador	mun
+viviendas inundadas por el Gloria en Torroella de Montgrí	inu_glo	Torroella de Montgrí	mun
+superficie inundable de l'Escala	inu_a100	Escala, l'	mun
+riadas en Ripoll	inu_p100	Ripoll	mun
+inundación excepcional en Olot	inu_p500	Olot	mun

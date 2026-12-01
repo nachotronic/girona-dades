@@ -287,10 +287,11 @@
     <header class="sec-cap">
       <p class="sobre"><span class="num">10</span> <span data-t="nav_amb">Medi ambient</span></p>
       <h2 id="h-amb" data-t="h_amb">L'aire, la calor, la pluja i l'aigua</h2>
-      <p class="lead" data-t="lead_amb">Com és l'aire que es respira a les estacions de la província, com s'escalfa el clima, quanta aigua queda als embassaments, quants municipis han patit la sequera i quanta aigua gastem. Al mapa, el tema «Medi ambient» ho baixa a cada estació, municipi i comarca.</p>
+      <p class="lead" data-t="lead_amb">Com és l'aire que es respira a les estacions de la província, com s'escalfa el clima, quanta aigua queda als embassaments, quants municipis han patit la sequera, quanta aigua gastem i quants habitatges són en zona inundable. Al mapa, el tema «Medi ambient» ho baixa a cada estació, municipi, secció censal i comarca.</p>
     </header>
     <div class="xifres amb-xifres" id="amb-xifres"></div>
     <div class="pg-graella" id="amb-grafics"></div>
+    <div id="amb-inu" hidden></div>
     <div id="amb-sor" hidden></div>
     <div id="amb-inc" hidden></div>
   </section>
@@ -452,6 +453,8 @@
       <li data-font="energia"><a href="https://analisi.transparenciacatalunya.cat/d/tb2m-m33b">Generalitat de Catalunya</a><span data-t="f_ene_rec">punts de recàrrega per a vehicles elèctrics</span></li>
       <li data-font="carburants"><a href="https://geoportalgasolineras.es/">Ministerio para la Transición Ecológica</a><span data-t="f_ene_carb">preus de tots els carburants a cada gasolinera, cada dia, i el primer dia de cada mes des del 2010</span></li>
       <li data-font="energia"><a href="https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura.html">Ministerio para la Transformación Digital</a><span data-t="f_ene_cob">cobertura de banda ampla i mòbil per municipi des del 2013</span></li>
+      <li data-font="inundacio"><a href="https://aca.gencat.cat/ca/laigua/consulta-de-dades/cartografia-geoserveis/">Agència Catalana de l'Aigua</a><span data-t="f_inu">zones inundables de 10, 100 i 500 anys, zona de flux preferent, temporal Gloria i inundacions històriques</span></li>
+      <li data-font="inundacio"><a href="https://www.sedecatastro.gob.es/">Cadastre</a><span data-t="f_inu_cad">habitatges de cada edifici, per creuar-los amb les zones inundables</span></li>
       <li data-font="soroll"><a href="https://mediambient.gencat.cat/ca/05_ambits_dactuacio/atmosfera/contaminacio_acustica/">Generalitat, Direcció General de Qualitat Ambiental</a><span data-t="f_sor">mapes estratègics de soroll de l'aglomeració de Girona i Salt i de les carreteres de la Generalitat, i mapes de capacitat acústica municipals</span></li>
       <li data-font="soroll"><a href="https://sicaweb.miteco.gob.es/">Ministeri per a la Transició Ecològica, Sistema d'Informació sobre Contaminació Acústica (SICA)</a><span data-t="f_sor_sica">mapes estratègics de soroll de les carreteres de l'Estat (Ministeri de Transports)</span></li>
       <li data-font="insolacio"><a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en">PVGIS, Comissió Europea (JRC)</a><span data-t="f_ins">hores de sol, radiació i producció d'una placa solar per secció censal (satèl·lit, 2005-2023)</span></li>
@@ -535,6 +538,7 @@
 <script src="mediambient.js"></script>
 <script src="energia.js"></script>
 <script src="insolacio.js"></script>
+<script src="inundacio.js"></script>
 <script src="soroll.js"></script>
 <script src="risc-incendi.js"></script>
 <script src="urbans.js"></script>
