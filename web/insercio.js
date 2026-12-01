@@ -45,7 +45,7 @@
     // Bloques que ya llevan su propia fuente
     com: { sel: ".fx-com", font: ["Generalitat, cens d'establiments comercials", "Generalitat, censo de establecimientos comerciales"] },
     tur: { sel: ".fitxa-tur" }, hab: { sel: ".fitxa-hab" }, mob: { sel: ".fitxa-mob" }, cad: { sel: ".fitxa-cad" },
-    sol: { sel: ".fitxa-sol" }, cul: { sel: ".fx-cul" }, ens: { sel: ".fx-ens" }, amb: { sel: ".fx-amb" }, ene: { sel: ".fx-ene" }, dp: { sel: ".fx-dp" }, soc: { sel: ".fx-soc" }, tre: { sel: ".fx-tre" }, air: { sel: ".fx-air" },
+    sol: { sel: ".fitxa-sol" }, cul: { sel: ".fx-cul" }, ens: { sel: ".fx-ens" }, amb: { sel: ".fx-amb" }, ene: { sel: ".fx-ene" }, ins: { sel: ".fx-ins" }, dp: { sel: ".fx-dp" }, soc: { sel: ".fx-soc" }, tre: { sel: ".fx-tre" }, air: { sel: ".fx-air" },
   };
   // Secciones con gráficos insertables: contenedor, ancla de la sección y función que la vuelve a dibujar
   const SECCIONS = {
@@ -58,6 +58,7 @@
     dem: { sel: "#s-dem :is(.pg-fig, .dm-peca)", ancla: "#s-dem", pinta: "pintaSeccioDemografia" },
     amb: { sel: "#amb-grafics .pg-fig", ancla: "#s-amb", pinta: "pintaSeccioAmb" },
     ene: { sel: "#ene-grafics .pg-fig", ancla: "#s-ene", pinta: "pintaSeccioEne" },
+    ins: { sel: "#ene-ins .pg-fig", ancla: "#s-ene", pinta: "pintaSeccioIns" },
     dp: { sel: "#dp-grafics .pg-fig", ancla: "#s-dp", pinta: "pintaSeccioDp" },
     soc: { sel: "#soc-grafics .pg-fig", ancla: "#s-soc", pinta: "pintaSeccioSoc" },
     tre: { sel: "#tre-grafics .pg-fig", ancla: "#s-tre", pinta: "pintaSeccioTreball" },
@@ -115,7 +116,7 @@
           cap.innerHTML = m ? `<p class="emb-sobre">${tx("municipi")}</p><p class="emb-mun">${esc(m.nom)} <span>${esc(m.comarca)}</span></p>` : "";
           let font = "";
           if (tipus === "fitxa" && BLOCS[id] && BLOCS[id].font) font = ll(BLOCS[id].font);
-          if (tipus === "mapa" && window.indMapa) { const i = window.indMapa.IND.find((x) => x.id === (window.mapaEstat && window.mapaEstat() ? window.mapaEstat().id : id)); if (i && FONT_TEMA[i.tema]) font = ll(FONT_TEMA[i.tema]); }
+          if (tipus === "mapa" && window.indMapa) { const i = window.indMapa.IND.find((x) => x.id === (window.mapaEstat && window.mapaEstat() ? window.mapaEstat().id : id)); if (i && /^ins_(h|kwh|hsp|ghi|dic|ombra)$/.test(i.id)) font = ll(["PVGIS (Comissió Europea)", "PVGIS (Comisión Europea)"]); else if (i && FONT_TEMA[i.tema]) font = ll(FONT_TEMA[i.tema]); }
           peu.innerHTML = `${font ? `<span class="emb-font">${tx("font")}: ${font}</span>` : "<span></span>"}<a class="emb-marca" href="${enllac}" target="_blank" rel="noopener"><span class="marca-punt" aria-hidden="true"></span>${tx("veure")} <b>Girona en xifres</b> ↗</a>`;
         };
         pintaMarc();

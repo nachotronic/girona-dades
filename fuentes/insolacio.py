@@ -86,7 +86,7 @@ def _hores_sol(h: pd.DataFrame, lat: float, lon: float) -> pd.Series:
     cielo despejado (modelo ESRA, turbidez de Linke 2,5 en enero y 4 en julio), hasta 1. Contar entera
     cada hora con más de 120 W/m² de media (el umbral de la OMM es para un instante) da un 20 % más de
     horas que los heliógrafos de AEMET, porque las horas con nubes y claros cuentan enteras; así, Barcelona,
-    Madrid y Sevilla quedan a menos de un 5 % de sus normales. La sombra del relieve ya viene en Gb(n)."""
+    Madrid y Sevilla quedan a un 5 % o menos de sus normales. La sombra del relieve ya viene en Gb(n)."""
     se = _sin_elevacio(h["time(UTC)"], lat, lon)
     mes = h["time(UTC)"].str[4:6].astype(int).to_numpy()
     tl = 2.5 + 1.5 * (1 - np.cos(2 * np.pi * (mes - 1) / 12)) / 2
