@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><title>Oh noes!</title><link rel="stylesheet" href="/.within.website/x/xess/xess.min.css?cachebuster=v0.0.0-20260729134605-0f05ac165ee1"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><style>
+        body,
+        html {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .centered-div {
+            text-align: center;
+        }
+
+        #status {
+            font-variant-numeric: tabular-nums;
+        }
+
+        #progress {
+            display: none;
+            width: 90%;
+            width: min(20rem, 90%);
+            height: 2rem;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin: 1rem 0 2rem;
+            outline-offset: 2px;
+            outline: #5a9fd4 solid 4px;
+        }
+
+        .bar-inner {
+            background-color: #5a9fd4;
+            height: 100%;
+            width: 0;
+            transition: width 0.25s ease-in;
+        }
+    	</style><script id="anubis_version" type="application/json">"v0.0.0-20260729134605-0f05ac165ee1"
+</script><script id="anubis_challenge" type="application/json">null
+</script><script id="anubis_base_prefix" type="application/json">""
+</script><script id="anubis_public_url" type="application/json">"https://mediambient.repositori.gencat.cat"
+</script></head><body id="top"><script type="ignore"><a href="/.within.website/x/cmd/anubis/api/honeypot/27bfd486-cfda-49d3-a6c9-1374874deb20/init">Don't click me</a></script><main><h1 id="title" class="centered-div">Oh noes!</h1><div class="centered-div"><p>Access Denied: error code 9e4edb5b6b850c41.</p><p><a href="/">Go home</a></p></div><footer><div class="centered-div"><p>Protegit per <a href="https://www.csuc.cat">CSUC</a> — Consorci de Serveis Universitaris de Catalunya.</p></div></footer></main></body></html>
