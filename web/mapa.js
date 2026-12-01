@@ -1074,7 +1074,8 @@
     ...AIR.map(([k, ca, es, fmtk]) => ({ id: "soc_" + k, tema: "tur", sk: "soc_" + k, ca, es, a: "soc_air", sumable: false, v: (m) => SO("soc_" + k)(m, D.anys && D.anys.soc_air), t: SO("soc_" + k), nota: NOTA_AIR, ...fmtk })),
     ...ENE.map(([k, a, ca, es, nota, fmtk]) => ({ id: "en_" + k, tema: "ene", ca, es, a, sumable: false, v: (m) => EN("en_" + k)(m, D.anys && D.anys[a]), t: a === "en_cob" ? EN("en_" + k) : undefined, nota,
       ref: /^gas_(g95|diesel|g98|glp)$/.test(k) ? () => { const r = D.en_ref && D.en_ref[k]; return r ? { cat: r.cat, esp: r.esp } : {}; } : undefined,
-      gas: /^gas_(g95|diesel|g98|glp)$/.test(k) ? A(k.slice(4)) : undefined, ...fmtk })),
+      gas: /^gas_(g95|diesel|g98|glp)$/.test(k) ? A(k.slice(4)) : undefined,
+      gasT: /^gas_(g95|diesel|g98|glp)$/.test(k) ? (([c, e]) => ({ ca: `${c} a cada gasolinera (€/litre)`, es: `${e} en cada gasolinera (€/litro)` }))(GAS_CARBS.find((x) => x[0] === k.slice(4)).slice(1)) : undefined, ...fmtk })),
     ...VEH.map(([k, ca, es, fmtk]) => ({ id: "veh_" + k, tema: "veh", ca, es, a: "veh", sumable: k === "n", v: (m) => VH(k)(m, D.anys && D.anys.veh), t: VH(k), pv: VHR(k, "gi"),
       ref: () => { const a = D.anys && D.anys.veh; return { cat: VHR(k, "cat")(a), esp: VHR(k, "esp")(a) }; }, nota: NOTA_VEH, ...fmtk })),
     // Turismo
@@ -1281,6 +1282,8 @@
     const txt = i[LANG][curt ? 0 : 1];
     if (curt) return txt;
     if (i.el) { const c = elInfo(); return c ? `${txt}\u00a0· ${c.n[LANG]}` : txt; }
+    // Nivel de gasolineras: el precio de cada una el día de la última descarga
+    if (i === ind && nivell === "gas" && i.gasT) { const d = D.en && D.en.x && D.en.x.carb && D.en.x.carb.dia; return `${i.gasT[LANG]}${d && window.PG ? ` · ${window.PG.etiqueta(d)}` : ""}`; }
     const a = i === ind && anyActiu() ? anyActiu() : i.uk ? anysDe(i).slice(-1)[0] : typeof i.a === "number" ? i.a : i.a && D.anys ? D.anys[i.a] : null;
     const ap = (i.per || i.xt) && !a && D.cj ? anysDe(i).slice(-1)[0] : a;
     return ap ? `${txt} · ${etPer(String(ap))}` : txt;

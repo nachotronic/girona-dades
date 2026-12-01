@@ -13,7 +13,7 @@
       rec_cap: "Cap punt de recàrrega públic al registre de la Generalitat.",
       gas: "Gasolineres", gas_txt: (n, g, d, dia) => `<b>${n}</b> ${n === "1" ? "gasolinera" : "gasolineres"}. El ${dia}, gasolina 95 a <b>${g}</b> i gasoil a ${d} (mediana).`,
       gas_bar: (r, g) => ` La més barata, ${r}: ${g} el litre de 95.`,
-      gas_cols: ["Gasolinera", "95", "98", "Gasoil", "GLP"], gas_restr: "venda restringida", gas_totes: (n) => `Veure les ${n} gasolineres`,
+      gas_cols: ["Gasolinera", "Gasolina 95", "Gasolina 98", "Gasoil A", "GLP"], gas_restr: "venda restringida", gas_llista: (n) => (n === 1 ? "La gasolinera del municipi" : `Les ${n} gasolineres del municipi, de la més barata a la més cara`), gas_totes: (n) => `Veure les ${n} gasolineres`,
       x_dies: (d7, d30) => [d7, d30].filter(Boolean).join("; "), x_set: (v) => `fa una setmana, ${v}`, x_mes: (v) => `fa un mes, ${v}`,
       x_d: (d) => `Gasoil A, ${d}`, xn_d: (c, e) => `mediana de la província; Catalunya ${c}, Espanya ${e}`,
       x_bar: "La gasolina 95 més barata", xn_bar: (r, m) => `${r}, ${m}`, x_rang: "Diferència entre la més cara i la més barata", xn_rang: (n) => `en gasolina 95, entre ${n} gasolineres obertes al públic; un dipòsit de 50 litres`,
@@ -34,7 +34,7 @@
       rec_cap: "Ningún punto de recarga público en el registro de la Generalitat.",
       gas: "Gasolineras", gas_txt: (n, g, d, dia) => `<b>${n}</b> ${n === "1" ? "gasolinera" : "gasolineras"}. El ${dia}, gasolina 95 a <b>${g}</b> y gasóleo a ${d} (mediana).`,
       gas_bar: (r, g) => ` La más barata, ${r}: ${g} el litro de 95.`,
-      gas_cols: ["Gasolinera", "95", "98", "Gasóleo", "GLP"], gas_restr: "venta restringida", gas_totes: (n) => `Ver las ${n} gasolineras`,
+      gas_cols: ["Gasolinera", "Gasolina 95", "Gasolina 98", "Gasóleo A", "GLP"], gas_restr: "venta restringida", gas_llista: (n) => (n === 1 ? "La gasolinera del municipio" : `Las ${n} gasolineras del municipio, de la más barata a la más cara`), gas_totes: (n) => `Ver las ${n} gasolineras`,
       x_dies: (d7, d30) => [d7, d30].filter(Boolean).join("; "), x_set: (v) => `hace una semana, ${v}`, x_mes: (v) => `hace un mes, ${v}`,
       x_d: (d) => `Gasóleo A, ${d}`, xn_d: (c, e) => `mediana de la provincia; Cataluña ${c}, España ${e}`,
       x_bar: "La gasolina 95 más barata", xn_bar: (r, m) => `${r}, ${m}`, x_rang: "Diferencia entre la más cara y la más barata", xn_rang: (n) => `en gasolina 95, entre ${n} gasolineras abiertas al público; un depósito de 50 litros`,
@@ -62,9 +62,10 @@
   // Gasolineras del municipio con sus precios (de la más barata a la más cara en gasolina 95)
   const taulaGas = (l) => {
     if (!l || !l.length) return "";
-    const c = tx("gas_cols"), N = 8;
-    const fila = (e, i) => `<tr${i >= N ? " hidden" : ""}><td><b>${esc(e.r)}</b>${e.a || !e.p ? `<small>${[e.a ? esc(e.a) : "", e.p ? "" : tx("gas_restr")].filter(Boolean).join(" · ")}</small>` : ""}</td>${["g95", "g98", "diesel", "glp"].map((k) => `<td>${e[k] != null ? fmt(e[k], 3) : "–"}</td>`).join("")}</tr>`;
-    return `<div class="gas-taula-c"><table class="gas-taula"><thead><tr>${c.map((x, i) => `<th>${x}${i ? " <small>€/l</small>" : ""}</th>`).join("")}</tr></thead><tbody>${l.map(fila).join("")}</tbody></table>${l.length > N ? `<button type="button" class="gas-mes" onclick="this.previousElementSibling.querySelectorAll('tr[hidden]').forEach((t)=>{t.hidden=false});this.remove()">${tx("gas_totes", l.length)}</button>` : ""}</div>`;
+    const N = 8, ks = ["g95", "diesel", "g98", "glp"].filter((k, i) => i < 2 || l.some((e) => e[k] != null));
+    const c = tx("gas_cols"), nomK = { g95: c[1], g98: c[2], diesel: c[3], glp: c[4] };
+    const fila = (e, i) => `<tr${i >= N ? " hidden" : ""}><td><b>${esc(e.r)}</b>${e.a || !e.p ? `<small>${[e.a ? esc(e.a) : "", e.p ? "" : tx("gas_restr")].filter(Boolean).join(" · ")}</small>` : ""}</td>${ks.map((k) => `<td>${e[k] != null ? fmt(e[k], 3) : "–"}</td>`).join("")}</tr>`;
+    return `<div class="gas-taula-c"><p class="fx-sub2">${tx("gas_llista", l.length)}</p><table class="gas-taula"><thead><tr><th>${c[0]}</th>${ks.map((k) => `<th>${nomK[k]} <small>€/l</small></th>`).join("")}</tr></thead><tbody>${l.map(fila).join("")}</tbody></table>${l.length > N ? `<button type="button" class="gas-mes" onclick="this.previousElementSibling.querySelectorAll('tr[hidden]').forEach((t)=>{t.hidden=false});this.remove()">${tx("gas_totes", l.length)}</button>` : ""}</div>`;
   };
 
   window.blocEnergia = (m) => {
@@ -74,10 +75,10 @@
     const cert = c && c.n >= 10 ? `<p class="fx-sub2">${tx("cert")}</p><p class="fx-dada">${tx("cert_n", fmt(c.n))}</p>${barra(c.dist)}
       <p class="fx-dada">${tx("cert_txt", pct(c.eg, 0), pct(c.ab, 1), fmt(c.kwh))}</p>` : "";
     const rec = `<p class="fx-sub2">${tx("rec")}</p><p class="fx-dada">${r ? tx("rec_txt", fmt(r.n), r.rapid ? fmt(r.rapid) : "", r.kw ? fmt(r.kw) : "") : tx("rec_cap")}</p>`;
-    const gas = g ? `<p class="fx-sub2">${tx("gas")}</p><p class="fx-dada">${tx("gas_txt", fmt(g.n), eur(g.g95), eur(g.diesel), dia(X.carb && X.carb.dia))}${g.barata && g.n > 1 ? tx("gas_bar", esc(g.barata.rotul), eur(g.barata.g95)) : ""}</p>${taulaGas(g.llista)}` : "";
+    const gas = g ? `<p class="fx-sub2">${tx("gas")}</p><p class="fx-dada">${tx("gas_txt", fmt(g.n), eur(g.g95), eur(g.diesel), dia(X.carb && X.carb.dia))}${g.barata && g.n > 1 ? tx("gas_bar", esc(g.barata.rotul), eur(g.barata.g95)) : ""}</p>` : "";
     const cob = o && o.ftth != null ? `<p class="fx-sub2">${tx("cob")}</p><p class="fx-dada">${tx("cob_txt", D.anys && D.anys.en_cob, pct(o.ftth, o.ftth > 99 ? 1 : 0), pct(o["1g"], 0), pct(o["5g"], 0))}</p>` : "";
     return `<section class="fitxa-bloc fx-ene"><h3>${tx("h")}</h3><p class="fb-sub">${tx("sub")}</p>
-      <div class="fx-dues"><div>${cert}${cob}</div><div>${rec}${gas}</div></div>
+      <div class="fx-dues"><div>${cert}${cob}</div><div>${rec}${gas}</div></div>${g ? taulaGas(g.llista) : ""}
       <p class="fb-font">${tx("font")}</p></section>`;
   };
 
@@ -164,11 +165,10 @@
     if (!x) return;
     const ce = X.cert, ca_ = X.carb, re = X.rec, co = X.cob;
     x.innerHTML = [
-      ce ? tile(tx("x_cert"), pct(ce.eg, 0), tx("xn_cert", fmt(ce.n), pct(ce.ab, 0), ce.nous_ab != null ? pct(ce.nous_ab, 0) : "")) : "",
       ca_ && ca_.g95 && ca_.g95.gi ? tile(tx("x_g95", dia(ca_.dia)), eur(ca_.g95.gi), tx("xn_g95", eur(ca_.g95.cat), eur(ca_.g95.esp)) + canvi(ca_, "g95")) : "",
       ca_ && ca_.diesel && ca_.diesel.gi ? tile(tx("x_d", dia(ca_.dia)), eur(ca_.diesel.gi), tx("xn_d", eur(ca_.diesel.cat), eur(ca_.diesel.esp)) + canvi(ca_, "diesel")) : "",
-      ca_ && ca_.top_g95 && ca_.top_g95.length ? tile(tx("x_bar"), eur(ca_.top_g95[0].v), tx("xn_bar", esc(ca_.top_g95[0].r), esc(ca_.top_g95[0].m))) : "",
       ca_ && ca_.top_g95 && ca_.car_g95 && ca_.car_g95.length ? tile(tx("x_rang"), eur(ca_.car_g95[0].v - ca_.top_g95[0].v, 2), tx("xn_rang", fmt(ca_.np || ca_.n)) + ` (${eur(50 * (ca_.car_g95[0].v - ca_.top_g95[0].v), 2)}).`) : "",
+      ce ? tile(tx("x_cert"), pct(ce.eg, 0), tx("xn_cert", fmt(ce.n), pct(ce.ab, 0), ce.nous_ab != null ? pct(ce.nous_ab, 0) : "")) : "",
       re ? tile(tx("x_rec"), fmt(re.n), tx("xn_rec", fmt(re.rapid), fmt(re.mun), fmt(re.per10k, 1))) : "",
       co && co.ftth != null ? tile(tx("x_cob", co.any), pct(co.ftth, 0), tx("xn_cob", pct(co["1g"], 0), pct(co["5g"], 0))) : "",
     ].join("");

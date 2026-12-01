@@ -773,7 +773,7 @@ window.PREGUNTA_DIC = {
     "s-amb/amb_seq": "municipios en sequia, municipis en sequera, cuantos municipios en sequia, quants municipis en sequera",
     "s-amb/amb_temp": "temperatura de la provincia, temperatura de la provincia, calentamiento global, escalfament global",
     "s-ene/ene_carb": "precio de los carburantes, preu dels carburants, precio de la gasolina en la provincia, preu de la gasolina a la provincia, evolucion del precio de la gasolina, evolucio del preu de la gasolina, historico de la gasolina, gasolina desde 2010",
-    "s-ene/ene_marca": "marca de gasolina mas barata, marca de gasolinera mas barata, marca mes barata, repsol o galp, repsol, cepsa, moeve, galp, bp, shell, esclatoil, petrem, q8, precio por marca, preu per marca, gasolineras low cost, benzineres low cost",
+    "s-ene/ene_marca": "que marca de gasolina, quina marca de benzina, marca de gasolina, marcas de gasolina, marques de benzina, marca de gasolinera, marca de gasolina mas barata, marca de gasolinera mas barata, marca mes barata, repsol o galp, repsol, cepsa, moeve, galp, bp, shell, esclatoil, petrem, q8, precio por marca, preu per marca, gasolineras low cost, benzineres low cost",
     "s-ene/ene_cob": "cobertura de internet en la provincia, cobertura d internet a la provincia",
     "s-tur/t_orig_ext": "de donde vienen los turistas, d on venen els turistes, nacionalidad de los turistas, nacionalitat dels turistes, turistas franceses, turistes francesos",
     "s-tur/t_adr": "precio de los hoteles, preu dels hotels, cuanto cuesta un hotel, quant costa un hotel, precio de la habitacion, preu de l habitacio",

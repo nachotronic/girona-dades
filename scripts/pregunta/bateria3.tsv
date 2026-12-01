@@ -34,9 +34,9 @@ on puc carregar el cotxe elèctric a Figueres	en_rec_n|en_rec_10k	Figueres	mun
 cargadores rápidos en Lloret	en_rec_rapid	Lloret de Mar	mun
 cuántas gasolineras hay en Blanes	en_gas_n	Blanes	mun
 precio de la gasolina en Figueres	en_gas_g95	Figueres	mun
-dónde está más barata la gasolina	en_gas_g95		rank
+dónde está más barata la gasolina	en_gas_g95_min		rank
 preu del gasoil a Olot	en_gas_diesel	Olot	mun
-diesel más barato	en_gas_diesel		rank
+diesel más barato	en_gas_diesel_min		rank
 fibra óptica en Cadaqués	en_cob_ftth	Cadaqués	mun
 cobertura 5G en Ripoll	en_cob_5g	Ripoll	mun
 pueblos sin fibra	en_cob_ftth		rank

@@ -1489,9 +1489,9 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 .gas-preus { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--vora); font: 12.5px/1.3 var(--mono); }
 .gas-preus li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--vora); }
 .gas-preus b { color: var(--tinta); font-weight: 600; }
-.gas-taula-c { margin-top: 12px; overflow-x: auto; }
+.gas-taula-c { margin-top: 28px; overflow-x: auto; }
 .gas-taula { border-collapse: collapse; width: 100%; font: 12px/1.3 var(--mono); }
-.gas-taula th { text-align: right; font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--text-2); border-bottom: 2px solid var(--tinta); padding: 5px 6px; white-space: nowrap; }
+.gas-taula th { text-align: right; font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--text-2); border-bottom: 2px solid var(--tinta); padding: 5px 6px; vertical-align: bottom; }
 .gas-taula th small { font-weight: 400; text-transform: none; color: var(--text-3); }
 .gas-taula td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--vora); white-space: nowrap; vertical-align: top; }
 .gas-taula th:first-child, .gas-taula td:first-child { text-align: left; white-space: normal; }
