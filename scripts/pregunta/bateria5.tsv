@@ -1,17 +1,9 @@
-# Dades noves: hores de sol i potencial fotovoltaic (PVGIS) i radiació mesurada (Meteocat)
+# Zones de qualitat de l'aire (ZQA)
 # pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
-horas de sol en Figueres	ins_h	Figueres	mun
-quantes hores de sol té Olot	ins_h	Olot	mun
-insolación en Puigcerdà	ins_h	Puigcerdà	mun
-dónde hace más sol	ins_h		rank
-municipis amb menys hores de sol	ins_h		rank
-cuánto produce una placa solar en Girona	ins_kwh	Girona	mun
-val la pena posar plaques a Ripoll	ins_kwh	Ripoll	mun
-horas solares pico en Roses	ins_hsp	Roses	mun
-radiación solar en Banyoles	ins_ghi	Banyoles	mun
-sol en invierno en Camprodon	ins_dic	Camprodon	mun
-sombra de las montañas en Queralbs	ins_ombra	Queralbs	mun
-electricidad de las placas en Salt	ins_prod	Salt	mun
-placas solares en Figueres	sol_h	Figueres	mun
-horas de sol en Girona y Figueres	ins_h	Girona;Figueres	comp
-radiación solar medida en Girona	ins_med|ins_ghi	Girona	mun
+zona de calidad del aire de Blanes	zqa	Blanes	zqa
+en qué zona de calidad del aire está Figueres	zqa	Figueres	zqa
+zona de qualitat de l'aire de Ripoll	zqa	Ripoll	zqa
+ZQA de Vidrà	zqa	Vidrà	zqa
+zonas de calidad del aire	zqa		zqa
+zones de qualitat de l'aire	zqa		zqa
+calidad del aire en Girona	amb_a_no2|zqa	Girona	mun|area
