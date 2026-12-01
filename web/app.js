@@ -209,6 +209,8 @@ const T = {
     sub: (c, p) => `${c} · ${p} habitantes`,
   },
 };
+// Otra web con el mismo código (p. ej. Catalunya en dades): territori.js cambia textos, encuadre y rótulos
+if (window.TERR && TERR.t) for (const l of ["ca", "es"]) Object.assign(T[l], TERR.t[l] || {});
 
 let LANG = "ca";
 try {
