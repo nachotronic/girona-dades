@@ -12,6 +12,7 @@ import yaml
 
 from .comun import RAIZ, RAW, carpeta, descargar, normaliza, slug
 from .territorio import municipios
+from .ambito import AMBITO, PROVINCIAS
 
 # El Boletín se mudó a boletinestadistico.transportes.gob.es en 2026: la dirección antigua
 # (apps.fomento.gob.es/BoletinOnline2/sedal/) devuelve una página HTML en lugar del Excel
@@ -32,12 +33,25 @@ PROVINCIAS_SIGUIENTES = {"huesca", "lleida", "lerida", "tarragona", "barcelona",
 
 
 def _filtra(df: pd.DataFrame, nombres: set[str]) -> pd.DataFrame:
+    """Filas de cada provincia del ámbito, una tras otra (con su fila de cabecera)."""
+    if AMBITO == ["17"]:
+        return _filtra_prov(df, nombres, {"girona", "gerona"})
+    mun = municipios()
+    trozos = []
+    for p in AMBITO:
+        claus = {normaliza(n) for n in [PROVINCIAS[p]["nom"], *PROVINCIAS[p].get("alt", [])]}
+        noms_p = set(mun.loc[mun["codi_ine"].str[:2] == p, "nom_normalitzat"].dropna()) - {""}
+        trozos.append(_filtra_prov(df, noms_p, claus))
+    return pd.concat(trozos)
+
+
+def _filtra_prov(df: pd.DataFrame, nombres: set[str], claus: set[str]) -> pd.DataFrame:
     """Las tablas municipales agrupan los municipios bajo una fila con el nombre de la
     provincia. Se toman las filas entre la cabecera 'Girona' y la siguiente provincia."""
     primera = df.iloc[:, 0].astype(str).str.strip()
     vacias = df.iloc[:, 1:].isna().all(axis=1)
     cabeceras = [i for i, (v, vac) in enumerate(zip(primera, vacias)) if vac and v not in ("", "nan")]
-    ini = next((i for i in cabeceras if normaliza(primera.iloc[i]) in {"girona", "gerona"}), None)
+    ini = next((i for i in cabeceras if normaliza(primera.iloc[i]) in claus), None)
     if ini is None:
         # Sin cabecera de provincia: filas que nombran municipios de Girona en alguna de las
         # tres primeras columnas (la tabla 35103500 lleva provincia y municipio en columnas 2 y 3)
@@ -46,8 +60,8 @@ def _filtra(df: pd.DataFrame, nombres: set[str]) -> pd.DataFrame:
         for c in range(min(3, df.shape[1])):
             col = df.iloc[:, c]
             ff = col.ffill().astype(str).str.strip().map(normaliza)
-            if col.isna().mean() >= 0.5 and (ff == "girona").any():
-                return df[ff == "girona"]
+            if col.isna().mean() >= 0.5 and ff.isin(claus).any():
+                return df[ff.isin(claus)]
         cols = df.iloc[:, :3].astype(str).apply(lambda c: c.str.strip().map(normaliza))
         return df[cols.isin(nombres).any(axis=1)]
     fin = next((i for i in cabeceras if i > ini and normaliza(primera.iloc[i]) not in nombres), len(df))

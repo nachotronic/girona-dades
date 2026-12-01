@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import glob
 import json
+import os
 import math
 import pathlib
 
@@ -97,7 +98,8 @@ def compraventas(codigo="34010210"):
         if a.startswith("Año"):
             cols.setdefault(int(a.split()[1]), []).append(j)
     # Las filas de la provincia empiezan tras la cabecera "Girona" (fila sin datos)
-    cab = [i for i in range(df.shape[0]) if str(df.iloc[i, 0]).strip() == "Girona" and df.iloc[i, 1:].isna().all()]
+    provs = {"Girona", "Barcelona", "Lleida", "Tarragona"} if os.environ.get("AMBITO", "17") != "17" else {"Girona"}
+    cab = [i for i in range(df.shape[0]) if str(df.iloc[i, 0]).strip() in provs and df.iloc[i, 1:].isna().all()]
     filas = df.iloc[(cab[0] + 1 if cab else 9):]
     nombres = dict(zip(territorio()["nom_normalitzat"], territorio()["codi_ine"]))
     res = {}
