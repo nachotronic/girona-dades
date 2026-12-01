@@ -112,6 +112,8 @@ def _perimetres(tmp: Path, mun, sec, d: Path, lineas: list) -> None:
     s = p.copy()
     s["geometry"] = s.geometry.simplify(20)
     s = s[~s.geometry.is_empty]
+    s = s.to_crs(4326)
+    s["geometry"] = s.geometry.set_precision(1e-5)
     s.sort_values(["any", "ha"], ascending=[True, False]).to_file(d / "perimetres.geojson", driver="GeoJSON")
     lineas.append(f"perímetros: {len(p)} incendios {p['any'].min()}-{p['any'].max()} que tocan la provincia, "
                   f"{p['ha_gi'].sum():,.0f} ha dentro; sin descarga: {falten or 'ninguno'}")
@@ -253,7 +255,7 @@ def _ppp(tmp: Path, mun, d: Path, lineas: list) -> None:
     g["ha"] = (g.geometry.area / 10_000).round(0)
     s = g[["identif", "nom", "ha", "geometry"]].copy()
     s["geometry"] = s.geometry.simplify(25)
-    s.to_file(d / "ppp.geojson", driver="GeoJSON")
+    s.to_crs(4326).to_file(d / "ppp.geojson", driver="GeoJSON")
     x = gpd.overlay(g[["identif", "nom", "geometry"]], mun, how="intersection", keep_geom_type=True)
     x["ha"] = x.geometry.area / 10_000
     sup = {r.ine: r.geometry.area / 10_000 for r in mun.itertuples()}
