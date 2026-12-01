@@ -10,12 +10,15 @@ Escriu data/processed/liquidacions/:
   referencies.csv ambit (gi, cat, esp), any, pob, n (ajuntaments amb dades), t300..t303: sumes dels ajuntaments
                   que han enviat la liquidació (Espanya sense el País Basc ni Navarra, que no hi són)
 
-Els anys tancats ja descarregats no es tornen a baixar: només els dos últims definitius i l'avanç.
+Els anys tancats ja descarregats no es tornen a baixar: només els dos últims definitius i l'avanç, i com a molt
+un cop cada 28 dies (cada any són ~5 minuts de baixada i lectura; Hisenda només publica un cop l'any).
 """
 from __future__ import annotations
 
 import datetime as dt
 import io
+import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -78,6 +81,11 @@ def ejecutar() -> str:
     f_s, f_r = sal / "serveis.csv", sal / "referencies.csv"
     ser = pd.read_csv(f_s, dtype={"ine": str}) if f_s.exists() else pd.DataFrame()
     ref = pd.read_csv(f_r) if f_r.exists() else pd.DataFrame()
+    f_e = sal / "baixada.json"
+    if len(ser) and f_e.exists() and not os.environ.get("LIQUIDACIONS_FORCAR"):
+        ultima = dt.date.fromisoformat(json.loads(f_e.read_text())["data"])
+        if (dt.date.today() - ultima).days < 28:
+            return f"sense baixar (última baixada {ultima}); anys {int(ser['any'].min())}-{int(ser['any'].max())}"
     avui = dt.date.today().year
     tancats = set(ser.loc[ser["avanc"] == 0, "any"].unique()) if len(ser) else set()
     ult_def = max(tancats) if tancats else None
@@ -110,6 +118,8 @@ def ejecutar() -> str:
         ref = pd.concat([ref[~ref["any"].isin(anys_nous)] if len(ref) else ref, n_r])
     ser = ser.sort_values(["any", "ine"])
     ref = ref.sort_values(["any", "ambit"])
+    if not errors:
+        f_e.write_text(json.dumps({"data": dt.date.today().isoformat()}))
     ser.to_csv(f_s, index=False, float_format="%.2f")
     ref.to_csv(f_r, index=False, float_format="%.2f")
     ult = int(ser["any"].max())
