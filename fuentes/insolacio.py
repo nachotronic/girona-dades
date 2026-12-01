@@ -68,29 +68,30 @@ def _punts() -> pd.DataFrame:
     return df.drop(columns=["x", "y"])
 
 
-def _fraccio_sol(temps: pd.Series, lat: float, lon: float) -> np.ndarray:
-    """Fracción de cada hora (de HH:00 a HH:59 UTC) con el sol por encima del horizonte (pasos de 5 minutos)."""
+def _sin_elevacio(temps: pd.Series, lat: float, lon: float) -> np.ndarray:
+    """Seno de la altura del sol a la mitad de cada hora (UTC), con las fórmulas de la NOAA."""
     t0 = pd.to_datetime(temps, format="%Y%m%d:%H%M").dt.floor("h")
-    dia = t0.dt.dayofyear.to_numpy()[:, None]
-    hora = t0.dt.hour.to_numpy()[:, None] + (np.arange(12) * 5 + 2.5)[None, :] / 60
+    dia = t0.dt.dayofyear.to_numpy()
+    hora = t0.dt.hour.to_numpy() + 0.5
     g = 2 * np.pi / 365 * (dia - 1 + (hora - 12) / 24)
     eqt = 229.18 * (0.000075 + 0.001868 * np.cos(g) - 0.032077 * np.sin(g) - 0.014615 * np.cos(2 * g) - 0.040849 * np.sin(2 * g))
     decl = 0.006918 - 0.399912 * np.cos(g) + 0.070257 * np.sin(g) - 0.006758 * np.cos(2 * g) + 0.000907 * np.sin(2 * g) - 0.002697 * np.cos(3 * g) + 0.00148 * np.sin(3 * g)
     ha = np.radians((hora * 60 + eqt + 4 * lon) / 4 - 180)
     la = np.radians(lat)
-    sin_el = np.sin(la) * np.sin(decl) + np.cos(la) * np.cos(decl) * np.cos(ha)
-    return (sin_el > 0).mean(axis=1)
+    return np.sin(la) * np.sin(decl) + np.cos(la) * np.cos(decl) * np.cos(ha)
 
 
 def _hores_sol(h: pd.DataFrame, lat: float, lon: float) -> pd.Series:
-    """Horas de sol de cada fila: la parte de la hora con el sol fuera, si la radiación directa normal
-    de ese rato pasa de 120 W/m² (umbral de la OMM). Contar la hora entera cuando el sol sale o se pone
-    a media hora daría unas 700 horas de más al año."""
-    f = _fraccio_sol(h["time(UTC)"], lat, lon)
+    """Parte de cada hora con sol: radiación directa normal de esa hora dividida por la que habría con el
+    cielo despejado (modelo de Meinel), hasta 1. Contar entera cada hora con más de 120 W/m² de media
+    (umbral de la OMM para un instante) da un 20 % más de horas que los heliógrafos de AEMET, porque las
+    horas con nubes y claros cuentan enteras; con esta fracción, las ciudades de referencia quedan a
+    menos de un 10 % de sus valores medidos. La sombra del relieve ya viene en Gb(n) (usehorizon=1)."""
+    se = _sin_elevacio(h["time(UTC)"], lat, lon)
     dni = h["Gb(n)"].to_numpy(dtype=float)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        dni_sol = np.where(f > 0, dni / np.where(f > 0, f, 1), 0)
-    return pd.Series(np.where(dni_sol > 120, f, 0.0), index=h.index)
+    am = 1 / np.clip(se, 0.01, 1)
+    clar = 1361 * 0.7 ** (am ** 0.678)
+    return pd.Series(np.where((se > 0.01) & (dni > 0), np.clip(dni / clar, 0, 1), 0.0), index=h.index)
 
 
 def _calcula(lat: float, lon: float, guarda_hores: list | None = None) -> dict:
@@ -109,7 +110,8 @@ def _calcula(lat: float, lon: float, guarda_hores: list | None = None) -> dict:
     h["mes"] = h["time(UTC)"].str[4:6].astype(int)
     h["sol"] = _hores_sol(h, lat, lon)
     o["hores_sol"] = int(round(h["sol"].sum()))
-    o["hores_sol_brut"] = int((h["Gb(n)"] > 120).sum())
+    o["hores_sol_brut"] = int((h["Gb(n)"] > 120).sum())  # horas enteras con más de 120 W/m², para comparar
+    o["metode_sol"] = "meinel"
     if guarda_hores is not None:
         guarda_hores.append(h[["time(UTC)", "G(h)", "Gb(n)"]].assign(lat=lat, lon=lon))
     o["ghi"] = round(h["G(h)"].sum() / 1000, 1)
@@ -124,7 +126,7 @@ def _pvgis_tot(d) -> str:
     f = d / "seccions.csv"
     if f.exists() and not os.environ.get("INSOLACIO_FORCAR"):
         ant = pd.read_csv(f, dtype={"cusec": str, "ine": str})
-        if set(ant["cusec"]) == set(punts["cusec"]) and "hores_sol_brut" in ant and ant["hores_sol"].notna().all():
+        if set(ant["cusec"]) == set(punts["cusec"]) and "metode_sol" in ant and (ant["metode_sol"] == "meinel").all() and ant["hores_sol"].notna().all():
             return f"PVGIS: sin cambios ({len(ant)} secciones ya calculadas; INSOLACIO_FORCAR=1 para recalcular)"
     errors = []
 
