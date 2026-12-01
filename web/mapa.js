@@ -240,7 +240,7 @@
       return `${e.nom}${p ? ` (${p})` : ""}`;
     });
     const e = est.length ? `${es ? `Estaciones de la zona en la provincia (${a}, µg/m³)` : `Estacions de la zona a la província (${a}, µg/m³)`}: ${est.join(" · ")}` : (es ? "Ninguna estación de la XVPCA en la parte gerundense de la zona: se evalúa con las de fuera." : "Cap estació de la XVPCA a la part gironina de la zona: s'avalua amb les de fora.");
-    return `<p class="rel">${n}</p><p class="rel">${e}</p>`;
+    return `<p class="rel">${n}</p><p class="rel">${e}</p><p class="rel"><a href="datos/zqa.geojson" download>${es ? "Descargar las 14 zonas de Cataluña (GeoJSON)" : "Descarrega les 14 zones de Catalunya (GeoJSON)"}</a></p>`;
   };
   const AMB_COM = [
     ["dom", ["Aigua a casa", "Consum domèstic d'aigua (litres per habitant i dia)"], ["Agua en casa", "Consumo doméstico de agua (litros por habitante y día)"], N0],

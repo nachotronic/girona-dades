@@ -435,6 +435,8 @@ def construir(municipios, sortida: pathlib.Path) -> dict:
     if zm:
         res["zqa"], res["zqa_info"] = {k: v for k, v in zm.items() if k in ines}, zi
         resum.append(f"ZQA {len(zm)} municipios en {len(zi)} zonas")
+        if (D / "zqa_zones.geojson").exists():  # polígonos oficiales de toda Cataluña, para descargar
+            (sortida / "zqa.geojson").write_bytes((D / "zqa_zones.geojson").read_bytes())
         zest = {e["id"]: k for k, o in zi.items() for e in o["est"]}
         for f in fai:
             if f["properties"]["id"] in zest:
