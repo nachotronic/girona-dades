@@ -18,7 +18,7 @@ Escribe en data/processed/incendis/:
                           municipi (de inicio, según la base), ha (superficie total del perímetro)
   cremat.csv              ambit (mun/sec/prov), codi, any, ha quemadas dentro del ámbito ese año
   cremat_unio.csv         ambit, codi, ha quemadas al menos una vez desde 1986, ha desde 2000, ha totales del ámbito
-  perill.csv              ambit, codi, ha de terreno forestal por clase de peligro (c1..c10)
+  perill.csv              ambit, codi, ha_ambit, ha de terreno forestal por clase de peligro (c1..c10)
   interficie.csv          ambit, codi, edificios y viviendas residenciales: total, dentro del bosque, a ≤100 m,
                           a ≤500 m, y viviendas a ≤100 m según el peligro máximo a 200 m (v100_c1..c10)
   alt_risc.csv            ine, alt_risc (Decret 64/1995)
@@ -169,16 +169,18 @@ def _raster(tmp: Path, mun, sec, d: Path, lineas: list) -> None:
         return z, {i: v for v, i in ids.items()}
 
     files = []
+    prov_ha = mun.geometry.area.sum() / 10_000
     for ambit, g, codi in (("mun", mun, "ine"), ("sec", sec, "cusec")):
+        sup = dict(zip(g[codi], g.geometry.area / 10_000))
         z, inv = zones(g, codi)
         m = bosc & (z > 0)
         t = pd.crosstab(z[m], a[m])
         for i, row in t.iterrows():
-            files.append({"ambit": ambit, "codi": inv[i], **{f"c{c}": round(float(row.get(c, 0)) * ha_cel, 1) for c in range(1, 11)}})
+            files.append({"ambit": ambit, "codi": inv[i], "ha_ambit": round(sup[inv[i]], 1), **{f"c{c}": round(float(row.get(c, 0)) * ha_cel, 1) for c in range(1, 11)}})
         if ambit == "mun":
             pm = (z > 0) & bosc
             tp = pd.Series(a[pm]).value_counts()
-            files.append({"ambit": "prov", "codi": "17", **{f"c{c}": round(float(tp.get(c, 0)) * ha_cel, 1) for c in range(1, 11)}})
+            files.append({"ambit": "prov", "codi": "17", "ha_ambit": round(prov_ha, 1), **{f"c{c}": round(float(tp.get(c, 0)) * ha_cel, 1) for c in range(1, 11)}})
     pd.DataFrame(files).to_csv(d / "perill.csv", index=False)
 
     # Interfaz: distancia de cada celda al bosque y peligro máximo a 200 m
