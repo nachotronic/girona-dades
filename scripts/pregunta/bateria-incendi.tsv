@@ -1,0 +1,18 @@
+# Risc d'incendi forestal: perímetres cremats des del 1986, mapa de perill 2024, interfície urbana-forestal
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+superficie quemada en Cantallops	inc_crem	Cantallops	mun
+cuánto se ha quemado en la Jonquera	inc_crem|inc_crem_ha	Jonquera, la	mun
+hectàrees cremades a Capmany	inc_crem_ha	Capmany	mun
+riesgo de incendio en Tossa de Mar	inc_perill	Tossa de Mar	mun
+perill d'incendi a Begur	inc_perill	Begur	mun
+casas junto al bosque en Lloret de Mar	inc_wui	Lloret de Mar	mun
+quantes cases tocant al bosc hi ha a Santa Cristina d'Aro	inc_wui_n|inc_wui	Santa Cristina d'Aro	mun
+urbanizaciones junto al bosque en Calonge	inc_wui|inc_unif	Calonge i Sant Antoni	mun
+interfaz urbano forestal en Maçanet de la Selva	inc_wui	Maçanet de la Selva	mun
+es Portbou municipio de alto riesgo de incendio	inc_alt_risc|inc_perill	Portbou	mun
+municipios con más riesgo de incendio	inc_perill		rank
+municipis amb més habitatges tocant al bosc	inc_wui_n|inc_wui		rank
+dónde se ha quemado más bosque	inc_crem|inc_crem_ha		rank
+terreno forestal en Olot	inc_bosc	Olot	mun
+hectáreas quemadas cada año	graf:inc_anys		graf
+incendios más grandes de Girona	graf:inc_grans	Girona	graf
