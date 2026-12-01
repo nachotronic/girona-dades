@@ -453,6 +453,7 @@ window.PREGUNTA_DIC = {
     amb_c_tot: "consumo de agua total, consum d aigua total, consumo total de agua, consum total d aigua, agua total, aigua total, agua de la red, aigua de la xarxa",
     amb_c_act: "agua de las empresas, aigua de les empreses, agua industrial, aigua industrial, agua de la industria, aigua de la industria",
     amb_a_no2: "calidad del aire, qualitat de l aire, contaminacion del aire, contaminacio de l aire, polucion, pol lucio, aire, no2, dioxido de nitrogeno, dioxid de nitrogen, humo de los coches, fum dels cotxes",
+    zqa: "zona de calidad del aire, zonas de calidad del aire, zona de qualitat de l aire, zones de qualitat de l aire, zqa, zca, zona del aire, zona de l aire, zona de contaminacion, zona de contaminacio",
     amb_a_pm10: "particulas, particules, pm10, polvo, pols, particulas en suspension",
     amb_a_pm25: "pm2 5, pm25, particulas finas, particules fines",
     amb_a_o3: "ozono, ozo, o3",

@@ -18,7 +18,9 @@
       met: (nom, km) => `Estació meteorològica més propera: <b>${nom}</b>${km > 1 ? ` (a ${km} km)` : ""}`,
       met_any: (a, t, ta, p, pa) => `El ${a} hi va fer una temperatura mitjana de <b>${t} °C</b>${ta != null ? ` (${ta} respecte als anys anteriors)` : ""} i hi van caure <b>${p} mm</b> de pluja${pa != null ? ` (${pa})` : ""}.`,
       met_dies: (d30, n20, g) => `${d30} dies de 30 °C o més, ${n20} nits tropicals i ${g} dies de glaçada.`,
-      font: "Fonts: MITECO, Agència Catalana de l'Aigua, Departament de Territori i Meteocat.",
+      zqa: (z, n) => `Zona de qualitat de l'aire: <b>${z}</b>, amb ${n} municipis de la província.`,
+      zqa_est: (l) => `S'avalua amb les estacions de ${l}.`, zqa_sense: "Cap estació de la XVPCA a la part gironina de la zona.",
+      font: "Fonts: MITECO, Agència Catalana de l'Aigua, Departament de Territori (ZQA i XVPCA) i Meteocat.",
     },
     es: {
       x_ter: "Agua en los embalses del Ter", xn_ter: (a, b) => `Sau y Susqueda, ${a}. Boadella: ${b}`,
@@ -35,7 +37,9 @@
       met: (nom, km) => `Estación meteorológica más cercana: <b>${nom}</b>${km > 1 ? ` (a ${km} km)` : ""}`,
       met_any: (a, t, ta, p, pa) => `En ${a} hubo una temperatura media de <b>${t} °C</b>${ta != null ? ` (${ta} respecto a los años anteriores)` : ""} y cayeron <b>${p} mm</b> de lluvia${pa != null ? ` (${pa})` : ""}.`,
       met_dies: (d30, n20, g) => `${d30} días de 30 °C o más, ${n20} noches tropicales y ${g} días de helada.`,
-      font: "Fuentes: MITECO, Agència Catalana de l'Aigua, Departament de Territori y Meteocat.",
+      zqa: (z, n) => `Zona de calidad del aire: <b>${z}</b>, con ${n} municipios de la provincia.`,
+      zqa_est: (l) => `Se evalúa con las estaciones de ${l}.`, zqa_sense: "Ninguna estación de la XVPCA en la parte gerundense de la zona.",
+      font: "Fuentes: MITECO, Agència Catalana de l'Aigua, Departament de Territori (ZQA y XVPCA) y Meteocat.",
     },
   };
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
@@ -60,11 +64,13 @@
     }
     const mt = f.met;
     const metTxt = mt ? `<p class="fx-dada">${tx("met", esc(mt.nom), fmt(mt.km))}. ${tx("met_any", D.anys && D.anys.amb_met, fmt(mt.t, 1), mt.ta != null ? `${sg(mt.ta)} °C` : null, fmt(mt.p), mt.pa != null ? `${sg(mt.pa, 0)} %` : null)} ${tx("met_dies", fmt(mt.dies30 || 0), fmt(mt.nits20 || 0), fmt(mt.glacades || 0))}</p>` : "";
+    const zi = m.zqa && D.amb && D.amb.zqa && D.amb.zqa[m.zqa];
+    const zqaTxt = zi ? `<p class="fx-dada">${tx("zqa", esc(m.zqa), fmt(zi.n))} ${zi.est.length ? tx("zqa_est", zi.est.map((e) => esc(e.nom)).join(", ")) : tx("zqa_sense")}</p>` : "";
     const pl = f.pl && f.pl.length ? `<p class="fx-dada">${tx("platges", f.pl.length)}: ${f.pl.slice(0, 12).map(esc).join(" · ")}${f.pl.length > 12 ? "…" : ""}</p>` : "";
     return `<section class="fitxa-bloc fx-amb"><h3>${tx("h")}</h3><p class="fb-sub">${tx("sub")}</p>
       <div class="fx-dues"><div><ul class="cu-bib">${fila("n2000")}${fila("enp")}${fila("zvn")}</ul>
         ${unics.length ? `<p class="fx-dada">${tx("espais")}: ${unics.map(esc).join(" · ")}</p>` : ""}${pl}</div>
-      <div>${seqTxt ? `<p class="fx-sub2">${tx("seq")}</p>${seqTxt}` : ""}${metTxt}</div></div>
+      <div>${seqTxt ? `<p class="fx-sub2">${tx("seq")}</p>${seqTxt}` : ""}${metTxt}${zqaTxt}</div></div>
       <p class="fb-font">${tx("font")}</p></section>`;
   };
 

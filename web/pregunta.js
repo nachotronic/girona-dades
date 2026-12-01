@@ -50,6 +50,9 @@
       alcalde: (m, n, p) => `L'alcalde o alcaldessa de ${m} és <b>${n}</b>${p ? ` (${p})` : ""}.`,
       sense_alcalde: (m) => `No tinc el nom de l'alcalde de ${m}.`,
       comarca: (m, c) => `${m} és a la comarca <b>${c}</b>.`,
+      zqa: (m, z, n, nc) => `${m} és a la zona de qualitat de l'aire <b>${z}</b>, amb ${n} municipis de la província${nc > n ? ` (${nc} a tota la zona)` : ""}.`,
+      zqa_est: (l, a) => `S'avalua amb les estacions de la XVPCA de la zona: ${l} (${a}, µg/m³).`, zqa_sense: "La part gironina de la zona no té cap estació de la XVPCA: s'avalua amb les de fora.",
+      zqa_prov: (n) => `Catalunya té 14 zones de qualitat de l'aire; els municipis de la província són a <b>${n}</b>:`, zqa_fila: (z, n, e) => `<b>${z}</b>: ${n} ${n === "1" ? "municipi" : "municipis"}${e ? ` · estacions: ${e}` : " · cap estació a la província"}`,
       afil_nota: (r, p) => `Són ${r} per cada 100 residents de 15 a 64 anys. Els autònoms són el ${p} dels afiliats.`,
       asal_nota: "Assalariats: afiliacions totals menys les d'autònoms (règim general), segons el municipi de residència.",
       habitants: "habitants",
@@ -127,6 +130,9 @@
       alcalde: (m, n, p) => `El alcalde o alcaldesa de ${m} es <b>${n}</b>${p ? ` (${p})` : ""}.`,
       sense_alcalde: (m) => `No tengo el nombre del alcalde de ${m}.`,
       comarca: (m, c) => `${m} está en la comarca <b>${c}</b>.`,
+      zqa: (m, z, n, nc) => `${m} está en la zona de calidad del aire <b>${z}</b>, con ${n} municipios de la provincia${nc > n ? ` (${nc} en toda la zona)` : ""}.`,
+      zqa_est: (l, a) => `Se evalúa con las estaciones de la XVPCA de la zona: ${l} (${a}, µg/m³).`, zqa_sense: "La parte gerundense de la zona no tiene ninguna estación de la XVPCA: se evalúa con las de fuera.",
+      zqa_prov: (n) => `Cataluña tiene 14 zonas de calidad del aire; los municipios de la provincia están en <b>${n}</b>:`, zqa_fila: (z, n, e) => `<b>${z}</b>: ${n} ${n === "1" ? "municipio" : "municipios"}${e ? ` · estaciones: ${e}` : " · ninguna estación en la provincia"}`,
       afil_nota: (r, p) => `Son ${r} por cada 100 residentes de 15 a 64 años. Los autónomos son el ${p} de los afiliados.`,
       asal_nota: "Asalariados: afiliaciones totales menos las de autónomos (régimen general), según el municipio de residencia.",
       habitants: "habitantes",
@@ -317,6 +323,7 @@
     const especials = [
       { id: "alcalde", especial: true, ca: ["Alcalde", "Alcalde o alcaldessa"], es: ["Alcalde", "Alcalde o alcaldesa"] },
       { id: "comarca", especial: true, ca: ["Comarca", "Comarca"], es: ["Comarca", "Comarca"] },
+      ...(D.amb && D.amb.zqa ? [{ id: "zqa", especial: true, ca: ["Zona de qualitat de l'aire", "Zona de qualitat de l'aire (ZQA)"], es: ["Zona de calidad del aire", "Zona de calidad del aire (ZQA)"] }] : []),
     ];
     INDS = [...virtuals(IND), ...base, ...especials].map((i) => {
       const sh = new Set(), lg = new Set();
@@ -746,11 +753,27 @@
   const barra = (v, max) => `<span class="pq-r-barra">${num(v) ? `<b style="width:${((Math.abs(v) / (max || 1)) * 100).toFixed(1)}%"></b>` : ""}</span>`;
 
   // ---------------------------------------------------------------- Tipus de resposta
+  // Zones de qualitat de l'aire: zona del municipi o llista de les zones de la província (D.amb.zqa)
+  const estZQA = (z) => z.est.map((e) => `${esc(e.nom)}${e.no2 != null ? ` NO₂ ${fmt(e.no2, 0)}` : ""}${e.pm10 != null ? `, PM10 ${fmt(e.pm10, 0)}` : ""}${e.no2 == null && e.o3 != null ? ` O₃ ${fmt(e.o3, 0)}` : ""}`).join(" · ");
+  const btnZQA = (m) => `<p class="pq-accions"><button type="button" class="pq-btn" data-mapa="amb_zqa"${m ? ` data-ine="${m.ine}"` : ""}>${tx("mapa")} →</button>${m ? `<button type="button" class="pq-btn pq-btn-2" data-fitxa="${m.ine}">${esc(tx("fitxa", nomMun(m)))} →</button>` : ""}</p>`;
+  function respZQA(m) {
+    const Z = D.amb.zqa, nom = LANG === "es" ? "Zona de calidad del aire" : "Zona de qualitat de l'aire";
+    const src = `<p class="pq-font"><span>${tx("font")}</span> Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental; XVPCA</p>`;
+    if (!m) {
+      const zs = Object.entries(Z).sort((a, b) => b[1].n - a[1].n);
+      return cap(esc(LANG === "es" ? "Provincia de Girona" : "Província de Girona"), nom) + `<p class="pq-frase">${tx("zqa_prov", zs.length)}</p><ul class="pq-resum">${zs.map(([k, z]) => `<li>${tx("zqa_fila", esc(k), fmt(z.n), estZQA(z))}</li>`).join("")}</ul>` + src + btnZQA(null);
+    }
+    const z = m.zqa && Z[m.zqa];
+    if (!z) return cap(esc(nomMun(m)), nom) + `<p class="pq-frase">–</p>`;
+    return cap(esc(nomMun(m)) + " · " + esc(m.comarca), nom) + `<p class="pq-frase">${tx("zqa", esc(nomMun(m)), esc(m.zqa), fmt(z.n), z.n_cat)}</p><p class="pq-sub">${z.est.length ? tx("zqa_est", estZQA(z), D.anys && D.anys.amb_aire) : tx("zqa_sense")}</p>` + src + btnZQA(m);
+  }
+
   function respMun(q, i, m) {
     if (i.id === "alcalde") {
       const a = m.pol && m.pol.alcalde;
       return cap(esc(nomMun(m)) + " · " + esc(m.comarca), nomCurt(i)) + `<p class="pq-frase">${a ? tx("alcalde", esc(nomMun(m)), esc(a.nom), esc(a.partit)) : tx("sense_alcalde", esc(nomMun(m)))}</p>` + botons(null, m);
     }
+    if (i.id === "zqa") return respZQA(m);
     if (i.id === "comarca") return cap(esc(nomMun(m)), nomCurt(i)) + `<p class="pq-frase">${tx("comarca", esc(nomMun(m)), esc(m.comarca))}</p>` + botons(null, m);
     const a = clauAny(i, q.any);
     const avis = q.any && !a ? `<p class="pq-avis">${serie(i).length > 1 ? tx("any_no", q.any) : tx("sense_serie")}</p>` : "";
@@ -1091,6 +1114,7 @@
     if (!i && q.muns.length > 1) return { tipus: "comp" };
     if (!i) return { tipus: "no" };
     if (i.id === "alcalde" || i.id === "comarca") return q.muns.length ? { tipus: i.id } : { tipus: "no" };
+    if (i.id === "zqa") return { tipus: "zqa" };
     if (zonaDe(i)) return { tipus: q.muns.length ? "area" : "rank" };
     if (q.evol && serie(i).length > 1) return { tipus: "evol" };
     if (q.muns.length > 1) return { tipus: "comp" };
@@ -1130,6 +1154,7 @@
       else if (tipus === "comp" && !i) html = ["pob", "renda", "lloguer", "cj_atur"].map((id) => BYID[id] && respComparacio(q, BYID[id].i, q.muns)).filter(Boolean).map((h) => `<section class="pq-bloc">${h}</section>`).join("");
       else if (tipus === "no") html = noEntenc(chips(q.alt, tx("semblants")));
       else if (tipus === "alcalde" || tipus === "comarca") html = q.muns.map((m) => respMun(q, i, m)).join("");
+      else if (tipus === "zqa") html = q.muns.length ? q.muns.map((m) => respZQA(m)).join("") : respZQA(null);
       else if (tipus === "area") html = await respArea(q, i, q.muns[0]);
       else if (tipus === "rank" && zonaDe(i)) html = await respArea(q, i, null);
       else if (tipus === "evol") html = respEvolucio(q, i, q.muns) || (q.muns.length ? respMun(q, i, q.muns[0]) : respProvincia(q, i)).replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("sense_serie")}</p>`);

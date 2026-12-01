@@ -1,0 +1,9 @@
+# Zones de qualitat de l'aire (ZQA)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+zona de calidad del aire de Blanes	zqa	Blanes	zqa
+en qué zona de calidad del aire está Figueres	zqa	Figueres	zqa
+zona de qualitat de l'aire de Ripoll	zqa	Ripoll	zqa
+ZQA de Vidrà	zqa	Vidrà	zqa
+zonas de calidad del aire	zqa		zqa
+zones de qualitat de l'aire	zqa		zqa
+calidad del aire en Girona	amb_a_no2|zqa	Girona	mun|area
