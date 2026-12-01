@@ -273,10 +273,13 @@
   const UAV = (k) => (m, a) => (a != null && m.ua && m.ua[k] && m.ua[k][a] != null ? m.ua[k][a] : null);
   const UAE = (k, a) => { const z = D.ua && D.ua.z && D.ua.z.esp && D.ua.z.esp[k]; return z && a != null && z[a] != null ? z[a] : null; };
   // Energia i connectivitat: m.en = {clave: {año: valor}}, D.anys.en_cert/en_rec/en_carb/en_cob; secciones en SEC[cusec]["en_cert_*"]; D.en_ref = medianas de carburantes
+  // Carburantes que se ven en la ficha de cada gasolinera (nivel «gas» del mapa)
+  const GAS_CARBS = [["g95", "Gasolina 95", "Gasolina 95"], ["g95_p", "Gasolina 95 prèmium", "Gasolina 95 prémium"], ["g98", "Gasolina 98", "Gasolina 98"], ["diesel", "Gasoil A", "Gasóleo A"], ["diesel_p", "Gasoil prèmium", "Gasóleo prémium"], ["glp", "Autogas (GLP)", "Autogás (GLP)"], ["gnc", "Gas natural (GNC)", "Gas natural (GNC)"], ["adblue", "AdBlue", "AdBlue"]];
   const EN = (k) => (m, a) => (a != null && m.en && m.en[k] && m.en[k][a] != null ? m.en[k][a] : null);
   const NOTA_CERT = { ca: "Institut Català d'Energia (ICAEN), registre de certificats d'eficiència energètica d'edificis (des del 2016). Habitatges amb certificat, l'últim de cada referència cadastral; qualificació de consum d'energia primària no renovable. Només municipis amb 10 certificats o més i seccions amb 30 o més. Certifiquen sobretot els pisos que es venen o es lloguen.", es: "Institut Català d'Energia (ICAEN), registro de certificados de eficiencia energética de edificios (desde 2016). Viviendas con certificado, el último de cada referencia catastral; calificación de consumo de energía primaria no renovable. Solo municipios con 10 certificados o más y secciones con 30 o más. Se certifican sobre todo los pisos que se venden o se alquilan." };
   const NOTA_REC = { ca: "Generalitat, punts de recàrrega per a vehicles elèctrics (dades obertes). Ràpids: 50 kW o més. Taxa sobre la població resident.", es: "Generalitat, puntos de recarga para vehículos eléctricos (datos abiertos). Rápidos: 50 kW o más. Tasa sobre la población residente." };
-  const NOTA_CARB = { ca: "Ministeri per a la Transició Ecològica, preus dels carburants a les estacions de servei. Mediana de les gasolineres del municipi el dia de la darrera descàrrega (setmanal). Referències: medianes de Catalunya i d'Espanya el mateix dia.", es: "Ministerio para la Transición Ecológica, precios de los carburantes en las estaciones de servicio. Mediana de las gasolineras del municipio el día de la última descarga (semanal). Referencias: medianas de Cataluña y de España el mismo día." };
+  const NOTA_CARB = { ca: "Ministeri per a la Transició Ecològica, preus dels carburants a les estacions de servei, actualitzats cada dia. Mediana de les gasolineres del municipi obertes al públic (les de venda restringida, com cooperatives i flotes, no compten). Al nivell «Gasolineres», el preu de cada una. Referències: medianes de Catalunya i d'Espanya el mateix dia.", es: "Ministerio para la Transición Ecológica, precios de los carburantes en las estaciones de servicio, actualizados cada día. Mediana de las gasolineras del municipio abiertas al público (las de venta restringida, como cooperativas y flotas, no cuentan). En el nivel «Gasolineras», el precio de cada una. Referencias: medianas de Cataluña y de España el mismo día." };
+  const EUR3 = { f: (v) => `${fmt(v, 3)} €`, c: (v) => `${fmt(v, 2)} €` };
   const NOTA_COB = { ca: "Ministeri per a la Transformació Digital, cobertura de banda ampla per municipi (juny de cada any; fins al 2020, desembre). Percentatge d'habitatges (fins al 2020, llars) amb cobertura. Des del 2022 les velocitats es mesuren «en condicions de màxima demanda».", es: "Ministerio para la Transformación Digital, cobertura de banda ancha por municipio (junio de cada año; hasta 2020, diciembre). Porcentaje de viviendas (hasta 2020, hogares) con cobertura. Desde 2022 las velocidades se miden «en condiciones de máxima demanda»." };
   const ENE = [
     ["cert_eg", "en_cert", ["Pisos poc eficients", "Habitatges certificats amb lletra E, F o G (%)"], ["Pisos poco eficientes", "Viviendas certificadas con letra E, F o G (%)"], NOTA_CERT, { s: S("en_cert_eg"), ...P0 }],
@@ -288,8 +291,12 @@
     ["rec_10k", "en_rec", ["Recàrrega per habitant", "Punts de recàrrega per 10.000 habitants"], ["Recarga por habitante", "Puntos de recarga por 10.000 habitantes"], NOTA_REC, N1],
     ["rec_rapid", "en_rec", ["Recàrrega ràpida", "Punts de recàrrega ràpida (50 kW o més)"], ["Recarga rápida", "Puntos de recarga rápida (50 kW o más)"], NOTA_REC, { sumable: true, ...N0 }],
     ["gas_n", "en_carb", ["Gasolineres", "Estacions de servei"], ["Gasolineras", "Estaciones de servicio"], NOTA_CARB, { sumable: true, ...N0 }],
-    ["gas_g95", "en_carb", ["Preu de la gasolina", "Gasolina 95, preu mitjà a les gasolineres del municipi (€/litre)"], ["Precio de la gasolina", "Gasolina 95, precio medio en las gasolineras del municipio (€/litro)"], NOTA_CARB, { f: (v) => `${fmt(v, 3)} €`, c: (v) => `${fmt(v, 2)} €` }],
-    ["gas_diesel", "en_carb", ["Preu del gasoil", "Gasoil A, preu mitjà a les gasolineres del municipi (€/litre)"], ["Precio del gasóleo", "Gasóleo A, precio medio en las gasolineras del municipio (€/litro)"], NOTA_CARB, { f: (v) => `${fmt(v, 3)} €`, c: (v) => `${fmt(v, 2)} €` }],
+    ["gas_g95", "en_carb", ["Preu de la gasolina", "Gasolina 95, preu mitjà a les gasolineres del municipi (€/litre)"], ["Precio de la gasolina", "Gasolina 95, precio medio en las gasolineras del municipio (€/litro)"], NOTA_CARB, EUR3],
+    ["gas_diesel", "en_carb", ["Preu del gasoil", "Gasoil A, preu mitjà a les gasolineres del municipi (€/litre)"], ["Precio del gasóleo", "Gasóleo A, precio medio en las gasolineras del municipio (€/litro)"], NOTA_CARB, EUR3],
+    ["gas_g98", "en_carb", ["Preu de la gasolina 98", "Gasolina 98, preu mitjà a les gasolineres del municipi (€/litre)"], ["Precio de la gasolina 98", "Gasolina 98, precio medio en las gasolineras del municipio (€/litro)"], NOTA_CARB, EUR3],
+    ["gas_glp", "en_carb", ["Preu de l'autogas (GLP)", "Gas liquat del petroli, preu mitjà a les gasolineres que en venen (€/litre)"], ["Precio del autogás (GLP)", "Gas licuado del petróleo, precio medio en las gasolineras que lo venden (€/litro)"], NOTA_CARB, EUR3],
+    ["gas_g95_min", "en_carb", ["Gasolina més barata", "Gasolina 95 a la gasolinera més barata del municipi (€/litre)"], ["Gasolina más barata", "Gasolina 95 en la gasolinera más barata del municipio (€/litro)"], NOTA_CARB, EUR3],
+    ["gas_diesel_min", "en_carb", ["Gasoil més barat", "Gasoil A a la gasolinera més barata del municipi (€/litre)"], ["Gasóleo más barato", "Gasóleo A en la gasolinera más barata del municipio (€/litro)"], NOTA_CARB, EUR3],
     ["cob_ftth", "en_cob", ["Fibra òptica", "Habitatges amb cobertura de fibra fins a casa, FTTH (%)"], ["Fibra óptica", "Viviendas con cobertura de fibra hasta casa, FTTH (%)"], NOTA_COB, P1],
     ["cob_1g", "en_cob", ["Internet d'1 Gbps", "Habitatges amb cobertura d'1 Gbps o més (%)"], ["Internet de 1 Gbps", "Viviendas con cobertura de 1 Gbps o más (%)"], NOTA_COB, P1],
     ["cob_100", "en_cob", ["Internet de 100 Mbps", "Habitatges amb cobertura de 100 Mbps o més (%)"], ["Internet de 100 Mbps", "Viviendas con cobertura de 100 Mbps o más (%)"], NOTA_COB, P1],
@@ -1104,7 +1111,9 @@
       ref: () => { const r = D.soc_ref && D.soc_ref["soc_c_" + k]; const o = r ? r[D.anys && D.anys["soc_c_" + k]] || CUL_DARRER(r) : null; return o ? { gi: o.gi, cat: o.cat } : {}; } })),
     ...AIR.map(([k, ca, es, fmtk]) => ({ id: "soc_" + k, tema: "tur", sk: "soc_" + k, ca, es, a: "soc_air", sumable: false, v: (m) => SO("soc_" + k)(m, D.anys && D.anys.soc_air), t: SO("soc_" + k), nota: NOTA_AIR, ...fmtk })),
     ...ENE.map(([k, a, ca, es, nota, fmtk]) => ({ id: "en_" + k, tema: "ene", ca, es, a, sumable: false, v: (m) => EN("en_" + k)(m, D.anys && D.anys[a]), t: a === "en_cob" ? EN("en_" + k) : undefined, nota,
-      ref: /^gas_g|^gas_d/.test(k) ? () => { const r = D.en_ref && D.en_ref[k]; return r ? { cat: r.cat, esp: r.esp } : {}; } : undefined, ...fmtk })),
+      ref: /^gas_(g95|diesel|g98|glp)$/.test(k) ? () => { const r = D.en_ref && D.en_ref[k]; return r ? { cat: r.cat, esp: r.esp } : {}; } : undefined,
+      gas: /^gas_(g95|diesel|g98|glp)$/.test(k) ? A(k.slice(4)) : undefined,
+      gasT: /^gas_(g95|diesel|g98|glp)$/.test(k) ? (([c, e]) => ({ ca: `${c} a cada gasolinera (€/litre)`, es: `${e} en cada gasolinera (€/litro)` }))(GAS_CARBS.find((x) => x[0] === k.slice(4)).slice(1)) : undefined, ...fmtk })),
     ...VEH.map(([k, ca, es, fmtk]) => ({ id: "veh_" + k, tema: "veh", ca, es, a: "veh", sumable: k === "n", v: (m) => VH(k)(m, D.anys && D.anys.veh), t: VH(k), pv: VHR(k, "gi"),
       ref: () => { const a = D.anys && D.anys.veh; return { cat: VHR(k, "cat")(a), esp: VHR(k, "esp")(a) }; }, nota: NOTA_VEH, ...fmtk })),
     // Turismo
@@ -1311,6 +1320,8 @@
     const txt = i[LANG][curt ? 0 : 1];
     if (curt) return txt;
     if (i.el) { const c = elInfo(); return c ? `${txt}\u00a0· ${c.n[LANG]}` : txt; }
+    // Nivel de gasolineras: el precio de cada una el día de la última descarga
+    if (i === ind && nivell === "gas" && i.gasT) { const d = D.en && D.en.x && D.en.x.carb && D.en.x.carb.dia; return `${i.gasT[LANG]}${d && window.PG ? ` · ${window.PG.etiqueta(d)}` : ""}`; }
     const a = i === ind && anyActiu() ? anyActiu() : i.uk ? anysDe(i).slice(-1)[0] : typeof i.a === "number" ? i.a : i.a && D.anys ? D.anys[i.a] : null;
     const ap = (i.per || i.xt) && !a && D.cj ? anysDe(i).slice(-1)[0] : a;
     return ap ? `${txt} · ${etPer(String(ap))}` : txt;
@@ -1322,8 +1333,8 @@
 
   let mapa = null, geoMun = null, geoSec = null, SEC = {}, nivell = "mun", ind = null, llindars = [];
   // Niveles por áreas (salud y policía): geometría y datos por código de área
-  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met"], ZONA = { abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} } };
-  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met";
+  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met", "gas"], ZONA = { abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} }, gas: { geo: null, d: {} } };
+  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met" || n === "gas";
   // Colores fijos para las áreas básicas de Agents Rurals (por orden de la lista de Idescat)
   const AREES_AAR = ["Alt Empordà", "Baix Empordà", "Garrotxa", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Cerdanya", "Osona - Lluçanès"];
   const colorArea = (v) => { const i = AREES_AAR.indexOf(v); return i >= 0 ? PAIS_COLORS[i] : "#a5abb5"; };
@@ -1482,6 +1493,7 @@
   }
   const codiSec = (p) => `${p.cusec.slice(5, 7)}-${p.cusec.slice(7)}`;
   const nomZona = (p) => {
+    if (nivell === "gas") { const g = ZONA.gas.d[p.id] || {}; return { nom: p.nom, lloc: [g.a, g.h].filter(Boolean).join(" · ") || t("area_gas") }; }
     if (esArea(nivell)) return { nom: p.nom, lloc: t("area_" + nivell) };
     const m = munPerIne[p.ine], nom = m ? m.nom : p.ine;
     return nivell === "sec" ? { nom, lloc: `${t("seccio")} ${codiSec(p)}` } : { nom, lloc: m ? m.comarca : "" };
@@ -1629,6 +1641,18 @@
     }
     const pos = v == null ? -1 : valorsActuals.findIndex((x) => x.v <= v);
     const med = valorsActuals.length ? valorsActuals[Math.floor(valorsActuals.length / 2)].v : null;
+    if (nivell === "gas") {
+      // Gasolinera: precio del carburante elegido, su puesto y todos los demás precios
+      const g = ZONA.gas.d[props.id] || {}, baix = v == null ? -1 : valorsActuals.length - valorsActuals.findIndex((x) => x.v <= v) - valorsActuals.filter((x) => x.v === v).length + 1;
+      const preus = GAS_CARBS.filter(([k]) => g[k] != null).map(([k, ca, es]) => `<li><span>${LANG === "es" ? es : ca}</span><b>${fmt(g[k], 3)} €</b></li>`).join("");
+      el.innerHTML = `<p class="nom">${z.nom}</p><p class="lloc">${z.lloc}</p>
+        <p class="gran">${v == null ? "–" : ind.f(v)}</p>
+        <p class="rel">${v == null ? t("gas_sense") : `${t("gas_pos", baix, valorsActuals.length)} · ${t("mediana", ind.f(med))}`}</p>
+        ${g.p === 0 ? `<p class="rel">${t("gas_restr")}</p>` : ""}${preus ? `<ul class="gas-preus">${preus}</ul>` : ""}
+        ${g.ine ? `<button type="button">${t("obrir_fitxa")} →</button>` : ""}`;
+      const b = el.querySelector("button"); if (b) b.addEventListener("click", () => obreFitxa(g.ine, true));
+      return;
+    }
     el.innerHTML = `<p class="nom">${z.nom}</p><p class="lloc">${z.lloc}</p>
       <p class="gran">${v == null ? "–" : ind.f(v)}</p>
       <p class="rel">${v == null ? t("sense_dades") : `${t("posicio", pos + 1, valorsActuals.length)} · ${t("mediana", ind.f(med))}`}</p>
@@ -2031,6 +2055,8 @@
     mapa.setPaintProperty("limits-mun", "line-color", css("--tinta"));
     mapa.setPaintProperty("hover", "line-color", css("--tinta"));
     mapa.setPaintProperty("seleccio", "line-color", css("--accent"));
+    mapa.setPaintProperty("zones-pt", "circle-stroke-color", ["case", ["boolean", ["feature-state", "hover"], false], css("--tinta"), css("--paper")]);
+    mapa.setPaintProperty("seleccio-pt", "circle-stroke-color", css("--accent"));
   }
 
   window.iniciaMapa = async () => {
@@ -2061,6 +2087,11 @@
       mapa.addLayer({ id: "limits-mun", type: "line", source: "municipis", layout: { visibility: "none" }, paint: { "line-color": "#13233f", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 12, 1.2] } });
       mapa.addLayer({ id: "hover", type: "line", source: "zones", paint: { "line-color": "#13233f", "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.8, 0] } });
       mapa.addLayer({ id: "seleccio", type: "line", source: "seleccio", paint: { "line-color": "#c8553d", "line-width": 2.5 } });
+      // Niveles de puntos (gasolineras): un círculo por punto, del color de su valor
+      mapa.addLayer({ id: "zones-pt", type: "circle", source: "zones", filter: ["==", ["geometry-type"], "Point"], paint: {
+        "circle-color": ["get", "c"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 3.5, 10, 6, 14, 10],
+        "circle-stroke-color": ["case", ["boolean", ["feature-state", "hover"], false], "#13233f", "#fffefb"], "circle-stroke-width": ["case", ["boolean", ["feature-state", "hover"], false], 2, 0.8] } });
+      mapa.addLayer({ id: "seleccio-pt", type: "circle", source: "seleccio", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 6.5, 10, 9, 14, 13], "circle-stroke-color": "#c8553d", "circle-stroke-width": 2.5 } });
       colorsBase();
       pinta();
       encaixaProv();
@@ -2083,7 +2114,8 @@
       hoverId = f ? f.id : null;
       if (f) mapa.setFeatureState({ source: "zones", id: hoverId }, { hover: true });
     };
-    mapa.on("mousemove", "zones-fill", (e) => {
+    const capes = ["zones-fill", "zones-pt"];
+    mapa.on("mousemove", capes, (e) => {
       const f = e.features[0];
       marca(f);
       mapa.getCanvas().style.cursor = "pointer";
@@ -2091,8 +2123,8 @@
       info(f.properties);
     });
     mapa.on("movestart", () => { if (matchMedia("(pointer: coarse)").matches) amagaTip(); });
-    mapa.on("mouseleave", "zones-fill", () => { marca(null); mapa.getCanvas().style.cursor = ""; amagaTip(); info(fixat); });
-    mapa.on("click", "zones-fill", (e) => {
+    mapa.on("mouseleave", capes, () => { marca(null); mapa.getCanvas().style.cursor = ""; amagaTip(); info(fixat); });
+    mapa.on("click", capes, (e) => {
       const f = e.features[0], p = f.properties;
       fixat = p; info(p); marca(f);
       const fm = esArea(nivell) ? ZONA[nivell].geo.features[f.id] : geoMun.features.find((x) => x.properties.ine === p.ine);

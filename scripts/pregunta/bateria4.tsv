@@ -110,3 +110,11 @@ detenidos extranjeros	graf:dn_taxa		graf
 quins delictes cometen els estrangers	graf:cn_tipus		graf
 nacionalidad de los detenidos	graf:dn_pais		graf
 condenados extranjeros por continente	graf:cn_origen		graf
+gasolinera más barata de Olot	en_gas_g95_min	Olot	mun
+precio de la gasolina 98 en Girona	en_gas_g98	Girona	mun
+precio del glp en Figueres	en_gas_glp	Figueres	mun
+qué marca de gasolina es más barata	graf:ene_marca		graf
+repsol o galp	graf:ene_marca		graf
+preu del gasoil a Palafrugell	en_gas_diesel	Palafrugell	mun
+on és més barat el gasoil	en_gas_diesel_min		rank
+evolución del precio de la gasolina	graf:ene_carb		graf

@@ -3232,7 +3232,7 @@ def main():
     # Energía y conectividad: certificados energéticos (municipio y sección), recarga, gasolineras y banda ancha. Tema «ene» y sección Energia
     import energia_web
     try:
-        enw = energia_web.construir(municipios)
+        enw = energia_web.construir(municipios, SALIDA.parent)
         print("energia:", enw["resum"])
     except Exception as e:  # noqa: BLE001 - la web se publica igual sin energía
         print("energia: ERROR", type(e).__name__, e)
@@ -3243,6 +3243,8 @@ def main():
         if m["ine"] in enw["fitxa"]:
             m["en_f"] = enw["fitxa"][m["ine"]]
     anys_extra.update(enw["anys"])
+    if enw.get("gas"):
+        zones["gas"] = enw["gas"]
     # Sol y potencial fotovoltaico (PVGIS por sección censal): tema «ene», bloque de la ficha y gráficos en la sección Energia
     import insolacio_web
     try:

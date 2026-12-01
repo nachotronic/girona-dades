@@ -1,16 +1,15 @@
-"""Energía y conectividad: certificados energéticos, puntos de recarga, gasolineras y banda ancha.
+"""Energía y conectividad: certificados energéticos, puntos de recarga y banda ancha.
+
+Los precios de las gasolineras van aparte, en fuentes/carburants.py, porque se descargan cada día.
 
 - j6ii-t3w2  certificados de eficiencia energética de edificios (ICAEN), con coordenadas UTM -> sección censal
 - tb2m-m33b  estaciones de recarga para vehículo eléctrico (Generalitat)
-- Ministerio para la Transición Ecológica, precios de carburantes (API REST de sedeaplicaciones.minetur.gob.es):
-  estaciones de la provincia con su precio de hoy y, para la serie, el primer día de cada mes (histórico)
 - Ministerio para la Transformación Digital, cobertura de banda ancha por municipio (Excel anual, 2013-)
 
 Escribe en data/processed/energia/.
 """
 from __future__ import annotations
 
-import datetime as dt
 import io
 import re
 import urllib.parse
@@ -20,13 +19,11 @@ import pandas as pd
 from .comun import PROC, RAW, carpeta, descargar, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
-CARB = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"
 COB_PAGINA = "https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura.html"
 CAMPS_CERT = ["num_cas", "referencia_cadastral", "codi_poblacio", "us_edifici", "qualificaci_de_consum_d", "qualificacio_d_emissions",
               "energia_prim_ria_no_renovable", "emissions_de_co2", "consum_d_energia_final", "metres_cadastre", "any_construccio",
               "utm_x", "utm_y", "longitud", "latitud", "data_entrada", "solar_fotovoltaica", "solar_termica", "vehicle_electric",
               "motiu_de_la_certificacio", "tipus_tramit", "rehabilitacio_energetica"]
-PREUS = {"Precio Gasolina 95 E5": "g95", "Precio Gasoleo A": "diesel", "Precio Gasolina 98 E5": "g98", "Precio Gases licuados del petróleo": "glp"}
 
 
 def soql(ident: str, **params) -> pd.DataFrame:
@@ -68,59 +65,6 @@ def _recarrega(d) -> str:
     r = soql("tb2m-m33b", **{"$where": "codiprov='17'"})
     r.drop(columns=[k for k in r.columns if k.startswith(":@") or k == "geocoded_column"], errors="ignore").to_csv(d / "recarrega.csv", index=False)
     return f"recarga: {len(r)} puntos"
-
-
-def _carb_json(url: str) -> list[dict]:
-    r = get(url, headers={"Accept": "application/json"}, timeout=300)
-    return r.json().get("ListaEESSPrecio") or []
-
-
-def _carb_df(llista: list[dict], dia: str) -> pd.DataFrame:
-    df = pd.DataFrame(llista)
-    if not len(df):
-        return df
-    out = pd.DataFrame({"dia": dia, "id": df.get("IDEESS"), "municipi": df.get("Municipio"), "rotul": df.get("Rótulo"),
-                        "lat": pd.to_numeric(df.get("Latitud", pd.Series(dtype=str)).str.replace(",", "."), errors="coerce"),
-                        "lon": pd.to_numeric(df.get("Longitud (WGS84)", pd.Series(dtype=str)).str.replace(",", "."), errors="coerce")})
-    for k, v in PREUS.items():
-        if k in df.columns:
-            out[v] = pd.to_numeric(df[k].str.replace(",", "."), errors="coerce")
-    return out
-
-
-def _carburants(d) -> str:
-    avui = dt.date.today()
-    ara = _carb_df(_carb_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/17"), avui.isoformat())
-    ara.to_csv(d / "gasolineres.csv", index=False)
-    # Referencias de hoy: Cataluña y España (medianas)
-    refs = {}
-    for clau, url in (("cat", f"{CARB}/EstacionesTerrestres/FiltroCCAA/09"), ("esp", f"{CARB}/EstacionesTerrestres/")):
-        try:
-            x = _carb_df(_carb_json(url), avui.isoformat())
-            refs[clau] = {v: round(float(x[v].median()), 3) for v in PREUS.values() if v in x.columns and x[v].notna().any()}
-        except Exception as e:  # noqa: BLE001
-            refs[clau] = {"error": str(e)[:100]}
-    pd.DataFrame([{"zona": z, **o} for z, o in refs.items()]).to_csv(d / "carburants_refs.csv", index=False)
-    # Serie mensual de la provincia (primer día de cada mes, desde 2010): se descargan solo los meses que faltan
-    f = d / "carburants_mensual.csv"
-    hist = pd.read_csv(f) if f.exists() else pd.DataFrame(columns=["mes"])
-    fets = set(hist["mes"].astype(str))
-    noves, errors = [], 0
-    m = dt.date(2010, 1, 1)
-    while m <= avui:
-        mes = m.strftime("%Y-%m")
-        if mes not in fets and errors < 5:
-            try:
-                x = _carb_df(_carb_json(f"{CARB}/EstacionesTerrestresHist/FiltroProvincia/{m.strftime('%d-%m-%Y')}/17"), m.isoformat())
-                if len(x):
-                    noves.append({"mes": mes, "n": int(len(x)), **{v: round(float(x[v].median()), 3) for v in PREUS.values() if v in x.columns and x[v].notna().any()}})
-            except Exception:  # noqa: BLE001
-                errors += 1
-        m = (m.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
-    if noves:
-        hist = pd.concat([hist, pd.DataFrame(noves)], ignore_index=True).sort_values("mes")
-        hist.to_csv(f, index=False)
-    return f"gasolineras: {len(ara)} hoy, {len(hist)} meses ({len(noves)} nuevos), refs {refs}"
 
 
 def _cobertura(d) -> str:
@@ -173,7 +117,7 @@ def _cobertura(d) -> str:
 def ejecutar() -> str:
     d = carpeta("energia")
     lineas = []
-    for f in (_certificats, _recarrega, _carburants, _cobertura):
+    for f in (_certificats, _recarrega, _cobertura):
         try:
             lineas.append(f(d))
         except Exception as e:  # noqa: BLE001
