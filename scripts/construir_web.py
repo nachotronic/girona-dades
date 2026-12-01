@@ -63,7 +63,9 @@ def uno(patron: str) -> str:
 
 
 def territorio():
-    return pd.read_csv(P / "territorio" / "municipios.csv", dtype=str)
+    t = pd.read_csv(P / "territorio" / "municipios.csv", dtype=str)
+    t["nom_normalitzat"] = t["nom_normalitzat"].fillna(t["nom"].str.lower())  # «Les» (Aran)
+    return t
 
 
 def poblacion():

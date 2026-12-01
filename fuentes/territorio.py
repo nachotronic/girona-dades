@@ -20,7 +20,7 @@ def parsea_codis(texto: str) -> pd.DataFrame:
     df.columns = ["codi_idescat", "nom", "codi_comarca", "nom_comarca"]
     df = df[en_ambito(df["codi_idescat"])].copy()
     df["codi_ine"] = df["codi_idescat"].str[:5]
-    df["nom_normalitzat"] = df["nom"].map(normaliza)
+    df["nom_normalitzat"] = df["nom"].map(lambda n: normaliza(n) or n.lower())  # «Les» (Aran): solo artículos
     return df[["codi_ine", "codi_idescat", "nom", "codi_comarca", "nom_comarca", "nom_normalitzat"]].sort_values("codi_ine")
 
 
