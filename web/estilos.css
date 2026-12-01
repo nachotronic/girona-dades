@@ -1485,3 +1485,27 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 .mev-eix { position: relative; height: 18px; font: 11px/1 var(--mono, monospace); color: var(--text-2); }
 .mev-eix span { position: absolute; transform: translateX(-50%); top: 4px; }
 @media (max-width: 760px) { .mev-fila { grid-template-columns: 92px 1fr; gap: 6px; } .mev-nom { font-size: 12px; } .mev-cel { gap: 1px; } .mev-cel i { height: 18px; } .mev-eix span:not(:first-child):not(:last-child) { display: none; } }
+/* Gasolineras: precios de cada una en el mapa, la ficha y la sección de energía */
+.gas-preus { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--vora); font: 12.5px/1.3 var(--mono); }
+.gas-preus li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--vora); }
+.gas-preus b { color: var(--tinta); font-weight: 600; }
+.gas-taula-c { margin-top: 12px; overflow-x: auto; }
+.gas-taula { border-collapse: collapse; width: 100%; font: 12px/1.3 var(--mono); }
+.gas-taula th { text-align: right; font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--text-2); border-bottom: 2px solid var(--tinta); padding: 5px 6px; white-space: nowrap; }
+.gas-taula th small { font-weight: 400; text-transform: none; color: var(--text-3); }
+.gas-taula td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--vora); white-space: nowrap; vertical-align: top; }
+.gas-taula th:first-child, .gas-taula td:first-child { text-align: left; white-space: normal; }
+.gas-taula td small { display: block; color: var(--text-2); font-size: 11px; margin-top: 2px; }
+.gas-taula b { font-weight: 600; color: var(--tinta); }
+.gas-mes { margin-top: 8px; font: 600 12px var(--mono); background: none; border: 1px solid var(--tinta); color: var(--tinta); padding: 6px 10px; cursor: pointer; }
+.gas-tops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 8px 0 36px; }
+.gas-top ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); counter-reset: g; font: 12.5px/1.3 var(--mono); }
+.gas-top li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--vora); counter-increment: g; }
+.gas-top li[data-ine] { cursor: pointer; }
+.gas-top li[data-ine]:hover b { color: var(--accent); }
+.gas-top li span::before { content: counter(g) ". "; color: var(--text-3); }
+.gas-top li small { color: var(--text-2); }
+.gas-top li em { font-style: normal; font-weight: 600; color: var(--tinta); white-space: nowrap; }
+.gas-top li:first-child em { color: var(--accent); }
+.gas-nota { grid-column: 1 / -1; margin: -16px 0 0; font: 12px var(--mono); color: var(--text-3); }
+@media (max-width: 900px) { .gas-tops { grid-template-columns: 1fr; gap: 24px; } .gas-nota { margin: 0; } }
