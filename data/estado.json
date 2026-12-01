@@ -358,9 +358,9 @@
  },
  "zqa": {
   "estat": "ok",
-  "intent": "2026-12-01T10:08:48Z",
-  "ok": "2026-12-01T10:08:48Z",
-  "durada": 3,
-  "resum": "ZQA: 1 municipios en 1 zonas; Girona 0 ({}); faltan 221 ['17001', '17002', '17003', '17004', '17005', '17006', '17007', '17008', '17009', '17010']"
+  "intent": "2026-12-01T10:13:59Z",
+  "ok": "2026-12-01T10:13:59Z",
+  "durada": 7,
+  "resum": "WFS 14 zonas, 14 con nombre; ZQA: 947 municipios en 14 zonas; Girona 221 ({'Comarques de Girona': 102, 'Empordà': 85, 'Pirineu Oriental': 30, 'Maresme': 3, 'Plana de Vic': 1}); faltan 0 []"
  }
 }
