@@ -228,6 +228,21 @@
     ["zvn_pct", "amb_terr", ["Zona vulnerable per nitrats", "Terme municipal en zona vulnerable per nitrats (%)"], ["Zona vulnerable por nitratos", "Término municipal en zona vulnerable por nitratos (%)"], NOTA_ZVN, P0],
     ["platges", "amb_terr", ["Platges", "Platges del municipi"], ["Playas", "Playas del municipio"], NOTA_PL, { sumable: true, ...N0 }],
   ];
+  // Risc d'inundació (ACA × Cadastre): m.inu = {clau: valor}, seccions SEC[cusec]["inu_*"], comarques D.arees.com[c]["inu_*"], província a D.ref
+  const NOTA_INU = { ca: "Agència Catalana de l'Aigua, zones inundables de la planificació d'espais fluvials (les mateixes que l'ACA envia al Sistema Nacional de Cartografia de Zones Inundables): probabilitat alta (cada 10 anys), mitjana (100 anys) i baixa o excepcional (500 anys). Es creuen amb el punt de cada edifici del Cadastre i els seus habitatges (inclosos els secundaris). Només rius i rieres estudiats: no inclou la inundació pel mar ni l'aigua que s'acumula als carrers quan plou fort. Al mapa, en blau, les zones inundables.", es: "Agència Catalana de l'Aigua, zonas inundables de la planificación de espacios fluviales (las mismas que la ACA envía al Sistema Nacional de Cartografía de Zonas Inundables): probabilidad alta (cada 10 años), media (100 años) y baja o excepcional (500 años). Se cruzan con el punto de cada edificio del Catastro y sus viviendas (incluidas las secundarias). Solo ríos y rieras estudiados: no incluye la inundación por el mar ni el agua que se acumula en las calles cuando llueve fuerte. En el mapa, en azul, las zonas inundables." };
+  const NOTA_ZFP = { ca: "Agència Catalana de l'Aigua, zona de flux preferent: la part de la zona inundable de 100 anys on l'aigua passa amb més fondària o velocitat (més d'un metre o d'un metre per segon) i fa més mal. Es creua amb el punt de cada edifici del Cadastre.", es: "Agència Catalana de l'Aigua, zona de flujo preferente: la parte de la zona inundable de 100 años donde el agua pasa con más profundidad o velocidad (más de un metro o de un metro por segundo) y hace más daño. Se cruza con el punto de cada edificio del Catastro." };
+  const NOTA_GLO = { ca: "Agència Catalana de l'Aigua, extensió màxima inundada pel temporal Gloria (gener del 2020) a les conques de la Tordera, el Fluvià i el baix Ter, creuada amb el punt de cada edifici del Cadastre.", es: "Agència Catalana de l'Aigua, extensión máxima inundada por el temporal Gloria (enero de 2020) en las cuencas de la Tordera, el Fluvià y el bajo Ter, cruzada con el punto de cada edificio del Catastro." };
+  const INUV = (k) => (m) => (m.inu && m.inu[k] != null ? m.inu[k] : null);
+  // [clau, municipi, secció, comarca, ca, es, nota, format]
+  const INU = [
+    ["p100", "p100", true, true, ["Habitatges en zona inundable", "Habitatges en zona inundable cada 100 anys (%)"], ["Viviendas en zona inundable", "Viviendas en zona inundable cada 100 años (%)"], NOTA_INU, P1],
+    ["p10", "p10", true, true, ["Habitatges en zona inundable freqüent", "Habitatges en zona inundable cada 10 anys (%)"], ["Viviendas en zona inundable frecuente", "Viviendas en zona inundable cada 10 años (%)"], NOTA_INU, P1],
+    ["p500", "p500", true, true, ["Habitatges en zona inundable excepcional", "Habitatges en zona inundable cada 500 anys (%)"], ["Viviendas en zona inundable excepcional", "Viviendas en zona inundable cada 500 años (%)"], NOTA_INU, P1],
+    ["v100", "v100", true, true, ["Habitatges en zona inundable (total)", "Nombre d'habitatges en zona inundable cada 100 anys"], ["Viviendas en zona inundable (total)", "Número de viviendas en zona inundable cada 100 años"], NOTA_INU, { sumable: false, ...N0 }],
+    ["zfp", "zfp", true, true, ["Habitatges on l'aigua corre més", "Habitatges en zona de flux preferent"], ["Viviendas donde el agua corre más", "Viviendas en zona de flujo preferente"], NOTA_ZFP, { sumable: false, ...N0 }],
+    ["a100", "a100", true, true, ["Superfície inundable", "Superfície en zona inundable cada 100 anys (%)"], ["Superficie inundable", "Superficie en zona inundable cada 100 años (%)"], NOTA_INU, P1],
+    ["glo", "glo", false, true, ["Habitatges inundats pel Gloria", "Habitatges dins la zona inundada pel temporal Gloria (2020)"], ["Viviendas inundadas por el Gloria", "Viviendas dentro de la zona inundada por el temporal Gloria (2020)"], NOTA_GLO, { sumable: false, ...N0 }],
+  ];
   // Zones de qualitat de l'aire: colors fixos i fitxa de la zona (municipis i estacions de la XVPCA a la província)
   const COL_ZQA = { "Comarques de Girona": "#106b66", "Empordà": "#2f6fc0", "Pirineu Oriental": "#8a4fa8", "Maresme": "#ef8f2a", "Plana de Vic": "#c2577f" };
   const infoZQA = (m, v, k) => {
@@ -1096,6 +1111,8 @@
       v: (m) => m.zqa || null, f: (v) => v, c: (v) => v, color: (v) => COL_ZQA[v] || "#a5abb5", infoCat: infoZQA,
       nota: { ca: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: llista de municipis de cada zona de qualitat de l'aire (actualització 2026). Catalunya té 14 zones amb una dispersió i unes emissions semblants; la qualitat de l'aire s'avalua per zones amb les estacions de la XVPCA. La part gironina del Maresme no té cap estació.", es: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: lista de municipios de cada zona de calidad del aire (actualización 2026). Cataluña tiene 14 zonas con una dispersión y unas emisiones parecidas; la calidad del aire se evalúa por zonas con las estaciones de la XVPCA. La parte gerundense del Maresme no tiene ninguna estación." },
       notaCat: { ca: "Nombre de municipis de la província a cada zona.", es: "Número de municipios de la provincia en cada zona." } },
+    // Risc d'inundació (ACA): municipi, secció i comarca, amb les zones inundables dibuixades a sobre
+    ...INU.map(([k, km, sec, com, ca, es, nota, fmtk]) => ({ id: "inu_" + k, tema: "amb", ca, es, capa: "inu", buit: () => !D.inu, v: INUV(km), ...(sec ? { s: S("inu_" + k) } : {}), ...(com ? { com: A("inu_" + k) } : {}), nota, ...fmtk })),
     ...AMB_MET.map(([k, ca, es, fmtk]) => ({ id: "amb_m_" + k, tema: "amb", ca, es, a: "amb_met", sumable: false, met: A(k), nota: NOTA_MET, ...fmtk })),
     ...DPM.map(([k, a, ca, es, nota, fmtk]) => ({ id: "dp_" + k, tema: "dp", dk: "dp_" + k, ca, es, a, sumable: false, v: (m) => DP("dp_" + k)(m, D.anys && D.anys[a]), t: a === "dp_plat" ? undefined : DP("dp_" + k), nota,
       ref: ["menor", "directe", "contr_hab"].includes(k) ? () => ({ cat: DPR("dp_" + k)(anyActiu() || (D.anys && D.anys[a])).cat }) : undefined, ...fmtk })),
@@ -1521,8 +1538,32 @@
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : !disponible(ind, "sec") && !esArea(nivell) ? t("nomes_mun") : "";
-    controlAnys(); llegenda(); referencies(); ranquing(); info(fixat);
+    controlAnys(); llegenda(); referencies(); ranquing(); info(fixat); capaInu();
     avisa("pinta");
+  }
+
+  // Zones inundables de l'ACA (10, 100 i 500 anys) dibuixades sobre el mapa amb els indicadors de risc d'inundació
+  let inuCarregant = false;
+  const COL_INU = { t500: "#9cc3e6", t100: "#3d85c6", t10: "#0b3d91" };
+  function capaInu() {
+    const vol = ind.capa === "inu";
+    if (vol && !mapa.getSource("inu")) {
+      if (inuCarregant) return;
+      inuCarregant = true;
+      fetch("datos/inundacio.geojson").then((r) => (r.ok ? r.json() : null)).then((g) => {
+        if (!g || mapa.getSource("inu")) return;
+        mapa.addSource("inu", { type: "geojson", data: g });
+        mapa.addLayer({ id: "inu-fill", type: "fill", source: "inu", paint: { "fill-color": ["match", ["get", "zona"], "t10", COL_INU.t10, "t100", COL_INU.t100, COL_INU.t500], "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.7, 13, 0.45] } }, "hover");
+        capaInu();
+      }).catch(() => {}).finally(() => { inuCarregant = false; });
+      return;
+    }
+    if (mapa.getLayer("inu-fill")) mapa.setLayoutProperty("inu-fill", "visibility", vol ? "visible" : "none");
+    const ll = document.getElementById("llegenda");
+    if (vol && ll && !ll.querySelector(".inu-lleg")) {
+      const T = LANG === "es" ? ["Zona inundable", "cada 10 años", "100 años", "500 años"] : ["Zona inundable", "cada 10 anys", "100 anys", "500 anys"];
+      ll.insertAdjacentHTML("beforeend", `<p class="inu-lleg">${T[0]}: <i style="background:${COL_INU.t10}"></i>${T[1]} <i style="background:${COL_INU.t100}"></i>${T[2]} <i style="background:${COL_INU.t500}"></i>${T[3]}</p>`);
+    }
   }
 
   // Indicadores por categorías (partido del alcalde): un color por bloque
@@ -1535,6 +1576,7 @@
     recompte = Object.entries(n).sort((a, b) => b[1] - a[1]);
     mapa.getSource("zones").setData(geo);
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
+    if (mapa.getLayer("inu-fill")) mapa.setLayoutProperty("inu-fill", "visibility", "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : t("nomes_mun");
     const max = recompte.length ? recompte[0][1] : 1;

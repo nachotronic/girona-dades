@@ -17,7 +17,7 @@ secciones censales. Escribe en data/processed/inundacio/:
   municipis.csv    lo mismo por municipio (todas las viviendas del municipio, también las de fuera de secciones)
   arpsi.csv        viviendas en zona inundable por cuenca (ARPSI fluvial) y áreas de riesgo pluvial
   historiques.csv  episodios y daños por municipio (toda Cataluña)
-  zones.geojson    zonas inundables T10 / T100 / T500 de la provincia, disueltas y simplificadas (descarga)
+  zones_web.geojson  zonas inundables T10 / T100 / T500 de la provincia, disueltas y simplificadas a 8 m (mapa y descarga)
 
 La red de la sesión de Claude no llega a sig.gencat.cat: se ejecuta en la Action (datos.yml).
 """
@@ -85,8 +85,29 @@ def _dins(pts, geom):
     return shapely.contains_xy(geom, pts["x"].to_numpy(float), pts["y"].to_numpy(float))
 
 
+def _web(geom, tol: float = 8, min_m2: float = 300, cel: float = 5000):
+    """Polígonos ligeros para el mapa: sin trozos pequeños, simplificados y cortados en cuadros de 5 km
+    (los polígonos enormes con miles de agujeros se dibujan mal en MapLibre)."""
+    import numpy as np
+    import shapely
+    from shapely.geometry import box
+
+    parts = [p for p in getattr(geom, "geoms", [geom]) if p.geom_type == "Polygon" and p.area >= min_m2]
+    g = shapely.make_valid(shapely.MultiPolygon(parts).simplify(tol))
+    x0, y0, x1, y1 = g.bounds
+    out = []
+    for x in np.arange(x0, x1, cel):
+        for y in np.arange(y0, y1, cel):
+            c = g.intersection(box(x, y, x + cel, y + cel))
+            for p in getattr(c, "geoms", [c]):
+                if p.geom_type == "Polygon" and p.area >= min_m2:
+                    out.append(p)
+    return out
+
+
 def ejecutar() -> str:
     import geopandas as gpd
+    import shapely
 
     d = carpeta("inundacio")
     sec = gpd.read_file(PROC / "geo" / "seccions.geojson")[["cusec", "ine", "geometry"]].to_crs(25831)
@@ -182,15 +203,20 @@ def ejecutar() -> str:
     except Exception as ex:  # noqa: BLE001
         resum.append(f"ERROR históricas {type(ex).__name__}")
 
-    # Zonas para descargar (y para dibujar): bandas T10, T100 y T500, simplificadas a 5 m
+    # Zonas para dibujar en el mapa y descargar: bandas T10, T100 y T500 sin trozos de menos de 300 m²,
+    # simplificadas a 8 m y con 5 decimales (~1 m): ~10 MB, ~2 MB comprimido
     feats = []
     for k in ("t500", "t100", "t10"):
         u = unions.get(k)
         if u is not None and not u.is_empty:
-            feats.append({"zona": k, "geometry": u.simplify(5)})
+            feats += [{"zona": k, "geometry": p} for p in _web(u)]
     if feats:
         z = gpd.GeoDataFrame(feats, geometry="geometry", crs=25831).to_crs(4326)
-        (d / "zones.geojson").write_text(z.to_json(drop_id=True), encoding="utf-8")
+        z["geometry"] = shapely.make_valid(shapely.set_precision(z.geometry.values, 1e-5))
+        z = z[~z.geometry.is_empty & z.geometry.geom_type.isin(["Polygon", "MultiPolygon"])]
+        z["geometry"] = shapely.orient_polygons(z.geometry.values) if hasattr(shapely, "orient_polygons") else z.geometry
+        js = json.loads(z.to_json(drop_id=True))
+        (d / "zones_web.geojson").write_text(json.dumps(js, separators=(",", ":")), encoding="utf-8")
 
     tot = m.sum()
     meta = {"viv": int(tot["viv"]), **{f"viv_{k}": int(tot[f"viv_{k}"]) for k in claus}}
