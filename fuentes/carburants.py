@@ -14,7 +14,12 @@ Escribe en data/processed/energia/.
 from __future__ import annotations
 
 import datetime as dt
+import json
+import ssl
+import subprocess
 import time
+
+import requests
 
 import pandas as pd
 
@@ -38,17 +43,46 @@ SERIE = ["g95", "diesel", "g98", "glp"]
 DIES_ENRERE = 400
 
 
-def _json(url: str, intents: int = 6) -> list[dict]:
-    # El servidor del Ministerio corta a ratos la conexión TLS (SSLEOFError): se reintenta con esperas largas
+class _TLSLegacy(requests.adapters.HTTPAdapter):
+    """TLS 1.2 con renegociación heredada: el servidor del Ministerio a veces corta las conexiones TLS 1.3 de OpenSSL 3."""
+
+    def init_poolmanager(self, *a, **kw):
+        ctx = ssl.create_default_context()
+        ctx.maximum_version = ssl.TLSVersion.TLSv1_2
+        ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+        ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
+        kw["ssl_context"] = ctx
+        return super().init_poolmanager(*a, **kw)
+
+
+_legacy = requests.Session()
+_legacy.mount("https://", _TLSLegacy())
+_legacy.headers["User-Agent"] = "Mozilla/5.0 (X11; Linux x86_64) girona-dades"
+
+
+def _curl(url: str) -> bytes:
+    r = subprocess.run(["curl", "-sS", "--fail", "--retry", "3", "--max-time", "300", "-H", "Accept: application/json", "--tlsv1.2", "--tls-max", "1.2", url],
+                       capture_output=True, timeout=1300)
+    if r.returncode:
+        raise RuntimeError(f"curl {r.returncode}: {r.stderr.decode(errors='replace')[:200]}")
+    return r.stdout
+
+
+def _json(url: str, intents: int = 4) -> list[dict]:
+    # El servidor del Ministerio corta a ratos la conexión TLS (SSLEOFError): se prueba con requests, con TLS 1.2
+    # heredado y con curl, y se reintenta con esperas largas
+    errs = []
     for i in range(intents):
-        try:
-            r = get(url, headers={"Accept": "application/json"}, timeout=300, reintentos=2)
-            return r.json().get("ListaEESSPrecio") or []
-        except Exception:  # noqa: BLE001
-            if i == intents - 1:
-                raise
-            time.sleep(15 * (i + 1))
-    return []
+        for nom, f in (("requests", lambda: get(url, headers={"Accept": "application/json"}, timeout=300, reintentos=1).content),
+                       ("tls12", lambda: _legacy.get(url, headers={"Accept": "application/json"}, timeout=300).content),
+                       ("curl", lambda: _curl(url))):
+            try:
+                return json.loads(f()).get("ListaEESSPrecio") or []
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"{nom}: {type(e).__name__} {str(e)[:120]}")
+        if i < intents - 1:
+            time.sleep(20 * (i + 1))
+    raise RuntimeError("; ".join(errs[-3:]))
 
 
 def _num(s: pd.Series) -> pd.Series:
