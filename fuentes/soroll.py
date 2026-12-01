@@ -42,7 +42,8 @@ BBOX = "410000,4600000,535000,4720000,EPSG:25831"
 CAPES_AGLO = {"t": "T", "v": "V", "f": "F", "i": "I", "o": "O"}  # total, viari, ferroviari, industrial, oci
 SICA_API = "https://gestionsica.miteco.gob.es/api/v1"
 SICA = "https://sicaweb.miteco.gob.es/"
-DIST_TRAM = 300  # m: viviendas que se cuentan cerca de un tramo para repartir sus personas expuestas
+DISTS = (100, 200, 300, 500, 750, 1000, 1500, 2000)  # m: distancias de reparto de las personas expuestas de cada tramo
+AGLO_INE = ("17079", "17155")  # Girona y Salt: su ruido sale del mapa de la aglomeración
 
 
 def _wfs(capa: str, cql: str | None = None, bbox: bool = True):
@@ -293,31 +294,61 @@ def _trams_estat(d):
     return g, f"Estado: {len(g)} tramos de la memoria, {int(g.geometry.notna().sum())} con geometría"
 
 
+def _persones(ed):
+    """Personas estimadas en cada edificio: viviendas × (población de la sección / viviendas de la sección)."""
+    pts = ed[~ed["ine"].isin(AGLO_INE)][["ine", "cusec", "viviendas", "geometry"]].dropna(subset=["cusec"]).copy()
+    pob = {}
+    try:
+        a = pd.read_csv(PROC / "ine" / "atlas_renta" / "31024.csv.gz", dtype=str)
+        col = a.columns[3]
+        a = a[a["Secciones"].notna() & (a[col] == "Población")]
+        a = a[a["Periodo"] == a["Periodo"].max()]
+        pob = {f["Secciones"][:10]: pd.to_numeric(str(f["Total"]).replace(".", ""), errors="coerce") for _, f in a.iterrows()}
+    except Exception:  # noqa: BLE001
+        pass
+    vs = pts.groupby("cusec")["viviendas"].sum()
+    ratio = {c: min(4.0, pob[c] / v) for c, v in vs.items() if pob.get(c) and v}
+    pts["pers"] = pts["viviendas"] * pts["cusec"].map(ratio).fillna(2.4)
+    return pts
+
+
 def _reparteix(trams, ed, d) -> str:
     """Reparte las personas expuestas de cada tramo (fuera de Girona y Salt) entre municipios y secciones,
-    en proporción a las viviendas a ≤ DIST_TRAM m del tramo. Sin geometría, entre los municipios de la ficha."""
+    en proporción a los vecinos estimados cerca del tramo. La distancia crece (DISTS) hasta que dentro caben
+    las personas expuestas de cada umbral; así la AP-7, con más ruido, llega más lejos que una carretera local.
+    Sin geometría, entre los municipios de la ficha."""
     import geopandas as gpd
     files = []
-    pts = ed[~ed["ine"].isin(["17079", "17155"])][["ine", "cusec", "viviendas", "geometry"]]
+    pts = _persones(ed)
     for _, t in trams.iterrows():
         val = lambda pre, us: sum(float(t.get(f"{pre}_{u}")) for u in us if pd.notna(t.get(f"{pre}_{u}")))  # noqa: E731
-        tot55, tot65, totn = val("lden", (55, 60, 65, 70, 75)), val("lden", (65, 70, 75)), val("ln", (50, 55, 60, 65, 70))
-        if not (tot55 or totn):
+        tots = {"lden_55": val("lden", (55, 60, 65, 70, 75)), "lden_65": val("lden", (65, 70, 75)), "ln_50": val("ln", (50, 55, 60, 65, 70))}
+        if not (tots["lden_55"] or tots["ln_50"]):
             continue
+        pesos, dist = {}, {}
         if t.geometry is not None and not t.geometry.is_empty:
-            b = gpd.GeoDataFrame(geometry=[t.geometry.buffer(DIST_TRAM)], crs=25831)
-            dins = gpd.sjoin(pts, b, predicate="within", how="inner")
+            prop = {}
+            for dd in DISTS:
+                b = gpd.GeoDataFrame(geometry=[t.geometry.buffer(dd)], crs=25831)
+                w = gpd.sjoin(pts, b, predicate="within", how="inner").groupby(["ine", "cusec"])["pers"].sum()
+                prop[dd] = w
+            for k, tot in tots.items():
+                dd = next((x for x in DISTS if prop[x].sum() >= tot), DISTS[-1])
+                w = prop[dd]
+                if w.sum():
+                    pesos[k], dist[k] = w / w.sum(), dd
             metode = "geo"
         else:
-            dins = pts[pts["ine"].isin(str(t.get("munis") or "").split(";"))]
+            w = pts[pts["ine"].isin(str(t.get("munis") or "").split(";"))].groupby(["ine", "cusec"])["pers"].sum()
+            if w.sum():
+                pesos = {k: w / w.sum() for k in tots}
             metode = "munis"
-        if not len(dins):
+        if not pesos:
             continue
-        w = dins.groupby(["ine", "cusec"])["viviendas"].sum()
-        w = w / w.sum()
-        for (ine, cusec), p in w.items():
-            files.append({"id": t["id"], "ine": ine, "cusec": cusec, "pes": round(p, 5), "metode": metode,
-                          "lden_55": round(tot55 * p, 2), "lden_65": round(tot65 * p, 2), "ln_50": round(totn * p, 2)})
+        claus = sorted(set().union(*[set(p.index) for p in pesos.values()]))
+        for ine, cusec in claus:
+            files.append({"id": t["id"], "ine": ine, "cusec": cusec, "metode": metode, "dist": dist.get("lden_55"),
+                          **{k: round(tots[k] * float(pesos[k].get((ine, cusec), 0)), 2) if k in pesos else 0 for k in tots}})
     df = pd.DataFrame(files)
     df.to_csv(d / "trams_seccions.csv.gz", index=False)
     return f"reparto en {df['ine'].nunique() if len(df) else 0} municipios"
