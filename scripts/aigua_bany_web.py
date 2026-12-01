@@ -100,7 +100,8 @@ def construir(municipios, sortida: pathlib.Path | None = None) -> dict:
     # Referències: % de zones excel·lents (Girona i Catalunya) cada temporada
     def pct_exc(df):
         return {int(a): 100 * (g["classe"] == "E").mean() for a, g in df.groupby("any")}
-    pg, pc = pct_exc(cgi), pct_exc(c)
+    pg = pct_exc(cgi)
+    pc = pct_exc(c[c["any"] >= min(pg)]) if pg else pct_exc(c)  # el 2007 només hi ha unes poques zones
     res["refs"]["amb_bany_exc"] = {"gi": _r(pg.get(any_), 1), "cat": _r(pc.get(any_), 1)}
     res["refs"]["amb_bany_pexc"] = {"gi": _r(100 * (cgi["classe"] == "E").mean(), 1)}
     res["prov"]["bany_evol"] = {"tipus": "linia", "u": "%", "dec": 1, "noms": "bany_evol", "zero": False,
@@ -130,7 +131,7 @@ def construir(municipios, sortida: pathlib.Path | None = None) -> dict:
     res["xifres"] = {"any": any_, "n": len(gi), "n_int": int((gi["tipus"] == "interior").sum()),
                      "n_exc": int((ug["classe"] == "E").sum()), "n_cls": int(len(ug)), "p_exc": _r(pg.get(any_), 1), "p_cat": _r(pc.get(any_), 1),
                      "no_exc": sorted(no_exc, key=lambda t: (ORDRE.get(t[2], 9) * -1, t[1]))[:12], "n_no_exc": len(no_exc),
-                     "a0": int(c["any"].min()), "p_exc0": _r(pg.get(int(cgi["any"].min())), 1) if len(cgi) else None,
+                     "a0": int(cgi["any"].min()) if len(cgi) else None, "p_exc0": _r(pg.get(int(cgi["any"].min())), 1) if len(cgi) else None,
                      "mo_any": int(ma["any"].max()) if len(ma) and ma["any"].notna().any() else None, "mo_n": int(len(ma)), "mo_alt": int((ma["qualitat"] == "A").sum()) if len(ma) else 0}
     res["resum"] = f"{len(gi)} zones de bany, classificació {int(c['any'].min())}-{any_}, {res['xifres']['n_exc']} de {res['xifres']['n_cls']} excel·lents el {any_}"
     return res
