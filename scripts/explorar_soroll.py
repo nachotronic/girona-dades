@@ -1,68 +1,34 @@
-"""Exploración de fuentes de mapas de ruido (temporal), ronda 4: API de SICA fase 4."""
-import pathlib, re, urllib.parse, json
-import requests, urllib3
-urllib3.disable_warnings()
-S = pathlib.Path("exploracion/soroll4"); S.mkdir(parents=True, exist_ok=True)
+"""Exploración de fuentes de mapas de ruido (temporal), ronda 5: WFS ATMOSFERA de la Generalitat."""
+import pathlib, json
+import requests
+S = pathlib.Path("exploracion/soroll5"); S.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (girona-dades)"}
+W = "https://sig.gencat.cat/ows/ATMOSFERA/wfs"
+BB = "410000,4600000,535000,4720000,EPSG:25831"
+CAPES = ["ATMOSFERA_SOROLL_C_LDEN17_22", "ATMOSFERA_SOROLL_CAR_LN17_22", "ATMOSFERA_SOROLL_MUNI_T_2023", "ATMOSFERA_SOROLL_MUNI_V_2023",
+         "ATMOSFERA_SOROLL_MUNI_F_2023", "ATMOSFERA_SOROLL_MUNI_I_2023", "ATMOSFERA_SOROLL_MUNI_O_2023", "ATMOSFERA_SOROLL_MUNI_A_2023",
+         "ATMOSFERA_MAPSOROLL_GRN2018", "ATMOSFERA_MAPA_SOROLL_2018", "ATMOSFERA_MES_MUNICIPAL_2018", "ATMOSFERA_MES_SUPRAMUN_2018",
+         "ATMOSFERA_MCA_ZONES_ACUSTICA", "ATMOSFERA_MCA_ZONES_SOROLL", "ATMOSFERA_MCA_ZONES_CREIX", "ATMOSFERA_MCA_ZONES_ZEPQA",
+         "ATMOSFERA_ESTATMUNI_MCA", "ATMOSFERA_ZONA_QUAL_ACUSTICA", "ATMOSFERA_AGLO_SOROLL_2022", "ATMOSFERA_SOROLL_LDEN_2012", "ATMOSFERA_SOR_VIARI_LDEN_2012"]
 log = []
-def g(k, u, lim=2_000_000):
+for c in CAPES:
+    L = "ATMOSFERA:" + c
     try:
-        r = requests.get(u, headers=UA, timeout=120, verify=False)
-        (S / f"{k}.txt").write_bytes(r.content[:lim]); log.append(f"GET {k} {r.status_code} {len(r.content)} {r.url}")
-        return r
-    except Exception as e:
-        log.append(f"GET {k} ERR {e}")
-for k, u in {"geo4": "https://sicaweb.miteco.gob.es/datos-geoespaciales/4a-fase/pendiente", "geo4b": "https://sicaweb.miteco.gob.es/datos-geoespaciales/4a-fase/",
-             "geo3": "https://sicaweb.miteco.gob.es/datos-geoespaciales/3a-fase/", "geo": "https://sicaweb.miteco.gob.es/datos-geoespaciales/"}.items():
-    g(k, u)
-for p in list(S.glob("geo*.txt")):
-    for m in sorted(set(re.findall(r'href="([^"]+)"', p.read_text(errors="ignore")))):
-        if re.search(r'gpkg|zip|datos-geo|descarga|Giron|giron', m, re.I):
-            log.append(f"  enlace {p.stem}: {m}")
-API = "https://gestionsica.miteco.gob.es/api/v1"
-res = {}
-for fase in (4, 3):
-    H = {**UA, "fase": str(fase)}
-    def api(path, params=None):
+        h = requests.get(W, params={"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": L, "resultType": "hits", "bbox": BB}, headers=UA, timeout=180)
+        import re
+        n = re.search(r'numberMatched="([^"]+)"', h.text)
+        d = requests.get(W, params={"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": L, "count": 4, "bbox": BB, "outputFormat": "application/json"}, headers=UA, timeout=180)
         try:
-            r = (requests.post(API + path, json=params, headers=H, timeout=120, verify=False) if params is not None
-                 else requests.get(API + path, headers=H, timeout=120, verify=False))
-            log.append(f"API f{fase} {path} {json.dumps(params, ensure_ascii=False)[:150]} -> {r.status_code} {len(r.content)}")
-            return r.json()
+            j = d.json()
+            for f in j.get("features", []):
+                g = f.get("geometry") or {}
+                f["geometry"] = {"type": g.get("type"), "n": len(json.dumps(g))}
+            (S / f"{c}.json").write_text(json.dumps(j, ensure_ascii=False, indent=1)[:200000])
+            props = j["features"][0]["properties"] if j.get("features") else {}
         except Exception as e:
-            log.append(f"API f{fase} {path} ERR {e}"); return None
-    tm = api("/tipo/mapa"); tc = api("/tipo/consulta")
-    res[f"f{fase}_tipos"] = [tm, tc]
-    if not tm:
-        continue
-    for mapa in tm:
-        for cons in (tc or [1, 2]):
-            cv = cons if not isinstance(cons, dict) else cons.get("id", cons)
-            noms = api("/buscar/nombre", {"mapa": mapa, "consulta": cv})
-            res[f"f{fase}_{mapa}_{cv}_noms"] = noms
-            for n in (noms or []):
-                txt = json.dumps(n, ensure_ascii=False)
-                if not re.search(r"Giron|Catalu|Generalitat|Estado|AGE|Figueres|Blanes|Lloret|Olot|ADIF|Adif|Ministerio|Transportes", txt):
-                    continue
-                nid = n.get("id") if isinstance(n, dict) else n
-                est = api("/buscar/" + ("institucion" if str(cv) == "1" else "fuente"), {"mapa": mapa, "consulta": cv, "id": nid})
-                res[f"f{fase}_{mapa}_{cv}_{nid}_est"] = est
-                for e in (est or [])[:40]:
-                    eid = e.get("id") if isinstance(e, dict) else e
-                    te = json.dumps(e, ensure_ascii=False)
-                    if fase == 3 and not re.search(r"Giron|17", te):
-                        continue
-                    umes = api("/buscar/estudio", {"mapa": mapa, "consulta": cv, "estudio": eid, "id": nid})
-                    res[f"f{fase}_{mapa}_{cv}_{nid}_{eid}_umes"] = umes
-                    if re.search(r"Giron|_17|Diputaci", te + json.dumps(umes, ensure_ascii=False)[:3000]):
-                        for u in (umes or [])[:3]:
-                            uid = u.get("id") if isinstance(u, dict) else u
-                            res[f"f{fase}_ume_{uid}"] = api("/buscar/ume", {"ume": uid})
-    for mapa in tm:
-        d = api("/mapa/cargar", {"mapa": mapa})
-        res[f"f{fase}_mapa_{mapa}_n"] = len(d) if isinstance(d, list) else d
-        if isinstance(d, list):
-            (S / f"f{fase}_mapa_{mapa}.json").write_text(json.dumps(d[:3000], ensure_ascii=False)[:3_000_000])
-(S / "api.json").write_text(json.dumps(res, ensure_ascii=False, indent=1)[:20_000_000])
+            (S / f"{c}.txt").write_text(d.text[:20000]); props = f"no json {e}"
+        log.append(f"{c}: hits={n and n.group(1)} {h.status_code} | {json.dumps(props, ensure_ascii=False)[:600]}")
+    except Exception as e:
+        log.append(f"{c}: ERR {e}")
 (S / "log.txt").write_text("\n".join(log))
-print("\n".join(log[-80:]))
+print("\n".join(log))
