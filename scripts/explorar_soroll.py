@@ -8,7 +8,10 @@ H = {"User-Agent": "Mozilla/5.0 (girona-dades)", "fase": "4"}
 out = {}
 def api(path, params=None):
     r = (requests.post(API + path, json=params, headers=H, timeout=300, verify=False) if params is not None else requests.get(API + path, headers=H, timeout=300, verify=False))
-    return r.json()
+    try:
+        return r.json()
+    except Exception:
+        return None
 for mapa, inst in (("Carretera", 905), ("Ferrocarril", 915), ("Ferrocarril", 936), ("Ferrocarril", 937)):
     est = api("/buscar/institucion", {"mapa": mapa, "consulta": "1", "id": inst})
     out[f"{mapa}_{inst}_est"] = est
