@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-01 10:27 UTC
+Última ejecución: 2026-12-01 10:36 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -55,11 +55,11 @@
 | notariado — Consell General del Notariat: herències, testaments, donacions, poders, hipoteques i societats per província | ok | 2026-11-30 17:14 | 2026-11-30 17:14 | mensual/trimestral |
 | xifra_treball — Xifra, Diputació de Girona: mercat de treball per municipi (població activa i taxa d'atur registral, atur, contractes, llocs de treball i ocupats), trimestral | avís | — | 2026-11-30 17:18 | mensual |
 | xifra_municipal — Xifra, Diputació de Girona: policia local, lloc de naixement, cens d'habitatges 2021, romanent, resultat pressupostari, cost efectiu dels serveis i turisme per comarca | ok | 2026-11-30 17:50 | 2026-11-30 17:50 | mensual |
-| insolacio — Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat) | ok | 2026-12-01 10:22 | 2026-12-01 10:22 | fix (mitjanes climàtiques) |
+| insolacio — Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat) | ok | 2026-12-01 10:29 | 2026-12-01 10:29 | fix (mitjanes climàtiques) |
 
 ## Detalle de la última ejecución
 
-### insolacio: ok (320 s)
+### insolacio: ok (437 s)
 
 ```
 PVGIS: 536/536 secciones, 10 referencias
