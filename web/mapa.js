@@ -1802,13 +1802,28 @@
     const c = e.currentTarget; if (c.clientHeight) posHoja = { clau: c.dataset.clau, top: c.scrollTop };
   });
 
+  // En otra web con el mismo código (TERR) se esconden los indicadores sin ningún dato en sus municipios,
+  // y los temas que se quedan vacíos. En Girona no se calcula nada: solo cuenta i.buit().
+  const cacheBuit = {};
+  function buitI(i) {
+    if (i.buit && i.buit()) return true;
+    if (!window.TERR || i.el || i.cat || !i.v) return false;
+    if (!(i.id in cacheBuit)) {
+      try { cacheBuit[i.id] = !D.municipios.some((m) => { const x = i.v(m); return x != null && x === x; }); } catch (e) { cacheBuit[i.id] = true; }
+    }
+    return cacheBuit[i.id];
+  }
+  const temaBuit = (id) => !IND.some((i) => i.tema === id && !buitI(i));
+  window.indBuit = buitI;
+
   function omplirSelector() {
     const cont = document.getElementById("indicadors");
     const q = normal(consulta.trim());
-    const temes = TEMES.map((tm) => `<button type="button" class="tema" data-tema="${tm.id}" aria-pressed="${!q && tm.id === tema}">${tm[LANG]}</button>`).join("");
+    if (temaBuit(tema)) { const tm = TEMES.find((x) => !temaBuit(x.id)); if (tm) tema = tm.id; }
+    const temes = TEMES.filter((tm) => !temaBuit(tm.id)).map((tm) => `<button type="button" class="tema" data-tema="${tm.id}" aria-pressed="${!q && tm.id === tema}">${tm[LANG]}</button>`).join("");
     const llista = q
-      ? IND.filter((i) => !(i.buit && i.buit()) && normal([...i.ca, ...i.es].join(" ")).includes(q))
-      : IND.filter((i) => !(i.buit && i.buit()) && i.tema === tema);
+      ? IND.filter((i) => !buitI(i) && normal([...i.ca, ...i.es].join(" ")).includes(q))
+      : IND.filter((i) => !buitI(i) && i.tema === tema);
     const xips = llista.map((i) => {
       const ok = NIVELLS.some((n) => disponible(i, n)) && !absent(i);
       const pref = q ? `<span class="xip-tema">${TEMES.find((tm) => tm.id === i.tema)[LANG]}</span>` : "";
@@ -1829,7 +1844,7 @@
     mostraTriat();
     cont.querySelectorAll(".tema").forEach((b) => b.addEventListener("click", () => {
       tema = b.dataset.tema; consulta = ""; document.getElementById("cerca-ind").value = "";
-      const prim = IND.find((i) => i.tema === tema && disponible(i, nivell)) || IND.find((i) => i.tema === tema);
+      const prim = IND.find((i) => i.tema === tema && !buitI(i) && disponible(i, nivell)) || IND.find((i) => i.tema === tema && !buitI(i)) || IND.find((i) => i.tema === tema);
       tria(prim);
     }));
     cont.querySelectorAll(".xip").forEach((b) => b.addEventListener("click", () => tria(IND.find((i) => i.id === b.dataset.id))));
@@ -1987,7 +2002,7 @@
 
   window.mapaMunicipi = async (ine) => {
     if (!mapa) return;
-    if (!disponible(ind, "sec")) { ind = IND.find((i) => i.id === "renda"); tema = "ren"; }
+    if (!disponible(ind, "sec")) { ind = IND.find((i) => i.id === "renda"); tema = "ren"; if (buitI(ind)) { ind = IND.find((i) => !buitI(i) && disponible(i, "sec")) || ind; tema = ind.tema; } }
     await carregaSeccions();
     nivell = "sec"; omplirSelector(); botonsNivell(); pinta();
     document.getElementById("s-mapa").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2060,7 +2075,7 @@
     };
     const cap = `<div class="fi-fila fi-cap"><span></span><span class="fi-strip-cap"></span><span>${m.nom}</span><span>${t("ref_gi_curt")}</span><span>${t("ref_cat")}</span><span>${t("ref_esp")}</span></div>`;
     const blocs = TEMES.map((tm) => {
-      const files = IND.filter((i) => i.tema === tm.id && !i.cat && !i.el && !(i.buit && i.buit())).map((i) => {
+      const files = IND.filter((i) => i.tema === tm.id && !i.cat && !i.el && !buitI(i)).map((i) => {
         const v = valorM(i);
         if (v == null || !isFinite(v)) return "";
         const r = (i.ref && (i.a === "sol" || i.a === "irpf" || i.a === "ats" || /^hb/.test(i.a || "") || i.a === "veh" || i.a === "acc" || i.a === "accu" || /^cul_/.test(i.a || "") || i.a === "ua" || ["cad", "cad_vm2", "cad_ibi"].includes(i.a)) ? i.ref() : (D.ref || {})[i.id]) || {};
@@ -2163,6 +2178,7 @@
   window.iniciaMapa = async () => {
     if (typeof maplibregl === "undefined") return;
     ind = IND.find((i) => i.id === "renda");
+    if (buitI(ind)) { ind = ["renda", "pob", "estrangers", "atur"].map((id) => IND.find((i) => i.id === id)).find((i) => i && !buitI(i)) || IND.find((i) => !buitI(i) && i.v && !i.el && !i.cat) || ind; tema = ind.tema; }
     D.municipios.forEach((m) => { munPerIne[m.ine] = m; });
     geoMun = await fetch("datos/municipis.geojson").then((r) => r.json());
     geoMun.features.forEach((f, i) => { f.id = i; });
