@@ -50,7 +50,7 @@ def _wfs(capa: str, cql: str | None = None, bbox: bool = True):
     p = {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": "ATMOSFERA:" + capa,
          "outputFormat": "application/json", "srsName": "EPSG:25831"}
     if cql:
-        p["cql_filter"] = cql + (f" AND BBOX(SHAPE,{BBOX.rsplit(',', 1)[0]})" if bbox else "")
+        p["cql_filter"] = cql
     elif bbox:
         p["bbox"] = BBOX
     r = get(WFS + "?" + urllib.parse.urlencode(p), timeout=900, reintentos=4)
@@ -255,12 +255,16 @@ def _trams_estat(d):
     # Geometría: polilíneas de la consulta gráfica del SICA (nombre de UME = código sin «C_AGE_17_»)
     geo = {}
     noms = {u["id"]: u["nombre"] for u in umes}
+    car, err = [], ""
     for _ in range(3):
         try:
             car = _sica("/mapa/cargar", {"mapa": "Carretera"})
             break
-        except Exception:  # noqa: BLE001
-            car = []
+        except Exception as e:  # noqa: BLE001
+            err = f"{type(e).__name__} {str(e)[:200]}"
+    mostra = [x for x in car or [] if (x.get("ume") or {}).get("id") in noms][:2]
+    (d / "sica_geo_debug.txt").write_text(f"{len(car or [])} elementos; error: {err}\n" + json.dumps(
+        [{k: (str(v)[:300]) for k, v in x.items()} for x in ((car or [])[:2] + mostra)], ensure_ascii=False, indent=1))
     for x in car or []:
         u = x.get("ume") or {}
         if u.get("id") in noms and x.get("GPolyline_points"):
