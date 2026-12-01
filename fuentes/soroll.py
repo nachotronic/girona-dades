@@ -265,12 +265,26 @@ def _trams_estat(d):
     mostra = [x for x in car or [] if (x.get("ume") or {}).get("id") in noms][:2]
     (d / "sica_geo_debug.txt").write_text(f"{len(car or [])} elementos; error: {err}\n" + json.dumps(
         [{k: (str(v)[:300]) for k, v in x.items()} for x in ((car or [])[:2] + mostra)], ensure_ascii=False, indent=1))
+    from shapely.geometry import MultiLineString
     for x in car or []:
         u = x.get("ume") or {}
-        if u.get("id") in noms and x.get("GPolyline_points"):
-            c = _decode_polyline(x["GPolyline_points"])
-            if len(c) >= 2:
-                geo["C_AGE_17_" + noms[u["id"]]] = LineString(c)
+        codi = u.get("codigo_ume") or ("C_AGE_17_" + noms[u["id"]] if u.get("id") in noms else None)
+        if not codi or not codi.startswith("C_AGE_17_"):
+            continue
+        linies = []
+        if x.get("GPolyline_points"):
+            linies.append(_decode_polyline(x["GPolyline_points"]))
+        elif x.get("geoJson"):
+            gj = json.loads(x["geoJson"])
+            gs = gj.get("geometry") or []
+            for g in gs if isinstance(gs, list) else [gs]:
+                cs = g.get("coordinates") or []
+                parts = cs if g.get("type") == "MultiLineString" else [cs]
+                for c in parts:
+                    linies.append([(float(p[0]), float(p[1])) for p in c])
+        linies = [line for line in linies if len(line) >= 2]
+        if linies:
+            geo[codi] = MultiLineString(linies) if len(linies) > 1 else LineString(linies[0])
     mem["geometry"] = mem["codi"].map(geo)
     mem["id"] = "E_" + mem["codi"].str.replace("C_AGE_17_", "", regex=False)
     mem["titular"] = "Estat"
