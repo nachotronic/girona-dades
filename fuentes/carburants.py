@@ -14,6 +14,7 @@ Escribe en data/processed/energia/.
 from __future__ import annotations
 
 import datetime as dt
+import time
 
 import pandas as pd
 
@@ -37,9 +38,17 @@ SERIE = ["g95", "diesel", "g98", "glp"]
 DIES_ENRERE = 400
 
 
-def _json(url: str) -> list[dict]:
-    r = get(url, headers={"Accept": "application/json"}, timeout=300, reintentos=4)
-    return r.json().get("ListaEESSPrecio") or []
+def _json(url: str, intents: int = 6) -> list[dict]:
+    # El servidor del Ministerio corta a ratos la conexión TLS (SSLEOFError): se reintenta con esperas largas
+    for i in range(intents):
+        try:
+            r = get(url, headers={"Accept": "application/json"}, timeout=300, reintentos=2)
+            return r.json().get("ListaEESSPrecio") or []
+        except Exception:  # noqa: BLE001
+            if i == intents - 1:
+                raise
+            time.sleep(15 * (i + 1))
+    return []
 
 
 def _num(s: pd.Series) -> pd.Series:

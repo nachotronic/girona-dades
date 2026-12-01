@@ -228,12 +228,12 @@ def _carburants(municipios, sortida=None):
     if fm.exists():
         h = pd.read_csv(fm).sort_values("mes")
         ser = {}
-        for k, z in (("g95", "gi"), ("diesel", "cat"), ("g98", "esp"), ("glp", "bcn")):
+        for k, z in (("g95", "gi"), ("diesel", "cat"), ("g98", "esp"), ("glp", "lle")):
             if k in h:
                 ser[z] = [[int(m[:4]) + (int(m[5:7]) - 1) / 12, m, round(float(v), 3)] for m, v in zip(h["mes"], h[k]) if pd.notna(v)]
         if dia:
             x = int(dia[:4]) + (int(dia[5:7]) - 1) / 12 + (int(dia[8:10]) - 1) / 365
-            for k, z in (("g95", "gi"), ("diesel", "cat"), ("g98", "esp"), ("glp", "bcn")):
+            for k, z in (("g95", "gi"), ("diesel", "cat"), ("g98", "esp"), ("glp", "lle")):
                 if ser.get(z) and k in gp and gp[k].notna().any() and x > ser[z][-1][0]:
                     ser[z].append([x, dia, round(float(gp[k].median()), 3)])
         if ser.get("gi"):
