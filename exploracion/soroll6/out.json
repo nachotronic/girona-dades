@@ -1,0 +1,2503 @@
+{
+ "Carretera_905_est": [
+  {
+   "id": 2295,
+   "nombre": "RCE con peaje al usuario en A Coruna"
+  },
+  {
+   "id": 2290,
+   "nombre": "RCE con peaje al usuario en Albacete"
+  },
+  {
+   "id": 2291,
+   "nombre": "RCE con peaje al usuario en Alicante"
+  },
+  {
+   "id": 2303,
+   "nombre": "RCE con peaje al usuario en Asturias"
+  },
+  {
+   "id": 2292,
+   "nombre": "RCE con peaje al usuario en Avila"
+  },
+  {
+   "id": 2293,
+   "nombre": "RCE con peaje al usuario en Burgos"
+  },
+  {
+   "id": 2294,
+   "nombre": "RCE con peaje al usuario en Cadiz"
+  },
+  {
+   "id": 2296,
+   "nombre": "RCE con peaje al usuario en Cuenca"
+  },
+  {
+   "id": 2298,
+   "nombre": "RCE con peaje al usuario en La Rioja"
+  },
+  {
+   "id": 2297,
+   "nombre": "RCE con peaje al usuario en Leon"
+  },
+  {
+   "id": 2299,
+   "nombre": "RCE con peaje al usuario en Madrid"
+  },
+  {
+   "id": 2300,
+   "nombre": "RCE con peaje al usuario en Malaga"
+  },
+  {
+   "id": 2301,
+   "nombre": "RCE con peaje al usuario en Murcia"
+  },
+  {
+   "id": 2302,
+   "nombre": "RCE con peaje al usuario en Navarra"
+  },
+  {
+   "id": 2304,
+   "nombre": "RCE con peaje al usuario en Pontevedra"
+  },
+  {
+   "id": 2305,
+   "nombre": "RCE con peaje al usuario en Segovia"
+  },
+  {
+   "id": 2306,
+   "nombre": "RCE con peaje al usuario en Zaragoza"
+  },
+  {
+   "id": 2217,
+   "nombre": "RCE sin peaje al usuario en A Coruna"
+  },
+  {
+   "id": 2218,
+   "nombre": "RCE sin peaje al usuario en Albacete"
+  },
+  {
+   "id": 2219,
+   "nombre": "RCE sin peaje al usuario en Alicante"
+  },
+  {
+   "id": 2220,
+   "nombre": "RCE sin peaje al usuario en Almería"
+  },
+  {
+   "id": 2221,
+   "nombre": "RCE sin peaje al usuario en Asturias"
+  },
+  {
+   "id": 2222,
+   "nombre": "RCE sin peaje al usuario en Ávila"
+  },
+  {
+   "id": 2223,
+   "nombre": "RCE sin peaje al usuario en Badajoz"
+  },
+  {
+   "id": 2224,
+   "nombre": "RCE sin peaje al usuario en Barcelona"
+  },
+  {
+   "id": 2225,
+   "nombre": "RCE sin peaje al usuario en Burgos"
+  },
+  {
+   "id": 2226,
+   "nombre": "RCE sin peaje al usuario en Cáceres"
+  },
+  {
+   "id": 2227,
+   "nombre": "RCE sin peaje al usuario en Cádiz"
+  },
+  {
+   "id": 2228,
+   "nombre": "RCE sin peaje al usuario en Cantabria"
+  },
+  {
+   "id": 2229,
+   "nombre": "RCE sin peaje al usuario en Castellón"
+  },
+  {
+   "id": 2230,
+   "nombre": "RCE sin peaje al usuario en Ceuta"
+  },
+  {
+   "id": 2231,
+   "nombre": "RCE sin peaje al usuario en Ciudad Real"
+  },
+  {
+   "id": 2232,
+   "nombre": "RCE sin peaje al usuario en Cordoba"
+  },
+  {
+   "id": 2233,
+   "nombre": "RCE sin peaje al usuario en Cuenca"
+  },
+  {
+   "id": 2234,
+   "nombre": "RCE sin peaje al usuario en Girona"
+  },
+  {
+   "id": 2235,
+   "nombre": "RCE sin peaje al usuario en Granada"
+  },
+  {
+   "id": 2236,
+   "nombre": "RCE sin peaje al usuario en Guadalajara"
+  },
+  {
+   "id": 2237,
+   "nombre": "RCE sin peaje al usuario en Huelva"
+  },
+  {
+   "id": 2238,
+   "nombre": "RCE sin peaje al usuario en Huesca"
+  },
+  {
+   "id": 2239,
+   "nombre": "RCE sin peaje al usuario en Jaén"
+  },
+  {
+   "id": 2240,
+   "nombre": "RCE sin peaje al usuario en La Rioja"
+  },
+  {
+   "id": 2241,
+   "nombre": "RCE sin peaje al usuario en León"
+  },
+  {
+   "id": 2242,
+   "nombre": "RCE sin peaje al usuario en Lleida"
+  },
+  {
+   "id": 2243,
+   "nombre": "RCE sin peaje al usuario en Lugo"
+  },
+  {
+   "id": 2244,
+   "nombre": "RCE sin peaje al usuario en Madrid"
+  },
+  {
+   "id": 2245,
+   "nombre": "RCE sin peaje al usuario en Malaga"
+  },
+  {
+   "id": 2246,
+   "nombre": "RCE sin peaje al usuario en Murcia"
+  },
+  {
+   "id": 2247,
+   "nombre": "RCE sin peaje al usuario en Ourense"
+  },
+  {
+   "id": 2248,
+   "nombre": "RCE sin peaje al usuario en Palencia"
+  },
+  {
+   "id": 2249,
+   "nombre": "RCE sin peaje al usuario en Pontevedra"
+  },
+  {
+   "id": 2250,
+   "nombre": "RCE sin peaje al usuario en Salamanca"
+  },
+  {
+   "id": 2251,
+   "nombre": "RCE sin peaje al usuario en Segovia"
+  },
+  {
+   "id": 2252,
+   "nombre": "RCE sin peaje al usuario en Sevilla"
+  },
+  {
+   "id": 2253,
+   "nombre": "RCE sin peaje al usuario en Soria"
+  },
+  {
+   "id": 2254,
+   "nombre": "RCE sin peaje al usuario en Tarragona"
+  },
+  {
+   "id": 2255,
+   "nombre": "RCE sin peaje al usuario en Teruel"
+  },
+  {
+   "id": 2256,
+   "nombre": "RCE sin peaje al usuario en Toledo"
+  },
+  {
+   "id": 2257,
+   "nombre": "RCE sin peaje al usuario en Valencia"
+  },
+  {
+   "id": 2258,
+   "nombre": "RCE sin peaje al usuario en Valladolid"
+  },
+  {
+   "id": 2259,
+   "nombre": "RCE sin peaje al usuario en Zamora"
+  },
+  {
+   "id": 2260,
+   "nombre": "RCE sin peaje al usuario en Zaragoza"
+  }
+ ],
+ "Carretera_905_2295_umes": [
+  {
+   "id": 13223,
+   "nombre": "AP-53_001"
+  },
+  {
+   "id": 13222,
+   "nombre": "AP-9F_003"
+  },
+  {
+   "id": 13220,
+   "nombre": "AP-9_001"
+  },
+  {
+   "id": 13221,
+   "nombre": "AP-9_005"
+  }
+ ],
+ "Carretera_905_2290_umes": [
+  {
+   "id": 13210,
+   "nombre": "AP-36_002"
+  }
+ ],
+ "Carretera_905_2291_umes": [
+  {
+   "id": 13211,
+   "nombre": "A-7_009"
+  },
+  {
+   "id": 13212,
+   "nombre": "AP-7_008"
+  },
+  {
+   "id": 13213,
+   "nombre": "AP-7_009"
+  },
+  {
+   "id": 13214,
+   "nombre": "AP-7_010"
+  }
+ ],
+ "Carretera_905_2303_umes": [
+  {
+   "id": 13244,
+   "nombre": "AP-66_001"
+  }
+ ],
+ "Carretera_905_2292_umes": [
+  {
+   "id": 13217,
+   "nombre": "AP-51_002"
+  },
+  {
+   "id": 13215,
+   "nombre": "AP-6_003"
+  },
+  {
+   "id": 13216,
+   "nombre": "AP-6_005"
+  }
+ ],
+ "Carretera_905_2293_umes": [
+  {
+   "id": 13218,
+   "nombre": "AP-68_001"
+  }
+ ],
+ "Carretera_905_2294_umes": [
+  {
+   "id": 13219,
+   "nombre": "AP-7_001"
+  }
+ ],
+ "Carretera_905_2296_umes": [
+  {
+   "id": 13224,
+   "nombre": "AP-36_001"
+  }
+ ],
+ "Carretera_905_2298_umes": [
+  {
+   "id": 13227,
+   "nombre": "AP-68_002"
+  },
+  {
+   "id": 13228,
+   "nombre": "AP-68_004"
+  }
+ ],
+ "Carretera_905_2297_umes": [
+  {
+   "id": 13225,
+   "nombre": "AP-66_002"
+  },
+  {
+   "id": 13226,
+   "nombre": "AP-71"
+  }
+ ],
+ "Carretera_905_2299_umes": [
+  {
+   "id": 13229,
+   "nombre": "AP-6_001"
+  },
+  {
+   "id": 13230,
+   "nombre": "M-12"
+  },
+  {
+   "id": 13231,
+   "nombre": "R-2_001"
+  },
+  {
+   "id": 13232,
+   "nombre": "R-2_002"
+  },
+  {
+   "id": 13233,
+   "nombre": "R-3"
+  },
+  {
+   "id": 13234,
+   "nombre": "R-4"
+  },
+  {
+   "id": 13235,
+   "nombre": "R-5"
+  }
+ ],
+ "Carretera_905_2300_umes": [
+  {
+   "id": 13239,
+   "nombre": "AP-46"
+  },
+  {
+   "id": 13236,
+   "nombre": "AP-7_002"
+  },
+  {
+   "id": 13237,
+   "nombre": "AP-7_004"
+  },
+  {
+   "id": 13238,
+   "nombre": "AP-7_006"
+  }
+ ],
+ "Carretera_905_2301_umes": [
+  {
+   "id": 13240,
+   "nombre": "AP-7_011"
+  },
+  {
+   "id": 13241,
+   "nombre": "AP-7_012"
+  }
+ ],
+ "Carretera_905_2302_umes": [
+  {
+   "id": 13242,
+   "nombre": "AP-68_003"
+  },
+  {
+   "id": 13243,
+   "nombre": "AP-68_005"
+  }
+ ],
+ "Carretera_905_2304_umes": [
+  {
+   "id": 13247,
+   "nombre": "AP-53_002"
+  },
+  {
+   "id": 13246,
+   "nombre": "AP-9V_004"
+  },
+  {
+   "id": 13245,
+   "nombre": "AP-9_002"
+  }
+ ],
+ "Carretera_905_2305_umes": [
+  {
+   "id": 13250,
+   "nombre": "AP-51_001"
+  },
+  {
+   "id": 13251,
+   "nombre": "AP-61"
+  },
+  {
+   "id": 13248,
+   "nombre": "AP-6_002"
+  },
+  {
+   "id": 13249,
+   "nombre": "AP-6_004"
+  }
+ ],
+ "Carretera_905_2306_umes": [
+  {
+   "id": 13252,
+   "nombre": "AP-68_006"
+  }
+ ],
+ "Carretera_905_2217_umes": [
+  {
+   "id": 12550,
+   "nombre": "A-54"
+  },
+  {
+   "id": 12549,
+   "nombre": "A-6_010"
+  },
+  {
+   "id": 12551,
+   "nombre": "AC-10"
+  },
+  {
+   "id": 12552,
+   "nombre": "AC-11"
+  },
+  {
+   "id": 12553,
+   "nombre": "AC-12"
+  },
+  {
+   "id": 12554,
+   "nombre": "AC-14"
+  },
+  {
+   "id": 12555,
+   "nombre": "AC-14AL"
+  },
+  {
+   "id": 12556,
+   "nombre": "FE-11_001"
+  },
+  {
+   "id": 12557,
+   "nombre": "FE-11_002"
+  },
+  {
+   "id": 12558,
+   "nombre": "FE-12"
+  },
+  {
+   "id": 12559,
+   "nombre": "FE-13"
+  },
+  {
+   "id": 12560,
+   "nombre": "FE-14"
+  },
+  {
+   "id": 12561,
+   "nombre": "FE-15"
+  },
+  {
+   "id": 12563,
+   "nombre": "N-525"
+  },
+  {
+   "id": 12564,
+   "nombre": "N-547"
+  },
+  {
+   "id": 12570,
+   "nombre": "N-550A"
+  },
+  {
+   "id": 12565,
+   "nombre": "N-550_001"
+  },
+  {
+   "id": 12566,
+   "nombre": "N-550_002"
+  },
+  {
+   "id": 12567,
+   "nombre": "N-550_003"
+  },
+  {
+   "id": 12568,
+   "nombre": "N-550_004"
+  },
+  {
+   "id": 12569,
+   "nombre": "N-550_005"
+  },
+  {
+   "id": 12571,
+   "nombre": "N-651"
+  },
+  {
+   "id": 12562,
+   "nombre": "N-6_010"
+  },
+  {
+   "id": 12572,
+   "nombre": "SC-11"
+  },
+  {
+   "id": 12573,
+   "nombre": "SC-20"
+  }
+ ],
+ "Carretera_905_2218_umes": [
+  {
+   "id": 12574,
+   "nombre": "A-30_001"
+  },
+  {
+   "id": 12575,
+   "nombre": "A-31_002"
+  },
+  {
+   "id": 12576,
+   "nombre": "A-33_002"
+  },
+  {
+   "id": 12577,
+   "nombre": "A-43_003"
+  },
+  {
+   "id": 12578,
+   "nombre": "N-322_002"
+  }
+ ],
+ "Carretera_905_2219_umes": [
+  {
+   "id": 12581,
+   "nombre": "A-31_003"
+  },
+  {
+   "id": 12582,
+   "nombre": "A-33_003"
+  },
+  {
+   "id": 12583,
+   "nombre": "A-70"
+  },
+  {
+   "id": 12584,
+   "nombre": "A-77"
+  },
+  {
+   "id": 12585,
+   "nombre": "A-77A"
+  },
+  {
+   "id": 12586,
+   "nombre": "A-79"
+  },
+  {
+   "id": 12579,
+   "nombre": "A-7_004"
+  },
+  {
+   "id": 12580,
+   "nombre": "A-7_005"
+  },
+  {
+   "id": 12587,
+   "nombre": "AP-7_007"
+  },
+  {
+   "id": 12588,
+   "nombre": "CV-80"
+  },
+  {
+   "id": 12589,
+   "nombre": "EL-20"
+  },
+  {
+   "id": 12590,
+   "nombre": "N-325"
+  },
+  {
+   "id": 12591,
+   "nombre": "N-330_001"
+  },
+  {
+   "id": 12592,
+   "nombre": "N-332_001"
+  },
+  {
+   "id": 12593,
+   "nombre": "N-332_002A"
+  },
+  {
+   "id": 12594,
+   "nombre": "N-332_002B"
+  },
+  {
+   "id": 12595,
+   "nombre": "N-334"
+  },
+  {
+   "id": 12596,
+   "nombre": "N-338"
+  },
+  {
+   "id": 12597,
+   "nombre": "N-340_004"
+  },
+  {
+   "id": 12598,
+   "nombre": "N-340_005A"
+  },
+  {
+   "id": 12599,
+   "nombre": "N-340_005B"
+  },
+  {
+   "id": 12600,
+   "nombre": "N-340_006"
+  },
+  {
+   "id": 12601,
+   "nombre": "N-340_007"
+  },
+  {
+   "id": 12602,
+   "nombre": "N-344_003"
+  }
+ ],
+ "Carretera_905_2220_umes": [
+  {
+   "id": 12603,
+   "nombre": "A-7_005"
+  },
+  {
+   "id": 12604,
+   "nombre": "A-92"
+  },
+  {
+   "id": 12605,
+   "nombre": "AL-14"
+  },
+  {
+   "id": 12606,
+   "nombre": "N-340A_003"
+  },
+  {
+   "id": 12607,
+   "nombre": "N-340A_004"
+  },
+  {
+   "id": 12608,
+   "nombre": "N-340A_005"
+  },
+  {
+   "id": 12609,
+   "nombre": "N-340A_006"
+  }
+ ],
+ "Carretera_905_2221_umes": [
+  {
+   "id": 12611,
+   "nombre": "A-63_001"
+  },
+  {
+   "id": 12612,
+   "nombre": "A-63_002"
+  },
+  {
+   "id": 12613,
+   "nombre": "A-64"
+  },
+  {
+   "id": 12614,
+   "nombre": "A-66_001"
+  },
+  {
+   "id": 12610,
+   "nombre": "A-8_002"
+  },
+  {
+   "id": 12615,
+   "nombre": "AI-81"
+  },
+  {
+   "id": 12616,
+   "nombre": "GJ-10"
+  },
+  {
+   "id": 12617,
+   "nombre": "GJ-81"
+  },
+  {
+   "id": 12618,
+   "nombre": "N-625"
+  },
+  {
+   "id": 12619,
+   "nombre": "N-632"
+  },
+  {
+   "id": 12620,
+   "nombre": "N-632A"
+  },
+  {
+   "id": 12621,
+   "nombre": "N-633"
+  },
+  {
+   "id": 12622,
+   "nombre": "N-634_003"
+  },
+  {
+   "id": 12623,
+   "nombre": "N-634_004"
+  },
+  {
+   "id": 12624,
+   "nombre": "N-641"
+  },
+  {
+   "id": 12625,
+   "nombre": "O-11"
+  },
+  {
+   "id": 12626,
+   "nombre": "O-12"
+  },
+  {
+   "id": 12627,
+   "nombre": "O-14"
+  }
+ ],
+ "Carretera_905_2222_umes": [
+  {
+   "id": 12630,
+   "nombre": "A-50_001"
+  },
+  {
+   "id": 12628,
+   "nombre": "A-6_002"
+  },
+  {
+   "id": 12629,
+   "nombre": "A-6_004"
+  },
+  {
+   "id": 12631,
+   "nombre": "AV-20"
+  },
+  {
+   "id": 12635,
+   "nombre": "N-110A"
+  },
+  {
+   "id": 12634,
+   "nombre": "N-110_002"
+  },
+  {
+   "id": 12636,
+   "nombre": "N-403"
+  },
+  {
+   "id": 12632,
+   "nombre": "N-6_004"
+  },
+  {
+   "id": 12633,
+   "nombre": "N-6_006"
+  }
+ ],
+ "Carretera_905_2223_umes": [
+  {
+   "id": 12637,
+   "nombre": "A-5_004"
+  },
+  {
+   "id": 12638,
+   "nombre": "A-66_009"
+  },
+  {
+   "id": 12639,
+   "nombre": "A-66_010"
+  },
+  {
+   "id": 12640,
+   "nombre": "BA-20"
+  },
+  {
+   "id": 12641,
+   "nombre": "N-430_001"
+  },
+  {
+   "id": 12642,
+   "nombre": "N-432_001"
+  },
+  {
+   "id": 12643,
+   "nombre": "N-432_002"
+  },
+  {
+   "id": 12644,
+   "nombre": "N-523"
+  }
+ ],
+ "Carretera_905_2224_umes": [
+  {
+   "id": 12645,
+   "nombre": "A-2_007"
+  },
+  {
+   "id": 12646,
+   "nombre": "AP-7_002"
+  },
+  {
+   "id": 12647,
+   "nombre": "B-10"
+  },
+  {
+   "id": 12648,
+   "nombre": "B-20_001"
+  },
+  {
+   "id": 12649,
+   "nombre": "B-20_002"
+  },
+  {
+   "id": 12650,
+   "nombre": "B-22_001"
+  },
+  {
+   "id": 12651,
+   "nombre": "B-22_002"
+  },
+  {
+   "id": 12652,
+   "nombre": "B-23"
+  },
+  {
+   "id": 12653,
+   "nombre": "B-24"
+  },
+  {
+   "id": 12654,
+   "nombre": "B-30"
+  },
+  {
+   "id": 12655,
+   "nombre": "B-40"
+  },
+  {
+   "id": 12656,
+   "nombre": "N-2_002"
+  },
+  {
+   "id": 12657,
+   "nombre": "N-2_003"
+  },
+  {
+   "id": 12658,
+   "nombre": "N-340_020"
+  },
+  {
+   "id": 12659,
+   "nombre": "N-340_022"
+  },
+  {
+   "id": 12660,
+   "nombre": "N-340_023"
+  }
+ ],
+ "Carretera_905_2225_umes": [
+  {
+   "id": 12661,
+   "nombre": "A-1_003"
+  },
+  {
+   "id": 12662,
+   "nombre": "A-1_004"
+  },
+  {
+   "id": 12663,
+   "nombre": "A-62_001"
+  },
+  {
+   "id": 12664,
+   "nombre": "A-62_003"
+  },
+  {
+   "id": 12665,
+   "nombre": "AP-1"
+  },
+  {
+   "id": 12666,
+   "nombre": "BU-11"
+  },
+  {
+   "id": 12667,
+   "nombre": "BU-30_001"
+  },
+  {
+   "id": 12668,
+   "nombre": "BU-30_002"
+  },
+  {
+   "id": 12669,
+   "nombre": "N-1"
+  },
+  {
+   "id": 12670,
+   "nombre": "N-1R"
+  },
+  {
+   "id": 12671,
+   "nombre": "N-623"
+  }
+ ],
+ "Carretera_905_2226_umes": [
+  {
+   "id": 12672,
+   "nombre": "A-5_003"
+  },
+  {
+   "id": 12673,
+   "nombre": "A-66_008"
+  },
+  {
+   "id": 12674,
+   "nombre": "N-110_003"
+  },
+  {
+   "id": 12675,
+   "nombre": "N-521_001"
+  },
+  {
+   "id": 12676,
+   "nombre": "N-521_002"
+  },
+  {
+   "id": 12677,
+   "nombre": "N-521_003"
+  },
+  {
+   "id": 12680,
+   "nombre": "N-630A_002"
+  },
+  {
+   "id": 12678,
+   "nombre": "N-630_002"
+  },
+  {
+   "id": 12679,
+   "nombre": "N-630_003"
+  }
+ ],
+ "Carretera_905_2227_umes": [
+  {
+   "id": 12683,
+   "nombre": "A-48"
+  },
+  {
+   "id": 12681,
+   "nombre": "A-4_011"
+  },
+  {
+   "id": 12682,
+   "nombre": "A-7_001"
+  },
+  {
+   "id": 12684,
+   "nombre": "AP-4_003"
+  },
+  {
+   "id": 12685,
+   "nombre": "CA-31"
+  },
+  {
+   "id": 12686,
+   "nombre": "CA-32"
+  },
+  {
+   "id": 12687,
+   "nombre": "CA-33"
+  },
+  {
+   "id": 12688,
+   "nombre": "CA-34"
+  },
+  {
+   "id": 12689,
+   "nombre": "CA-35"
+  },
+  {
+   "id": 12690,
+   "nombre": "CA-36"
+  },
+  {
+   "id": 12691,
+   "nombre": "CA-37"
+  },
+  {
+   "id": 12694,
+   "nombre": "N-340_001"
+  },
+  {
+   "id": 12695,
+   "nombre": "N-340_002"
+  },
+  {
+   "id": 12696,
+   "nombre": "N-349"
+  },
+  {
+   "id": 12697,
+   "nombre": "N-350"
+  },
+  {
+   "id": 12698,
+   "nombre": "N-351"
+  },
+  {
+   "id": 12699,
+   "nombre": "N-357"
+  },
+  {
+   "id": 12692,
+   "nombre": "N-4_006"
+  },
+  {
+   "id": 12693,
+   "nombre": "N-4_007"
+  }
+ ],
+ "Carretera_905_2228_umes": [
+  {
+   "id": 12701,
+   "nombre": "A-67_004"
+  },
+  {
+   "id": 12702,
+   "nombre": "A-67_005"
+  },
+  {
+   "id": 12700,
+   "nombre": "A-8_001"
+  },
+  {
+   "id": 12703,
+   "nombre": "N-611_001"
+  },
+  {
+   "id": 12704,
+   "nombre": "N-611_002"
+  },
+  {
+   "id": 12705,
+   "nombre": "N-611_003"
+  },
+  {
+   "id": 12706,
+   "nombre": "N-623_001"
+  },
+  {
+   "id": 12707,
+   "nombre": "N-623_002"
+  },
+  {
+   "id": 12708,
+   "nombre": "N-629"
+  },
+  {
+   "id": 12709,
+   "nombre": "N-634_001"
+  },
+  {
+   "id": 12710,
+   "nombre": "N-634_002"
+  },
+  {
+   "id": 12711,
+   "nombre": "S-10"
+  },
+  {
+   "id": 12712,
+   "nombre": "S-20"
+  },
+  {
+   "id": 12713,
+   "nombre": "S-21"
+  },
+  {
+   "id": 12714,
+   "nombre": "S-30"
+  }
+ ],
+ "Carretera_905_2229_umes": [
+  {
+   "id": 12716,
+   "nombre": "A-23_002"
+  },
+  {
+   "id": 12715,
+   "nombre": "A-7_001"
+  },
+  {
+   "id": 12717,
+   "nombre": "AP-7_004"
+  },
+  {
+   "id": 12718,
+   "nombre": "CS-22"
+  },
+  {
+   "id": 12719,
+   "nombre": "N-232_001"
+  },
+  {
+   "id": 12723,
+   "nombre": "N-340A_007"
+  },
+  {
+   "id": 12724,
+   "nombre": "N-340A_008"
+  },
+  {
+   "id": 12725,
+   "nombre": "N-340A_009"
+  },
+  {
+   "id": 12720,
+   "nombre": "N-340_010"
+  },
+  {
+   "id": 12721,
+   "nombre": "N-340_011"
+  },
+  {
+   "id": 12722,
+   "nombre": "N-340_012"
+  }
+ ],
+ "Carretera_905_2230_umes": [
+  {
+   "id": 12726,
+   "nombre": "N-352"
+  }
+ ],
+ "Carretera_905_2231_umes": [
+  {
+   "id": 12728,
+   "nombre": "A-41_001"
+  },
+  {
+   "id": 12729,
+   "nombre": "A-43_001"
+  },
+  {
+   "id": 12730,
+   "nombre": "A-43_002"
+  },
+  {
+   "id": 12727,
+   "nombre": "A-4_005"
+  },
+  {
+   "id": 12731,
+   "nombre": "N-401_002"
+  },
+  {
+   "id": 12733,
+   "nombre": "N-420A"
+  },
+  {
+   "id": 12732,
+   "nombre": "N-420_001"
+  },
+  {
+   "id": 12735,
+   "nombre": "N-430C_001"
+  },
+  {
+   "id": 12734,
+   "nombre": "N-430_002"
+  }
+ ],
+ "Carretera_905_2232_umes": [
+  {
+   "id": 12737,
+   "nombre": "A-45_001"
+  },
+  {
+   "id": 12736,
+   "nombre": "A-4_007"
+  },
+  {
+   "id": 12738,
+   "nombre": "CO-31"
+  },
+  {
+   "id": 12739,
+   "nombre": "CO-32"
+  },
+  {
+   "id": 12740,
+   "nombre": "N-4"
+  },
+  {
+   "id": 12741,
+   "nombre": "N-432_003"
+  },
+  {
+   "id": 12742,
+   "nombre": "N-432_004"
+  },
+  {
+   "id": 12743,
+   "nombre": "N-437"
+  }
+ ],
+ "Carretera_905_2233_umes": [
+  {
+   "id": 12745,
+   "nombre": "A-31_001"
+  },
+  {
+   "id": 12744,
+   "nombre": "A-3_002"
+  },
+  {
+   "id": 12746,
+   "nombre": "A-40_002"
+  },
+  {
+   "id": 12747,
+   "nombre": "A-43_004"
+  }
+ ],
+ "Carretera_905_2234_umes": [
+  {
+   "id": 12750,
+   "nombre": "A-26"
+  },
+  {
+   "id": 12748,
+   "nombre": "A-2_008"
+  },
+  {
+   "id": 12749,
+   "nombre": "A-2_009"
+  },
+  {
+   "id": 12751,
+   "nombre": "AP-7_001"
+  },
+  {
+   "id": 12757,
+   "nombre": "N-152"
+  },
+  {
+   "id": 12758,
+   "nombre": "N-156"
+  },
+  {
+   "id": 12764,
+   "nombre": "N-260A"
+  },
+  {
+   "id": 12759,
+   "nombre": "N-260_001"
+  },
+  {
+   "id": 12760,
+   "nombre": "N-260_002"
+  },
+  {
+   "id": 12761,
+   "nombre": "N-260_003"
+  },
+  {
+   "id": 12762,
+   "nombre": "N-260_004"
+  },
+  {
+   "id": 12763,
+   "nombre": "N-260_005"
+  },
+  {
+   "id": 12755,
+   "nombre": "N-2A_001"
+  },
+  {
+   "id": 12756,
+   "nombre": "N-2A_003"
+  },
+  {
+   "id": 12752,
+   "nombre": "N-2_004"
+  },
+  {
+   "id": 12753,
+   "nombre": "N-2_005"
+  },
+  {
+   "id": 12754,
+   "nombre": "N-2_006"
+  }
+ ],
+ "Carretera_905_2234_ume0": {
+  "nombre": "A-26",
+  "estudio": "RCE sin peaje al usuario en Girona",
+  "institucion": "DGC_MITMS",
+  "memoria": {
+   "archivo": "docs/mapas/fase4/carretera/RCE sin peaje al usuario en Girona/C_AGE_17_Memoria.pdf",
+   "size": "17.64 MBytes",
+   "ext": "PDF"
+  },
+  "hojas": [
+   {
+    "hoja": "*",
+    "descripcion": null,
+    "mapas_ruido": [
+     {
+      "archivo": "docs/mapas/fase4/carretera/RCE sin peaje al usuario en Girona/C_AGE_17_A-26_Lden.pdf",
+      "tipo": "Niveles sonoros",
+      "tipo_hoja": "Lden",
+      "size": "7.95 MBytes",
+      "ext": "PDF"
+     },
+     {
+      "archivo": "docs/mapas/fase4/carretera/RCE sin peaje al usuario en Girona/C_AGE_17_A-26_Ld.pdf",
+      "tipo": "Niveles sonoros",
+      "tipo_hoja": "Ldia",
+      "size": "7.91 MBytes",
+      "ext": "PDF"
+     },
+     {
+      "archivo": "docs/mapas/fase4/carretera/RCE sin peaje al usuario en Girona/C_AGE_17_A-26_Le.pdf",
+      "tipo": "Niveles sonoros",
+      "tipo_hoja": "Ltarde",
+      "size": "7.86 MBytes",
+      "ext": "PDF"
+     },
+     {
+      "archivo": "docs/mapas/fase4/carretera/RCE sin peaje al usuario en Girona/C_AGE_17_A-26_Ln.pdf",
+      "tipo": "Niveles sonoros",
+      "tipo_hoja": "Lnoche",
+      "size": "7.86 MBytes",
+      "ext": "PDF"
+     },
+     {
+      "archivo": "docs/mapas/fase4/carretera/RCE sin peaje al usuario en Girona/C_AGE_17_A-26_Afeccion.pdf",
+      "tipo": "Zonas de afeccion",
+      "tipo_hoja": "Lden",
+      "size": "7.92 MBytes",
+      "ext": "PDF"
+     }
+    ]
+   }
+  ]
+ },
+ "Carretera_905_2235_umes": [
+  {
+   "id": 12766,
+   "nombre": "A-44_002"
+  },
+  {
+   "id": 12767,
+   "nombre": "A-44_003"
+  },
+  {
+   "id": 12765,
+   "nombre": "A-7_004"
+  },
+  {
+   "id": 12768,
+   "nombre": "GR-14"
+  },
+  {
+   "id": 12769,
+   "nombre": "GR-30_001"
+  },
+  {
+   "id": 12770,
+   "nombre": "GR-43_001"
+  },
+  {
+   "id": 12771,
+   "nombre": "N-340_003"
+  },
+  {
+   "id": 12772,
+   "nombre": "N-432_005"
+  }
+ ],
+ "Carretera_905_2236_umes": [
+  {
+   "id": 12773,
+   "nombre": "A-2_002"
+  },
+  {
+   "id": 12774,
+   "nombre": "N-320_001"
+  },
+  {
+   "id": 12775,
+   "nombre": "N-320_002"
+  }
+ ],
+ "Carretera_905_2237_umes": [
+  {
+   "id": 12776,
+   "nombre": "A-49_002"
+  },
+  {
+   "id": 12777,
+   "nombre": "A-66_011"
+  },
+  {
+   "id": 12778,
+   "nombre": "H-30"
+  },
+  {
+   "id": 12779,
+   "nombre": "H-31"
+  },
+  {
+   "id": 12780,
+   "nombre": "N-431_001"
+  },
+  {
+   "id": 12781,
+   "nombre": "N-431_002"
+  },
+  {
+   "id": 12782,
+   "nombre": "N-431_003"
+  },
+  {
+   "id": 12783,
+   "nombre": "N-431_004"
+  },
+  {
+   "id": 12784,
+   "nombre": "N-435"
+  },
+  {
+   "id": 12785,
+   "nombre": "N-435A"
+  },
+  {
+   "id": 12786,
+   "nombre": "N-442"
+  }
+ ],
+ "Carretera_905_2238_umes": [
+  {
+   "id": 12788,
+   "nombre": "A-22_002"
+  },
+  {
+   "id": 12789,
+   "nombre": "A-22_003"
+  },
+  {
+   "id": 12790,
+   "nombre": "A-23_006"
+  },
+  {
+   "id": 12791,
+   "nombre": "A-23_007"
+  },
+  {
+   "id": 12787,
+   "nombre": "A-2_005"
+  },
+  {
+   "id": 12792,
+   "nombre": "AP-2_002"
+  },
+  {
+   "id": 12793,
+   "nombre": "N-123"
+  },
+  {
+   "id": 12794,
+   "nombre": "N-211"
+  },
+  {
+   "id": 12795,
+   "nombre": "N-240_005"
+  },
+  {
+   "id": 12796,
+   "nombre": "N-240_006"
+  }
+ ],
+ "Carretera_905_2239_umes": [
+  {
+   "id": 12798,
+   "nombre": "A-32_001"
+  },
+  {
+   "id": 12799,
+   "nombre": "A-44_001"
+  },
+  {
+   "id": 12797,
+   "nombre": "A-4_006"
+  },
+  {
+   "id": 12800,
+   "nombre": "N-322_001_01"
+  },
+  {
+   "id": 12801,
+   "nombre": "N-322_001_02"
+  },
+  {
+   "id": 12802,
+   "nombre": "N-323A"
+  }
+ ],
+ "Carretera_905_2240_umes": [
+  {
+   "id": 12803,
+   "nombre": "A-12"
+  },
+  {
+   "id": 12804,
+   "nombre": "A-13"
+  },
+  {
+   "id": 12805,
+   "nombre": "LO-20"
+  },
+  {
+   "id": 12806,
+   "nombre": "N-111_002"
+  },
+  {
+   "id": 12807,
+   "nombre": "N-124"
+  },
+  {
+   "id": 12808,
+   "nombre": "N-232_005"
+  },
+  {
+   "id": 12809,
+   "nombre": "N-232_006"
+  },
+  {
+   "id": 12810,
+   "nombre": "N-232_007"
+  },
+  {
+   "id": 12811,
+   "nombre": "N-232_008"
+  }
+ ],
+ "Carretera_905_2241_umes": [
+  {
+   "id": 12813,
+   "nombre": "A-60_002"
+  },
+  {
+   "id": 12814,
+   "nombre": "A-66_002"
+  },
+  {
+   "id": 12812,
+   "nombre": "A-6_008"
+  },
+  {
+   "id": 12815,
+   "nombre": "LE-11"
+  },
+  {
+   "id": 12816,
+   "nombre": "LE-20"
+  },
+  {
+   "id": 12817,
+   "nombre": "LE-30"
+  },
+  {
+   "id": 12819,
+   "nombre": "N-120_001"
+  },
+  {
+   "id": 12820,
+   "nombre": "N-120_002"
+  },
+  {
+   "id": 12821,
+   "nombre": "N-601_003"
+  },
+  {
+   "id": 12822,
+   "nombre": "N-630A_001"
+  },
+  {
+   "id": 12818,
+   "nombre": "N-6_007"
+  }
+ ],
+ "Carretera_905_2242_umes": [
+  {
+   "id": 12824,
+   "nombre": "A-22_001"
+  },
+  {
+   "id": 12823,
+   "nombre": "A-2_006"
+  },
+  {
+   "id": 12825,
+   "nombre": "AP-2_003"
+  },
+  {
+   "id": 12826,
+   "nombre": "LL-11"
+  },
+  {
+   "id": 12827,
+   "nombre": "LL-12"
+  },
+  {
+   "id": 12828,
+   "nombre": "N-145"
+  },
+  {
+   "id": 12829,
+   "nombre": "N-230"
+  },
+  {
+   "id": 12830,
+   "nombre": "N-240_004"
+  },
+  {
+   "id": 12831,
+   "nombre": "N-260_006"
+  }
+ ],
+ "Carretera_905_2243_umes": [
+  {
+   "id": 12832,
+   "nombre": "A-6_009"
+  },
+  {
+   "id": 12833,
+   "nombre": "A-8_003"
+  },
+  {
+   "id": 12834,
+   "nombre": "LU-11"
+  },
+  {
+   "id": 12837,
+   "nombre": "N-540"
+  },
+  {
+   "id": 12838,
+   "nombre": "N-640_001"
+  },
+  {
+   "id": 12839,
+   "nombre": "N-642_001"
+  },
+  {
+   "id": 12840,
+   "nombre": "N-642_002"
+  },
+  {
+   "id": 12835,
+   "nombre": "N-6_008"
+  },
+  {
+   "id": 12836,
+   "nombre": "N-6_009"
+  }
+ ],
+ "Carretera_905_2244_umes": [
+  {
+   "id": 12841,
+   "nombre": "A-1_001"
+  },
+  {
+   "id": 12842,
+   "nombre": "A-2_001"
+  },
+  {
+   "id": 12843,
+   "nombre": "A-3_001"
+  },
+  {
+   "id": 12849,
+   "nombre": "A-42_001"
+  },
+  {
+   "id": 12844,
+   "nombre": "A-4_001"
+  },
+  {
+   "id": 12845,
+   "nombre": "A-4_003"
+  },
+  {
+   "id": 12847,
+   "nombre": "A-5R"
+  },
+  {
+   "id": 12846,
+   "nombre": "A-5_001"
+  },
+  {
+   "id": 12848,
+   "nombre": "A-6_001"
+  },
+  {
+   "id": 12850,
+   "nombre": "M-11"
+  },
+  {
+   "id": 12851,
+   "nombre": "M-13"
+  },
+  {
+   "id": 12852,
+   "nombre": "M-14"
+  },
+  {
+   "id": 12853,
+   "nombre": "M-21"
+  },
+  {
+   "id": 12854,
+   "nombre": "M-23"
+  },
+  {
+   "id": 12855,
+   "nombre": "M-31"
+  },
+  {
+   "id": 12856,
+   "nombre": "M-40"
+  },
+  {
+   "id": 12857,
+   "nombre": "M-50"
+  },
+  {
+   "id": 12858,
+   "nombre": "N-1A_001"
+  },
+  {
+   "id": 12859,
+   "nombre": "N-1A_002"
+  },
+  {
+   "id": 12860,
+   "nombre": "N-6_001"
+  },
+  {
+   "id": 12861,
+   "nombre": "N-6_002"
+  }
+ ],
+ "Carretera_905_2245_umes": [
+  {
+   "id": 12868,
+   "nombre": "A-45_002"
+  },
+  {
+   "id": 12862,
+   "nombre": "A-7_002A"
+  },
+  {
+   "id": 12863,
+   "nombre": "A-7_002B"
+  },
+  {
+   "id": 12864,
+   "nombre": "A-7_002C"
+  },
+  {
+   "id": 12865,
+   "nombre": "A-7_002D"
+  },
+  {
+   "id": 12866,
+   "nombre": "A-7_002E"
+  },
+  {
+   "id": 12867,
+   "nombre": "A-7_003"
+  },
+  {
+   "id": 12869,
+   "nombre": "AP-7_007L"
+  },
+  {
+   "id": 12870,
+   "nombre": "MA-20"
+  },
+  {
+   "id": 12871,
+   "nombre": "MA-22"
+  },
+  {
+   "id": 12872,
+   "nombre": "MA-23"
+  },
+  {
+   "id": 12873,
+   "nombre": "MA-24_001"
+  },
+  {
+   "id": 12874,
+   "nombre": "MA-24_002"
+  },
+  {
+   "id": 12875,
+   "nombre": "N-331"
+  },
+  {
+   "id": 12876,
+   "nombre": "N-340A_001"
+  }
+ ],
+ "Carretera_905_2246_umes": [
+  {
+   "id": 12879,
+   "nombre": "A-30_002"
+  },
+  {
+   "id": 12880,
+   "nombre": "A-33_001"
+  },
+  {
+   "id": 12877,
+   "nombre": "A-7_006"
+  },
+  {
+   "id": 12878,
+   "nombre": "A-7_007"
+  },
+  {
+   "id": 12881,
+   "nombre": "A-91"
+  },
+  {
+   "id": 12882,
+   "nombre": "AP-7"
+  },
+  {
+   "id": 12883,
+   "nombre": "CT-32"
+  },
+  {
+   "id": 12884,
+   "nombre": "CT-33"
+  },
+  {
+   "id": 12885,
+   "nombre": "CT-34"
+  },
+  {
+   "id": 12886,
+   "nombre": "MU-30"
+  },
+  {
+   "id": 12887,
+   "nombre": "MU-31"
+  },
+  {
+   "id": 12888,
+   "nombre": "N-344_001"
+  },
+  {
+   "id": 12889,
+   "nombre": "N-344_002"
+  }
+ ],
+ "Carretera_905_2247_umes": [
+  {
+   "id": 12890,
+   "nombre": "A-52_003"
+  },
+  {
+   "id": 12891,
+   "nombre": "N-120_004"
+  },
+  {
+   "id": 12892,
+   "nombre": "N-120_005"
+  },
+  {
+   "id": 12893,
+   "nombre": "N-525_001"
+  },
+  {
+   "id": 12894,
+   "nombre": "N-525_002"
+  },
+  {
+   "id": 12895,
+   "nombre": "N-542"
+  },
+  {
+   "id": 12896,
+   "nombre": "OU-11"
+  }
+ ],
+ "Carretera_905_2248_umes": [
+  {
+   "id": 12897,
+   "nombre": "A-62_002"
+  },
+  {
+   "id": 12898,
+   "nombre": "A-62_004"
+  },
+  {
+   "id": 12899,
+   "nombre": "A-65"
+  },
+  {
+   "id": 12900,
+   "nombre": "A-67_001"
+  },
+  {
+   "id": 12901,
+   "nombre": "A-67_002"
+  },
+  {
+   "id": 12902,
+   "nombre": "A-67_003"
+  },
+  {
+   "id": 12903,
+   "nombre": "N-620_001"
+  },
+  {
+   "id": 12904,
+   "nombre": "P-11"
+  }
+ ],
+ "Carretera_905_2249_umes": [
+  {
+   "id": 12905,
+   "nombre": "A-52_004"
+  },
+  {
+   "id": 12906,
+   "nombre": "A-55"
+  },
+  {
+   "id": 12907,
+   "nombre": "N-120_006"
+  },
+  {
+   "id": 12908,
+   "nombre": "N-525_003"
+  },
+  {
+   "id": 12909,
+   "nombre": "N-550_006"
+  },
+  {
+   "id": 12910,
+   "nombre": "N-550_007"
+  },
+  {
+   "id": 12911,
+   "nombre": "N-550_008"
+  },
+  {
+   "id": 12912,
+   "nombre": "N-551"
+  },
+  {
+   "id": 12913,
+   "nombre": "N-552"
+  },
+  {
+   "id": 12914,
+   "nombre": "N-554"
+  },
+  {
+   "id": 12915,
+   "nombre": "N-556"
+  },
+  {
+   "id": 12917,
+   "nombre": "N-640A"
+  },
+  {
+   "id": 12916,
+   "nombre": "N-640_002"
+  },
+  {
+   "id": 12918,
+   "nombre": "PO-10"
+  },
+  {
+   "id": 12919,
+   "nombre": "PO-11_001"
+  },
+  {
+   "id": 12920,
+   "nombre": "PO-11_002"
+  },
+  {
+   "id": 12921,
+   "nombre": "PO-12"
+  },
+  {
+   "id": 12922,
+   "nombre": "VG-20"
+  }
+ ],
+ "Carretera_905_2250_umes": [
+  {
+   "id": 12923,
+   "nombre": "A-50_002"
+  },
+  {
+   "id": 12924,
+   "nombre": "A-62_008"
+  },
+  {
+   "id": 12925,
+   "nombre": "A-66_006"
+  },
+  {
+   "id": 12926,
+   "nombre": "A-66_007"
+  },
+  {
+   "id": 12928,
+   "nombre": "N-620A"
+  },
+  {
+   "id": 12927,
+   "nombre": "N-620_002"
+  },
+  {
+   "id": 12929,
+   "nombre": "N-630_001"
+  },
+  {
+   "id": 12930,
+   "nombre": "SA-11"
+  },
+  {
+   "id": 12931,
+   "nombre": "SA-20"
+  }
+ ],
+ "Carretera_905_2251_umes": [
+  {
+   "id": 12932,
+   "nombre": "A-1_002"
+  },
+  {
+   "id": 12933,
+   "nombre": "A-6_003"
+  },
+  {
+   "id": 12936,
+   "nombre": "N-110_001"
+  },
+  {
+   "id": 12934,
+   "nombre": "N-6_003"
+  },
+  {
+   "id": 12935,
+   "nombre": "N-6_005"
+  },
+  {
+   "id": 12937,
+   "nombre": "SG-20"
+  }
+ ],
+ "Carretera_905_2252_umes": [
+  {
+   "id": 12941,
+   "nombre": "A-49_001"
+  },
+  {
+   "id": 12938,
+   "nombre": "A-4_008"
+  },
+  {
+   "id": 12939,
+   "nombre": "A-4_009"
+  },
+  {
+   "id": 12940,
+   "nombre": "A-4_010"
+  },
+  {
+   "id": 12942,
+   "nombre": "A-66_012"
+  },
+  {
+   "id": 12943,
+   "nombre": "AP-4_001"
+  },
+  {
+   "id": 12944,
+   "nombre": "AP-4_002"
+  },
+  {
+   "id": 12950,
+   "nombre": "N-339"
+  },
+  {
+   "id": 12945,
+   "nombre": "N-4_001"
+  },
+  {
+   "id": 12946,
+   "nombre": "N-4_002"
+  },
+  {
+   "id": 12947,
+   "nombre": "N-4_003"
+  },
+  {
+   "id": 12948,
+   "nombre": "N-4_004"
+  },
+  {
+   "id": 12949,
+   "nombre": "N-4_005"
+  },
+  {
+   "id": 12951,
+   "nombre": "N-630_004"
+  },
+  {
+   "id": 12952,
+   "nombre": "N-630_005"
+  },
+  {
+   "id": 12953,
+   "nombre": "SE-20"
+  },
+  {
+   "id": 12954,
+   "nombre": "SE-30"
+  },
+  {
+   "id": 12955,
+   "nombre": "SE-40"
+  }
+ ],
+ "Carretera_905_2253_umes": [
+  {
+   "id": 12957,
+   "nombre": "A-15"
+  },
+  {
+   "id": 12956,
+   "nombre": "A-2_003"
+  },
+  {
+   "id": 12958,
+   "nombre": "N-111_001"
+  },
+  {
+   "id": 12959,
+   "nombre": "N-234_002"
+  },
+  {
+   "id": 12960,
+   "nombre": "SO-20_001"
+  },
+  {
+   "id": 12961,
+   "nombre": "SO-20_002"
+  }
+ ],
+ "Carretera_905_2254_umes": [
+  {
+   "id": 12963,
+   "nombre": "A-27"
+  },
+  {
+   "id": 12962,
+   "nombre": "A-7_008"
+  },
+  {
+   "id": 12964,
+   "nombre": "AP-2_004"
+  },
+  {
+   "id": 12965,
+   "nombre": "AP-7_003"
+  },
+  {
+   "id": 12966,
+   "nombre": "N-235"
+  },
+  {
+   "id": 12967,
+   "nombre": "N-240_001"
+  },
+  {
+   "id": 12968,
+   "nombre": "N-240_002"
+  },
+  {
+   "id": 12969,
+   "nombre": "N-240_003"
+  },
+  {
+   "id": 12978,
+   "nombre": "N-340A_010"
+  },
+  {
+   "id": 12979,
+   "nombre": "N-340A_011"
+  },
+  {
+   "id": 12980,
+   "nombre": "N-340A_012"
+  },
+  {
+   "id": 12981,
+   "nombre": "N-340A_013"
+  },
+  {
+   "id": 12982,
+   "nombre": "N-340R"
+  },
+  {
+   "id": 12970,
+   "nombre": "N-340_013"
+  },
+  {
+   "id": 12971,
+   "nombre": "N-340_014"
+  },
+  {
+   "id": 12972,
+   "nombre": "N-340_015"
+  },
+  {
+   "id": 12973,
+   "nombre": "N-340_016"
+  },
+  {
+   "id": 12974,
+   "nombre": "N-340_017"
+  },
+  {
+   "id": 12975,
+   "nombre": "N-340_018"
+  },
+  {
+   "id": 12976,
+   "nombre": "N-340_019"
+  },
+  {
+   "id": 12977,
+   "nombre": "N-340_021"
+  },
+  {
+   "id": 12983,
+   "nombre": "N-420_002"
+  },
+  {
+   "id": 12984,
+   "nombre": "N-420_003"
+  },
+  {
+   "id": 12985,
+   "nombre": "N-420_004"
+  },
+  {
+   "id": 12986,
+   "nombre": "T-11"
+  }
+ ],
+ "Carretera_905_2255_umes": [
+  {
+   "id": 12987,
+   "nombre": "A-23_003"
+  },
+  {
+   "id": 12988,
+   "nombre": "N-223"
+  },
+  {
+   "id": 12989,
+   "nombre": "N-234_001"
+  }
+ ],
+ "Carretera_905_2256_umes": [
+  {
+   "id": 12993,
+   "nombre": "A-40_001"
+  },
+  {
+   "id": 12994,
+   "nombre": "A-42_002"
+  },
+  {
+   "id": 12990,
+   "nombre": "A-4_002"
+  },
+  {
+   "id": 12991,
+   "nombre": "A-4_004"
+  },
+  {
+   "id": 12992,
+   "nombre": "A-5_002"
+  },
+  {
+   "id": 12996,
+   "nombre": "N-401_001"
+  },
+  {
+   "id": 12997,
+   "nombre": "N-502A"
+  },
+  {
+   "id": 12995,
+   "nombre": "N-5A_001"
+  },
+  {
+   "id": 12998,
+   "nombre": "TO-20"
+  },
+  {
+   "id": 12999,
+   "nombre": "TO-21"
+  },
+  {
+   "id": 13000,
+   "nombre": "TO-23"
+  }
+ ],
+ "Carretera_905_2257_umes": [
+  {
+   "id": 13004,
+   "nombre": "A-23_001"
+  },
+  {
+   "id": 13005,
+   "nombre": "A-33_004"
+  },
+  {
+   "id": 13006,
+   "nombre": "A-35"
+  },
+  {
+   "id": 13007,
+   "nombre": "A-38_001"
+  },
+  {
+   "id": 13008,
+   "nombre": "A-38_002"
+  },
+  {
+   "id": 13001,
+   "nombre": "A-3_003"
+  },
+  {
+   "id": 13002,
+   "nombre": "A-7_002"
+  },
+  {
+   "id": 13003,
+   "nombre": "A-7_003"
+  },
+  {
+   "id": 13009,
+   "nombre": "AP-7_005"
+  },
+  {
+   "id": 13010,
+   "nombre": "AP-7_006"
+  },
+  {
+   "id": 13012,
+   "nombre": "N-220"
+  },
+  {
+   "id": 13011,
+   "nombre": "N-3"
+  },
+  {
+   "id": 13015,
+   "nombre": "N-332R"
+  },
+  {
+   "id": 13013,
+   "nombre": "N-332_003"
+  },
+  {
+   "id": 13014,
+   "nombre": "N-332_004"
+  },
+  {
+   "id": 13016,
+   "nombre": "N-337"
+  },
+  {
+   "id": 13017,
+   "nombre": "N-337A_001"
+  },
+  {
+   "id": 13018,
+   "nombre": "N-340_009"
+  },
+  {
+   "id": 13019,
+   "nombre": "V-11"
+  },
+  {
+   "id": 13020,
+   "nombre": "V-21"
+  },
+  {
+   "id": 13021,
+   "nombre": "V-23"
+  },
+  {
+   "id": 13022,
+   "nombre": "V-30"
+  },
+  {
+   "id": 13023,
+   "nombre": "V-31"
+  },
+  {
+   "id": 13024,
+   "nombre": "V-31R"
+  }
+ ],
+ "Carretera_905_2258_umes": null,
+ "Carretera_905_2259_umes": null,
+ "Carretera_905_2260_umes": null,
+ "Ferrocarril_915_est": null,
+ "Ferrocarril_936_est": null,
+ "Ferrocarril_937_est": null,
+ "car_mostra": [],
+ "car_keys": null,
+ "car_n_sel": 0,
+ "fer_mostra": []
+}
