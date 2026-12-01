@@ -10,7 +10,8 @@ pública; la clau d'accés pública és la que la mateixa web carrega a assets/e
   playadetalle/{id}/ca     punts de mostreig, resultats analítics des del 2022 i classificació anual des del 2008
 
 Escriu a data/processed/aigua_bany/:
-  zones.csv           id, codi ACA, nom, municipi, ine (només província de Girona), tipus (mar/interior), costa, lat, lon
+  zones.csv           id, codi ACA, nom, municipi, ine (només província de Girona), tipus (mar/interior), costa, lat, lon,
+                      des_de (any des que es controla), risc_pluja (risc d'alteració per pluges segons el perfil de l'ACA)
   classificacio.csv   id, any, classe (E excel·lent, B bona, S suficient, I insuficient), de totes les zones de Catalunya
   mostres.csv         id, punt, data, ec, ef (NMP/100 ml), qualitat (E excel·lent, B bona, A alteració), estat (codi ACA)
   detall_mostra.json  la resposta d'una zona, per revisar l'estructura si l'ACA la canvia
@@ -119,11 +120,19 @@ def ejecutar() -> str:
         costa = str(p.get("costa") or "")
         zones.append({"id": pid, "codi": codi, "nom": p.get("nombre"), "municipi": p.get("municipio"), "ine": ine,
                       "tipus": "interior" if "interior" in normaliza(costa) else "mar", "costa": costa,
-                      "lat": p.get("latitud"), "lon": p.get("longitud")})
-        for a, c in sorted(_classificacions(it).items()):
+                      "lat": p.get("latitud"), "lon": p.get("longitud"), "des_de": it.get("calidadcontroladadesde"),
+                      "risc_pluja": (it.get("caracteristicasAmbientales") or {}).get("riesgoalteracioncalidadporlluvias")})
+        cl = {}
+        for x in it.get("tablaValoracionPlaya") or []:
+            k = _classe(x.get("traduccion"))
+            if k and x.get("anyo"):
+                cl[int(x["anyo"])] = k
+        if not cl:
+            cl = _classificacions(it)
+        for a, c in sorted(cl.items()):
             classif.append({"id": pid, "any": a, "classe": c})
         if ine and ine.startswith("17"):
-            for bloc in it.get("tablaAnalisis") or []:
+            for bloc in (it.get("tablaAnalisis") or []) + (it.get("tablaAnalisisTemporadaCurso") or []):
                 for r in bloc.get("datos") or []:
                     mostres.append({"id": pid, "punt": r.get("id_punto"), "data": str(r.get("fechadato") or "")[:10],
                                     "ec": r.get("ec"), "ef": r.get("ef"), "qualitat": _qualitat(r.get("calidadsanitaria"), r.get("codigoestado")),
