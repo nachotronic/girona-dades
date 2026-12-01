@@ -1,0 +1,659 @@
+{
+ "error": false,
+ "items": {
+  "playa": {
+   "existe": "S",
+   "id": 0,
+   "costa": 0,
+   "municipio": "Portbou",
+   "nombre": "Platja Gran",
+   "descriptionToast": "S'han detectat espècies de meduses a l'aigua.",
+   "pdf": {
+    "pdf_analisis": "https://info.aca.gencat.cat/ca/aca/informacio/platgescat/qualitat/",
+    "pdf_perfil_bany": "https://info.aca.gencat.cat/ca/aca/informacio/platgescat/perfils-platges/17138A.pdf",
+    "nom_platja": "Platja Gran"
+   },
+   "periodosAnalisis": [
+    {
+     "anyo": 2026,
+     "datainici": "01/06/2026",
+     "datafi": "14/06/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "15/06/2026",
+     "datafi": "28/06/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "29/06/2026",
+     "datafi": "12/07/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "13/07/2026",
+     "datafi": "26/07/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "27/07/2026",
+     "datafi": "09/08/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "10/08/2026",
+     "datafi": "23/08/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "24/08/2026",
+     "datafi": "30/08/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "31/08/2026",
+     "datafi": "13/09/2026"
+    },
+    {
+     "anyo": 2026,
+     "datainici": "14/09/2026",
+     "datafi": "30/09/2026"
+    }
+   ],
+   "imatgesPlatja": [
+    {
+     "id": 0,
+     "url": "G00405_Portbou_general.jpg",
+     "orden": 0
+    },
+    {
+     "id": 290,
+     "url": "G00405_Portbou1.jpg",
+     "orden": 1
+    },
+    {
+     "id": 580,
+     "url": "G00405_Portbou2.jpg",
+     "orden": 2
+    },
+    {
+     "id": 852,
+     "url": "G00405_Portbou3.jpg",
+     "orden": 3
+    },
+    {
+     "id": 1061,
+     "url": "G00405_Portbou4.jpg",
+     "orden": 4
+    },
+    {
+     "id": 1200,
+     "url": "G00405_Portbou5.jpg",
+     "orden": 5
+    },
+    {
+     "id": 1278,
+     "url": "G00405_Portbou6.jpg",
+     "orden": 6
+    }
+   ],
+   "coordenadasPC": [
+    {
+     "id": "17138A1",
+     "nombrepunto": "mig platja",
+     "coordenadax": 3.1607680066534,
+     "coordenaday": 42.427199628058
+    }
+   ],
+   "tablaAnalisis": [
+    {
+     "playa_id": 0,
+     "datos": [
+      {
+       "id_resultado": 102997,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2022-06-13 11:30:00",
+       "temperaturaagua": "22.4",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2022,
+       "calidadsanitaria": "9",
+       "semana": 1,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 103356,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2022-06-27 11:40:00",
+       "temperaturaagua": "23.6",
+       "ef": "20",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2022,
+       "calidadsanitaria": "9",
+       "semana": 2,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 103604,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2022-07-11 11:40:00",
+       "temperaturaagua": "23.4",
+       "ef": "10",
+       "ec": "124",
+       "codigoestado": "_AA_",
+       "anyo": 2022,
+       "calidadsanitaria": "9",
+       "semana": 3,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      }
+     ]
+    }
+   ],
+   "anyosTablaAnalisis": [
+    2025,
+    2024,
+    2023,
+    2022
+   ],
+   "tablaAnalisisTemporadaCurso": [
+    {
+     "playa_id": 0,
+     "datos": [
+      {
+       "id_resultado": 163196,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-06-01 09:20:38",
+       "temperaturaagua": "20.1",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 1,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 163511,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-06-15 11:49:16",
+       "temperaturaagua": "21.4",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 2,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 163822,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-06-29 11:35:59",
+       "temperaturaagua": "23.1",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 3,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 164113,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-07-13 14:34:29",
+       "temperaturaagua": "23.1",
+       "ef": "10",
+       "ec": "31",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 4,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 164407,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-07-27 11:59:20",
+       "temperaturaagua": "25.4",
+       "ef": "52",
+       "ec": "161",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 5,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 164748,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-08-10 10:25:09",
+       "temperaturaagua": "26.5",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 6,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 165090,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-08-24 13:22:51",
+       "temperaturaagua": "26.7",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 7,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 165516,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-08-31 14:25:23",
+       "temperaturaagua": "25.5",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 8,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      },
+      {
+       "id_resultado": 165669,
+       "id_punto": "17138A1",
+       "nombrepunto": "mig platja",
+       "fechadato": "2026-09-14 10:28:22",
+       "temperaturaagua": "24.8",
+       "ef": "10",
+       "ec": "10",
+       "codigoestado": "_AA_",
+       "anyo": 2026,
+       "calidadsanitaria": "9",
+       "semana": 9,
+       "playa_id": 0,
+       "codigoestado_valor": "_CM_3_"
+      }
+     ]
+    }
+   ],
+   "informacioData": [
+    {
+     "id": 19,
+     "titulo": "La qualitat de l'aigua de bany",
+     "fechaModificacion": {
+      "date": "2026-10-20 10:10:12.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 2,
+     "icono": "card-img2.jpg",
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 26,
+     "titulo": "Avisos de precaució per incidència",
+     "fechaModificacion": {
+      "date": "2026-10-20 08:36:54.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 1,
+     "icono": "card-img2.jpg",
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 824,
+     "titulo": "Butlletins informatius",
+     "fechaModificacion": {
+      "date": "2026-10-20 08:36:43.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 1,
+     "icono": null,
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 24,
+     "titulo": "Seguretat personal i cura de l'entorn",
+     "fechaModificacion": {
+      "date": "2026-10-20 08:22:04.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 1,
+     "icono": null,
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 25,
+     "titulo": "Avisos de precaució per pluges",
+     "fechaModificacion": {
+      "date": "2026-10-20 08:20:05.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 1,
+     "icono": "card-img2.jpg",
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 23,
+     "titulo": "Prevenció i tractament de picades",
+     "fechaModificacion": {
+      "date": "2026-10-19 13:48:38.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 1,
+     "icono": null,
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 20,
+     "titulo": "Fenòmens naturals més freqüents a les platges",
+     "fechaModificacion": {
+      "date": "2026-10-16 02:31:55.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 4,
+     "icono": null,
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 22,
+     "titulo": "Recomanacions en cas de pluja",
+     "fechaModificacion": {
+      "date": "2026-10-13 09:08:30.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 1,
+     "icono": null,
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    },
+    {
+     "id": 21,
+     "titulo": "Les meduses",
+     "fechaModificacion": {
+      "date": "2026-10-13 09:05:17.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+     },
+     "temp_leer": 2,
+     "icono": "card-img2.jpg",
+     "categoria_trad": "_AGUA_",
+     "categoria": "_AGUA_",
+     "contenido": "",
+     "resum": ""
+    }
+   ],
+   "descripcioPlatja": "La platja s'ubica dins la badia del mateix nom i és molt propera al port de Portbou. Limita al nord amb un tram de roquissars, on hi ha algunes cales, i al sud-oest, amb l'embarcador i el camí asfaltat que condueix al moll. ",
+   "playascercanas": [
+    {
+     "id": 1,
+     "nombre": "Platja d'en Goixa-els Morts",
+     "costaid": 0,
+     "descripcion": "La platja limita al nord amb un tram de roquissar i al sud, amb la platja de les Portes i el port de Colera. ",
+     "distancia": 2.33,
+     "favorita": false,
+     "imagen_url": "G01405_Colera_denGoixa_general.jpg",
+     "costa": "Costa Brava nord"
+    },
+    {
+     "id": 2,
+     "nombre": "Platja de Garbet",
+     "costaid": 0,
+     "descripcion": "La platja forma part del Paratge natural d'interès nacional de l'Albera.  És freqüentada per bastants usuaris per aquest motiu i per la proximitat de la carretera que facilita el seu accés.",
+     "distancia": 3.88,
+     "favorita": false,
+     "imagen_url": "G01905_Colera_Garbet_general.jpg",
+     "costa": "Costa Brava nord"
+    },
+    {
+     "id": 3,
+     "nombre": "Platja de Grifeu",
+     "costaid": 0,
+     "descripcion": "La platja limita a nord i a sud amb dos trams de roquissar. Està a uns 1000 m al nord del port de Llançà.",
+     "distancia": 5.11,
+     "favorita": false,
+     "imagen_url": "G02705_Llanca_Grifeu_general.jpg",
+     "costa": "Costa Brava nord"
+    }
+   ],
+   "tablaValoracionPlaya": [
+    {
+     "anyo": 2025,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2024,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2023,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2022,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2021,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2020,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2019,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2018,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2017,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2016,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2015,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2014,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2013,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2012,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2011,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2010,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2009,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
+     "anyo": 2008,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    }
+   ],
+   "calidadcontroladadesde": 1990,
+   "caracteristicasFisicas": {
+    "tipoplaya": "Platja",
+    "tipoarena": "Còdols",
+    "entorno": "Urbà",
+    "pendienteentradaagua": "Molt fort",
+    "orientacion": "Llevant",
+    "longitud": "239",
+    "anchuramedia": "18",
+    "paseomaritimo": "Sí",
+    "caminoronda": "No",
+    "socorrismo": "No"
+   },
+   "caracteristicasAmbientales": {
+    "riesgoalteracioncalidadporlluvias": "Baix",
+    "riesgoproliferacionfitoplacton": "Molt baix",
+    "temperaturamediaaguajunio": "19.4",
+    "temperaturamediaaguajulio": "21.7",
+    "temperaturamediaaguaagosto": "21.2",
+    "temperaturamediaaguaseptiembre": "19.9"
+   }
+  },
+  "medusas": {
+   "icono": "icono_-32(46).png",
+   "peligrosidadTrad": "Fora de temporada",
+   "peligrosidadEtiqueta": "_FORA_DE_TEMPORADA_",
+   "fechaModificacion": {
+    "date": "2026-08-04 12:20:04.000000",
+    "timezone_type": 3,
+    "timezone": "UTC"
+   },
+   "llistatMeduses": []
+  },
+  "calidadPlaya": {
+   "estado_etiqueta": "_FORA_DE_TEMPORADA_",
+   "estado": "Fora de temporada",
+   "estado_info_etiqueta": "_FORA_DE_TEMPORADA_",
+   "estado_info": "Fora de temporada",
+   "a_destacar_etiqueta": null,
+   "a_destacar": null,
+   "altres_afeccions": null,
+   "timestamp_calidad": {
+    "date": "2026-09-25 17:01:15.000000",
+    "timezone_type": 3,
+    "timezone": "UTC"
+   },
+   "icono": "fora-temporada.png"
+  },
+  "estadoPlaya": {
+   "temperatura": 13.1,
+   "fecha": "22/10/2026",
+   "hora": "23:00",
+   "timestampPre": {
+    "date": "2026-10-22 16:01:30.000000",
+    "timezone_type": 3,
+    "timezone": "UTC"
+   },
+   "etiquetaCielo": "_4_",
+   "iconoCielo": "icono_2-48(1).png",
+   "temperaturaAgua": 21,
+   "timestampAgua": {
+    "date": "2026-08-04 12:00:00.000000",
+    "timezone_type": 3,
+    "timezone": "UTC"
+   },
+   "traduccionCielo": "Cobert"
+  },
+  "estadoMar": {
+   "alturaolas": 0.3,
+   "direccionolas": 263,
+   "velocidadviento": 2.7,
+   "direccionviento": 248.2,
+   "uvminimo": "0",
+   "uvmaximo": "0",
+   "uv_max_literal": "Baix",
+   "uv_min_literal": "Baix"
+  },
+  "foraTemporada": true,
+  "iconos": {
+   "estat_aigua_noinfo": "fora-temporada.png",
+   "estat_aigua_bona": "bonescondicions-mapa.png",
+   "estat_aigua_precauci": "precaucio-mapa.png",
+   "meduses_sense_presencia": "icono_-43.png",
+   "meduses_sense_perill": "icono_-44.png",
+   "meduses_amb_perill": "icono_-45.png",
+   "meduses_molt_perill": "icono_-46.png",
+   "meduses_noinfo": "icono_-32(46).png"
+  }
+ }
+}
