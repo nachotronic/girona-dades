@@ -49,11 +49,34 @@ def _tablas(salida) -> list[dict]:
     return encontradas
 
 
+def _completa(tablas: list[dict], salida) -> list[dict]:
+    """Las tablas de cada provincia van seguidas y en el mismo orden (Girona: 31016-31024). Si a una
+    provincia le falta alguna (pocos nombres de municipio en sus primeras series), se deduce su id
+    a partir de la primera tabla de su bloque y del orden de las de Girona."""
+    ref = salida / "tablas_girona.json"
+    if not ref.exists():
+        return tablas
+    gi = [t for t in json.loads(ref.read_text()) if t["nombre"] != "Índice de Gini y Distribución de la renta P80/P20"]
+    base_gi = min(t["id"] for t in gi)
+    for p in AMBITO:
+        propias = [t for t in tablas if t.get("prov", "17") == p]
+        primera = next((t for t in propias if t["nombre"] == next(g["nombre"] for g in gi if g["id"] == base_gi)), None)
+        if not primera:
+            continue
+        tenen = {t["nombre"] for t in propias}
+        for g in gi:
+            if g["nombre"] not in tenen:
+                tablas.append({"id": primera["id"] + g["id"] - base_gi, "nombre": g["nombre"], "aciertos": 0, "prov": p, "deducida": True})
+    return tablas
+
+
 def ejecutar() -> str:
     salida = carpeta("ine", "atlas_renta")
     tablas = _tablas(salida)
     for t in tablas:
         t.setdefault("prov", "17")
+    if AMBITO != ["17"]:
+        tablas = _completa(tablas, salida)
     # Cada tabla se guarda con el id de la de Girona (o la primera) y con las filas de todas las provincias
     grupos: dict[str, list[dict]] = {}
     for t in tablas:
