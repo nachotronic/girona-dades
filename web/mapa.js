@@ -228,6 +228,20 @@
     ["zvn_pct", "amb_terr", ["Zona vulnerable per nitrats", "Terme municipal en zona vulnerable per nitrats (%)"], ["Zona vulnerable por nitratos", "Término municipal en zona vulnerable por nitratos (%)"], NOTA_ZVN, P0],
     ["platges", "amb_terr", ["Platges", "Platges del municipi"], ["Playas", "Playas del municipio"], NOTA_PL, { sumable: true, ...N0 }],
   ];
+  // Zones de qualitat de l'aire: colors fixos i fitxa de la zona (municipis i estacions de la XVPCA a la província)
+  const COL_ZQA = { "Comarques de Girona": "#106b66", "Empordà": "#2f6fc0", "Pirineu Oriental": "#8a4fa8", "Maresme": "#ef8f2a", "Plana de Vic": "#c2577f" };
+  const infoZQA = (m, v, k) => {
+    const z = v && D.amb && D.amb.zqa && D.amb.zqa[v];
+    if (!z) return `<p class="rel">${t("sense_dades")}</p>`;
+    const es = LANG === "es", a = D.anys && D.anys.amb_aire;
+    const n = es ? `${k} municipios de la provincia${z.n_cat > k ? ` (${z.n_cat} en toda la zona)` : ""}` : `${k} municipis de la província${z.n_cat > k ? ` (${z.n_cat} a tota la zona)` : ""}`;
+    const est = z.est.map((e) => {
+      const p = [e.no2 != null ? `NO₂ ${fmt(e.no2, 0)}` : "", e.pm10 != null ? `PM10 ${fmt(e.pm10, 0)}` : "", e.o3d != null ? (es ? `${fmt(e.o3d)} días con mucho ozono` : `${fmt(e.o3d)} dies amb massa ozó`) : ""].filter(Boolean).join(", ");
+      return `${e.nom}${p ? ` (${p})` : ""}`;
+    });
+    const e = est.length ? `${es ? `Estaciones de la zona en la provincia (${a}, µg/m³)` : `Estacions de la zona a la província (${a}, µg/m³)`}: ${est.join(" · ")}` : (es ? "Ninguna estación de la XVPCA en la parte gerundense de la zona: se evalúa con las de fuera." : "Cap estació de la XVPCA a la part gironina de la zona: s'avalua amb les de fora.");
+    return `<p class="rel">${n}</p><p class="rel">${e}</p>`;
+  };
   const AMB_COM = [
     ["dom", ["Aigua a casa", "Consum domèstic d'aigua (litres per habitant i dia)"], ["Agua en casa", "Consumo doméstico de agua (litros por habitante y día)"], N0],
     ["tot", ["Consum d'aigua total", "Consum total d'aigua de la xarxa (litres per habitant i dia)"], ["Consumo de agua total", "Consumo total de agua de la red (litros por habitante y día)"], N0],
@@ -1051,6 +1065,11 @@
     ...AMB_MUN.map(([k, a, ca, es, nota, fmtk]) => ({ id: "amb_" + k, tema: "amb", ca, es, a, v: (m) => AM(k)(m, D.anys && D.anys[a]), t: a === "amb_seq" ? AM(k) : undefined, nota, ...fmtk })),
     ...AMB_COM.map(([k, ca, es, fmtk]) => ({ id: "amb_c_" + k, tema: "amb", ca, es, a: "amb_aigua", sumable: false, com: AMZ(k), ref: AMR(k), nota: NOTA_AIGUA, ...fmtk })),
     ...AMB_AIRE.map(([k, ca, es, fmtk]) => ({ id: "amb_a_" + k, tema: "amb", ca, es, a: "amb_aire", sumable: false, aire: A(k), nota: NOTA_AIRE, ...fmtk })),
+    // Zones de qualitat de l'aire (ZQA) de la Generalitat: zona de cada municipi i estacions de la zona a la província
+    { id: "amb_zqa", tema: "amb", cat: true, ca: ["Zona de qualitat de l'aire", "Zona de qualitat de l'aire (ZQA) de cada municipi"], es: ["Zona de calidad del aire", "Zona de calidad del aire (ZQA) de cada municipio"],
+      v: (m) => m.zqa || null, f: (v) => v, c: (v) => v, color: (v) => COL_ZQA[v] || "#a5abb5", infoCat: infoZQA,
+      nota: { ca: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: llista de municipis de cada zona de qualitat de l'aire (actualització 2026). Catalunya té 14 zones amb una dispersió i unes emissions semblants; la qualitat de l'aire s'avalua per zones amb les estacions de la XVPCA. La part gironina del Maresme no té cap estació.", es: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: lista de municipios de cada zona de calidad del aire (actualización 2026). Cataluña tiene 14 zonas con una dispersión y unas emisiones parecidas; la calidad del aire se evalúa por zonas con las estaciones de la XVPCA. La parte gerundense del Maresme no tiene ninguna estación." },
+      notaCat: { ca: "Nombre de municipis de la província a cada zona.", es: "Número de municipios de la provincia en cada zona." } },
     ...AMB_MET.map(([k, ca, es, fmtk]) => ({ id: "amb_m_" + k, tema: "amb", ca, es, a: "amb_met", sumable: false, met: A(k), nota: NOTA_MET, ...fmtk })),
     ...DPM.map(([k, a, ca, es, nota, fmtk]) => ({ id: "dp_" + k, tema: "dp", dk: "dp_" + k, ca, es, a, sumable: false, v: (m) => DP("dp_" + k)(m, D.anys && D.anys[a]), t: a === "dp_plat" ? undefined : DP("dp_" + k), nota,
       ref: ["menor", "directe", "contr_hab"].includes(k) ? () => ({ cat: DPR("dp_" + k)(anyActiu() || (D.anys && D.anys[a])).cat }) : undefined, ...fmtk })),

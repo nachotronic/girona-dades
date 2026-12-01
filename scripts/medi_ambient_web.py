@@ -283,6 +283,26 @@ def _aire():
     return res, any_, prov, feats
 
 
+def _zqa(ai, any_aire):
+    """Zona de qualitat de l'aire de cada municipio y, por zona, los municipios y las estaciones de la provincia."""
+    f = D / "zqa_municipis.csv"
+    if not f.exists():
+        return {}, {}
+    z = pd.read_csv(f, dtype=str)
+    n_cat = z["zqa"].value_counts().to_dict()
+    gi = z[z["ine"].notna() & (z["ine"] != "")]
+    mun = dict(zip(gi["ine"], gi["zqa"]))
+    info = {k: {"n": int(v), "n_cat": int(n_cat.get(k, 0)), "est": []} for k, v in gi["zqa"].value_counts().items()}
+    fe = D / "aire_estacions.csv"
+    if fe.exists():
+        est = pd.read_csv(fe, dtype={"codi_eoi": str, "ine": str})
+        for _, e in est.iterrows():
+            k = mun.get(e["ine"])
+            if k and e["codi_eoi"] in ai:
+                info[k]["est"].append({"id": e["codi_eoi"], "nom": str(e["nom"]), **ai[e["codi_eoi"]]})
+    return mun, info
+
+
 def _meteo():
     fe, fa, fd = D / "meteo_estacions.csv", D / "meteo_anual.csv", D / "meteo_dies.csv"
     if not fe.exists() or not fa.exists():
@@ -355,7 +375,7 @@ def _meteo():
 
 
 def construir(municipios, sortida: pathlib.Path) -> dict:
-    res = {"mun": {}, "anys": {}, "com": {}, "aire": {}, "met": {}, "fitxa": {}, "prov": {}, "refs": {}, "resum": ""}
+    res = {"mun": {}, "anys": {}, "com": {}, "aire": {}, "met": {}, "fitxa": {}, "prov": {}, "refs": {}, "zqa": {}, "zqa_info": {}, "resum": ""}
     if not D.exists():
         res["resum"] = "sin datos"
         return res
@@ -411,6 +431,14 @@ def construir(municipios, sortida: pathlib.Path) -> dict:
         res["emb"] = {**res.get("emb", {}), "seq_pitjor": res["seq_pitjor"]}
     # Estaciones
     ai, aai, pai, fai = _aire()
+    zm, zi = _zqa(ai or {}, aai)
+    if zm:
+        res["zqa"], res["zqa_info"] = {k: v for k, v in zm.items() if k in ines}, zi
+        resum.append(f"ZQA {len(zm)} municipios en {len(zi)} zonas")
+        zest = {e["id"]: k for k, o in zi.items() for e in o["est"]}
+        for f in fai:
+            if f["properties"]["id"] in zest:
+                f["properties"]["munis"] += f" · ZQA {zest[f['properties']['id']]}"
     if aai:
         res["aire"], res["anys"]["amb_aire"] = ai, aai
         res["prov"].update(pai)
