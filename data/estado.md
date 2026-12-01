@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-01 14:43 UTC
+Última ejecución: 2026-12-01 14:45 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -58,12 +58,12 @@
 | xifra_treball — Xifra, Diputació de Girona: mercat de treball per municipi (població activa i taxa d'atur registral, atur, contractes, llocs de treball i ocupats), trimestral | avís | — | 2026-11-30 17:18 | mensual |
 | xifra_municipal — Xifra, Diputació de Girona: policia local, lloc de naixement, cens d'habitatges 2021, romanent, resultat pressupostari, cost efectiu dels serveis i turisme per comarca | ok | 2026-11-30 17:50 | 2026-11-30 17:50 | mensual |
 | insolacio — Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat) | ok | 2026-12-01 10:49 | 2026-12-01 10:49 | fix (mitjanes climàtiques) |
-| soroll — Mapes de soroll: mapa estratègic de l'aglomeració del Gironès i de les carreteres de la Generalitat (Direcció General de Qualitat Ambiental), carreteres de l'Estat (SICA, MITECO) i mapes de capacitat acústica | avís | — | 2026-12-01 14:43 | per fase (cada 5 anys) |
+| soroll — Mapes de soroll: mapa estratègic de l'aglomeració del Gironès i de les carreteres de la Generalitat (Direcció General de Qualitat Ambiental), carreteres de l'Estat (SICA, MITECO) i mapes de capacitat acústica | ok | 2026-12-01 14:44 | 2026-12-01 14:44 | per fase (cada 5 anys) |
 
 ## Detalle de la última ejecución
 
-### soroll: avís (38 s)
+### soroll: ok (32 s)
 
 ```
-12 aglomeraciones; MCA: 216 municipios (164 aprobados); aglomeracio: ERROR HTTPError 400 Client Error:  for url: https://sig.gencat.cat/ows/ATMOSFERA/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ATMOSFERA%3AATMOSFERA_SOROLL_MUNI_T_2023&outputFormat=application%2Fjson&srsName=EPSG%3A25831&cql_filter=AGLO%3D%27Giron%C3%A8s%27+AND+BBOX%28SHAPE%2C410000%2C4600000%2C535000%2C4720000%29; Generalitat: 32 tramos; Estado: 17 tramos de la memoria, 0 con geometría; reparto en 105 municipios
+12 aglomeraciones; MCA: 216 municipios (164 aprobados); aglomeració t: ok, v: ok, f: ok, i: ok, o: ok; 77 secciones; Generalitat: 32 tramos; Estado: 17 tramos de la memoria, 0 con geometría; reparto en 105 municipios
 ```
