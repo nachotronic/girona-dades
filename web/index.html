@@ -129,6 +129,7 @@
           <button type="button" data-nivell="aire" aria-pressed="false" data-t="nivell_aire" hidden>Estacions de l'aire</button>
           <button type="button" data-nivell="met" aria-pressed="false" data-t="nivell_met" hidden>Estacions meteorològiques</button>
           <button type="button" data-nivell="gas" aria-pressed="false" data-t="nivell_gas" hidden>Gasolineres</button>
+          <button type="button" data-nivell="car" aria-pressed="false" data-t="nivell_car" hidden>Trams de carretera</button>
         </div>
         <h3 id="ind-titol" class="ind-titol"></h3>
         <button type="button" class="emb-btn emb-btn-mapa" id="emb-btn-mapa"></button>
@@ -290,6 +291,7 @@
     </header>
     <div class="xifres amb-xifres" id="amb-xifres"></div>
     <div class="pg-graella" id="amb-grafics"></div>
+    <div id="amb-sor" hidden></div>
   </section>
 
   <section id="s-ene" class="amplada sec" aria-labelledby="h-ene">
@@ -447,6 +449,8 @@
       <li data-font="energia"><a href="https://analisi.transparenciacatalunya.cat/d/tb2m-m33b">Generalitat de Catalunya</a><span data-t="f_ene_rec">punts de recàrrega per a vehicles elèctrics</span></li>
       <li data-font="carburants"><a href="https://geoportalgasolineras.es/">Ministerio para la Transición Ecológica</a><span data-t="f_ene_carb">preus de tots els carburants a cada gasolinera, cada dia, i el primer dia de cada mes des del 2010</span></li>
       <li data-font="energia"><a href="https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura.html">Ministerio para la Transformación Digital</a><span data-t="f_ene_cob">cobertura de banda ampla i mòbil per municipi des del 2013</span></li>
+      <li data-font="soroll"><a href="https://mediambient.gencat.cat/ca/05_ambits_dactuacio/atmosfera/contaminacio_acustica/">Generalitat, Direcció General de Qualitat Ambiental</a><span data-t="f_sor">mapes estratègics de soroll de l'aglomeració de Girona i Salt i de les carreteres de la Generalitat, i mapes de capacitat acústica municipals</span></li>
+      <li data-font="soroll"><a href="https://sicaweb.miteco.gob.es/">Ministeri per a la Transició Ecològica, Sistema d'Informació sobre Contaminació Acústica (SICA)</a><span data-t="f_sor_sica">mapes estratègics de soroll de les carreteres de l'Estat (Ministeri de Transports)</span></li>
       <li data-font="insolacio"><a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en">PVGIS, Comissió Europea (JRC)</a><span data-t="f_ins">hores de sol, radiació i producció d'una placa solar per secció censal (satèl·lit, 2005-2023)</span></li>
       <li data-font="insolacio"><a href="https://analisi.transparenciacatalunya.cat/d/7bvh-jvq2">Meteocat</a><span data-t="f_ins_met">radiació solar mesurada a les estacions automàtiques</span></li>
       <li data-font="diners_publics"><a href="https://analisi.transparenciacatalunya.cat/d/s9xt-n979">Registre de subvencions i ajuts de Catalunya (RAISC)</a><span data-t="f_dp_raisc">subvencions concedides per la Generalitat, la Diputació, els consells comarcals i els ajuntaments</span></li>
@@ -528,6 +532,7 @@
 <script src="mediambient.js"></script>
 <script src="energia.js"></script>
 <script src="insolacio.js"></script>
+<script src="soroll.js"></script>
 <script src="urbans.js"></script>
 <script src="diners.js"></script>
 <script src="social.js"></script>

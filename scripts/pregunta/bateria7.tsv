@@ -1,0 +1,15 @@
+# Dades noves: mapes de soroll (aglomeració de Girona i Salt, grans carreteres) i mapes de capacitat acústica
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+ruido de carreteras en Figueres	sor_car55_p	Figueres	mun
+soroll de l'AP-7 a la Jonquera	sor_car55_p	Jonquera, la	mun
+contaminación acústica en Sarrià de Ter	sor_car55_p	Sarrià de Ter	mun
+pueblos con más ruido	sor_car55_p|sor_t55		rank
+ruido de noche en Figueres	sor_carn_p	Figueres	mun
+ruido en Girona	sor_t55|sor_car55_p	Girona	mun
+barrios con más ruido de Girona	sor_t55	Girona	sec
+soroll de nit a Salt	sor_tn50|sor_carn_p	Salt	mun
+ruido del tren en Girona	sor_f55	Girona	mun
+ruido de los bares en Girona	sor_o55	Girona	mun
+mapa de capacidad acústica de Olot	sor_mca	Olot	mun
+cuántas personas sufren ruido en Blanes	sor_car55	Blanes	mun
+ruido en Girona y Salt	sor_t55|sor_car55_p	Girona;Salt	comp

@@ -735,6 +735,34 @@
     ["dic", ["Sol al desembre", "Hores de sol al mes de desembre"], ["Sol en diciembre", "Horas de sol en el mes de diciembre"], N0],
     ["ombra", ["Ombra de les muntanyes", "Producció solar que es perd perquè el relleu tapa el sol (%)"], ["Sombra de las montañas", "Producción solar que se pierde porque el relieve tapa el sol (%)"], P1],
   ];
+  // Mapes de soroll (fase 4, dades del 2022): m.sor = {clave: valor}, secciones en SEC[cusec]["sor_*"], trams de carretera en D.arees.car
+  const SORV = (k) => (m) => (m.sor && m.sor[k] != null ? m.sor[k] : null);
+  const NOTA_SOR_AG = { ca: "Generalitat, mapa estratègic de soroll de l'aglomeració del Gironès (Girona i Salt), fase 4 (dades del 2022). Cada edifici d'habitatges del Cadastre pren la franja de soroll més alta on cau; el percentatge és sobre els habitatges, i el municipi pondera les seccions per població. Lden: mitjana del dia, el vespre i la nit (amb penalització al vespre i la nit); Ln: nit. La UE considera que hi ha efectes sobre la salut a partir de 55 dB Lden i 50 dB Ln; l'OMS recomana no passar de 53 i 45 pel trànsit.", es: "Generalitat, mapa estratégico de ruido de la aglomeración del Gironès (Girona y Salt), fase 4 (datos de 2022). Cada edificio de viviendas del Catastro toma la franja de ruido más alta en la que cae; el porcentaje es sobre las viviendas, y el municipio pondera las secciones por población. Lden: media del día, la tarde y la noche (con penalización en la tarde y la noche); Ln: noche. La UE considera que hay efectos sobre la salud a partir de 55 dB Lden y 50 dB Ln; la OMS recomienda no pasar de 53 y 45 para el tráfico." };
+  const NOTA_SOR_CAR = { ca: "Mapes estratègics de soroll de les carreteres de més de 3 milions de vehicles l'any, fase 4 (2022): Generalitat (trams de la Generalitat) i Ministeri de Transports (memòria del SICA, MITECO: AP-7, N-II, A-2 i altres de l'Estat). Les persones exposades de cada tram, fora de l'aglomeració de Girona i Salt, es reparteixen entre les seccions censals segons la gent que viu a prop del tram: a 100 metres o més lluny, fins que hi caben totes les persones exposades (l'AP-7 arriba a 500 metres). És una estimació; un veí exposat a dues carreteres compta a totes dues, i el màxim és el 100 %. No hi ha les carreteres de la Diputació ni el ferrocarril fora de Girona i Salt. 0 vol dir que el municipi no té cap habitatge prop d'un tram cartografiat.", es: "Mapas estratégicos de ruido de las carreteras de más de 3 millones de vehículos al año, fase 4 (2022): Generalitat (tramos de la Generalitat) y Ministerio de Transportes (memoria del SICA, MITECO: AP-7, N-II, A-2 y otras del Estado). Las personas expuestas de cada tramo, fuera de la aglomeración de Girona y Salt, se reparten entre las secciones censales según la gente que vive cerca del tramo: a 100 metros o más lejos, hasta que caben todas las personas expuestas (la AP-7 llega a 500 metros). Es una estimación; un vecino expuesto a dos carreteras cuenta en las dos, y el máximo es el 100 %. No están las carreteras de la Diputación ni el ferrocarril fuera de Girona y Salt. 0 significa que el municipio no tiene ninguna vivienda cerca de un tramo cartografiado." };
+  const NOTA_SOR_TRAM = { ca: "Persones que viuen a cada franja de soroll al llarg de cada tram, segons el mapa estratègic de soroll de la fase 4 (2022): Generalitat i Ministeri de Transports (SICA). Inclou les persones dins l'aglomeració de Girona i Salt.", es: "Personas que viven en cada franja de ruido a lo largo de cada tramo, según el mapa estratégico de ruido de la fase 4 (2022): Generalitat y Ministerio de Transportes (SICA). Incluye a las personas dentro de la aglomeración de Girona y Salt." };
+  const SOR_AG = [
+    ["t55", ["Soroll de més de 55 dB", "Habitatges amb més de 55 dB de soroll ambiental, Lden (%)"], ["Ruido de más de 55 dB", "Viviendas con más de 55 dB de ruido ambiental, Lden (%)"]],
+    ["t65", ["Soroll de més de 65 dB", "Habitatges amb més de 65 dB de soroll ambiental, Lden (%)"], ["Ruido de más de 65 dB", "Viviendas con más de 65 dB de ruido ambiental, Lden (%)"]],
+    ["t75", ["Soroll de més de 75 dB", "Habitatges amb més de 75 dB de soroll ambiental, Lden (%)"], ["Ruido de más de 75 dB", "Viviendas con más de 75 dB de ruido ambiental, Lden (%)"]],
+    ["tn50", ["Soroll de nit (50 dB)", "Habitatges amb més de 50 dB de soroll a la nit, Ln (%)"], ["Ruido de noche (50 dB)", "Viviendas con más de 50 dB de ruido por la noche, Ln (%)"]],
+    ["tn55", ["Soroll de nit (55 dB)", "Habitatges amb més de 55 dB de soroll a la nit, Ln (%)"], ["Ruido de noche (55 dB)", "Viviendas con más de 55 dB de ruido por la noche, Ln (%)"]],
+    ["v55", ["Soroll del trànsit", "Habitatges amb més de 55 dB de soroll del trànsit de carrers i carreteres, Lden (%)"], ["Ruido del tráfico", "Viviendas con más de 55 dB de ruido del tráfico de calles y carreteras, Lden (%)"]],
+    ["f55", ["Soroll del tren", "Habitatges amb més de 55 dB de soroll del ferrocarril, Lden (%)"], ["Ruido del tren", "Viviendas con más de 55 dB de ruido del ferrocarril, Lden (%)"]],
+    ["i55", ["Soroll de la indústria", "Habitatges amb més de 55 dB de soroll industrial, Lden (%)"], ["Ruido de la industria", "Viviendas con más de 55 dB de ruido industrial, Lden (%)"]],
+    ["o55", ["Soroll de l'oci", "Habitatges amb més de 55 dB de soroll de l'oci nocturn i les activitats, Lden (%)"], ["Ruido del ocio", "Viviendas con más de 55 dB de ruido del ocio nocturno y las actividades, Lden (%)"]],
+  ];
+  const SOR_CAR = [
+    ["car55_p", "sor_car55", ["Soroll de carreteres", "Població exposada a més de 55 dB pel trànsit de les grans carreteres, Lden (%)"], ["Ruido de carreteras", "Población expuesta a más de 55 dB por el tráfico de las grandes carreteras, Lden (%)"]],
+    ["car65_p", "sor_car65", ["Carreteres: més de 65 dB", "Població exposada a més de 65 dB pel trànsit de les grans carreteres, Lden (%)"], ["Carreteras: más de 65 dB", "Población expuesta a más de 65 dB por el tráfico de las grandes carreteras, Lden (%)"]],
+    ["carn_p", "sor_carn", ["Carreteres de nit", "Població exposada a més de 50 dB a la nit pel trànsit de les grans carreteres, Ln (%)"], ["Carreteras de noche", "Población expuesta a más de 50 dB por la noche por el tráfico de las grandes carreteras, Ln (%)"]],
+  ];
+  const SOR_TRAM = [
+    ["p55", ["Tram: persones a més de 55 dB", "Persones que viuen a més de 55 dB pel soroll de cada tram de carretera, Lden"], ["Tramo: personas a más de 55 dB", "Personas que viven a más de 55 dB por el ruido de cada tramo de carretera, Lden"]],
+    ["p65", ["Tram: persones a més de 65 dB", "Persones que viuen a més de 65 dB pel soroll de cada tram de carretera, Lden"], ["Tramo: personas a más de 65 dB", "Personas que viven a más de 65 dB por el ruido de cada tramo de carretera, Lden"]],
+    ["pn50", ["Tram: persones amb soroll de nit", "Persones que viuen a més de 50 dB a la nit pel soroll de cada tram de carretera, Ln"], ["Tramo: personas con ruido de noche", "Personas que viven a más de 50 dB por la noche por el ruido de cada tramo de carretera, Ln"]],
+    ["p55_km", ["Tram: persones per km", "Persones a més de 55 dB per quilòmetre de carretera, Lden"], ["Tramo: personas por km", "Personas a más de 55 dB por kilómetro de carretera, Lden"]],
+    ["imd", ["Trànsit del tram", "Intensitat mitjana diària de vehicles de cada tram"], ["Tráfico del tramo", "Intensidad media diaria de vehículos de cada tramo"]],
+  ];
   // Impuestos municipales (m.trib: {clave: {año: valor}})
   const TV = (k) => (m, a) => (a != null && m.trib && m.trib[k] && m.trib[k][a] != null ? m.trib[k][a] : null);
   const NOTA_TRIB = { ca: "Ministeri d'Hisenda, consulta de tipus impositius municipals (ordenances fiscals que envien els ajuntaments). Les referències són mitjanes ponderades per població; Espanya sense el País Basc ni Navarra.", es: "Ministerio de Hacienda, consulta de tipos impositivos municipales (ordenanzas fiscales que envían los ayuntamientos). Las referencias son medias ponderadas por población; España sin el País Vasco ni Navarra." };
@@ -1097,6 +1125,13 @@
       nota: { ca: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: llista de municipis de cada zona de qualitat de l'aire (actualització 2026). Catalunya té 14 zones amb una dispersió i unes emissions semblants; la qualitat de l'aire s'avalua per zones amb les estacions de la XVPCA. La part gironina del Maresme no té cap estació.", es: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: lista de municipios de cada zona de calidad del aire (actualización 2026). Cataluña tiene 14 zonas con una dispersión y unas emisiones parecidas; la calidad del aire se evalúa por zonas con las estaciones de la XVPCA. La parte gerundense del Maresme no tiene ninguna estación." },
       notaCat: { ca: "Nombre de municipis de la província a cada zona.", es: "Número de municipios de la provincia en cada zona." } },
     ...AMB_MET.map(([k, ca, es, fmtk]) => ({ id: "amb_m_" + k, tema: "amb", ca, es, a: "amb_met", sumable: false, met: A(k), nota: NOTA_MET, ...fmtk })),
+    // Mapes de soroll: aglomeració de Girona i Salt (secciones), grans carreteres (municipis i seccions) i trams de carretera
+    ...SOR_CAR.map(([k, ks, ca, es]) => ({ id: "sor_" + k, tema: "amb", ca, es, a: "sor", sumable: false, v: SORV(k), s: S(ks), nota: NOTA_SOR_CAR, ...P1 })),
+    { id: "sor_car55", tema: "amb", ca: ["Persones amb soroll de carreteres", "Persones exposades a més de 55 dB pel trànsit de les grans carreteres, Lden"], es: ["Personas con ruido de carreteras", "Personas expuestas a más de 55 dB por el tráfico de las grandes carreteras, Lden"], a: "sor", v: SORV("car55"), nota: NOTA_SOR_CAR, ...N0 },
+    ...SOR_TRAM.map(([k, ca, es]) => ({ id: "sor_tr_" + k, tema: "amb", ca, es, a: "sor", sumable: k !== "p55_km" && k !== "imd", car: A(k), nota: NOTA_SOR_TRAM, ...N0 })),
+    ...SOR_AG.map(([k, ca, es]) => ({ id: "sor_" + k, tema: "amb", ca, es, a: "sor", sumable: false, v: SORV("ag_" + k), s: S("sor_" + k), nota: NOTA_SOR_AG, ...P1 })),
+    { id: "sor_mca", tema: "amb", ca: ["Mapa de capacitat acústica", "Any d'aprovació del mapa de capacitat acústica del municipi"], es: ["Mapa de capacidad acústica", "Año de aprobación del mapa de capacidad acústica del municipio"], a: "sor", sumable: false, v: SORV("mca"),
+      f: (v) => String(Math.round(v)), c: (v) => String(Math.round(v)), nota: { ca: "Generalitat, estat dels mapes de capacitat acústica municipals: el mapa fixa quin soroll es permet a cada zona del municipi (residencial, industrial, oci...). En gris, els municipis que no en tenen cap d'aprovat.", es: "Generalitat, estado de los mapas de capacidad acústica municipales: el mapa fija qué ruido se permite en cada zona del municipio (residencial, industrial, ocio...). En gris, los municipios que no tienen ninguno aprobado." } },
     ...DPM.map(([k, a, ca, es, nota, fmtk]) => ({ id: "dp_" + k, tema: "dp", dk: "dp_" + k, ca, es, a, sumable: false, v: (m) => DP("dp_" + k)(m, D.anys && D.anys[a]), t: a === "dp_plat" ? undefined : DP("dp_" + k), nota,
       ref: ["menor", "directe", "contr_hab"].includes(k) ? () => ({ cat: DPR("dp_" + k)(anyActiu() || (D.anys && D.anys[a])).cat }) : undefined, ...fmtk })),
     ...DPC.map(([k, ca, es]) => ({ id: "dp_c_" + k, tema: "dp", ca, es, a: "dp_subv", sumable: false, com: DPZ(k), nota: NOTA_SUBVC, ...EUR0,
@@ -1333,8 +1368,8 @@
 
   let mapa = null, geoMun = null, geoSec = null, SEC = {}, nivell = "mun", ind = null, llindars = [];
   // Niveles por áreas (salud y policía): geometría y datos por código de área
-  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met", "gas"], ZONA = { abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} }, gas: { geo: null, d: {} } };
-  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met" || n === "gas";
+  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met", "gas", "car"], ZONA = { car: { geo: null, d: {} }, abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} }, gas: { geo: null, d: {} } };
+  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met" || n === "gas" || n === "car";
   // Colores fijos para las áreas básicas de Agents Rurals (por orden de la lista de Idescat)
   const AREES_AAR = ["Alt Empordà", "Baix Empordà", "Garrotxa", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Cerdanya", "Osona - Lluçanès"];
   const colorArea = (v) => { const i = AREES_AAR.indexOf(v); return i >= 0 ? PAIS_COLORS[i] : "#a5abb5"; };
@@ -2083,10 +2118,13 @@
       mapa.addSource("municipis", { type: "geojson", data: geoMun });
       mapa.addSource("seleccio", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       mapa.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": ["get", "c"] } });
-      mapa.addLayer({ id: "zones-line", type: "line", source: "zones", paint: { "line-color": "#fffefb", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 12, 1.2] } });
+      mapa.addLayer({ id: "zones-line", type: "line", source: "zones", filter: ["!", ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], paint: { "line-color": "#fffefb", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 12, 1.2] } });
       mapa.addLayer({ id: "limits-mun", type: "line", source: "municipis", layout: { visibility: "none" }, paint: { "line-color": "#13233f", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 12, 1.2] } });
       mapa.addLayer({ id: "hover", type: "line", source: "zones", paint: { "line-color": "#13233f", "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.8, 0] } });
       mapa.addLayer({ id: "seleccio", type: "line", source: "seleccio", paint: { "line-color": "#c8553d", "line-width": 2.5 } });
+      // Niveles de líneas (tramos de carretera): una línea gruesa del color de su valor
+      mapa.addLayer({ id: "zones-ln", type: "line", source: "zones", filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: {
+        "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 7, ["case", ["boolean", ["feature-state", "hover"], false], 6, 3.5], 12, ["case", ["boolean", ["feature-state", "hover"], false], 12, 8]] } });
       // Niveles de puntos (gasolineras): un círculo por punto, del color de su valor
       mapa.addLayer({ id: "zones-pt", type: "circle", source: "zones", filter: ["==", ["geometry-type"], "Point"], paint: {
         "circle-color": ["get", "c"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 3.5, 10, 6, 14, 10],
@@ -2114,7 +2152,7 @@
       hoverId = f ? f.id : null;
       if (f) mapa.setFeatureState({ source: "zones", id: hoverId }, { hover: true });
     };
-    const capes = ["zones-fill", "zones-pt"];
+    const capes = ["zones-fill", "zones-pt", "zones-ln"];
     mapa.on("mousemove", capes, (e) => {
       const f = e.features[0];
       marca(f);

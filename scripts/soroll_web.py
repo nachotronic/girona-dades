@@ -41,6 +41,14 @@ def _suma(t, pre, us):
     return sum(float(t[f"{pre}_{u}"]) for u in us if f"{pre}_{u}" in t and pd.notna(t[f"{pre}_{u}"]))
 
 
+def _pk(txt: str) -> str:
+    """«40+-250 - 50+905» -> «39+750 - 50+905»: la Generalitat da metros negativos respecto al PK."""
+    def un(m):
+        v = int(m.group(1)) * 1000 + int(m.group(2))
+        return f"{v // 1000}+{v % 1000:03d}"
+    return re.sub(r"(\d+)\+(-?\d+)", un, str(txt))
+
+
 def construir(municipios, pob_sec: dict, sortida: pathlib.Path | None = None) -> dict:
     res = {"mun": {}, "sec": {}, "car": {}, "prov": {}, "xifres": {}, "refs": {}, "any": ANY, "resum": "sin datos"}
     if not D.exists():
@@ -103,6 +111,13 @@ def construir(municipios, pob_sec: dict, sortida: pathlib.Path | None = None) ->
             res["mun"].setdefault(ine, {}).update({
                 "car55": _r(r["lden_55"], 0), "car55_p": _r(min(100, 100 * r["lden_55"] / p), 1),
                 "car65_p": _r(min(100, 100 * r["lden_65"] / p), 1), "carn_p": _r(min(100, 100 * r["ln_50"] / p), 1)})
+        # Carreteras que más vecinos exponen en cada municipio
+        if len(trams) and "carretera" in trams:
+            nomc = dict(zip(trams["id"], trams["carretera"].astype(str)))
+            rc = rep.assign(c=rep["id"].map(nomc)).dropna(subset=["c"]).groupby(["ine", "c"])["lden_55"].sum().reset_index()
+            for ine, g in rc[rc["lden_55"] >= 1].sort_values("lden_55", ascending=False).groupby("ine"):
+                if ine in res["mun"] and ine not in AGLO:
+                    res["mun"][ine]["crr"] = [[c, _r(v, 0)] for c, v in zip(g["c"].head(4), g["lden_55"].head(4))]
         ps = rep.groupby("cusec")[["lden_55", "lden_65", "ln_50"]].sum()
         for cusec, r in ps.iterrows():
             p = pob_sec.get(cusec)
@@ -117,7 +132,7 @@ def construir(municipios, pob_sec: dict, sortida: pathlib.Path | None = None) ->
                 for k in ("car55_p", "car65_p", "carn_p"):
                     res["mun"][ine].setdefault(k, 0.0)
         tp = sum(pob.get(i) or 0 for i in noms if i not in AGLO)
-        res["refs"] = {k: {"gi": _r(100 * pm[c].sum() / tp, 1)} for k, c in (("car55_p", "lden_55"), ("car65_p", "lden_65"), ("carn_p", "ln_50"))}
+        res["refs"] = {"sor_" + k: {"gi": _r(100 * pm[c].sum() / tp, 1)} for k, c in (("car55_p", "lden_55"), ("car65_p", "lden_65"), ("carn_p", "ln_50"))}
         resum.append(f"carreteras {len(trams)} tramos en {len(pm)} municipios")
     if len(trams):
         x = {"n": len(trams), "p55": _r(trams["p55"].sum(), 0), "p65": _r(trams["p65"].sum(), 0), "pn50": _r(trams["pn50"].sum(), 0),
@@ -128,18 +143,18 @@ def construir(municipios, pob_sec: dict, sortida: pathlib.Path | None = None) ->
         # Gráfico: tramos con más vecinos expuestos
         top = trams.sort_values("p55", ascending=False).head(15)
         res["prov"]["sor_trams"] = {"tipus": "barres", "u": "persones", "dec": 0, "noms": "sor_t", "claus": ["gi", "cat"], "grups": [
-            {"g": f"{t['carretera']}" + (f" ({t['pk']})" if isinstance(t.get("pk"), str) else ""), "c": f"car:{t['id']}", "gi": _r(t["p55"], 0), "cat": _r(t["pn50"], 0)} for _, t in top.iterrows()]}
-        # Nivel del mapa: un polígono alargado por tramo
+            {"g": f"{t['carretera']}" + (f" ({_pk(t['pk'])})" if isinstance(t.get("pk"), str) else ""), "c": f"car:{t['id']}", "gi": _r(t["p55"], 0), "cat": _r(t["pn50"], 0)} for _, t in top.iterrows()]}
+        # Nivel del mapa: una línea por tramo (mapa.js la dibuja gruesa)
         fg = D / "trams.geojson"
         if fg.exists() and sortida is not None:
             import geopandas as gpd
             g = gpd.read_file(fg).to_crs(25831)
             g = g.merge(trams, on="id", how="inner")
             if len(g):
-                g["geometry"] = g.geometry.buffer(AMPLE, cap_style="flat").simplify(10)
+                g["geometry"] = g.geometry.simplify(10)
                 feats = []
                 for _, t in g.to_crs(4326).iterrows():
-                    nom = f"{t['carretera']}" + (f" · PK {t['pk']}" if isinstance(t.get("pk"), str) else "")
+                    nom = f"{t['carretera']}" + (f" · PK {_pk(t['pk'])}" if isinstance(t.get("pk"), str) else "")
                     tit = "Generalitat" if t["titular"] == "Generalitat" else "Estat"
                     feats.append({"type": "Feature", "properties": {"id": t["id"], "nom": nom, "munis": tit},
                                   "geometry": json.loads(gpd.GeoSeries([t.geometry]).to_json())["features"][0]["geometry"]})
@@ -153,7 +168,7 @@ def construir(municipios, pob_sec: dict, sortida: pathlib.Path | None = None) ->
     mm = sorted(((i, o["car55_p"], o.get("car55")) for i, o in res["mun"].items() if o.get("car55_p")), key=lambda x: -x[1])[:15]
     if mm:
         res["prov"]["sor_munis"] = {"tipus": "barres", "u": "%", "dec": 1, "noms": "sor_m", "claus": ["gi"],
-                                    "grups": [{"g": noms[i], "c": f"ine:{i}", "gi": v, "n": n} for i, v, n in mm]}
+                                    "grups": [{"g": noms[i], "c": f"ine:{i}", "gi": v} for i, v, n in mm]}
 
     # --- Mapa de capacidad acústica
     fm = D / "mca.csv"
