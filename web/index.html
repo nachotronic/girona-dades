@@ -129,6 +129,7 @@
           <button type="button" data-nivell="aire" aria-pressed="false" data-t="nivell_aire" hidden>Estacions de l'aire</button>
           <button type="button" data-nivell="met" aria-pressed="false" data-t="nivell_met" hidden>Estacions meteorològiques</button>
           <button type="button" data-nivell="gas" aria-pressed="false" data-t="nivell_gas" hidden>Gasolineres</button>
+          <button type="button" data-nivell="pb" aria-pressed="false" data-t="nivell_pb" hidden>Zones de bany</button>
           <button type="button" data-nivell="car" aria-pressed="false" data-t="nivell_car" hidden>Trams de carretera</button>
         </div>
         <h3 id="ind-titol" class="ind-titol"></h3>
@@ -292,6 +293,7 @@
     <div class="xifres amb-xifres" id="amb-xifres"></div>
     <div class="pg-graella" id="amb-grafics"></div>
     <div id="amb-inu" hidden></div>
+    <div id="amb-bany" hidden></div>
     <div id="amb-sor" hidden></div>
     <div id="amb-inc" hidden></div>
   </section>
@@ -454,6 +456,7 @@
       <li data-font="carburants"><a href="https://geoportalgasolineras.es/">Ministerio para la Transición Ecológica</a><span data-t="f_ene_carb">preus de tots els carburants a cada gasolinera, cada dia, i el primer dia de cada mes des del 2010</span></li>
       <li data-font="energia"><a href="https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura.html">Ministerio para la Transformación Digital</a><span data-t="f_ene_cob">cobertura de banda ampla i mòbil per municipi des del 2013</span></li>
       <li data-font="inundacio"><a href="https://aca.gencat.cat/ca/laigua/consulta-de-dades/cartografia-geoserveis/">Agència Catalana de l'Aigua</a><span data-t="f_inu">zones inundables de 10, 100 i 500 anys, zona de flux preferent, temporal Gloria i inundacions històriques</span></li>
+      <li data-font="aigua_bany"><a href="https://platgescat.aca.gencat.cat/platgescat/">Agència Catalana de l'Aigua, PlatgesCat</a><span data-t="f_bany">qualitat de l'aigua de cada platja i zona de bany interior: classificació de cada temporada des del 2008 i anàlisis d'E. coli i enterococs</span></li>
       <li data-font="inundacio"><a href="https://www.sedecatastro.gob.es/">Cadastre</a><span data-t="f_inu_cad">habitatges de cada edifici, per creuar-los amb les zones inundables</span></li>
       <li data-font="soroll"><a href="https://mediambient.gencat.cat/ca/05_ambits_dactuacio/atmosfera/contaminacio_acustica/">Generalitat, Direcció General de Qualitat Ambiental</a><span data-t="f_sor">mapes estratègics de soroll de l'aglomeració de Girona i Salt i de les carreteres de la Generalitat, i mapes de capacitat acústica municipals</span></li>
       <li data-font="soroll"><a href="https://sicaweb.miteco.gob.es/">Ministeri per a la Transició Ecològica, Sistema d'Informació sobre Contaminació Acústica (SICA)</a><span data-t="f_sor_sica">mapes estratègics de soroll de les carreteres de l'Estat (Ministeri de Transports)</span></li>
@@ -539,6 +542,7 @@
 <script src="energia.js"></script>
 <script src="insolacio.js"></script>
 <script src="inundacio.js"></script>
+<script src="aiguabany.js"></script>
 <script src="soroll.js"></script>
 <script src="risc-incendi.js"></script>
 <script src="urbans.js"></script>
