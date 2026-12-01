@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-01 23:18 UTC
+Última ejecución: 2026-12-01 23:22 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -61,12 +61,12 @@
 | inundacio — Zones inundables (10, 100 i 500 anys), zona de flux preferent, àrees de risc i inundacions històriques (Agència Catalana de l'Aigua), creuades amb els habitatges del Cadastre | ok | 2026-12-01 14:27 | 2026-12-01 14:27 | anual |
 | risc_incendi — Risc d'incendi forestal: perímetres cremats des del 1986, mapa de perill bàsic, municipis d'alt risc i perímetres de protecció prioritària (Departament d'Agricultura) | ok | 2026-12-01 14:43 | 2026-12-01 14:43 | anual |
 | soroll — Mapes de soroll: mapa estratègic de l'aglomeració del Gironès i de les carreteres de la Generalitat (Direcció General de Qualitat Ambiental), carreteres de l'Estat (SICA, MITECO) i mapes de capacitat acústica | — | — | — | per fase (cada 5 anys) |
-| aigua_bany — Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat) | avís | — | 2026-12-01 23:15 | anual (anàlisis quinzenals a l'estiu) |
+| aigua_bany — Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat) | ok | 2026-12-01 23:19 | 2026-12-01 23:19 | anual (anàlisis quinzenals a l'estiu) |
 
 ## Detalle de la última ejecución
 
-### aigua_bany: avís (177 s)
+### aigua_bany: ok (186 s)
 
 ```
-253 zones de bany a Catalunya, 83 a Girona (3 interiors); classificació –-– (0 files); 3378 mostres a Girona; ERROR: no trobo la classificació anual al detall
+253 zones de bany a Catalunya, 83 a Girona (3 interiors); classificació 2007-2025 (4368 files); 4199 mostres a Girona
 ```

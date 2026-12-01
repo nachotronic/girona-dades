@@ -21,11 +21,11 @@
   "resum": "223 ámbitos, meses 2012-03-2026-10, 0 errores"
  },
  "aigua_bany": {
-  "estat": "avís",
-  "intent": "2026-12-01T23:15:32Z",
-  "ok": null,
-  "durada": 177,
-  "resum": "253 zones de bany a Catalunya, 83 a Girona (3 interiors); classificació –-– (0 files); 3378 mostres a Girona; ERROR: no trobo la classificació anual al detall"
+  "estat": "ok",
+  "intent": "2026-12-01T23:19:50Z",
+  "ok": "2026-12-01T23:19:50Z",
+  "durada": 186,
+  "resum": "253 zones de bany a Catalunya, 83 a Girona (3 interiors); classificació 2007-2025 (4368 files); 4199 mostres a Girona"
  },
  "anuari_aeat": {
   "estat": "ok",
