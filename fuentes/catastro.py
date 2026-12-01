@@ -42,7 +42,9 @@ def _entradas(prov: str = "17") -> list[tuple[str, str, str]]:
 def _codigos(entradas, prov: str = "17") -> pd.DataFrame:
     mun = municipios()
     mun = mun[mun["codi_ine"].str[:2] == prov]  # los nombres solo se buscan dentro de la provincia (homónimos)
-    por_nombre = dict(zip(mun["nom_normalitzat"], mun["codi_ine"]))
+    # «Les» (Aran) se queda sin nombre normalizado: todo son artículos. Se usa el nombre en minúsculas
+    claus = mun["nom_normalitzat"].fillna(mun["nom"].str.lower())
+    por_nombre = dict(zip(claus, mun["codi_ine"]))
     # El feed del Catastro pierde la ç y la ï ("CORÇÀ" llega como "COR A")
     for nom, ine in zip(mun["nom"], mun["codi_ine"]):
         por_nombre.setdefault(normaliza(re.sub(r"[çÇïÏüÜ]", " ", nom)), ine)
