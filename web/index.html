@@ -128,6 +128,7 @@
           <button type="button" data-nivell="com" aria-pressed="false" data-t="nivell_com" hidden>Comarques</button>
           <button type="button" data-nivell="aire" aria-pressed="false" data-t="nivell_aire" hidden>Estacions de l'aire</button>
           <button type="button" data-nivell="met" aria-pressed="false" data-t="nivell_met" hidden>Estacions meteorològiques</button>
+          <button type="button" data-nivell="gas" aria-pressed="false" data-t="nivell_gas" hidden>Gasolineres</button>
         </div>
         <h3 id="ind-titol" class="ind-titol"></h3>
         <button type="button" class="emb-btn emb-btn-mapa" id="emb-btn-mapa"></button>
@@ -298,6 +299,7 @@
       <p class="lead" data-t="lead_ene">Quina lletra energètica tenen els habitatges certificats, quant costa omplir el dipòsit, on es pot carregar un cotxe elèctric i quantes cases tenen fibra i 5G. Al mapa, el tema «Energia» ho baixa a cada municipi i, els certificats, a cada secció censal.</p>
     </header>
     <div class="xifres ene-xifres" id="ene-xifres"></div>
+    <div class="gas-tops" id="ene-gas"></div>
     <div class="pg-graella" id="ene-grafics"></div>
   </section>
 
@@ -442,7 +444,7 @@
       <li data-font="medi_ambient"><a href="https://analisi.transparenciacatalunya.cat/d/83qv-sib8">Departament de Territori</a><span data-t="f_amb_platges">inventari de platges</span></li>
       <li data-font="energia"><a href="https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2">Institut Català d'Energia (ICAEN)</a><span data-t="f_ene_cert">certificats d'eficiència energètica dels edificis</span></li>
       <li data-font="energia"><a href="https://analisi.transparenciacatalunya.cat/d/tb2m-m33b">Generalitat de Catalunya</a><span data-t="f_ene_rec">punts de recàrrega per a vehicles elèctrics</span></li>
-      <li data-font="energia"><a href="https://geoportalgasolineras.es/">Ministerio para la Transición Ecológica</a><span data-t="f_ene_carb">preus dels carburants a cada gasolinera, avui i el primer dia de cada mes des del 2010</span></li>
+      <li data-font="carburants"><a href="https://geoportalgasolineras.es/">Ministerio para la Transición Ecológica</a><span data-t="f_ene_carb">preus de tots els carburants a cada gasolinera, cada dia, i el primer dia de cada mes des del 2010</span></li>
       <li data-font="energia"><a href="https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura.html">Ministerio para la Transformación Digital</a><span data-t="f_ene_cob">cobertura de banda ampla i mòbil per municipi des del 2013</span></li>
       <li data-font="diners_publics"><a href="https://analisi.transparenciacatalunya.cat/d/s9xt-n979">Registre de subvencions i ajuts de Catalunya (RAISC)</a><span data-t="f_dp_raisc">subvencions concedides per la Generalitat, la Diputació, els consells comarcals i els ajuntaments</span></li>
       <li data-font="diners_publics"><a href="https://analisi.transparenciacatalunya.cat/d/hb6v-jcbf">Registre públic de contractes</a><span data-t="f_dp_reg">contractes adjudicats per cada ajuntament, amb els menors</span></li>

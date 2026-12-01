@@ -1107,6 +1107,8 @@
       if (!i && (!q.tema || g.fr) && (!q.muns.length || g.fr || g.sc >= 12)) return { tipus: "graf" };
       if (i && nomesGi && (!q.muns.length || g.cur) && ninds <= 1 && (!q.tema || g.fr) && g.sc > iSc * 1.15) return { tipus: "graf" };
     }
+    // «Evolución de…» con un indicador sin serie (p. ej. el precio de hoy de la gasolina): mejor el gráfico histórico de la sección
+    if (g && g.sc >= 8 && q.evol && i && !i.especial && !q.muns.length && serie(i).length <= 1) return { tipus: "graf" };
     if (q.seccio && i && !i.especial) return { tipus: "sec" };
     if (q.tema && !ninds) return { tipus: "tema" };
     if (ninds > 1) return { tipus: "multi" };

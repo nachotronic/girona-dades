@@ -139,55 +139,145 @@ def _recarrega(municipios):
     return mun, any_, fitxa, xifres
 
 
-def _carburants(municipios):
+# Marcas que se agrupan en el gráfico de la provincia (el resto, independientes)
+MARQUES = [("REPSOL", "Repsol"), ("CAMPSA", "Repsol"), ("GALP", "Galp"), ("ESCLATOIL", "Esclatoil"), ("CEPSA", "Moeve (Cepsa)"), ("MOEVE", "Moeve (Cepsa)"),
+           ("Q8", "Q8"), ("PETREM", "Petrem"), ("SHELL", "Shell"), ("BP", "BP"), ("PETRONOR", "Petronor"), ("BALLENOIL", "Ballenoil"),
+           ("PLENOIL", "Plenoil"), ("PETROCAT", "Petrocat"), ("MEROIL", "Meroil"), ("BONAREA", "bonÀrea"), ("PETROLIS INDEPENDENTS", "Petrolis Independents"),
+           ("ANEU", "Aneu Oil"), ("AVIA", "Avia"), ("CARREFOUR", "Carrefour"), ("CONDIS", "Condis")]
+MIN_MARCA = 4
+# Carburantes que se guardan por estación para el mapa y la ficha
+CARBS = ["g95", "diesel", "g98", "glp", "diesel_p", "g95_p", "gnc", "adblue"]
+
+
+def _marca(rotul) -> str | None:
+    r = re.sub(r"[^A-Z0-9 ]", " ", str(rotul).upper().replace("À", "A")).strip()
+    for k, nom in MARQUES:
+        if re.search(rf"(^| ){k}( |$)", r) or r.startswith(k):
+            return nom
+    return None
+
+
+def _rotul(rotul) -> str:
+    r = re.sub(r'\s+', " ", str(rotul).replace('"', "").strip())
+    m = _marca(r)
+    if m and len(r) <= len(m) + 2:
+        return m
+    return r.title() if r.isupper() else r
+
+
+def _carburants(municipios, sortida=None):
     f = D / "gasolineres.csv"
     if not f.exists():
-        return {}, None, {}, {}, {}, {}
-    g = pd.read_csv(f, dtype={"id": str})
+        return {}, None, {}, {}, {}, {}, {}
+    g = pd.read_csv(f, dtype={"id": str, "cp": str})
     dia = str(g["dia"].iloc[0]) if len(g) else None
     g["ine"] = _ine_punts(g)
+    # Las de venta restringida (cooperativas, flotas) no cuentan para medianas ni para «la más barata»
+    g["public"] = g["venda"].fillna("P").eq("P") if "venda" in g else True
+    gp = g[g["public"]]
     any_ = int(dia[:4]) if dia else dt.date.today().year
     mun, fitxa = {}, {}
-    ines = {m["ine"] for m in municipios}
-    for ine in ines:
-        x = g[g["ine"] == ine]
+    nom_mun = {m["ine"]: m["nom"] for m in municipios}
+    for ine in nom_mun:
+        x, xp = g[g["ine"] == ine], gp[gp["ine"] == ine]
         o = {"gas_n": len(x)}
+        if len(xp):
+            for k in ("g95", "diesel", "g98", "glp"):
+                if k in xp and xp[k].notna().any():
+                    o["gas_" + k] = _r(xp[k].median(), 3)
+            if "g95" in xp and xp["g95"].notna().any():
+                o["gas_g95_min"] = _r(xp["g95"].min(), 3)
+            if "diesel" in xp and xp["diesel"].notna().any():
+                o["gas_diesel_min"] = _r(xp["diesel"].min(), 3)
         if len(x):
-            for k in ("g95", "diesel"):
-                if k in x and x[k].notna().any():
-                    o["gas_" + k] = _r(x[k].median(), 3)
-            barata = x.dropna(subset=["g95"]).sort_values("g95").head(1) if "g95" in x else x.head(0)
-            fitxa[ine] = {"n": len(x), "g95": o.get("gas_g95"), "diesel": o.get("gas_diesel"),
-                          "barata": ({"rotul": str(barata["rotul"].iloc[0]).strip().title(), "g95": _r(barata["g95"].iloc[0], 3)} if len(barata) else None)}
+            barata = xp.dropna(subset=["g95"]).sort_values("g95").head(1) if "g95" in xp else xp.head(0)
+            llista = []
+            for _, e in x.sort_values(["public", "g95"], ascending=[False, True], na_position="last").iterrows():
+                llista.append({"r": _rotul(e["rotul"]), "a": str(e.get("adreca") or "").strip().title() or None, "h": str(e.get("horari") or "").strip() or None,
+                               "p": bool(e["public"]), **{k: _r(e[k], 3) for k in CARBS if k in e and pd.notna(e[k])}})
+            fitxa[ine] = {"n": len(x), "g95": o.get("gas_g95"), "diesel": o.get("gas_diesel"), "llista": llista,
+                          "barata": ({"rotul": _rotul(barata["rotul"].iloc[0]), "g95": _r(barata["g95"].iloc[0], 3)} if len(barata) else None)}
         mun[ine] = {k: {any_: v} for k, v in o.items() if v is not None}
+    # Referencias: Cataluña y España (medianas del mismo día) y la provincia
     refs = {}
     fr = D / "carburants_refs.csv"
     if fr.exists():
         rr = pd.read_csv(fr)
         for _, row in rr.iterrows():
-            for k in ("g95", "diesel"):
+            for k in ("g95", "diesel", "g98", "glp"):
                 if k in rr and pd.notna(row.get(k)):
                     refs.setdefault("gas_" + k, {})[row["zona"]] = round(float(row[k]), 3)
-    for k in ("g95", "diesel"):
-        if k in g and g[k].notna().any():
-            refs.setdefault("gas_" + k, {})["gi"] = round(float(g[k].median()), 3)
+    for k in ("g95", "diesel", "g98", "glp"):
+        if k in gp and gp[k].notna().any():
+            refs.setdefault("gas_" + k, {})["gi"] = round(float(gp[k].median()), 3)
+    # Estaciones como nivel propio del mapa: puntos con todos los precios
+    arees, feats = {}, []
+    for _, e in g.dropna(subset=["lat", "lon"]).iterrows():
+        gid = str(e["id"])
+        mn = nom_mun.get(e["ine"]) or str(e.get("municipi") or "").title()
+        arees[gid] = {"r": _rotul(e["rotul"]), "m": mn, "ine": e["ine"] if isinstance(e["ine"], str) else None,
+                      "a": str(e.get("adreca") or "").strip().title() or None, "h": str(e.get("horari") or "").strip() or None,
+                      "p": 1 if e["public"] else 0, **{k: _r(e[k], 3) for k in CARBS if k in e and pd.notna(e[k])}}
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(float(e["lon"]), 5), round(float(e["lat"]), 5)]},
+                      "properties": {"id": gid, "nom": f"{arees[gid]['r']} · {mn}", "ine": arees[gid]["ine"]}})
+    if sortida is not None and feats:
+        import json
+        (pathlib.Path(sortida) / "gas.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     prov = {}
     fm = D / "carburants_mensual.csv"
     if fm.exists():
         h = pd.read_csv(fm).sort_values("mes")
         ser = {}
-        for k, z in (("g95", "gi"), ("diesel", "cat")):
+        for k, z in (("g95", "gi"), ("diesel", "cat"), ("g98", "esp"), ("glp", "lle")):
             if k in h:
                 ser[z] = [[int(m[:4]) + (int(m[5:7]) - 1) / 12, m, round(float(v), 3)] for m, v in zip(h["mes"], h[k]) if pd.notna(v)]
         if dia:
             x = int(dia[:4]) + (int(dia[5:7]) - 1) / 12 + (int(dia[8:10]) - 1) / 365
-            for k, z in (("g95", "gi"), ("diesel", "cat")):
-                if ser.get(z) and k in g and g[k].notna().any() and x > ser[z][-1][0]:
-                    ser[z].append([x, dia, round(float(g[k].median()), 3)])
+            for k, z in (("g95", "gi"), ("diesel", "cat"), ("g98", "esp"), ("glp", "lle")):
+                if ser.get(z) and k in gp and gp[k].notna().any() and x > ser[z][-1][0]:
+                    ser[z].append([x, dia, round(float(gp[k].median()), 3)])
         if ser.get("gi"):
             prov["ene_carb"] = {"tipus": "linia", "u": "", "dec": 2, "noms": "ene_carb", "zero": False, "series": ser}
-    xifres = {"dia": dia, "n": int(len(g)), **{k: refs.get("gas_" + k, {}) for k in ("g95", "diesel")}}
-    return mun, any_, fitxa, prov, refs, xifres
+    # Precio por marca hoy (mediana de sus gasolineras al público)
+    if len(gp) and "g95" in gp:
+        gm = gp.assign(marca=gp["rotul"].map(_marca))
+        grups, resta = [], gm[gm["marca"].isna()]
+        for mq, x in gm.dropna(subset=["marca"]).groupby("marca"):
+            if len(x) >= MIN_MARCA and x["g95"].notna().any():
+                grups.append({"g": mq, "n": int(len(x)), "gi": _r(x["g95"].median(), 3), "cat": _r(x["diesel"].median(), 3) if x["diesel"].notna().any() else None})
+            else:
+                resta = pd.concat([resta, x])
+        grups.sort(key=lambda o: o["gi"])
+        if len(resta) and resta["g95"].notna().any():
+            grups.append({"g": "Independents", "c": "z:gas_altres", "n": int(len(resta)), "gi": _r(resta["g95"].median(), 3), "cat": _r(resta["diesel"].median(), 3)})
+        if len(grups) >= 3:
+            prov["ene_marca"] = {"tipus": "barres", "u": "€", "dec": 3, "claus": ["gi", "cat"], "noms": "ene_marca", "nu": "gas_n", "any": dia, "grups": grups}
+    # Las más baratas de hoy y la evolución diaria
+    def top(k, n=10):
+        if k not in gp:
+            return []
+        x = gp.dropna(subset=[k]).sort_values(k).head(n)
+        return [{"r": _rotul(e["rotul"]), "m": nom_mun.get(e["ine"]) or str(e.get("municipi") or "").title(), "ine": e["ine"] if isinstance(e["ine"], str) else None,
+                 "a": str(e.get("adreca") or "").strip().title() or None, "v": _r(e[k], 3)} for _, e in x.iterrows()]
+    diari = {}
+    fd = D / "carburants_diari.csv"
+    if fd.exists() and dia:
+        dd = pd.read_csv(fd, dtype={"dia": str})
+        dd = dd[dd["zona"] == "gi"].set_index("dia")
+        d0 = dt.date.fromisoformat(dia)
+        for k in ("g95", "diesel"):
+            if k not in dd:
+                continue
+            o = {}
+            for nom, dies in (("d7", 7), ("d30", 30), ("d365", 365)):
+                ref = (d0 - dt.timedelta(days=dies)).isoformat()
+                prev = dd.loc[dd.index <= ref, k].dropna()
+                if len(prev):
+                    o[nom] = round(float(prev.iloc[-1]), 3)
+            diari[k] = o
+    xifres = {"dia": dia, "n": int(len(g)), "np": int(len(gp)), **{k: refs.get("gas_" + k, {}) for k in ("g95", "diesel", "g98", "glp")},
+              "top_g95": top("g95"), "top_diesel": top("diesel"), "car_g95": top("g95", 400)[-5:][::-1] if "g95" in gp else [], "diari": diari}
+    return mun, any_, fitxa, prov, refs, xifres, arees
 
 
 def _tec(nom: str) -> str | None:
@@ -234,8 +324,8 @@ def _cobertura(municipios):
     return dict(mun), ult, fitxa, prov, xifres
 
 
-def construir(municipios) -> dict:
-    res = {"mun": {}, "sec": {}, "anys": {}, "fitxa": {}, "prov": {}, "refs": {}, "xifres": {}, "resum": ""}
+def construir(municipios, sortida=None) -> dict:
+    res = {"mun": {}, "sec": {}, "anys": {}, "fitxa": {}, "prov": {}, "refs": {}, "xifres": {}, "gas": {}, "resum": ""}
     if not D.exists():
         res["resum"] = "sin datos"
         return res
@@ -265,7 +355,8 @@ def construir(municipios) -> dict:
         for ine, f in f2.items():
             res["fitxa"].setdefault(ine, {})["rec"] = f
         resum.append(f"recarga {x2['n']} puntos")
-    m3, a3, f3, p3, r3, x3 = _carburants(municipios)
+    m3, a3, f3, p3, r3, x3, g3 = _carburants(municipios, sortida)
+    res["gas"] = g3
     if a3:
         posa(m3, "gas")
         res["anys"]["en_carb"] = a3
