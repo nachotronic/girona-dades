@@ -20,6 +20,13 @@
   "durada": 322,
   "resum": "223 ámbitos, meses 2012-03-2026-10, 0 errores"
  },
+ "aigua": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:46:58Z",
+  "ok": "2026-12-01T14:46:58Z",
+  "durada": 3,
+  "resum": "9471 files, 222 municipis de Girona, anys 2017-2026"
+ },
  "anuari_aeat": {
   "estat": "ok",
   "intent": "2026-11-30T15:30:27Z",
@@ -201,6 +208,13 @@
   "ok": "2026-11-30T15:41:10Z",
   "durada": 71,
   "resum": "2019T4: 3 tablas\n2020T4: 3 tablas\n2021T4: 3 tablas\n2022T4: 3 tablas\n2023T4: 3 tablas\n2024T4: 3 tablas\n2025T4: 3 tablas\n2026T2: 3 tablas\nmunicipios de Girona: Banyoles, Blanes, Figueres, Girona, Lloret de Mar, Olot, Palafrugell, Roses, Salt, Sant Feliu de Guíxols; años 2018-2026; último periodo: 2026T2"
+ },
+ "liquidacions": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:47:01Z",
+  "ok": "2026-12-01T14:47:01Z",
+  "durada": 3245,
+  "resum": "anys 2010-2025 (avanç); 216 ajuntaments el 2025, 215 amb taxa d'escombraries"
  },
  "llistes_espera": {
   "estat": "ok",
