@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-01 15:04 UTC
+Última ejecución: 2026-12-01 10:14 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -48,8 +48,7 @@
 | cultura — Cultura: biblioteques públiques (DadesBib), equipaments, entitats, arxius, llibreries, Programa.cat i agenda cultural | ok | 2026-11-30 17:00 | 2026-11-30 17:00 | anual |
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-11-30 17:03 | 2026-11-30 17:03 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-01 10:13 | 2026-12-01 10:13 | anual |
-| energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital) | avís | 2026-11-23 20:40 | 2026-11-30 17:07 | setmanal/anual |
-| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | ok | 2026-12-01 10:55 | 2026-12-01 10:55 | diari |
+| energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega, preus dels carburants (MITECO) i cobertura de banda ampla (Ministeri per a la Transformació Digital) | avís | 2026-11-23 20:40 | 2026-11-30 17:07 | diari/anual |
 | diners_publics — Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública) | ok | 2026-11-30 17:08 | 2026-11-30 17:08 | setmanal/anual |
 | culte — Centres de culte: llocs de culte per municipi i confessió (Afers Religiosos, Generalitat) i edificis religiosos per secció (OpenStreetMap) | ok | 2026-11-30 17:10 | 2026-11-30 17:10 | anual |
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-11-30 17:11 | 2026-11-30 17:11 | setmanal/anual |
@@ -57,13 +56,11 @@
 | notariado — Consell General del Notariat: herències, testaments, donacions, poders, hipoteques i societats per província | ok | 2026-11-30 17:14 | 2026-11-30 17:14 | mensual/trimestral |
 | xifra_treball — Xifra, Diputació de Girona: mercat de treball per municipi (població activa i taxa d'atur registral, atur, contractes, llocs de treball i ocupats), trimestral | avís | — | 2026-11-30 17:18 | mensual |
 | xifra_municipal — Xifra, Diputació de Girona: policia local, lloc de naixement, cens d'habitatges 2021, romanent, resultat pressupostari, cost efectiu dels serveis i turisme per comarca | ok | 2026-11-30 17:50 | 2026-11-30 17:50 | mensual |
-| insolacio — Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat) | ok | 2026-12-01 10:49 | 2026-12-01 10:49 | fix (mitjanes climàtiques) |
-| soroll — Mapes de soroll: mapa estratègic de l'aglomeració del Gironès i de les carreteres de la Generalitat (Direcció General de Qualitat Ambiental), carreteres de l'Estat (SICA, MITECO) i mapes de capacitat acústica | ok | 2026-12-01 15:04 | 2026-12-01 15:04 | per fase (cada 5 anys) |
 
 ## Detalle de la última ejecución
 
-### soroll: ok (30 s)
+### zqa: ok (7 s)
 
 ```
-12 aglomeraciones; MCA: 216 municipios (164 aprobados); aglomeració t: ok, v: ok, f: ok, i: ok, o: ok; 77 secciones; Generalitat: 32 tramos; Estado: 17 tramos de la memoria, 17 con geometría; reparto en 87 municipios
+WFS 14 zonas, 14 con nombre; ZQA: 947 municipios en 14 zonas; Girona 221 ({'Comarques de Girona': 102, 'Empordà': 85, 'Pirineu Oriental': 30, 'Maresme': 3, 'Plana de Vic': 1}); faltan 0 []
 ```

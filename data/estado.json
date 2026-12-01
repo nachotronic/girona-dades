@@ -293,13 +293,6 @@
   "durada": 10,
   "resum": "RESES: 736 servicios, 99% con municipio, 11,918 plazas\nservicios sociales: ssb_ateses 744 filas hasta 2024; menjador 744 filas hasta 2024; dependencia_grau 422 filas hasta 2024; teleassistencia 465 filas hasta 2025; ajuda_domicili 465 filas hasta 2025; prestacio_cuidador 465 filas hasta 2025; cuidadores 176,162 en Cataluña\nAirbnb: instantánea 2026-09-25 (ya estaba), 20470 anuncios, columnas ['id', 'name', 'host_id', 'host_profile_id', 'host_name', 'neighbourhood_group', 'neighbourhood', 'latitude', 'longitude', 'room_type', 'price', 'minimum_nights', 'number_of_reviews', 'last_review', 'reviews_per_month', 'calculated_host_listings_count', 'availability_365', 'number_of_reviews_ltm']"
  },
- "soroll": {
-  "estat": "ok",
-  "intent": "2026-12-01T15:04:14Z",
-  "ok": "2026-12-01T15:04:14Z",
-  "durada": 30,
-  "resum": "12 aglomeraciones; MCA: 216 municipios (164 aprobados); aglomeració t: ok, v: ok, f: ok, i: ok, o: ok; 77 secciones; Generalitat: 32 tramos; Estado: 17 tramos de la memoria, 17 con geometría; reparto en 87 municipios"
- },
  "territorio": {
   "estat": "ok",
   "intent": "2026-11-30T14:44:47Z",
