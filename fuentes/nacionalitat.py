@@ -14,6 +14,7 @@ import json
 import pandas as pd
 
 from .comun import carpeta, get
+from .ambito import AMBITO, nombres_provincia
 
 API = "https://servicios.ine.es/wstempus/js/ES"
 CSV = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{id}.csv"
@@ -23,20 +24,22 @@ TABLAS = {
 }
 
 
-def _busca(sal) -> dict[str, int]:
-    cache = sal / "tablas_girona.json"
+def _busca(sal) -> dict[str, list[int]]:
+    cache = sal / ("tablas_girona.json" if AMBITO == ["17"] else f"tablas_{'-'.join(AMBITO)}.json")
     if cache.exists():
-        return json.loads(cache.read_text())
+        return {k: (v if isinstance(v, list) else [v]) for k, v in json.loads(cache.read_text()).items()}
     tablas = get(f"{API}/TABLAS_OPERACION/188", timeout=120).json()
+    marcas = {f". {n}." for n in nombres_provincia()}
     res = {}
     for clave, texto in TABLAS.items():
         for t in tablas:
             if texto not in t["Nombre"] or "islas" in t["Nombre"]:
                 continue
             s = get(f"{API}/SERIES_TABLA/{t['Id']}", params={"page": 1}, pausa=0.2).json()
-            if isinstance(s, list) and s and ". Girona." in s[0].get("Nombre", ""):
-                res[clave] = t["Id"]
-                break
+            if isinstance(s, list) and s and any(m in s[0].get("Nombre", "") for m in marcas):
+                res.setdefault(clave, []).append(t["Id"])
+                if len(res[clave]) == len(AMBITO):
+                    break
     cache.write_text(json.dumps(res, indent=1))
     return res
 
@@ -46,7 +49,7 @@ def _llegeix(ident: int) -> pd.DataFrame:
     df = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig")
     df.columns = [c.strip() for c in df.columns]
     mun = next(c for c in df.columns if c.startswith("Municipios"))
-    df = df[df[mun].notna() & df[mun].str.match(r"^17\d{3}")].copy()
+    df = df[df[mun].notna() & df[mun].str.match(r"^(" + "|".join(AMBITO) + r")\d{3}")].copy()
     df["ine"] = df[mun].str[:5]
     df["valor"] = pd.to_numeric(df["Total"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
     df["any"] = df["Periodo"].str[-4:]
@@ -125,11 +128,12 @@ def ejecutar() -> str:
         lineas.append(f"idescat: ERROR {type(e).__name__}: {str(e)[:300]}")
     ids = _busca(sal)
     lineas.append(f"tablas Girona: {ids}")
-    for clave, ident in ids.items():
+    for clave, idents in ids.items():
         if (sal / f"{clave}.csv.gz").exists():
             continue
         try:
-            df = _llegeix(ident)
+            ident = idents
+            df = pd.concat([_llegeix(i) for i in idents], ignore_index=True)
             df.to_csv(sal / f"{clave}.csv.gz", index=False)
             lineas.append(f"{clave} ({ident}): {len(df)} filas, años {df['any'].min()}-{df['any'].max()}, {df['ine'].nunique()} municipios; columnas {list(df.columns)}")
         except Exception as e:  # noqa: BLE001
