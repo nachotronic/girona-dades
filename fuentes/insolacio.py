@@ -21,6 +21,7 @@ import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
+import numpy as np
 import pandas as pd
 
 from .comun import PROC, carpeta, get
@@ -67,7 +68,32 @@ def _punts() -> pd.DataFrame:
     return df.drop(columns=["x", "y"])
 
 
-def _calcula(lat: float, lon: float) -> dict:
+def _fraccio_sol(temps: pd.Series, lat: float, lon: float) -> np.ndarray:
+    """Fracción de cada hora (de HH:00 a HH:59 UTC) con el sol por encima del horizonte (pasos de 5 minutos)."""
+    t0 = pd.to_datetime(temps, format="%Y%m%d:%H%M").dt.floor("h")
+    dia = t0.dt.dayofyear.to_numpy()[:, None]
+    hora = t0.dt.hour.to_numpy()[:, None] + (np.arange(12) * 5 + 2.5)[None, :] / 60
+    g = 2 * np.pi / 365 * (dia - 1 + (hora - 12) / 24)
+    eqt = 229.18 * (0.000075 + 0.001868 * np.cos(g) - 0.032077 * np.sin(g) - 0.014615 * np.cos(2 * g) - 0.040849 * np.sin(2 * g))
+    decl = 0.006918 - 0.399912 * np.cos(g) + 0.070257 * np.sin(g) - 0.006758 * np.cos(2 * g) + 0.000907 * np.sin(2 * g) - 0.002697 * np.cos(3 * g) + 0.00148 * np.sin(3 * g)
+    ha = np.radians((hora * 60 + eqt + 4 * lon) / 4 - 180)
+    la = np.radians(lat)
+    sin_el = np.sin(la) * np.sin(decl) + np.cos(la) * np.cos(decl) * np.cos(ha)
+    return (sin_el > 0).mean(axis=1)
+
+
+def _hores_sol(h: pd.DataFrame, lat: float, lon: float) -> pd.Series:
+    """Horas de sol de cada fila: la parte de la hora con el sol fuera, si la radiación directa normal
+    de ese rato pasa de 120 W/m² (umbral de la OMM). Contar la hora entera cuando el sol sale o se pone
+    a media hora daría unas 700 horas de más al año."""
+    f = _fraccio_sol(h["time(UTC)"], lat, lon)
+    dni = h["Gb(n)"].to_numpy(dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dni_sol = np.where(f > 0, dni / np.where(f > 0, f, 1), 0)
+    return pd.Series(np.where(dni_sol > 120, f, 0.0), index=h.index)
+
+
+def _calcula(lat: float, lon: float, guarda_hores: list | None = None) -> dict:
     o = {}
     pv = _pvgis("PVcalc", lat=lat, lon=lon, peakpower=1, loss=14, optimalangles=1, usehorizon=1)
     fx = pv["outputs"]["totals"]["fixed"]
@@ -81,11 +107,14 @@ def _calcula(lat: float, lon: float) -> dict:
     tmy = _pvgis("tmy", lat=lat, lon=lon, usehorizon=1)
     h = pd.DataFrame(tmy["outputs"]["tmy_hourly"])
     h["mes"] = h["time(UTC)"].str[4:6].astype(int)
-    h["sol"] = h["Gb(n)"] > 120
-    o["hores_sol"] = int(h["sol"].sum())
+    h["sol"] = _hores_sol(h, lat, lon)
+    o["hores_sol"] = int(round(h["sol"].sum()))
+    o["hores_sol_brut"] = int((h["Gb(n)"] > 120).sum())
+    if guarda_hores is not None:
+        guarda_hores.append(h[["time(UTC)", "G(h)", "Gb(n)"]].assign(lat=lat, lon=lon))
     o["ghi"] = round(h["G(h)"].sum() / 1000, 1)
     for mes, g in h.groupby("mes"):
-        o[f"sol_{mes:02d}"] = int(g["sol"].sum())
+        o[f"sol_{mes:02d}"] = int(round(g["sol"].sum()))
         o[f"ghi_{mes:02d}"] = round(g["G(h)"].sum() / 1000, 1)
     return o
 
@@ -95,14 +124,16 @@ def _pvgis_tot(d) -> str:
     f = d / "seccions.csv"
     if f.exists() and not os.environ.get("INSOLACIO_FORCAR"):
         ant = pd.read_csv(f, dtype={"cusec": str, "ine": str})
-        if set(ant["cusec"]) == set(punts["cusec"]) and ant["hores_sol"].notna().all():
+        if set(ant["cusec"]) == set(punts["cusec"]) and "hores_sol_brut" in ant and ant["hores_sol"].notna().all():
             return f"PVGIS: sin cambios ({len(ant)} secciones ya calculadas; INSOLACIO_FORCAR=1 para recalcular)"
     errors = []
+
+    hores_refs: list = []
 
     def una(r):
         for intent in range(3):
             try:
-                return {**r, **_calcula(r["lat"], r["lon"])}
+                return {**r, **_calcula(r["lat"], r["lon"], hores_refs if "zona" in r else None)}
             except Exception as e:  # noqa: BLE001
                 if intent == 2:
                     errors.append(f"{r.get('cusec') or r.get('zona')}: {type(e).__name__} {str(e)[:120]}")
@@ -117,6 +148,8 @@ def _pvgis_tot(d) -> str:
     with ThreadPoolExecutor(FILS) as ex:
         rr = pd.DataFrame(list(ex.map(una, refs)))
     rr.to_csv(d / "referencies.csv", index=False)
+    if hores_refs:  # año tipo hora a hora de las referencias, para poder revisar el cálculo de las horas de sol
+        pd.concat(hores_refs).to_csv(d / "referencies_horari.csv.gz", index=False, compression="gzip")
     ok = out["hores_sol"].notna().sum() if "hores_sol" in out else 0
     txt = f"PVGIS: {ok}/{len(out)} secciones, {len(rr)} referencias"
     if errors:
