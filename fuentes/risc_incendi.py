@@ -5,7 +5,6 @@ https://agricultura.gencat.cat/ca/serveis/cartografia-sig/bases-cartografiques/b
   incendisAA.zip          perímetros de los incendios forestales de cada año desde 1986 (Agents Rurals; SHP)
   PERILLBASICINCENDI.zip  mapa de peligro básico de incendio forestal 2024 (ráster de 100 m, clases 1-10; solo
                           tiene valor en el terreno forestal, así que también sirve de máscara de bosque)
-  mapa-perill-incendi-forestal.pdf  documento del mapa (clasificación de los municipios del 1 al 5)
   alriscin.zip            municipios de alto riesgo de incendio forestal (Decret 64/1995)
   perprot.zip             perímetros de protección prioritaria (zonas donde puede haber grandes incendios)
 
@@ -23,8 +22,6 @@ Escribe en data/processed/incendis/:
                           a ≤500 m, y viviendas a ≤100 m según el peligro máximo a 200 m (v100_c1..c10)
   alt_risc.csv            ine, alt_risc (Decret 64/1995)
   ppp.csv / ppp.geojson   perímetros de protección prioritaria de la provincia y % de cada municipio dentro
-  perill_pdf.txt          texto del PDF del mapa de peligro (lista de municipios)
-  perill_municipis.csv    ine, ordre, nivell (1-5) si se puede leer del PDF
 """
 from __future__ import annotations
 
@@ -39,8 +36,6 @@ import pandas as pd
 from .comun import PROC, carpeta, get, normaliza
 
 BASES = "https://www.gencat.cat/agricultura/sig/bases/"
-PDF = ("https://agricultura.gencat.cat/web/.content/06-medi-natural/incendis-forestals/mapa-perill-basic/"
-       "mapa-perill-incendi-forestal.pdf")
 ANY0 = 1986
 CRS = 25831
 
@@ -108,6 +103,13 @@ def _perimetres(tmp: Path, mun, sec, d: Path, lineas: list) -> None:
     p = pd.concat(capes, ignore_index=True)
     p = gpd.GeoDataFrame(p, geometry="geometry", crs=CRS)
     p["ha"] = (p.geometry.area / 10_000).round(2)
+    # El mismo perímetro puede venir repetido con dos códigos (un incendio que pasa de un municipio a otro)
+    c = p.geometry.centroid
+    p["_k"] = list(zip(p["any"], p["ha"].round(0), (c.x / 50).round(), (c.y / 50).round()))
+    rep = p["_k"].duplicated()
+    p = p[~rep].drop(columns="_k").reset_index(drop=True)
+    # Unión de cada año: las zonas que se solapan el mismo año cuentan una vez
+    pa = p[["any", "geometry"]].dissolve(by="any", as_index=False)
     p["ha_gi"] = (p.geometry.intersection(prov).area / 10_000).round(2)
     s = p.copy()
     s["geometry"] = s.geometry.simplify(20)
@@ -115,12 +117,13 @@ def _perimetres(tmp: Path, mun, sec, d: Path, lineas: list) -> None:
     s = s.to_crs(4326)
     s["geometry"] = s.geometry.set_precision(1e-5)
     s.sort_values(["any", "ha"], ascending=[True, False]).to_file(d / "perimetres.geojson", driver="GeoJSON")
+    lineas.append(f"perímetros repetidos quitados: {int(rep.sum())}")
     lineas.append(f"perímetros: {len(p)} incendios {p['any'].min()}-{p['any'].max()} que tocan la provincia, "
                   f"{p['ha_gi'].sum():,.0f} ha dentro; sin descarga: {falten or 'ninguno'}")
 
     files, unio = [], []
     for ambit, g, codi in (("mun", mun, "ine"), ("sec", sec, "cusec")):
-        x = gpd.overlay(p[["any", "geometry"]], g[[codi, "geometry"]], how="intersection", keep_geom_type=True)
+        x = gpd.overlay(pa, g[[codi, "geometry"]], how="intersection", keep_geom_type=True)
         x["ha"] = x.geometry.area / 10_000
         t = x.groupby([codi, "any"])["ha"].sum().reset_index()
         files += [{"ambit": ambit, "codi": r[codi], "any": int(r["any"]), "ha": round(r["ha"], 2)} for _, r in t.iterrows()]
@@ -128,7 +131,7 @@ def _perimetres(tmp: Path, mun, sec, d: Path, lineas: list) -> None:
             u = grup.geometry.union_all().area / 10_000
             u0 = grup[grup["any"] >= 2000].geometry.union_all().area / 10_000 if (grup["any"] >= 2000).any() else 0
             unio.append({"ambit": ambit, "codi": codi_v, "ha_unio": round(u, 2), "ha_unio_2000": round(u0, 2)})
-    t = p.groupby("any")["ha_gi"].sum()
+    t = pd.Series(pa.geometry.intersection(prov).area.to_numpy() / 10_000, index=pa["any"])
     files += [{"ambit": "prov", "codi": "17", "any": int(a), "ha": round(v, 2)} for a, v in t.items()]
     pu = p.geometry.intersection(prov)
     unio.append({"ambit": "prov", "codi": "17", "ha_unio": round(pu.union_all().area / 10_000, 2),
@@ -266,27 +269,6 @@ def _ppp(tmp: Path, mun, d: Path, lineas: list) -> None:
                   f"{x['ine'].nunique()} municipios tocan alguno")
 
 
-def _pdf(d: Path, lineas: list) -> None:
-    from pypdf import PdfReader
-    pdf = PdfReader(io.BytesIO(get(PDF, timeout=600).content))
-    pags = [p.extract_text() or "" for p in pdf.pages]
-    (d / "perill_pdf.txt").write_text("\n\f\n".join(pags), encoding="utf-8")
-    ter = pd.read_csv(PROC / "territorio" / "municipios.csv", dtype=str)
-    noms = {re.sub(r"[^a-z0-9]", "", normaliza(n)): i for i, n in zip(ter["codi_ine"], ter["nom"])}
-    # Filas de la tabla de municipios: «orden  municipio  ...  nivel(1-5)» (se ajusta tras ver el texto)
-    files = []
-    for l in "\n".join(pags).splitlines():
-        m = re.match(r"^\s*(\d{1,3})\s+(.+?)\s+([1-5])\s*$", l)
-        if not m:
-            continue
-        k = re.sub(r"[^a-z0-9]", "", normaliza(m.group(2)))
-        if k in noms:
-            files.append({"ine": noms[k], "ordre": int(m.group(1)), "nivell": int(m.group(3))})
-    if files:
-        pd.DataFrame(files).drop_duplicates("ine").to_csv(d / "perill_municipis.csv", index=False)
-    lineas.append(f"PDF: {len(pags)} páginas, {len(files)} municipios de la provincia leídos")
-
-
 def ejecutar() -> str:
     d = carpeta("incendis")
     mun, sec = _ambits()
@@ -296,8 +278,7 @@ def ejecutar() -> str:
         for nom, f in (("perímetros", lambda: _perimetres(tmp, mun, sec, d, lineas)),
                        ("peligro", lambda: _raster(tmp, mun, sec, d, lineas)),
                        ("Decret 64/1995", lambda: _decret(tmp, mun, d, lineas)),
-                       ("PPP", lambda: _ppp(tmp, mun, d, lineas)),
-                       ("PDF", lambda: _pdf(d, lineas))):
+                       ("PPP", lambda: _ppp(tmp, mun, d, lineas))):
             try:
                 f()
             except Exception as e:  # noqa: BLE001 - cada parte es independiente
