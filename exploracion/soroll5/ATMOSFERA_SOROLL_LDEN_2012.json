@@ -1,0 +1,83 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_LDEN_2012.159437",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 1486
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "OBJECTID": 159437,
+    "IDTRAM": "A2",
+    "IDAGLO": "GIRS",
+    "CODI_INE": "17079",
+    "TOTDEN": 0,
+    "POBTOT": 0
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_LDEN_2012.159660",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 331
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "OBJECTID": 159660,
+    "IDTRAM": "00192a",
+    "IDAGLO": "GIRS",
+    "CODI_INE": "17079",
+    "TOTDEN": 58,
+    "POBTOT": 0
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_LDEN_2012.159847",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 3180
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "OBJECTID": 159847,
+    "IDTRAM": "00342",
+    "IDAGLO": "GIRS",
+    "CODI_INE": "17079",
+    "TOTDEN": 73,
+    "POBTOT": 287
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_LDEN_2012.159899",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 537
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "OBJECTID": 159899,
+    "IDTRAM": "00377",
+    "IDAGLO": "GIRS",
+    "CODI_INE": "17079",
+    "TOTDEN": 62,
+    "POBTOT": 259
+   }
+  }
+ ],
+ "totalFeatures": 7850,
+ "numberMatched": 7850,
+ "numberReturned": 4,
+ "timeStamp": "2026-12-01T14:33:19.508Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25831"
+  }
+ }
+}

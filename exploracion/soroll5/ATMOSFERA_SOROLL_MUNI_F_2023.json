@@ -1,0 +1,83 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_F_2023.309",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 97226
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 309,
+    "AGLO": "Mataró",
+    "INDEX_LD": "55-60",
+    "INDEX_LE": null,
+    "INDEX_LN": null,
+    "INDEX_LDEN": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_F_2023.337",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 94431
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 337,
+    "AGLO": "Mataró",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": null,
+    "INDEX_LDEN": "55-60"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_F_2023.189",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 228106
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 189,
+    "AGLO": "Gironès",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": "50-55",
+    "INDEX_LDEN": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_F_2023.227",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 265627
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 227,
+    "AGLO": "Gironès",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": null,
+    "INDEX_LDEN": "55-60"
+   }
+  }
+ ],
+ "totalFeatures": 55,
+ "numberMatched": 55,
+ "numberReturned": 4,
+ "timeStamp": "2026-12-01T14:32:41.640Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25831"
+  }
+ }
+}

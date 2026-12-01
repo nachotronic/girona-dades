@@ -1,0 +1,83 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_O_2023.203",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 133770
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 203,
+    "AGLO": "Mataró",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": null,
+    "INDEX_LDEN": "55-60"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_O_2023.183",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 114801
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 183,
+    "AGLO": "Mataró",
+    "INDEX_LD": "55-60",
+    "INDEX_LE": null,
+    "INDEX_LN": null,
+    "INDEX_LDEN": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_O_2023.187",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 94981
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 187,
+    "AGLO": "Mataró",
+    "INDEX_LD": null,
+    "INDEX_LE": "55-60",
+    "INDEX_LN": null,
+    "INDEX_LDEN": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_O_2023.195",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 90428
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 195,
+    "AGLO": "Mataró",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": "50-55",
+    "INDEX_LDEN": null
+   }
+  }
+ ],
+ "totalFeatures": 37,
+ "numberMatched": 37,
+ "numberReturned": 4,
+ "timeStamp": "2026-12-01T14:32:44.744Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25831"
+  }
+ }
+}

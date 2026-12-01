@@ -1,0 +1,83 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_MCA_ZONES_SOROLL.9853",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 41375
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "ID": 9853,
+    "CODIEIX": "C-66",
+    "MUNICIPI": "Forallac",
+    "ZONES": "Zones de Soroll",
+    "LN_DBA": "55",
+    "LD_DBA": "sense dades"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_MCA_ZONES_SOROLL.9769",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 34096
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "ID": 9769,
+    "CODIEIX": "C-260",
+    "MUNICIPI": "Castelló d'Empúries",
+    "ZONES": "Zones de Soroll",
+    "LN_DBA": "55",
+    "LD_DBA": "sense dades"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_MCA_ZONES_SOROLL.9882",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 14875
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "ID": 9882,
+    "CODIEIX": "GI-665",
+    "MUNICIPI": "Castell-Platja d'Aro",
+    "ZONES": "Zones de Soroll",
+    "LN_DBA": "55",
+    "LD_DBA": "sense dades"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_MCA_ZONES_SOROLL.9875",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 17877
+   },
+   "geometry_name": "SHAPE",
+   "properties": {
+    "ID": 9875,
+    "CODIEIX": "GI-643",
+    "MUNICIPI": "Serra de Daró",
+    "ZONES": "Zones de Soroll",
+    "LN_DBA": "55",
+    "LD_DBA": "sense dades"
+   }
+  }
+ ],
+ "totalFeatures": 124,
+ "numberMatched": 124,
+ "numberReturned": 4,
+ "timeStamp": "2026-12-01T14:33:07.768Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25831"
+  }
+ }
+}

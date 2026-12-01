@@ -1,0 +1,83 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_I_2023.163",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 75667
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 163,
+    "AGLO": "Gironès",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": null,
+    "INDEX_LDEN": "55-60"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_I_2023.137",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 65745
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 137,
+    "AGLO": "Gironès",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": "50-55",
+    "INDEX_LDEN": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_I_2023.193",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 31429
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 193,
+    "AGLO": "Gironès",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": null,
+    "INDEX_LDEN": "60-65"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_MUNI_I_2023.161",
+   "geometry": {
+    "type": "MultiPolygon",
+    "n": 26620
+   },
+   "geometry_name": "GEOMETRIA",
+   "properties": {
+    "ID": 161,
+    "AGLO": "Gironès",
+    "INDEX_LD": null,
+    "INDEX_LE": null,
+    "INDEX_LN": "55-60",
+    "INDEX_LDEN": null
+   }
+  }
+ ],
+ "totalFeatures": 49,
+ "numberMatched": 49,
+ "numberReturned": 4,
+ "timeStamp": "2026-12-01T14:32:43.210Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25831"
+  }
+ }
+}

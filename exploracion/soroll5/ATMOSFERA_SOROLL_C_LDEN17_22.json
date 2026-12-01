@@ -1,0 +1,119 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_C_LDEN17_22.150",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 4999
+   },
+   "geometry_name": "GEOMETRY1",
+   "properties": {
+    "CARRETERA": "GI-682",
+    "PKINICI": 7,
+    "MINICI": 950,
+    "PKFI": 10,
+    "MFI": 370,
+    "LONGITUD": 2.42,
+    "TRAFIC_ANUAL_VEH_ANY": 8983745,
+    "PRIMERA_FASE": "Si",
+    "POB_LDEN_55_59_FORA_AGLOM": 2,
+    "POB_LDEN_60_64_FORA_AGLOM": 6,
+    "POB_LDEN_65_69_FORA_AGLOM": 1,
+    "POB_LDEN_70_74_FORA_AGLOM": 0,
+    "POB_LDEN_MESDE75_FORA_AGLOM": 0,
+    "ID1": 150,
+    "PTOTAL_LDEN_MESIGU55_F_AGLOM": 9
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_C_LDEN17_22.66",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 4721
+   },
+   "geometry_name": "GEOMETRY1",
+   "properties": {
+    "CARRETERA": "C-255",
+    "PKINICI": 0,
+    "MINICI": 0,
+    "PKFI": 2,
+    "MFI": 125,
+    "LONGITUD": 2.125,
+    "TRAFIC_ANUAL_VEH_ANY": 4015730,
+    "PRIMERA_FASE": "No",
+    "POB_LDEN_55_59_FORA_AGLOM": 0,
+    "POB_LDEN_60_64_FORA_AGLOM": 0,
+    "POB_LDEN_65_69_FORA_AGLOM": 0,
+    "POB_LDEN_70_74_FORA_AGLOM": 0,
+    "POB_LDEN_MESDE75_FORA_AGLOM": 0,
+    "ID1": 66,
+    "PTOTAL_LDEN_MESIGU55_F_AGLOM": 0
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_C_LDEN17_22.136",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 2980
+   },
+   "geometry_name": "GEOMETRY1",
+   "properties": {
+    "CARRETERA": "C-65",
+    "PKINICI": 25,
+    "MINICI": 385,
+    "PKFI": 27,
+    "MFI": 0,
+    "LONGITUD": 1.615,
+    "TRAFIC_ANUAL_VEH_ANY": 7976710,
+    "PRIMERA_FASE": "Si",
+    "POB_LDEN_55_59_FORA_AGLOM": 0,
+    "POB_LDEN_60_64_FORA_AGLOM": 1,
+    "POB_LDEN_65_69_FORA_AGLOM": 0,
+    "POB_LDEN_70_74_FORA_AGLOM": 0,
+    "POB_LDEN_MESDE75_FORA_AGLOM": 0,
+    "ID1": 136,
+    "PTOTAL_LDEN_MESIGU55_F_AGLOM": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ATMOSFERA_SOROLL_C_LDEN17_22.141",
+   "geometry": {
+    "type": "MultiLineString",
+    "n": 3307
+   },
+   "geometry_name": "GEOMETRY1",
+   "properties": {
+    "CARRETERA": "C-66",
+    "PKINICI": 32,
+    "MINICI": 206,
+    "PKFI": 34,
+    "MFI": 0,
+    "LONGITUD": 1.794,
+    "TRAFIC_ANUAL_VEH_ANY": 4432195,
+    "PRIMERA_FASE": "No",
+    "POB_LDEN_55_59_FORA_AGLOM": 0,
+    "POB_LDEN_60_64_FORA_AGLOM": 0,
+    "POB_LDEN_65_69_FORA_AGLOM": 0,
+    "POB_LDEN_70_74_FORA_AGLOM": 0,
+    "POB_LDEN_MESDE75_FORA_AGLOM": 0,
+    "ID1": 141,
+    "PTOTAL_LDEN_MESIGU55_F_AGLOM": 0
+   }
+  }
+ ],
+ "totalFeatures": 78,
+ "numberMatched": 78,
+ "numberReturned": 4,
+ "timeStamp": "2026-12-01T14:32:30.624Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25831"
+  }
+ }
+}
