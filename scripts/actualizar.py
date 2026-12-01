@@ -40,7 +40,7 @@ F_JSON = RAIZ / "data" / "estado.json"
 F_MD = RAIZ / "data" / "estado.md"
 DIES_CADUCAT = 15  # todas las fuentes se ejecutan cada semana: dos semanas sin éxito es un problema
 
-TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "aigua", "liquidacions"]
+TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua", "liquidacions"]
 
 # Nombre de cada fuente (para estado.md, la issue y la web) y cada cuánto publica el organismo
 FONTS = {
@@ -89,6 +89,9 @@ FONTS = {
     "insolacio": ("Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat)", "fix (mitjanes climàtiques)"),
     "liquidacions": ("Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL)", "anual"),
     "aigua": ("Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua)", "anual"),
+    "inundacio": ("Zones inundables (10, 100 i 500 anys), zona de flux preferent, àrees de risc i inundacions històriques (Agència Catalana de l'Aigua), creuades amb els habitatges del Cadastre", "anual"),
+    "soroll": ("Mapes de soroll: mapa estratègic de l'aglomeració del Gironès i de les carreteres de la Generalitat (Direcció General de Qualitat Ambiental), carreteres de l'Estat (SICA, MITECO) i mapes de capacitat acústica", "per fase (cada 5 anys)"),
+    "risc_incendi": ("Risc d'incendi forestal: perímetres cremats des del 1986, mapa de perill bàsic, municipis d'alt risc i perímetres de protecció prioritària (Departament d'Agricultura)", "anual"),
     "zqa": ("Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental)", "anual"),
     "energia": ("Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital)", "setmanal/anual"),
     "carburants": ("Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica)", "diari"),

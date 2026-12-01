@@ -20,13 +20,6 @@
   "durada": 322,
   "resum": "223 ámbitos, meses 2012-03-2026-10, 0 errores"
  },
- "aigua": {
-  "estat": "ok",
-  "intent": "2026-12-01T14:46:58Z",
-  "ok": "2026-12-01T14:46:58Z",
-  "durada": 3,
-  "resum": "9471 files, 222 municipis de Girona, anys 2017-2026"
- },
  "anuari_aeat": {
   "estat": "ok",
   "intent": "2026-11-30T15:30:27Z",
@@ -209,12 +202,12 @@
   "durada": 71,
   "resum": "2019T4: 3 tablas\n2020T4: 3 tablas\n2021T4: 3 tablas\n2022T4: 3 tablas\n2023T4: 3 tablas\n2024T4: 3 tablas\n2025T4: 3 tablas\n2026T2: 3 tablas\nmunicipios de Girona: Banyoles, Blanes, Figueres, Girona, Lloret de Mar, Olot, Palafrugell, Roses, Salt, Sant Feliu de Guíxols; años 2018-2026; último periodo: 2026T2"
  },
- "liquidacions": {
+ "inundacio": {
   "estat": "ok",
-  "intent": "2026-12-01T14:47:01Z",
-  "ok": "2026-12-01T14:47:01Z",
-  "durada": 3245,
-  "resum": "anys 2010-2025 (avanç); 216 ajuntaments el 2025, 215 amb taxa d'escombraries"
+  "intent": "2026-12-01T14:27:59Z",
+  "ok": "2026-12-01T14:27:59Z",
+  "durada": 1676,
+  "resum": "536 secciones, 221 municipios; t10: 5835 polígonos, 33223 viv; t100: 16709 polígonos, 96020 viv; t500: 23934 polígonos, 122111 viv; zfp: 5768 polígonos, 35850 viv; geo: 2526 polígonos, 44494 viv; gloria: 3050 viv; arpsi: 8 cuencas, 8 pluviales; históricas: 66 municipios"
  },
  "llistes_espera": {
   "estat": "ok",
@@ -292,6 +285,13 @@
   "ok": "2026-11-30T15:02:40Z",
   "durada": 7,
   "resum": "EMEX: 232 indicadores\nINE 53689 (renta media y mediana): 18 valores\nINE 53687 (fuentes de ingresos): 15 valores\nINE 53690 (umbrales fijos): 27 valores\nINE 53694 (umbrales relativos): 54 valores"
+ },
+ "risc_incendi": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:43:05Z",
+  "ok": "2026-12-01T14:43:05Z",
+  "durada": 43,
+  "resum": "n la provincia, 63,847 ha dentro; sin descarga: ['2025 (HTTPError)']\nquemado al menos una vez desde 1986: 50,566 ha; 114 municipios y 142 secciones con algún incendio\npeligro: ráster (2592, 2672) de 100 m, CRS PROJCS[\"ETRS89 / UTM zone 31N\",GEOGCS[\"ETRS89\",DATUM[\"IRENET95\",SPHEROID[\"GRS 1980\",6378137,298.257222101]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",3],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]], 2,032,167 celdas forestales; clases {np.int16(1): np.int64(77449), np.int16(2): np.int64(148263), np.int16(3): np.int64(149873), np.int16(4): np.int64(212445), np.int16(5): np.int64(380606), np.int16(6): np.int64(366393), np.int16(7): np.int64(327059), np.int16(8): np.int64(157788), np.int16(9): np.int64(96143), np.int16(10): np.int64(116148)}\ninterfaz: 511,256 viviendas en 213,214 edificios; 141,454 a ≤100 m del bosque (27.7%), 31,983 dentro, 453,974 a ≤500 m; edificios sin sección: 121\nDecret 64/1995: 221 municipios de la provincia, 105 de alto riesgo\nPPP: 8 perímetros en la provincia (B3 Serres del Montnegre i Corredor, BG1 Massís del Montseny, G1 Massís de l'Albera, G2 Cap de Creus, G3 el Montgrí-Muntanya Gran, G4 les Gavarres, G5 Muntanyes de Begur, G6 Massís de Cadiretes); 61 municipios tocan alguno"
  },
  "salut": {
   "estat": "ok",
@@ -390,5 +390,19 @@
   "ok": "2026-12-01T10:13:59Z",
   "durada": 7,
   "resum": "WFS 14 zonas, 14 con nombre; ZQA: 947 municipios en 14 zonas; Girona 221 ({'Comarques de Girona': 102, 'Empordà': 85, 'Pirineu Oriental': 30, 'Maresme': 3, 'Plana de Vic': 1}); faltan 0 []"
+ },
+ "aigua": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:46:58Z",
+  "ok": "2026-12-01T14:46:58Z",
+  "durada": 3,
+  "resum": "9471 files, 222 municipis de Girona, anys 2017-2026"
+ },
+ "liquidacions": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:47:01Z",
+  "ok": "2026-12-01T14:47:01Z",
+  "durada": 3245,
+  "resum": "anys 2010-2025 (avanç); 216 ajuntaments el 2025, 215 amb taxa d'escombraries"
  }
 }

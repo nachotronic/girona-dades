@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-01 15:41 UTC
+Última ejecución: 2026-12-01 14:43 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -58,19 +58,18 @@
 | xifra_treball — Xifra, Diputació de Girona: mercat de treball per municipi (població activa i taxa d'atur registral, atur, contractes, llocs de treball i ocupats), trimestral | avís | — | 2026-11-30 17:18 | mensual |
 | xifra_municipal — Xifra, Diputació de Girona: policia local, lloc de naixement, cens d'habitatges 2021, romanent, resultat pressupostari, cost efectiu dels serveis i turisme per comarca | ok | 2026-11-30 17:50 | 2026-11-30 17:50 | mensual |
 | insolacio — Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat) | ok | 2026-12-01 10:49 | 2026-12-01 10:49 | fix (mitjanes climàtiques) |
-| aigua — Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua) | ok | 2026-12-01 14:46 | 2026-12-01 14:46 | anual |
-| liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
+| risc_incendi — Risc d'incendi forestal: perímetres cremats des del 1986, mapa de perill bàsic, municipis d'alt risc i perímetres de protecció prioritària (Departament d'Agricultura) | ok | 2026-12-01 14:43 | 2026-12-01 14:43 | anual |
 
 ## Detalle de la última ejecución
 
-### aigua: ok (3 s)
+### risc_incendi: ok (43 s)
 
 ```
-9471 files, 222 municipis de Girona, anys 2017-2026
-```
-
-### liquidacions: ok (3245 s)
-
-```
-anys 2010-2025 (avanç); 216 ajuntaments el 2025, 215 amb taxa d'escombraries
+perímetros repetidos quitados: 1
+perímetros: 136 incendios 1986-2024 que tocan la provincia, 63,847 ha dentro; sin descarga: ['2025 (HTTPError)']
+quemado al menos una vez desde 1986: 50,566 ha; 114 municipios y 142 secciones con algún incendio
+peligro: ráster (2592, 2672) de 100 m, CRS PROJCS["ETRS89 / UTM zone 31N",GEOGCS["ETRS89",DATUM["IRENET95",SPHEROID["GRS 1980",6378137,298.257222101]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",3],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH]], 2,032,167 celdas forestales; clases {np.int16(1): np.int64(77449), np.int16(2): np.int64(148263), np.int16(3): np.int64(149873), np.int16(4): np.int64(212445), np.int16(5): np.int64(380606), np.int16(6): np.int64(366393), np.int16(7): np.int64(327059), np.int16(8): np.int64(157788), np.int16(9): np.int64(96143), np.int16(10): np.int64(116148)}
+interfaz: 511,256 viviendas en 213,214 edificios; 141,454 a ≤100 m del bosque (27.7%), 31,983 dentro, 453,974 a ≤500 m; edificios sin sección: 121
+Decret 64/1995: 221 municipios de la provincia, 105 de alto riesgo
+PPP: 8 perímetros en la provincia (B3 Serres del Montnegre i Corredor, BG1 Massís del Montseny, G1 Massís de l'Albera, G2 Cap de Creus, G3 el Montgrí-Muntanya Gran, G4 les Gavarres, G5 Muntanyes de Begur, G6 Massís de Cadiretes); 61 municipios tocan alguno
 ```

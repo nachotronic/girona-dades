@@ -229,6 +229,21 @@
     ["zvn_pct", "amb_terr", ["Zona vulnerable per nitrats", "Terme municipal en zona vulnerable per nitrats (%)"], ["Zona vulnerable por nitratos", "Término municipal en zona vulnerable por nitratos (%)"], NOTA_ZVN, P0],
     ["platges", "amb_terr", ["Platges", "Platges del municipi"], ["Playas", "Playas del municipio"], NOTA_PL, { sumable: true, ...N0 }],
   ];
+  // Risc d'inundació (ACA × Cadastre): m.inu = {clau: valor}, seccions SEC[cusec]["inu_*"], comarques D.arees.com[c]["inu_*"], província a D.ref
+  const NOTA_INU = { ca: "Agència Catalana de l'Aigua, zones inundables de la planificació d'espais fluvials (les mateixes que l'ACA envia al Sistema Nacional de Cartografia de Zones Inundables): probabilitat alta (cada 10 anys), mitjana (100 anys) i baixa o excepcional (500 anys). Es creuen amb el punt de cada edifici del Cadastre i els seus habitatges (inclosos els secundaris). Només rius i rieres estudiats: no inclou la inundació pel mar ni l'aigua que s'acumula als carrers quan plou fort. Al mapa, en blau, les zones inundables.", es: "Agència Catalana de l'Aigua, zonas inundables de la planificación de espacios fluviales (las mismas que la ACA envía al Sistema Nacional de Cartografía de Zonas Inundables): probabilidad alta (cada 10 años), media (100 años) y baja o excepcional (500 años). Se cruzan con el punto de cada edificio del Catastro y sus viviendas (incluidas las secundarias). Solo ríos y rieras estudiados: no incluye la inundación por el mar ni el agua que se acumula en las calles cuando llueve fuerte. En el mapa, en azul, las zonas inundables." };
+  const NOTA_ZFP = { ca: "Agència Catalana de l'Aigua, zona de flux preferent: la part de la zona inundable de 100 anys on l'aigua passa amb més fondària o velocitat (més d'un metre o d'un metre per segon) i fa més mal. Es creua amb el punt de cada edifici del Cadastre.", es: "Agència Catalana de l'Aigua, zona de flujo preferente: la parte de la zona inundable de 100 años donde el agua pasa con más profundidad o velocidad (más de un metro o de un metro por segundo) y hace más daño. Se cruza con el punto de cada edificio del Catastro." };
+  const NOTA_GLO = { ca: "Agència Catalana de l'Aigua, extensió màxima inundada pel temporal Gloria (gener del 2020) a les conques de la Tordera, el Fluvià i el baix Ter, creuada amb el punt de cada edifici del Cadastre.", es: "Agència Catalana de l'Aigua, extensión máxima inundada por el temporal Gloria (enero de 2020) en las cuencas de la Tordera, el Fluvià y el bajo Ter, cruzada con el punto de cada edificio del Catastro." };
+  const INUV = (k) => (m) => (m.inu && m.inu[k] != null ? m.inu[k] : null);
+  // [clau, municipi, secció, comarca, ca, es, nota, format]
+  const INU = [
+    ["p100", "p100", true, true, ["Habitatges en zona inundable", "Habitatges en zona inundable cada 100 anys (%)"], ["Viviendas en zona inundable", "Viviendas en zona inundable cada 100 años (%)"], NOTA_INU, P1],
+    ["p10", "p10", true, true, ["Habitatges en zona inundable freqüent", "Habitatges en zona inundable cada 10 anys (%)"], ["Viviendas en zona inundable frecuente", "Viviendas en zona inundable cada 10 años (%)"], NOTA_INU, P1],
+    ["p500", "p500", true, true, ["Habitatges en zona inundable excepcional", "Habitatges en zona inundable cada 500 anys (%)"], ["Viviendas en zona inundable excepcional", "Viviendas en zona inundable cada 500 años (%)"], NOTA_INU, P1],
+    ["v100", "v100", true, true, ["Habitatges en zona inundable (total)", "Nombre d'habitatges en zona inundable cada 100 anys"], ["Viviendas en zona inundable (total)", "Número de viviendas en zona inundable cada 100 años"], NOTA_INU, { sumable: false, ...N0 }],
+    ["zfp", "zfp", true, true, ["Habitatges on l'aigua corre més", "Habitatges en zona de flux preferent"], ["Viviendas donde el agua corre más", "Viviendas en zona de flujo preferente"], NOTA_ZFP, { sumable: false, ...N0 }],
+    ["a100", "a100", true, true, ["Superfície inundable", "Superfície en zona inundable cada 100 anys (%)"], ["Superficie inundable", "Superficie en zona inundable cada 100 años (%)"], NOTA_INU, P1],
+    ["glo", "glo", false, true, ["Habitatges inundats pel Gloria", "Habitatges dins la zona inundada pel temporal Gloria (2020)"], ["Viviendas inundadas por el Gloria", "Viviendas dentro de la zona inundada por el temporal Gloria (2020)"], NOTA_GLO, { sumable: false, ...N0 }],
+  ];
   // Zones de qualitat de l'aire: colors fixos i fitxa de la zona (municipis i estacions de la XVPCA a la província)
   const COL_ZQA = { "Comarques de Girona": "#106b66", "Empordà": "#2f6fc0", "Pirineu Oriental": "#8a4fa8", "Maresme": "#ef8f2a", "Plana de Vic": "#c2577f" };
   const infoZQA = (m, v, k) => {
@@ -728,6 +743,25 @@
   const INSP = (m) => { const w = SV("w")(m, D.anys && D.anys.sol), k = INSV("kwh")(m); return w != null && k != null ? (w * k) / 1000 : null; };
   // Provincia de los indicadores estimados: media ponderada por población
   const INSG = (f) => () => { let a = 0, w = 0; D.municipios.forEach((m) => { const v = f(m); if (v != null && isFinite(v) && m.poblacion) { a += v * m.poblacion; w += m.poblacion; } }); return { gi: w ? a / w : null }; };
+  // Riesgo de incendio forestal (Departament d'Agricultura): m.ri = {clave: valor}, secciones en SEC[cusec]["inc_*"], provincia en D.ref
+  const RIV = (k) => (m) => (m.ri && m.ri[k] != null ? m.ri[k] : null);
+  const NOTA_CREM = { ca: "Perímetres dels incendis forestals des del 1986 (Departament d'Agricultura, Agents Rurals), creuats amb cada municipi i secció: el que s'ha cremat dins del terme, encara que el foc vingués d'un altre. Una mateixa zona cremada dues vegades compta una sola vegada.", es: "Perímetros de los incendios forestales desde 1986 (Departament d'Agricultura, Agents Rurals), cruzados con cada municipio y sección: lo que ha ardido dentro del término, aunque el fuego viniera de otro. Una misma zona quemada dos veces cuenta una sola vez." };
+  const NOTA_PERILL = { ca: "Mapa de perill bàsic d'incendi forestal 2024 (Departament d'Agricultura): perill estructural del bosc en cel·les de 100 m, de l'1 (baix) al 10 (molt alt), segons la vegetació, la sequera prevista fins al 2050, la meteorologia més desfavorable, els incendis que s'hi han iniciat i la continuïtat del bosc. L'escala és relativa: diu quin bosc té més perill que un altre, no un nivell absolut.", es: "Mapa de peligro básico de incendio forestal 2024 (Departament d'Agricultura): peligro estructural del bosque en celdas de 100 m, del 1 (bajo) al 10 (muy alto), según la vegetación, la sequía prevista hasta 2050, la meteorología más desfavorable, los incendios que se han iniciado y la continuidad del bosque. La escala es relativa: dice qué bosque tiene más peligro que otro, no un nivel absoluto." };
+  const NOTA_WUI = { ca: "Interfície urbana-forestal: habitatges del Cadastre en edificis residencials a 100 metres o menys del terreny forestal (mapa de perill d'incendi 2024, cel·les de 100 m). És on el foc d'un bosc pot arribar a les cases; la llei catalana obliga les urbanitzacions en aquesta situació a tenir una franja de protecció de 25 metres.", es: "Interfaz urbano-forestal: viviendas del Catastro en edificios residenciales a 100 metros o menos del terreno forestal (mapa de peligro de incendio 2024, celdas de 100 m). Es donde el fuego de un bosque puede llegar a las casas; la ley catalana obliga a las urbanizaciones en esta situación a tener una franja de protección de 25 metros." };
+  const RI = [
+    ["crem", ["Superfície cremada des del 1986", "Terme cremat en incendis forestals des del 1986 (%)"], ["Superficie quemada desde 1986", "Término quemado en incendios forestales desde 1986 (%)"], NOTA_CREM, { f: (v) => pct(v, v < 1 ? 2 : 1), c: (v) => pct(v, v < 1 ? 1 : 0) }],
+    ["crem_ha", ["Hectàrees cremades des del 1986", "Hectàrees cremades en incendis forestals des del 1986"], ["Hectáreas quemadas desde 1986", "Hectáreas quemadas en incendios forestales desde 1986"], NOTA_CREM, { sumable: true, ...N0 }],
+    ["crem00", ["Superfície cremada des del 2000", "Terme cremat en incendis forestals des del 2000 (%)"], ["Superficie quemada desde 2000", "Término quemado en incendios forestales desde 2000 (%)"], NOTA_CREM, { f: (v) => pct(v, v < 1 ? 2 : 1), c: (v) => pct(v, v < 1 ? 1 : 0) }],
+    ["bosc", ["Terreny forestal", "Terreny forestal amb perill d'incendi (% del terme)"], ["Terreno forestal", "Terreno forestal con peligro de incendio (% del término)"], NOTA_PERILL, P0],
+    ["perill", ["Perill d'incendi del bosc", "Perill estructural d'incendi mitjà del bosc (de l'1 al 10)"], ["Peligro de incendio del bosque", "Peligro estructural de incendio medio del bosque (del 1 al 10)"], NOTA_PERILL, N1],
+    ["perill_alt", ["Bosc de més perill", "Bosc a les classes de més perill d'incendi (7 a 10 de 10, % del terreny forestal)"], ["Bosque de más peligro", "Bosque en las clases de más peligro de incendio (7 a 10 de 10, % del terreno forestal)"], NOTA_PERILL, P0],
+    ["wui", ["Habitatges tocant al bosc", "Habitatges a 100 metres o menys del bosc (%)"], ["Viviendas junto al bosque", "Viviendas a 100 metros o menos del bosque (%)"], NOTA_WUI, P0],
+    ["wui_n", ["Habitatges tocant al bosc (nombre)", "Habitatges a 100 metres o menys del bosc"], ["Viviendas junto al bosque (número)", "Viviendas a 100 metros o menos del bosque"], NOTA_WUI, { sumable: true, ...N0 }],
+    ["wui_alt", ["Habitatges tocant a bosc de més perill", "Habitatges a 100 metres o menys del bosc amb bosc de les classes de més perill (7 a 10) a 200 m"], ["Viviendas junto a bosque de más peligro", "Viviendas a 100 metros o menos del bosque con bosque de las clases de más peligro (7 a 10) a 200 m"], NOTA_WUI, { sumable: true, ...N0 }],
+    ["unif", ["Cases aïllades tocant al bosc", "Cases unifamiliars (edificis d'un habitatge) a 100 metres o menys del bosc"], ["Casas aisladas junto al bosque", "Casas unifamiliares (edificios de una vivienda) a 100 metros o menos del bosque"], NOTA_WUI, { sumable: true, ...N0 }],
+    ["v500", ["Habitatges a menys de 500 metres del bosc", "Habitatges a 500 metres o menys del bosc (%)"], ["Viviendas a menos de 500 metros del bosque", "Viviendas a 500 metros o menos del bosque (%)"], NOTA_WUI, P0],
+  ];
+  const COL_SN = { 1: "#c8553d", 0: "#a5abb5" };
   const INS = [
     ["h", ["Hores de sol", "Hores de sol a l'any"], ["Horas de sol", "Horas de sol al año"], N0],
     ["kwh", ["Producció d'una placa", "Electricitat que fa 1 kWp de plaques solars ben orientades (kWh l'any)"], ["Producción de una placa", "Electricidad que produce 1 kWp de placas solares bien orientadas (kWh al año)"], N0],
@@ -751,6 +785,34 @@
     ["esc_v", ["Taxa d'escombraries per habitatge", "Taxa de recollida i tractament de residus cobrada per l'ajuntament, per habitatge (€ l'any)"], ["Tasa de basura por vivienda", "Tasa de recogida y tratamiento de residuos cobrada por el ayuntamiento, por vivienda (€ al año)"], "esc", NOTA_ESC, EU],
     ["esc_h", ["Taxa d'escombraries per habitant", "Taxa de recollida i tractament de residus cobrada per l'ajuntament, per habitant (€ l'any)"], ["Tasa de basura por habitante", "Tasa de recogida y tratamiento de residuos cobrada por el ayuntamiento, por habitante (€ al año)"], "esc", NOTA_ESC, EU],
     ["llar", ["Aigua i escombraries d'una llar", "Factura de l'aigua (144 m³) més la taxa d'escombraries per habitatge (€ l'any)"], ["Agua y basura de un hogar", "Factura del agua (144 m³) más la tasa de basura por vivienda (€ al año)"], "esc", { ca: NOTA_AIG.ca + " " + NOTA_ESC.ca, es: NOTA_AIG.es + " " + NOTA_ESC.es }, EU],
+  ];
+  // Mapes de soroll (fase 4, dades del 2022): m.sor = {clave: valor}, secciones en SEC[cusec]["sor_*"], trams de carretera en D.arees.car
+  const SORV = (k) => (m) => (m.sor && m.sor[k] != null ? m.sor[k] : null);
+  const NOTA_SOR_AG = { ca: "Generalitat, mapa estratègic de soroll de l'aglomeració del Gironès (Girona i Salt), fase 4 (dades del 2022). Cada edifici d'habitatges del Cadastre pren la franja de soroll més alta on cau; el percentatge és sobre els habitatges, i el municipi pondera les seccions per població. Lden: mitjana del dia, el vespre i la nit (amb penalització al vespre i la nit); Ln: nit. La UE considera que hi ha efectes sobre la salut a partir de 55 dB Lden i 50 dB Ln; l'OMS recomana no passar de 53 i 45 pel trànsit.", es: "Generalitat, mapa estratégico de ruido de la aglomeración del Gironès (Girona y Salt), fase 4 (datos de 2022). Cada edificio de viviendas del Catastro toma la franja de ruido más alta en la que cae; el porcentaje es sobre las viviendas, y el municipio pondera las secciones por población. Lden: media del día, la tarde y la noche (con penalización en la tarde y la noche); Ln: noche. La UE considera que hay efectos sobre la salud a partir de 55 dB Lden y 50 dB Ln; la OMS recomienda no pasar de 53 y 45 para el tráfico." };
+  const NOTA_SOR_CAR = { ca: "Mapes estratègics de soroll de les carreteres de més de 3 milions de vehicles l'any, fase 4 (2022): Generalitat (trams de la Generalitat) i Ministeri de Transports (memòria del SICA, MITECO: AP-7, N-II, A-2 i altres de l'Estat). Les persones exposades de cada tram, fora de l'aglomeració de Girona i Salt, es reparteixen entre les seccions censals segons la gent que viu a prop del tram: a 100 metres o més lluny, fins que hi caben totes les persones exposades (l'AP-7 arriba a 500 metres). És una estimació; un veí exposat a dues carreteres compta a totes dues, i el màxim és el 100 %. No hi ha les carreteres de la Diputació ni el ferrocarril fora de Girona i Salt. 0 vol dir que el municipi no té cap habitatge prop d'un tram cartografiat.", es: "Mapas estratégicos de ruido de las carreteras de más de 3 millones de vehículos al año, fase 4 (2022): Generalitat (tramos de la Generalitat) y Ministerio de Transportes (memoria del SICA, MITECO: AP-7, N-II, A-2 y otras del Estado). Las personas expuestas de cada tramo, fuera de la aglomeración de Girona y Salt, se reparten entre las secciones censales según la gente que vive cerca del tramo: a 100 metros o más lejos, hasta que caben todas las personas expuestas (la AP-7 llega a 500 metros). Es una estimación; un vecino expuesto a dos carreteras cuenta en las dos, y el máximo es el 100 %. No están las carreteras de la Diputación ni el ferrocarril fuera de Girona y Salt. 0 significa que el municipio no tiene ninguna vivienda cerca de un tramo cartografiado." };
+  const NOTA_SOR_TRAM = { ca: "Persones que viuen a cada franja de soroll al llarg de cada tram, segons el mapa estratègic de soroll de la fase 4 (2022): Generalitat i Ministeri de Transports (SICA). Inclou les persones dins l'aglomeració de Girona i Salt.", es: "Personas que viven en cada franja de ruido a lo largo de cada tramo, según el mapa estratégico de ruido de la fase 4 (2022): Generalitat y Ministerio de Transportes (SICA). Incluye a las personas dentro de la aglomeración de Girona y Salt." };
+  const SOR_AG = [
+    ["t55", ["Soroll de més de 55 dB", "Habitatges amb més de 55 dB de soroll ambiental, Lden (%)"], ["Ruido de más de 55 dB", "Viviendas con más de 55 dB de ruido ambiental, Lden (%)"]],
+    ["t65", ["Soroll de més de 65 dB", "Habitatges amb més de 65 dB de soroll ambiental, Lden (%)"], ["Ruido de más de 65 dB", "Viviendas con más de 65 dB de ruido ambiental, Lden (%)"]],
+    ["t75", ["Soroll de més de 75 dB", "Habitatges amb més de 75 dB de soroll ambiental, Lden (%)"], ["Ruido de más de 75 dB", "Viviendas con más de 75 dB de ruido ambiental, Lden (%)"]],
+    ["tn50", ["Soroll de nit (50 dB)", "Habitatges amb més de 50 dB de soroll a la nit, Ln (%)"], ["Ruido de noche (50 dB)", "Viviendas con más de 50 dB de ruido por la noche, Ln (%)"]],
+    ["tn55", ["Soroll de nit (55 dB)", "Habitatges amb més de 55 dB de soroll a la nit, Ln (%)"], ["Ruido de noche (55 dB)", "Viviendas con más de 55 dB de ruido por la noche, Ln (%)"]],
+    ["v55", ["Soroll del trànsit", "Habitatges amb més de 55 dB de soroll del trànsit de carrers i carreteres, Lden (%)"], ["Ruido del tráfico", "Viviendas con más de 55 dB de ruido del tráfico de calles y carreteras, Lden (%)"]],
+    ["f55", ["Soroll del tren", "Habitatges amb més de 55 dB de soroll del ferrocarril, Lden (%)"], ["Ruido del tren", "Viviendas con más de 55 dB de ruido del ferrocarril, Lden (%)"]],
+    ["i55", ["Soroll de la indústria", "Habitatges amb més de 55 dB de soroll industrial, Lden (%)"], ["Ruido de la industria", "Viviendas con más de 55 dB de ruido industrial, Lden (%)"]],
+    ["o55", ["Soroll de l'oci", "Habitatges amb més de 55 dB de soroll de l'oci nocturn i les activitats, Lden (%)"], ["Ruido del ocio", "Viviendas con más de 55 dB de ruido del ocio nocturno y las actividades, Lden (%)"]],
+  ];
+  const SOR_CAR = [
+    ["car55_p", "sor_car55", ["Soroll de carreteres", "Població exposada a més de 55 dB pel trànsit de les grans carreteres, Lden (%)"], ["Ruido de carreteras", "Población expuesta a más de 55 dB por el tráfico de las grandes carreteras, Lden (%)"]],
+    ["car65_p", "sor_car65", ["Carreteres: més de 65 dB", "Població exposada a més de 65 dB pel trànsit de les grans carreteres, Lden (%)"], ["Carreteras: más de 65 dB", "Población expuesta a más de 65 dB por el tráfico de las grandes carreteras, Lden (%)"]],
+    ["carn_p", "sor_carn", ["Carreteres de nit", "Població exposada a més de 50 dB a la nit pel trànsit de les grans carreteres, Ln (%)"], ["Carreteras de noche", "Población expuesta a más de 50 dB por la noche por el tráfico de las grandes carreteras, Ln (%)"]],
+  ];
+  const SOR_TRAM = [
+    ["p55", ["Tram: persones a més de 55 dB", "Persones que viuen a més de 55 dB pel soroll de cada tram de carretera, Lden"], ["Tramo: personas a más de 55 dB", "Personas que viven a más de 55 dB por el ruido de cada tramo de carretera, Lden"]],
+    ["p65", ["Tram: persones a més de 65 dB", "Persones que viuen a més de 65 dB pel soroll de cada tram de carretera, Lden"], ["Tramo: personas a más de 65 dB", "Personas que viven a más de 65 dB por el ruido de cada tramo de carretera, Lden"]],
+    ["pn50", ["Tram: persones amb soroll de nit", "Persones que viuen a més de 50 dB a la nit pel soroll de cada tram de carretera, Ln"], ["Tramo: personas con ruido de noche", "Personas que viven a más de 50 dB por la noche por el ruido de cada tramo de carretera, Ln"]],
+    ["p55_km", ["Tram: persones per km", "Persones a més de 55 dB per quilòmetre de carretera, Lden"], ["Tramo: personas por km", "Personas a más de 55 dB por kilómetro de carretera, Lden"]],
+    ["imd", ["Trànsit del tram", "Intensitat mitjana diària de vehicles de cada tram"], ["Tráfico del tramo", "Intensidad media diaria de vehículos de cada tramo"]],
   ];
   // Impuestos municipales (m.trib: {clave: {año: valor}})
   const TV = (k) => (m, a) => (a != null && m.trib && m.trib[k] && m.trib[k][a] != null ? m.trib[k][a] : null);
@@ -1092,6 +1154,11 @@
     ...SOL.map(([k, ca, es, fmtk]) => ({ id: "sol_" + k, tema: "ene", ca, es, a: "sol", sumable: ["n", "kw", "nn"].includes(k), v: (m) => SV(k)(m, D.anys && D.anys.sol), t: SV(k), pv: SVR(k, "gi"),
       ref: () => { const a = D.anys && D.anys.sol; return { cat: SVR(k, "cat")(a) }; }, nota: NOTA_SOL, ...fmtk })),
     // Sol i potencial fotovoltaic (PVGIS)
+    ...RI.map(([k, ca, es, nota, fmtk]) => ({ id: "inc_" + k, tema: "eme", ca, es, a: /^crem/.test(k) ? "ri" : "ri_p", sumable: false, v: RIV(k), s: S("inc_" + k), nota, ...fmtk })),
+    { id: "inc_ppp", tema: "eme", ca: ["Perímetre de protecció prioritària", "Terme dins d'un perímetre de protecció prioritària contra incendis (%)"], es: ["Perímetro de protección prioritaria", "Término dentro de un perímetro de protección prioritaria contra incendios (%)"], sumable: false, v: RIV("ppp"), nota: { ca: "Departament d'Agricultura: zones amb gran perill d'incendi i un bosc continu on es poden produir grans incendis forestals, delimitades per carreteres, conreus, pobles o rius. S'hi prioritzen la prevenció i la gestió forestal.", es: "Departament d'Agricultura: zonas con gran peligro de incendio y un bosque continuo donde se pueden producir grandes incendios forestales, delimitadas por carreteras, cultivos, pueblos o ríos. Se priorizan en ellas la prevención y la gestión forestal." }, ...P0 },
+    { id: "inc_alt_risc", tema: "eme", cat: true, ca: ["Municipi d'alt risc d'incendi", "Municipis declarats d'alt risc d'incendi forestal (Decret 64/1995)"], es: ["Municipio de alto riesgo de incendio", "Municipios declarados de alto riesgo de incendio forestal (Decret 64/1995)"],
+      v: (m) => { const v = RIV("alt_risc")(m); return v == null ? null : String(v); }, f: (v) => (v === "1" ? (LANG === "ca" ? "Alt risc" : "Alto riesgo") : (LANG === "ca" ? "No" : "No")), c: (v) => (v === "1" ? (LANG === "ca" ? "Alt risc" : "Alto riesgo") : "No"), color: (v) => COL_SN[v] || "#a5abb5",
+      nota: { ca: "Departament d'Agricultura, Decret 64/1995: els municipis d'alt risc han de tenir un pla de prevenció d'incendis i un inventari de les urbanitzacions que no tenen continuïtat amb el nucli urbà, que han de mantenir una franja de protecció de 25 metres sense vegetació contínua.", es: "Departament d'Agricultura, Decret 64/1995: los municipios de alto riesgo deben tener un plan de prevención de incendios y un inventario de las urbanizaciones sin continuidad con el núcleo urbano, que deben mantener una franja de protección de 25 metros sin vegetación continua." } },
     ...INS.map(([k, ca, es, fmtk]) => ({ id: "ins_" + k, tema: "ene", ca, es, a: "ins", sumable: false, v: INSV(k), s: S("ins_" + k), nota: NOTA_INS, ...fmtk })),
     { id: "ins_med", tema: "ene", ca: ["Radiació solar mesurada", "Radiació solar global mesurada a les estacions del Meteocat (kWh/m² l'any)"], es: ["Radiación solar medida", "Radiación solar global medida en las estaciones del Meteocat (kWh/m² al año)"], a: "ins_met", sumable: false, met: A("ins_rad"), nota: { ca: "Meteocat, Xarxa d'Estacions Meteorològiques Automàtiques (XEMA): irradiació solar global diària sumada de tot l'any. Només estacions amb 350 dies de dades o més. Serveix per contrastar les dades de satèl·lit.", es: "Meteocat, Red de Estaciones Meteorológicas Automáticas (XEMA): irradiación solar global diaria sumada de todo el año. Solo estaciones con 350 días de datos o más. Sirve para contrastar los datos de satélite." }, ...N0 },
     { id: "ins_prod", tema: "ene", ca: ["Electricitat de les plaques", "Electricitat estimada de les plaques d'autoconsum instal·lades, per habitant (kWh l'any)"], es: ["Electricidad de las placas", "Electricidad estimada de las placas de autoconsumo instaladas, por habitante (kWh al año)"], a: "sol", sumable: false, v: INSP, ref: INSG(INSP), nota: NOTA_INS_PROD, ...N0 },
@@ -1113,7 +1180,16 @@
       v: (m) => m.zqa || null, f: (v) => v, c: (v) => v, color: (v) => COL_ZQA[v] || "#a5abb5", infoCat: infoZQA,
       nota: { ca: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: llista de municipis de cada zona de qualitat de l'aire (actualització 2026). Catalunya té 14 zones amb una dispersió i unes emissions semblants; la qualitat de l'aire s'avalua per zones amb les estacions de la XVPCA. La part gironina del Maresme no té cap estació.", es: "Generalitat, Direcció General de Canvi Climàtic i Qualitat Ambiental: lista de municipios de cada zona de calidad del aire (actualización 2026). Cataluña tiene 14 zonas con una dispersión y unas emisiones parecidas; la calidad del aire se evalúa por zonas con las estaciones de la XVPCA. La parte gerundense del Maresme no tiene ninguna estación." },
       notaCat: { ca: "Nombre de municipis de la província a cada zona.", es: "Número de municipios de la provincia en cada zona." } },
+    // Risc d'inundació (ACA): municipi, secció i comarca, amb les zones inundables dibuixades a sobre
+    ...INU.map(([k, km, sec, com, ca, es, nota, fmtk]) => ({ id: "inu_" + k, tema: "amb", ca, es, capa: "inu", buit: () => !D.inu, v: INUV(km), ...(sec ? { s: S("inu_" + k) } : {}), ...(com ? { com: A("inu_" + k) } : {}), nota, ...fmtk })),
     ...AMB_MET.map(([k, ca, es, fmtk]) => ({ id: "amb_m_" + k, tema: "amb", ca, es, a: "amb_met", sumable: false, met: A(k), nota: NOTA_MET, ...fmtk })),
+    // Mapes de soroll: aglomeració de Girona i Salt (secciones), grans carreteres (municipis i seccions) i trams de carretera
+    ...SOR_CAR.map(([k, ks, ca, es]) => ({ id: "sor_" + k, tema: "amb", ca, es, a: "sor", sumable: false, v: SORV(k), s: S(ks), nota: NOTA_SOR_CAR, ...P1 })),
+    { id: "sor_car55", tema: "amb", ca: ["Persones amb soroll de carreteres", "Persones exposades a més de 55 dB pel trànsit de les grans carreteres, Lden"], es: ["Personas con ruido de carreteras", "Personas expuestas a más de 55 dB por el tráfico de las grandes carreteras, Lden"], a: "sor", v: SORV("car55"), nota: NOTA_SOR_CAR, ...N0 },
+    ...SOR_TRAM.map(([k, ca, es]) => ({ id: "sor_tr_" + k, tema: "amb", ca, es, a: "sor", sumable: k !== "p55_km" && k !== "imd", car: A(k), nota: NOTA_SOR_TRAM, ...N0 })),
+    ...SOR_AG.map(([k, ca, es]) => ({ id: "sor_" + k, tema: "amb", ca, es, a: "sor", sumable: false, v: SORV("ag_" + k), s: S("sor_" + k), nota: NOTA_SOR_AG, ...P1 })),
+    { id: "sor_mca", tema: "amb", ca: ["Mapa de capacitat acústica", "Any d'aprovació del mapa de capacitat acústica del municipi"], es: ["Mapa de capacidad acústica", "Año de aprobación del mapa de capacidad acústica del municipio"], a: "sor", sumable: false, v: SORV("mca"),
+      f: (v) => String(Math.round(v)), c: (v) => String(Math.round(v)), nota: { ca: "Generalitat, estat dels mapes de capacitat acústica municipals: el mapa fixa quin soroll es permet a cada zona del municipi (residencial, industrial, oci...). En gris, els municipis que no en tenen cap d'aprovat.", es: "Generalitat, estado de los mapas de capacidad acústica municipales: el mapa fija qué ruido se permite en cada zona del municipio (residencial, industrial, ocio...). En gris, los municipios que no tienen ninguno aprobado." } },
     ...DPM.map(([k, a, ca, es, nota, fmtk]) => ({ id: "dp_" + k, tema: "dp", dk: "dp_" + k, ca, es, a, sumable: false, v: (m) => DP("dp_" + k)(m, D.anys && D.anys[a]), t: a === "dp_plat" ? undefined : DP("dp_" + k), nota,
       ref: ["menor", "directe", "contr_hab"].includes(k) ? () => ({ cat: DPR("dp_" + k)(anyActiu() || (D.anys && D.anys[a])).cat }) : undefined, ...fmtk })),
     ...DPC.map(([k, ca, es]) => ({ id: "dp_c_" + k, tema: "dp", ca, es, a: "dp_subv", sumable: false, com: DPZ(k), nota: NOTA_SUBVC, ...EUR0,
@@ -1352,8 +1428,8 @@
 
   let mapa = null, geoMun = null, geoSec = null, SEC = {}, nivell = "mun", ind = null, llindars = [];
   // Niveles por áreas (salud y policía): geometría y datos por código de área
-  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met", "gas"], ZONA = { abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} }, gas: { geo: null, d: {} } };
-  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met" || n === "gas";
+  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met", "gas", "car"], ZONA = { car: { geo: null, d: {} }, abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} }, gas: { geo: null, d: {} } };
+  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met" || n === "gas" || n === "car";
   // Colores fijos para las áreas básicas de Agents Rurals (por orden de la lista de Idescat)
   const AREES_AAR = ["Alt Empordà", "Baix Empordà", "Garrotxa", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Cerdanya", "Osona - Lluçanès"];
   const colorArea = (v) => { const i = AREES_AAR.indexOf(v); return i >= 0 ? PAIS_COLORS[i] : "#a5abb5"; };
@@ -1541,8 +1617,32 @@
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : !disponible(ind, "sec") && !esArea(nivell) ? t("nomes_mun") : "";
-    controlAnys(); llegenda(); referencies(); ranquing(); info(fixat);
+    controlAnys(); llegenda(); referencies(); ranquing(); info(fixat); capaInu();
     avisa("pinta");
+  }
+
+  // Zones inundables de l'ACA (10, 100 i 500 anys) dibuixades sobre el mapa amb els indicadors de risc d'inundació
+  let inuCarregant = false;
+  const COL_INU = { t500: "#9cc3e6", t100: "#3d85c6", t10: "#0b3d91" };
+  function capaInu() {
+    const vol = ind.capa === "inu";
+    if (vol && !mapa.getSource("inu")) {
+      if (inuCarregant) return;
+      inuCarregant = true;
+      fetch("datos/inundacio.geojson").then((r) => (r.ok ? r.json() : null)).then((g) => {
+        if (!g || mapa.getSource("inu")) return;
+        mapa.addSource("inu", { type: "geojson", data: g });
+        mapa.addLayer({ id: "inu-fill", type: "fill", source: "inu", paint: { "fill-color": ["match", ["get", "zona"], "t10", COL_INU.t10, "t100", COL_INU.t100, COL_INU.t500], "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0.7, 13, 0.45] } }, "hover");
+        capaInu();
+      }).catch(() => {}).finally(() => { inuCarregant = false; });
+      return;
+    }
+    if (mapa.getLayer("inu-fill")) mapa.setLayoutProperty("inu-fill", "visibility", vol ? "visible" : "none");
+    const ll = document.getElementById("llegenda");
+    if (vol && ll && !ll.querySelector(".inu-lleg")) {
+      const T = LANG === "es" ? ["Zona inundable", "cada 10 años", "100 años", "500 años"] : ["Zona inundable", "cada 10 anys", "100 anys", "500 anys"];
+      ll.insertAdjacentHTML("beforeend", `<p class="inu-lleg">${T[0]}: <i style="background:${COL_INU.t10}"></i>${T[1]} <i style="background:${COL_INU.t100}"></i>${T[2]} <i style="background:${COL_INU.t500}"></i>${T[3]}</p>`);
+    }
   }
 
   // Indicadores por categorías (partido del alcalde): un color por bloque
@@ -1555,6 +1655,7 @@
     recompte = Object.entries(n).sort((a, b) => b[1] - a[1]);
     mapa.getSource("zones").setData(geo);
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
+    if (mapa.getLayer("inu-fill")) mapa.setLayoutProperty("inu-fill", "visibility", "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : t("nomes_mun");
     const max = recompte.length ? recompte[0][1] : 1;
@@ -2103,10 +2204,13 @@
       mapa.addSource("municipis", { type: "geojson", data: geoMun });
       mapa.addSource("seleccio", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       mapa.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": ["get", "c"] } });
-      mapa.addLayer({ id: "zones-line", type: "line", source: "zones", paint: { "line-color": "#fffefb", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 12, 1.2] } });
+      mapa.addLayer({ id: "zones-line", type: "line", source: "zones", filter: ["!", ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], paint: { "line-color": "#fffefb", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 12, 1.2] } });
       mapa.addLayer({ id: "limits-mun", type: "line", source: "municipis", layout: { visibility: "none" }, paint: { "line-color": "#13233f", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 12, 1.2] } });
       mapa.addLayer({ id: "hover", type: "line", source: "zones", paint: { "line-color": "#13233f", "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.8, 0] } });
       mapa.addLayer({ id: "seleccio", type: "line", source: "seleccio", paint: { "line-color": "#c8553d", "line-width": 2.5 } });
+      // Niveles de líneas (tramos de carretera): una línea gruesa del color de su valor
+      mapa.addLayer({ id: "zones-ln", type: "line", source: "zones", filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: {
+        "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 7, ["case", ["boolean", ["feature-state", "hover"], false], 6, 3.5], 12, ["case", ["boolean", ["feature-state", "hover"], false], 12, 8]] } });
       // Niveles de puntos (gasolineras): un círculo por punto, del color de su valor
       mapa.addLayer({ id: "zones-pt", type: "circle", source: "zones", filter: ["==", ["geometry-type"], "Point"], paint: {
         "circle-color": ["get", "c"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 3.5, 10, 6, 14, 10],
@@ -2134,7 +2238,7 @@
       hoverId = f ? f.id : null;
       if (f) mapa.setFeatureState({ source: "zones", id: hoverId }, { hover: true });
     };
-    const capes = ["zones-fill", "zones-pt"];
+    const capes = ["zones-fill", "zones-pt", "zones-ln"];
     mapa.on("mousemove", capes, (e) => {
       const f = e.features[0];
       marca(f);

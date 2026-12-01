@@ -129,6 +129,7 @@
           <button type="button" data-nivell="aire" aria-pressed="false" data-t="nivell_aire" hidden>Estacions de l'aire</button>
           <button type="button" data-nivell="met" aria-pressed="false" data-t="nivell_met" hidden>Estacions meteorològiques</button>
           <button type="button" data-nivell="gas" aria-pressed="false" data-t="nivell_gas" hidden>Gasolineres</button>
+          <button type="button" data-nivell="car" aria-pressed="false" data-t="nivell_car" hidden>Trams de carretera</button>
         </div>
         <h3 id="ind-titol" class="ind-titol"></h3>
         <button type="button" class="emb-btn emb-btn-mapa" id="emb-btn-mapa"></button>
@@ -286,11 +287,14 @@
     <header class="sec-cap">
       <p class="sobre"><span class="num">10</span> <span data-t="nav_amb">Medi ambient</span></p>
       <h2 id="h-amb" data-t="h_amb">L'aire, la calor, la pluja i l'aigua</h2>
-      <p class="lead" data-t="lead_amb">Com és l'aire que es respira a les estacions de la província, com s'escalfa el clima, quanta aigua queda als embassaments, quants municipis han patit la sequera, quanta aigua gastem i quant paguem per l'aigua i les escombraries. Al mapa, els temes «Medi ambient» i «Aigua i escombraries» ho baixen a cada estació, municipi i comarca.</p>
+      <p class="lead" data-t="lead_amb">Com és l'aire que es respira a les estacions de la província, com s'escalfa el clima, quanta aigua queda als embassaments, quants municipis han patit la sequera, quanta aigua gastem, quant paguem per l'aigua i les escombraries i quants habitatges són en zona inundable. Al mapa, els temes «Medi ambient» i «Aigua i escombraries» ho baixen a cada estació, municipi, secció censal i comarca.</p>
     </header>
     <div class="xifres amb-xifres" id="amb-xifres"></div>
     <div class="pg-graella" id="amb-grafics"></div>
+    <div id="amb-inu" hidden></div>
     <div id="amb-aig" hidden></div>
+    <div id="amb-sor" hidden></div>
+    <div id="amb-inc" hidden></div>
   </section>
 
   <section id="s-ene" class="amplada sec" aria-labelledby="h-ene">
@@ -439,6 +443,8 @@
       <li data-font="pimec"><a href="https://pimec.org/lobservatori">Pimec, Anuari de la Pime Catalana</a><span data-t="f_pimec">rendibilitat, productivitat, endeutament i vendes de les pimes per demarcació (2013-2024) i per activitat</span></li>
       <li data-font="mapfre"><a href="https://documentacion.fundacionmapfre.org/documentacion/publico/es/media/group/1138552.do">Fundación Mapfre i APTB, Víctimes d'incendis a Espanya</a><span data-t="f_mapfre">morts en incendis per província des del 2010</span></li>
       <li data-font="emergencies"><a href="https://analisi.transparenciacatalunya.cat/d/bks7-dkfd">Departament d'Agricultura</a><span data-t="f_incendis">incendis forestals per municipi d'inici</span></li>
+      <li data-font="risc_incendi"><a href="https://agricultura.gencat.cat/ca/serveis/cartografia-sig/bases-cartografiques/boscos/incendis-forestals/">Departament d'Agricultura, Agents Rurals</a><span data-t="f_ri_per">perímetres dels incendis forestals des del 1986</span></li>
+      <li data-font="risc_incendi"><a href="https://agricultura.gencat.cat/ca/ambits/medi-natural/incendis-forestals/mapa-perill-basic/">Departament d'Agricultura</a><span data-t="f_ri_perill">mapa de perill bàsic d'incendi forestal 2024, municipis d'alt risc i perímetres de protecció prioritària</span></li>
       <li data-font="medi_ambient"><a href="https://analisi.transparenciacatalunya.cat/d/tasf-thgu">Generalitat, Xarxa de Vigilància i Previsió de la Contaminació Atmosfèrica</a><span data-t="f_amb_aire">qualitat de l'aire hora a hora a les estacions automàtiques de la província</span></li>
       <li data-font="medi_ambient"><a href="https://analisi.transparenciacatalunya.cat/d/7bvh-jvq2">Servei Meteorològic de Catalunya (XEMA)</a><span data-t="f_amb_met">temperatura i pluja diàries de les estacions automàtiques</span></li>
       <li data-font="medi_ambient"><a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr">Agència Catalana de l'Aigua</a><span data-t="f_amb_aca">aigua als embassaments, estat de sequera per municipi i consum d'aigua per comarca</span></li>
@@ -450,6 +456,10 @@
       <li data-font="energia"><a href="https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura.html">Ministerio para la Transformación Digital</a><span data-t="f_ene_cob">cobertura de banda ampla i mòbil per municipi des del 2013</span></li>
       <li data-font="aigua"><a href="https://analisi.transparenciacatalunya.cat/d/6st4-ptsi">Agència Catalana de l'Aigua</a><span data-t="f_aig">preu de l'aigua a cada municipi des del 2017: subministrament, clavegueram i cànon</span></li>
       <li data-font="liquidacions"><a href="https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL">Ministerio de Hacienda</a><span data-t="f_liq">liquidació dels pressupostos dels ajuntaments: taxes d'escombraries, aigua i clavegueram des del 2010</span></li>
+      <li data-font="inundacio"><a href="https://aca.gencat.cat/ca/laigua/consulta-de-dades/cartografia-geoserveis/">Agència Catalana de l'Aigua</a><span data-t="f_inu">zones inundables de 10, 100 i 500 anys, zona de flux preferent, temporal Gloria i inundacions històriques</span></li>
+      <li data-font="inundacio"><a href="https://www.sedecatastro.gob.es/">Cadastre</a><span data-t="f_inu_cad">habitatges de cada edifici, per creuar-los amb les zones inundables</span></li>
+      <li data-font="soroll"><a href="https://mediambient.gencat.cat/ca/05_ambits_dactuacio/atmosfera/contaminacio_acustica/">Generalitat, Direcció General de Qualitat Ambiental</a><span data-t="f_sor">mapes estratègics de soroll de l'aglomeració de Girona i Salt i de les carreteres de la Generalitat, i mapes de capacitat acústica municipals</span></li>
+      <li data-font="soroll"><a href="https://sicaweb.miteco.gob.es/">Ministeri per a la Transició Ecològica, Sistema d'Informació sobre Contaminació Acústica (SICA)</a><span data-t="f_sor_sica">mapes estratègics de soroll de les carreteres de l'Estat (Ministeri de Transports)</span></li>
       <li data-font="insolacio"><a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en">PVGIS, Comissió Europea (JRC)</a><span data-t="f_ins">hores de sol, radiació i producció d'una placa solar per secció censal (satèl·lit, 2005-2023)</span></li>
       <li data-font="insolacio"><a href="https://analisi.transparenciacatalunya.cat/d/7bvh-jvq2">Meteocat</a><span data-t="f_ins_met">radiació solar mesurada a les estacions automàtiques</span></li>
       <li data-font="diners_publics"><a href="https://analisi.transparenciacatalunya.cat/d/s9xt-n979">Registre de subvencions i ajuts de Catalunya (RAISC)</a><span data-t="f_dp_raisc">subvencions concedides per la Generalitat, la Diputació, els consells comarcals i els ajuntaments</span></li>
@@ -532,6 +542,9 @@
 <script src="energia.js"></script>
 <script src="insolacio.js"></script>
 <script src="aigua.js"></script>
+<script src="inundacio.js"></script>
+<script src="soroll.js"></script>
+<script src="risc-incendi.js"></script>
 <script src="urbans.js"></script>
 <script src="diners.js"></script>
 <script src="social.js"></script>
