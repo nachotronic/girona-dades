@@ -211,6 +211,8 @@ const T = {
 };
 // Otra web con el mismo código (p. ej. Catalunya en dades): territori.js cambia textos, encuadre y rótulos
 if (window.TERR && TERR.t) for (const l of ["ca", "es"]) Object.assign(T[l], TERR.t[l] || {});
+// Secciones que esa web aún no tiene: fuera de la página y del menú
+if (window.TERR && TERR.amaga) TERR.amaga.forEach((sel) => document.querySelectorAll(`${sel}, a[href="${sel}"]`).forEach((e) => { e.hidden = true; e.style.display = "none"; }));
 
 let LANG = "ca";
 try {
