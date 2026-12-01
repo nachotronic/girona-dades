@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/visorHipermapa/favicon.ico" />
+    <link rel="manifest" href="/visorHipermapa/manifest.json" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Mapa interactiu de la Generalitat de Catalunya" />
+    <meta
+      property="og:description"
+      content="L'Hipermapa és l'eina corporativa de la Generalitat de Catalunya per a publicar i compartir tota la informació geogràfica del territori.
+    L'objectiu d'aquest visor és posar a disposició de la ciutadania la geoinformació oficial del Govern Català.
+    El catàleg de capes, així com tota la informació geogràfica disponible des de l'Hipermapa, està carregada i actualitzada pels responsables de cada departament o organisme, assegurant l'oficialitat de les dades."
+    />
+    <script>
+      !(function (e, t, a, n) {
+        ((e[n] = e[n] || []), e[n].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }));
+        var g = t.getElementsByTagName(a)[0],
+          m = t.createElement(a);
+        ((m.async = !0), (m.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-58L8D3H'), g.parentNode.insertBefore(m, g));
+      })(window, document, 'script', 'dataLayer');
+    </script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
+    <script>
+      touchPunchDelay = 500;
+    </script>
+    <title>Hipermapa</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700" rel="stylesheet" />
+    <script defer="defer" src="/visorHipermapa/static/js/main.f2b5943c.js"></script>
+    <link href="/visorHipermapa/static/css/main.e6e37991.css" rel="stylesheet" />
+  </head>
+  <body>
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-58L8D3H"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe></noscript
+    ><noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
