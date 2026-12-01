@@ -83,14 +83,18 @@ def _sin_elevacio(temps: pd.Series, lat: float, lon: float) -> np.ndarray:
 
 def _hores_sol(h: pd.DataFrame, lat: float, lon: float) -> pd.Series:
     """Parte de cada hora con sol: radiación directa normal de esa hora dividida por la que habría con el
-    cielo despejado (modelo de Meinel), hasta 1. Contar entera cada hora con más de 120 W/m² de media
-    (umbral de la OMM para un instante) da un 20 % más de horas que los heliógrafos de AEMET, porque las
-    horas con nubes y claros cuentan enteras; con esta fracción, las ciudades de referencia quedan a
-    menos de un 10 % de sus valores medidos. La sombra del relieve ya viene en Gb(n) (usehorizon=1)."""
+    cielo despejado (modelo ESRA, turbidez de Linke 2,5 en enero y 4 en julio), hasta 1. Contar entera
+    cada hora con más de 120 W/m² de media (el umbral de la OMM es para un instante) da un 20 % más de
+    horas que los heliógrafos de AEMET, porque las horas con nubes y claros cuentan enteras; así, Barcelona,
+    Madrid y Sevilla quedan a menos de un 5 % de sus normales. La sombra del relieve ya viene en Gb(n)."""
     se = _sin_elevacio(h["time(UTC)"], lat, lon)
+    mes = h["time(UTC)"].str[4:6].astype(int).to_numpy()
+    tl = 2.5 + 1.5 * (1 - np.cos(2 * np.pi * (mes - 1) / 12)) / 2
+    el = np.clip(np.degrees(np.arcsin(np.clip(se, -1, 1))), 0.5, 90)
+    m = 1 / (np.sin(np.radians(el)) + 0.50572 * (el + 6.07995) ** -1.6364)
+    dr = np.where(m <= 20, 1 / (6.6296 + 1.7513 * m - 0.1202 * m ** 2 + 0.0065 * m ** 3 - 0.00013 * m ** 4), 1 / (10.4 + 0.718 * m))
+    clar = 1361 * np.exp(-0.8662 * tl * m * dr)
     dni = h["Gb(n)"].to_numpy(dtype=float)
-    am = 1 / np.clip(se, 0.01, 1)
-    clar = 1361 * 0.7 ** (am ** 0.678)
     return pd.Series(np.where((se > 0.01) & (dni > 0), np.clip(dni / clar, 0, 1), 0.0), index=h.index)
 
 
@@ -111,7 +115,7 @@ def _calcula(lat: float, lon: float, guarda_hores: list | None = None) -> dict:
     h["sol"] = _hores_sol(h, lat, lon)
     o["hores_sol"] = int(round(h["sol"].sum()))
     o["hores_sol_brut"] = int((h["Gb(n)"] > 120).sum())  # horas enteras con más de 120 W/m², para comparar
-    o["metode_sol"] = "meinel"
+    o["metode_sol"] = "esra"
     if guarda_hores is not None:
         guarda_hores.append(h[["time(UTC)", "G(h)", "Gb(n)"]].assign(lat=lat, lon=lon))
     o["ghi"] = round(h["G(h)"].sum() / 1000, 1)
@@ -126,7 +130,7 @@ def _pvgis_tot(d) -> str:
     f = d / "seccions.csv"
     if f.exists() and not os.environ.get("INSOLACIO_FORCAR"):
         ant = pd.read_csv(f, dtype={"cusec": str, "ine": str})
-        if set(ant["cusec"]) == set(punts["cusec"]) and "metode_sol" in ant and (ant["metode_sol"] == "meinel").all() and ant["hores_sol"].notna().all():
+        if set(ant["cusec"]) == set(punts["cusec"]) and "metode_sol" in ant and (ant["metode_sol"] == "esra").all() and ant["hores_sol"].notna().all():
             return f"PVGIS: sin cambios ({len(ant)} secciones ya calculadas; INSOLACIO_FORCAR=1 para recalcular)"
     errors = []
 
