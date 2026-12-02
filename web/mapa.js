@@ -1705,7 +1705,7 @@
     const N = ind.maxCat && recompte.length > ind.maxCat + 1 ? ind.maxCat : 0;
     const fila = ([b, k], i) => `<div class="cat-fila"${N && i >= N ? " hidden" : ""}><i style="background:${colCat(b)}"></i><span class="cat-nom">${ind.c(b)}</span><span class="cat-barra"><b style="width:${(k / max) * 100}%;background:${colCat(b)}"></b></span><span class="cat-n">${k}</span></div>`;
     const ll = document.getElementById("llegenda");
-    ll.innerHTML = `<div class="cat-llista">${recompte.map(fila).join("")}</div>${N ? `<button type="button" class="cat-mes" aria-expanded="false">${t("cat_mes", recompte.length - N)}</button>` : ""}${ind.notaCat ? `<p class="cat-nota">${ind.notaCat[LANG]}</p>` : ""}`;
+    ll.innerHTML = `<div class="cat-llista">${recompte.map(fila).join("")}</div>${N ? `<button type="button" class="cat-mes" aria-expanded="false">${t("cat_mes", recompte.length - N)}</button>` : ""}${ind.notaCat ? `<p class="cat-nota">${window.TERR ? ind.notaCat[LANG].replace(/ de la provín?cia/, LANG === "es" ? " de Cataluña" : " de Catalunya") : ind.notaCat[LANG]}</p>` : ""}`;
     const bm = ll.querySelector(".cat-mes");
     if (bm) bm.addEventListener("click", () => {
       const obert = bm.getAttribute("aria-expanded") !== "true";

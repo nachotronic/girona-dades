@@ -547,7 +547,7 @@
   const EXT = { grup: [], titular: [] };
   const nomGrup = (g, c) => EXT.grup.reduce((r, f) => r || f(g, c), null) || nomGrup0(g, c);
   const nomGrup0 = (g, c) => (c && /^a[sn]:/.test(c) ? tp("ag")[c.slice(3)] || g : c && c.startsWith("ae:") ? `${c.slice(3)} ${tp("anys_edat")}` : c && c.startsWith("cu:") ? tp("cu")[c.slice(3)] || g : c && c.startsWith("hu:") ? tp("hu")[c.slice(3)] || g : c && c.startsWith("esca:") ? (ESCA[c.slice(5)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("sem:") ? (SEM[c.slice(4)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("tt:") ? tp("tt")[c.slice(3)] || g : c && c.startsWith("cti:") ? tp("ct")[c.slice(4)] || g : c && c.startsWith("mes:") ? tp("mesos_c")[+c.slice(4) - 1] : c && c.startsWith("or:") ? (ORIG[c.slice(3)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("atc:") ? (ATC[c.slice(4)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("mo:") ? (MO[c.slice(3)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("z:") ? tp("z_" + c.slice(2)) : c && c.startsWith("pais:") ? nomPais(c.slice(5)) : c && MATERIES[c] ? MATERIES[c][LANG === "ca" ? 0 : 1] : c && CAUSES[c] ? CAUSES[c][LANG === "ca" ? 0 : 1] : LANG === "ca" ? GRUPS_CA[g] || g : GRUPS_ES[g] || g);
-  const nomSerie = (sp, k) => (sp.noms ? tp(sp.noms + "_noms")[k] : tp(k));
+  const nomSerie = (sp, k) => (sp.noms ? tp(sp.noms + "_noms")[k] : window.TERR && k === "gi" ? (LANG === "es" ? "Cataluña" : "Catalunya") : tp(k));
   const unitat = (sp) => (sp.u === "%" ? " %" : sp.u === "€" ? " €" : sp.u === "M" ? " M" : sp.u === "dies" ? " " + tp("dies") : sp.u === "W" ? " W" : sp.u === "m²" ? " m²" : "");
   const etiqueta = (e) => {
     const m = /^(\d{4})-(\d{2})$/.exec(e); if (m) return `${tp("mesos")[+m[2] - 1]} ${m[1]}`;
@@ -728,15 +728,39 @@
     return "";
   }
 
+  // Web d'un territori (Catalunya): l'àmbit ja és Catalunya. Els textos escrits per a Girona es reescriuen
+  // i es treu la comparació amb Catalunya, que seria la mateixa xifra.
+  const terrText = (t) => {
+    if (!window.TERR || !t) return t;
+    const ca = LANG !== "es", C = ca ? "Catalunya" : "Cataluña";
+    return String(t)
+      .replace(/\s*\((?:Catalunya|Cataluña),?[^)]*\)/g, "")
+      .replace(/([.;:])\s*(?:A|a|En|en) (?:Catalunya|Cataluña),?[^.;<]*\./g, ".")
+      .replace(/;\s*(?:a|en) (?:Catalunya|Cataluña),?[^.;<]*/g, "")
+      .replace(/,?\s*(?:davant (?:de|del|dels)|frente a) [^.,;<]*? (?:a|de|en) (?:Catalunya|Cataluña)/g, "")
+      .replace(/la regió sanitària de Girona|la regió de Girona/g, C).replace(/la región sanitaria de Girona|la región de Girona/g, C)
+      .replace(/de la província/g, "de Catalunya").replace(/a la província/g, "a Catalunya").replace(/la província/g, "Catalunya")
+      .replace(/de la provincia/g, "de Cataluña").replace(/en la provincia/g, "en Cataluña").replace(/la provincia/g, "Cataluña")
+      .replace(/\s+\./g, ".").replace(/\.\./g, ".");
+  };
+  const terrSp = (sp) => {
+    if (!window.TERR || !sp || sp.noms) return sp;
+    if (sp.tipus === "barres") return sp.claus && sp.claus.includes("gi") && sp.claus.includes("cat") ? { ...sp, claus: sp.claus.filter((k) => k !== "cat") } : sp;
+    if (sp.series && sp.series.gi && sp.series.cat) { const series = { ...sp.series }; delete series.cat; return { ...sp, series }; }
+    return sp;
+  };
+
   function pintaGrafics(cont, P, ids, font) {
     if (!cont || !P) return;
+    const PG0 = P;
+    if (window.TERR) P = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, ids.includes(k) ? terrSp(v) : v]));
     ids = ids.filter((k) => P[k] && (P[k].tipus === "barres" ? P[k].grups && P[k].grups.length : P[k].series && Object.values(P[k].series).some((x) => x && x.length)));
     cont.innerHTML = ids.map((id) => {
       const sp = P[id];
       const claus = sp.tipus === "barres" ? sp.claus || ["gi", "esp"] : ORDRE.filter((k) => sp.series[k] && sp.series[k].length).reverse();
       return `<figure class="pg-fig" data-id="${id}">
-        <figcaption><span class="pg-tit">${tp(id)[0]}</span><span class="unitat">${tp(sp.q4 && TP[LANG][id + "_q"] ? id + "_q" : id)[1]}</span></figcaption>
-        <p class="pg-h">${titular(id, sp, P)}</p>
+        <figcaption><span class="pg-tit">${tp(id)[0]}</span><span class="unitat">${terrText(tp(sp.q4 && TP[LANG][id + "_q"] ? id + "_q" : id)[1])}</span></figcaption>
+        <p class="pg-h">${terrText(titular(id, window.TERR ? (PG0[id] || sp) : sp, window.TERR ? PG0 : P))}</p>
         <p class="pg-lleg">${claus.map((k) => `<span><i class="pg-dot pg-${k}"></i>${nomSerie(sp, k)}</span>`).join("")}</p>
         <div class="pg-c"></div>${TP[LANG][id + "_nota"] ? `
         <p class="pg-nota">${tp(id + "_nota")}</p>` : ""}
