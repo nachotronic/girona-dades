@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-02 20:40 UTC
+Última ejecución: 2026-12-02 21:04 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -64,22 +64,14 @@
 | aigua_bany — Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat) | ok | 2026-12-01 23:19 | 2026-12-01 23:19 | anual (anàlisis quinzenals a l'estiu) |
 | aigua — Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua) | ok | 2026-12-01 14:46 | 2026-12-01 14:46 | anual |
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
-| ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | avís | — | 2026-12-02 20:37 | anual |
+| ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 
 ## Detalle de la última ejecución
 
-### ine_cens: avís (180 s)
+### ine_cens: ok (168 s)
 
 ```
 cens_sitprof (69993): 8220 files, anys 2021-2024, 137 àmbits; dimensions {'Sexo': ['Hombres', 'Mujeres', 'Total'], 'SITUACIÓN PROFESIONAL': ['Total', 'Trabajador por cuenta ajena fijo o indefinido, y otra situación', 'Trabajador por cuenta ajena temporal', 'Trabajador por cuenta propia que emplea personal', 'Trabajador por cuenta propia que no emplea personal'], 'Tipo de dato': ['Dato base'], 'Relación con la actividad': ['Ocupado/a']}
-cens_activitat (69992): ERROR ValueError: taula 69992: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
-  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a'
-cens_civil (76306): ERROR ValueError: taula 76306: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
-  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a'
-cens_arribada (70381): ERROR ValueError: taula 70381: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
-  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a'
-cens_residencia (70382): ERROR ValueError: taula 70382: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
-  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a'
 ipva_mun (59060): 567 files, anys 2011-2024, 21 àmbits; dimensions {'Tamaño de la vivienda': ['Total'], 'Tipo de dato': ['Variación anual', 'Índice']}
 ipva_prov (59058): 162 files, anys 2011-2024, 2 àmbits; dimensions {'Tamaño de la vivienda': ['Total'], 'Tipo de dato': ['Variación anual', 'Índice'], 'Tipo de vivienda': ['Vivienda colectiva', 'Vivienda unifamiliar']}
 divorcis (20173): 100 files, anys 2013-2025, 2 àmbits; dimensions {'Tipo de disolución matrimonial': ['Divorcios', 'Nulidades', 'Separaciones', 'Total'], 'Tipo de dato': ['Dato base']}
