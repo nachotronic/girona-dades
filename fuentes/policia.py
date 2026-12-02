@@ -27,7 +27,9 @@ def _csv(ident: str) -> pd.DataFrame:
 
 
 def clau_abp(nom: str) -> str:
-    return normaliza(str(nom).replace("ABP", " ").replace("Àrea Bàsica Policial", " "))
+    # Los hechos penales abrevian algún nombre («ABP Alt Camp - C. de Barberà»)
+    nom = str(nom).replace("C. de Barberà", "Conca de Barberà")
+    return normaliza(nom.replace("ABP", " ").replace("Àrea Bàsica Policial", " "))
 
 
 # Tipos de hecho que se guardan aparte (el resto va solo en los totales por título del Código Penal)
