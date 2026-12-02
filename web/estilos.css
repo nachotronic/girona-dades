@@ -1513,3 +1513,22 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 .gas-top li:first-child em { color: var(--accent); }
 .gas-nota { grid-column: 1 / -1; margin: -16px 0 0; font: 12px var(--mono); color: var(--text-3); }
 @media (max-width: 900px) { .gas-tops { grid-template-columns: 1fr; gap: 24px; } .gas-nota { margin: 0; } }
+
+/* Qualitat de l'aigua de bany: tira de temporades (mapa i fitxa) */
+.bany-tira { margin: 10px 0 2px; }
+.bany-tira .bt-q { display: flex; gap: 2px; }
+.bany-tira .bt-q i { flex: 1 1 0; height: 14px; min-width: 4px; }
+.bany-tira .bt-a { display: flex; justify-content: space-between; font: 11px/1.4 "IBM Plex Mono", monospace; color: var(--text-3); margin-top: 2px; }
+.bany-lleg { font: 11px/1.5 "IBM Plex Mono", monospace; color: var(--text-3); margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.bany-lleg i { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 4px; }
+.bany-zones { list-style: none; margin: 0; padding: 0; }
+.bany-zones li { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--vora); font-size: 13px; }
+.bany-zones .bz-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bany-zones .bz-nom small { font: 500 10px var(--mono); color: var(--text-3); text-transform: uppercase; }
+.bany-zones .bt-q { display: flex; gap: 1px; }
+.bany-zones .bt-q i { flex: 1 1 0; height: 12px; }
+.bany-zones .bz-n { font: 500 12px var(--mono); text-align: right; }
+.bany-zones .bz-cap { border-bottom: 0; padding-bottom: 0; }
+.bany-zones .bt-a { display: flex; justify-content: space-between; font: 11px/1.4 "IBM Plex Mono", monospace; color: var(--text-3); }
+.bany-zones .bz-cap .bz-n { font-size: 10px; color: var(--text-3); }
+@media (max-width: 600px) { .bany-zones li { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 2.8em; gap: 6px; } }

@@ -1,0 +1,254 @@
+id,codi,nom,municipi,ine,tipus,costa,lat,lon,des_de,risc_pluja
+0,17138A,Platja Gran,Portbou,17138,mar,Costa Brava nord,42.4270933527,3.16079069346,1990,Baix
+1,17054A,Platja d'en Goixa-els Morts,Colera,17054,mar,Costa Brava nord,42.4064413849,3.15571086516,1990,Baix
+2,17054B,Platja de Garbet,Colera,17054,mar,Costa Brava nord,42.3927646091,3.15258666384,1994,Molt baix
+3,17092A,Platja de Grifeu,Llançà,17092,mar,Costa Brava nord,42.3812506601,3.15569272458,1991,Baix
+4,17092B,Platja del Port,Llançà,17092,mar,Costa Brava nord,42.3714462995,3.15984650301,1990,Mitjà
+5,17092C,Platja de la Farella,Llançà,17092,mar,Costa Brava nord,42.3662285518,3.16508308913,1992,Baix
+6,17092D,Platja del Cau del Llop,Llançà,17092,mar,Costa Brava nord,42.3608331558,3.162647698,1993,Mitjà
+7,17140D,Platja del Port de la Vall,El Port de la Selva,17140,mar,Costa Brava nord,42.3430286621,3.18586340966,1997,Baix
+8,17140A,Platja del Port de la Selva,El Port de la Selva,17140,mar,Costa Brava nord,42.3351293592,3.20035421166,1990,Mitjà
+9,17140B,Platja del Pas,El Port de la Selva,17140,mar,Costa Brava nord,42.3436416275,3.20173076664,1994,Molt baix
+10,17140C,Platja de Tamariua,El Port de la Selva,17140,mar,Costa Brava nord,42.3436201397,3.20962789763,1994,Molt baix
+11,17032C,Platja d'en Ros,Cadaqués,17032,mar,Costa Brava nord,42.2845765553,3.28781791842,1997,Baix
+12,17032A,Platja Gran,Cadaqués,17032,mar,Costa Brava nord,42.2886116186,3.27830029943,1990,Baix
+13,17032B,Platja es Llané Gran,Cadaqués,17032,mar,Costa Brava nord,42.2840464505,3.27551541245,1996,Baix
+14,17152G,Cala Montjoi,Roses,17152,mar,Costa Brava nord,42.2510626344,3.2277058118,1999,Molt baix
+15,17152A,Platja de l'Almadrava,Roses,17152,mar,Costa Brava nord,42.2408611964,3.2073549812,1990,Baix
+16,17152B,Platja de Canyelles Petites,Roses,17152,mar,Costa Brava nord,42.24704,3.19688997734,1994,Mitjà
+17,17152F,Platja dels Palangrers,Roses,17152,mar,Costa Brava nord,42.2503577835,3.18205207171,1997,Baix
+18,17152C,Platja de la Punta,Roses,17152,mar,Costa Brava nord,42.2593243051,3.1791293652,1994,Mitjà
+20,17152D,Platja de Rastrell - Nova,Roses,17152,mar,Costa Brava nord,42.264886952,3.16792241131,1990,Baix
+22,17152E,Platja de Santa Margarida -Salatar,Roses,17152,mar,Costa Brava nord,42.2613788818,3.15357821257,1990,Baix
+23,17047A,Platja de la Rubina,Castelló d'Empúries,17047,mar,Costa Brava nord,42.2534535634,3.1413989321,1990,Baix
+24,17047E,Platja d'Empuriabrava,Castelló d'Empúries,17047,mar,Costa Brava nord,42.2419210061,3.13004015395,1990,Mitjà
+26,17047D,Platja de Can Comes,Castelló d'Empúries,17047,mar,Costa Brava nord,42.2236973878,3.11695226081,1998,Baix
+27,17178A,Platja de Can Sopa- la Gola,Sant Pere Pescador,17178,mar,Costa Brava nord,42.2025271846,3.11066633374,1990,Baix
+32,17178C,Platja de cal Cristià - Cortal de la Vila,Sant Pere Pescador,17178,mar,Costa Brava nord,42.1680030077,3.11196143129,1990,Baix
+33,17178D,Platja del Cortal de la Devesa,Sant Pere Pescador,17178,mar,Costa Brava nord,42.1596117124,3.11327464517,1998,Baix
+35,17062A,Platja del Moll Grec,L'Escala,17062,mar,Costa Brava nord,42.1362227226,3.12130380694,1993,Baix
+36,17062B,Platja de les Muscleres,L'Escala,17062,mar,Costa Brava nord,42.1340136868,3.1217059288,1994,Baix
+38,17062E,Platja del Rec del Molí,L'Escala,17062,mar,Costa Brava nord,42.1275190366,3.12449332746,2000,Alt
+39,17062C,La Platja,L'Escala,17062,mar,Costa Brava nord,42.1264648153,3.13337583575,1993,Alt
+40,17062D,Platja de Riells,L'Escala,17062,mar,Costa Brava nord,42.1149917307,3.13945629655,1990,Mitjà
+41,17199A,Cala Montgó,Torroella de Montgrí,17199,mar,Costa Brava nord,42.1076387179,3.16890387646,1990,Molt baix
+42,17199B,Platja de l'Estartit,Torroella de Montgrí,17199,mar,Costa Brava nord,42.0381667976,3.19564176826,1990,Baix
+43,17199C,Platja de la Fonollera i Mas Pinell,Torroella de Montgrí,17199,mar,Costa Brava nord,42.0147803073,3.19539744716,1990,Baix
+44,17124B,Platja del Grau,Pals,17124,mar,Costa Brava nord,42.0028191894,3.19753350346,1990,Mitjà
+45,17124A,Platja Gran,Pals,17124,mar,Costa Brava nord,41.9875844803,3.20328487544,1995,Baix
+46,17013A,Platja del Racó,Begur,17013,mar,Costa Brava sud,41.9798936487,3.20798257839,1990,Baix
+47,17013F,Platja d'Illa Roja,Begur,17013,mar,Costa Brava sud,41.9774948438,3.21034010265,1999,Molt baix
+48,17013B,Platja de sa Riera,Begur,17013,mar,Costa Brava sud,41.972784789,3.21103073283,1990,Mitjà
+49,17013C,Platja de sa Tuna,Begur,17013,mar,Costa Brava sud,41.9603895972,3.22965904208,1990,Baix
+50,17013D,Platja Fonda,Begur,17013,mar,Costa Brava sud,41.9419100732,3.21749094204,1994,Molt baix
+51,17013E,Platja d'Aiguablava,Begur,17013,mar,Costa Brava sud,41.9339654739,3.21616331559,1991,Molt baix
+52,17117A,Platja de Tamariu,Palafrugell,17117,mar,Costa Brava sud,41.9178786944,3.20767315459,1991,Mitjà
+53,17117B,Platja de Llafranc,Palafrugell,17117,mar,Costa Brava sud,41.8937348536,3.19431485238,1990,Baix
+54,17117C,Platja del Canadell,Palafrugell,17117,mar,Costa Brava sud,41.8887370464,3.18833304277,1990,Baix
+55,17117D,Platja de Port Bo,Palafrugell,17117,mar,Costa Brava sud,41.8882626608,3.18476493356,1994,Mitjà
+57,17117E,Platja del Golfet,Palafrugell,17117,mar,Costa Brava sud,41.8789081218,3.17804711537,1995,Molt baix
+58,17110A,Platja del Crit,Mont-ras,17110,mar,Costa Brava sud,41.8706586181,3.17719493576,1990,Molt baix
+59,17118A,Cala Estreta,Palamós,17118,mar,Costa Brava sud,41.8658875349,3.17353942138,1993,Molt baix
+60,17118B,Platja de Castell,Palamós,17118,mar,Costa Brava sud,41.8626920126,3.15656780224,1991,Baix
+61,17118C,Platja de la Fosca,Palamós,17118,mar,Costa Brava sud,41.8579300704,3.14382097696,1990,Mitjà
+62,17118D,Cala Margarida,Palamós,17118,mar,Costa Brava sud,41.8493817873,3.14022651926,1993,Baix
+63,17118F,Platja del Morro del Vedell,Palamós,17118,mar,Costa Brava sud,41.8480418811,3.13730683739,2014,Baix
+64,17118E,Platja Gran,Palamós,17118,mar,Costa Brava sud,41.8477620696,3.12439232808,1990,Mitjà
+65,17034D,Platja d'es Monestrí,Calonge i Sant Antoni,17034,mar,Costa Brava sud,41.8487802131,3.11546803106,2002,Baix
+66,17034A,Platja de Sant Antoni,Calonge i Sant Antoni,17034,mar,Costa Brava sud,41.8454244794,3.10386723329,1990,Baix
+67,17034B,Platja de Torre Valentina,Calonge i Sant Antoni,17034,mar,Costa Brava sud,41.8397556316,3.09540093154,1990,Baix
+68,17034C,Cala Cristus- Ses Torretes,Calonge i Sant Antoni,17034,mar,Costa Brava sud,41.8315659554,3.08731642816,1991,Baix
+70,17048C,Cala Rovira,"Castell d'Aro, Platja d'Aro i s'Agaró",17048,mar,Costa Brava sud,41.8218929938,3.07386518265,1998,Molt baix
+71,17048A,Platja Gran,"Castell d'Aro, Platja d'Aro i s'Agaró",17048,mar,Costa Brava sud,41.8158793462,3.06907829227,1990,Mitjà
+72,17048B,Platja de sa Conca,"Castell d'Aro, Platja d'Aro i s'Agaró",17048,mar,Costa Brava sud,41.7980213837,3.06067273639,1990,Baix
+73,17160A,Platja de Sant Pol,Sant Feliu de Guíxols,17160,mar,Costa Brava sud,41.7901301612,3.04812103237,1990,Mitjà
+74,17160B,Platja de Sant Feliu,Sant Feliu de Guíxols,17160,mar,Costa Brava sud,41.7802727557,3.03113326872,1990,Mitjà
+75,17160C,Platja dels Canyerets,Sant Feliu de Guíxols,17160,mar,Costa Brava sud,41.7605238415,2.98351932562,2001,Baix
+313,17181B,Platja de Canyet,Santa Cristina d'Aro,17181,mar,Costa Brava sud,41.759567358,2.980957226,2023,Molt baix
+77,17202E,Cala Salionç,Tossa de Mar,17202,mar,Costa Brava sud,41.7478583217,2.96612039677,1998,Baix
+78,17202A,Cala Giverola,Tossa de Mar,17202,mar,Costa Brava sud,41.7372782306,2.95413855253,1991,Baix
+79,17202D,Platja de la Mar Menuda,Tossa de Mar,17202,mar,Costa Brava sud,41.7221390096,2.93837553666,1995,Baix
+80,17202B,Platja Gran,Tossa de Mar,17202,mar,Costa Brava sud,41.7194000218,2.9337086558,1990,Mitjà
+81,17202F,Platja d'es Codolar,Tossa de Mar,17202,mar,Costa Brava sud,41.7159546302,2.93256860118,2000,Alt
+82,17202C,Platja de Llorell,Tossa de Mar,17202,mar,Costa Brava sud,41.7101932687,2.90245194617,1991,Baix
+83,17095A,Cala Canyelles,Lloret de Mar,17095,mar,Costa Brava sud,41.7041814812,2.88336232238,1990,Mitjà
+84,17095B,Platja de Lloret,Lloret de Mar,17095,mar,Costa Brava sud,41.6985610646,2.84890330112,1990,Mitjà
+85,17095C,Platja de Fenals,Lloret de Mar,17095,mar,Costa Brava sud,41.6940246234,2.83248835,1990,Alt
+86,17095D,Platja de sa Boadella,Lloret de Mar,17095,mar,Costa Brava sud,41.6903136258,2.82355678381,1993,Baix
+87,17095E,Platja de Santa Cristina,Lloret de Mar,17095,mar,Costa Brava sud,41.6883707519,2.81824977607,1993,Baix
+88,17023A,Cala de Sant Francesc,Blanes,17023,mar,Costa Brava sud,41.6787158194,2.80702827486,1991,Mitjà
+89,17023B,Platja de Blanes,Blanes,17023,mar,Costa Brava sud,41.6736919007,2.7931728845,1990,Mitjà
+90,17023C,Platja de s'Abanell,Blanes,17023,mar,Costa Brava sud,41.6602884397,2.78296265903,1990,Mitjà
+91,08110A,Platja de la Punta de la Tordera- de la Conca,Malgrat de Mar,,mar,Costa Barcelona Nord,41.6469484957,2.7701196655,1990,Mitjà
+93,08110B,Platja de Malgrat Centre,Malgrat de Mar,,mar,Costa Barcelona Nord,41.6417142859,2.74293139794,1990,Mitjà
+94,08110C,Platja de l'Astillero,Malgrat de Mar,,mar,Costa Barcelona Nord,41.6371995359,2.73205613709,1998,Mitjà
+95,08261B,Platja de Llevant - les Caletes,Santa Susanna,,mar,Costa Barcelona Nord,41.6328590864,2.72382050564,1990,Mitjà
+96,08261C,Platja de les Dunes,Santa Susanna,,mar,Costa Barcelona Nord,41.6273009909,2.70829867754,2010,Alt
+97,08163C,Platja dels Pins,Pineda de Mar,,mar,Costa Barcelona Nord,41.6239893624,2.70031483757,2008,Mitjà
+98,08163A,Platja dels Pescadors,Pineda de Mar,,mar,Costa Barcelona Nord,41.621041574,2.6911450211,1990,Alt
+100,08163B,Platja del Poblenou- la Riera,Pineda de Mar,,mar,Costa Barcelona Nord,41.6161458272,2.67475459669,1990,Alt
+101,08035A,Platja Gran,Calella,,mar,Costa Barcelona Nord,41.6127328127,2.66395153074,1990,Mitjà
+102,08035C,Platja de Garbí,Calella,,mar,Costa Barcelona Nord,41.6096870846,2.65140157394,1990,Mitjà
+103,08035B,Platja de les Roques,Calella,,mar,Costa Barcelona Nord,41.6061423384,2.64177770761,1991,Baix
+104,08235A,Platja de la Platjola i el Morer,Sant Pol de Mar,,mar,Costa Barcelona Nord,41.603477596,2.63060797182,1990,Mitjà
+106,08235B,Platja de les Barques,Sant Pol de Mar,,mar,Costa Barcelona Nord,41.6011298887,2.62455324776,1990,Mitjà
+107,08235C,Platja de Can Villar,Sant Pol de Mar,,mar,Costa Barcelona Nord,41.5981392542,2.61720499909,1991,Mitjà
+108,08235F,Platja de la Murtra,Sant Pol de Mar,,mar,Costa Barcelona Nord,41.5942687621,2.60457872053,1999,Baix
+109,08235G,Platja Roques Blanques,Sant Pol de Mar,,mar,Costa Barcelona Nord,41.5915315579,2.59708973819,2015,Baix
+110,08040A,Platja de Canet,Canet de Mar,,mar,Costa Barcelona Nord,41.5873006991,2.58526289466,1990,Mitjà
+111,08040B,Platja de Cavaió,Canet de Mar,,mar,Costa Barcelona Nord,41.5837633244,2.57436705251,1990,Baix
+112,08006A,Platja de Cavaió,Arenys de Mar,,mar,Costa Barcelona Nord,41.5812168728,2.56829002597,1990,Baix
+113,08006B,Platja de la Picòrdia,Arenys de Mar,,mar,Costa Barcelona Nord,41.5779552047,2.55352122772,1990,Alt
+115,08006D,Platja de la Musclera,Arenys de Mar,,mar,Costa Barcelona Nord,41.5713123946,2.53556040985,2010,Baix
+116,08032A,Platja del Kalima,Caldes d'Estrac,,mar,Costa Barcelona Nord,41.568804697,2.53021699967,1990,Mitjà
+117,08032B,Platja dels Tres Micos,Caldes d'Estrac,,mar,Costa Barcelona Nord,41.5666829167,2.52459532376,1991,Mitjà
+118,08264A,Platja de Sant Vicenç,Sant Vicenç de Montalt,,mar,Costa Barcelona Nord,41.5638454946,2.51806783612,1990,Mitjà
+119,08197A,Platja de les Barques - l'Estació,Sant Andreu de Llavaneres,,mar,Costa Barcelona Nord,41.5562044076,2.50071473842,1990,Mitjà
+121,08121B,Platja de Sant Simó,Mataró,,mar,Costa Barcelona Nord,41.5429520783,2.4619451351,1991,Mitjà
+122,08121C,Platja del Callao,Mataró,,mar,Costa Barcelona Nord,41.5390538262,2.45607579725,1990,Mitjà
+123,08121D,Platja del Varador,Mataró,,mar,Costa Barcelona Nord,41.5352409149,2.45032082303,1990,Alt
+124,08121E,Platja de Ponent,Mataró,,mar,Costa Barcelona Nord,41.5286738784,2.44055201352,2009,Alt
+126,08029A,Platja de Cabrera (Vinyals),Cabrera de Mar,,mar,Costa Barcelona Nord,41.5071833329,2.40452218289,1990,Alt
+128,08219B,Platja de l'Astillero - l'Almadrava,Vilassar de Mar,,mar,Costa Barcelona Nord,41.501332691,2.39210127717,1990,Alt
+129,08219C,Platja de Ponent,Vilassar de Mar,,mar,Costa Barcelona Nord,41.4974847228,2.38395609977,1990,Alt
+130,08172A,Platja de Llevant,Premià de Mar,,mar,Costa Barcelona Nord,41.4930664606,2.37408861931,1991,Mitjà
+133,08172B,Platja del Pla de l'Ós-Bellamar,Premià de Mar,,mar,Costa Barcelona Nord,41.4863753536,2.35166878985,1990,Alt
+135,08118A,Platja d'Ocata,El Masnou,,mar,Costa Barcelona Nord,41.4779702447,2.32012050773,1990,Alt
+136,08118B,Platja del Masnou,El Masnou,,mar,Costa Barcelona Nord,41.4752348793,2.30551349068,1994,Alt
+137,08126A,Platja de Monsolís - les Barques,Montgat,,mar,Costa Barcelona Nord,41.4692084989,2.28885002603,1990,Alt
+139,08126B,Platja de les Roques,Montgat,,mar,Costa Barcelona Nord,41.4644943471,2.27710906144,2018,Mitjà
+141,08015B,Platja de Cristall,Badalona,,mar,Costa Barcelona Nord,41.4551260439,2.26083800965,1990,Alt
+143,08015C,Platja dels Pescadors,Badalona,,mar,Costa Barcelona Nord,41.4487613597,2.25309185402,1990,Alt
+147,08015D,Platja de Coco,Badalona,,mar,Costa Barcelona Nord,41.4385346949,2.24473175559,1990,Alt
+311,08015F,Platja de la Marina,Badalona,,mar,Costa Barcelona Nord,41.4317901,2.2406293,2021,Alt
+149,08194A,Platja del Litoral,Sant Adrià de Besos,,mar,Costa Barcelona Nord,41.4219245911,2.23385369469,1990,Alt
+150,08194B,Platja del Fòrum,Sant Adrià de Besos,,mar,Costa Barcelona Nord,41.4161215647,2.23113691349,1991,Alt
+151,08019H,Zona de Banys Fòrum,Barcelona,,mar,Costa Barcelona Nord,41.409230146,2.22646323868,2009,Mitjà
+152,08019G,Platja de Llevant,Barcelona,,mar,Costa Barcelona Nord,41.4045242834,2.21803195595,2007,Alt
+153,08019A,Platja de la Nova Mar Bella,Barcelona,,mar,Costa Barcelona Nord,41.4017108334,2.21499291403,1991,Alt
+154,08019B,Platja de la Mar Bella,Barcelona,,mar,Costa Barcelona Nord,41.3983660086,2.21191089849,1990,Alt
+155,08019C,Platja del Bogatell,Barcelona,,mar,Costa Barcelona Nord,41.3938364274,2.20610145761,1990,Alt
+156,08019D,Platja de la Nova Icària,Barcelona,,mar,Costa Barcelona Nord,41.3905266248,2.20234090502,1992,Alt
+157,08019E,Platja del Somorrostro,Barcelona,,mar,Costa Barcelona Nord,41.3835644383,2.19582767005,1990,Alt
+158,08019I,Platja de la Barceloneta,Barcelona,,mar,Costa Barcelona Nord,41.3801383084,2.19370800171,1991,Alt
+159,08019K,Platja de Sant Miquel,Barcelona,,mar,Costa Barcelona Nord,41.3770237386,2.19161051727,1990,Alt
+160,08019L,Platja de Sant Sebastià,Barcelona,,mar,Costa Barcelona Nord,41.3731358894,2.18984192133,1992,Alt
+282,08169B,Platja del Prat (Can Camins),El Prat de Llobregat,,mar,Costa Barcelona Sud,41.2849560437,2.0996131013,1990,Baix
+162,08301B,Platja del Remolar- Pineda de Cal Francès,Viladecans,,mar,Costa Barcelona Sud,41.2757605911,2.06904554502,1990,Mitjà
+287,08301C,Platja de la Murtra - la Pineda,Viladecans,,mar,Costa Barcelona Sud,41.2706691624,2.04693594874,1990,Alt
+237,08089B,Platja de l'Estany,Gavà,,mar,Costa Barcelona Sud,41.2703360739,2.04429873761,1990,Alt
+163,08089C,Platja de Gavà,Gavà,,mar,Costa Barcelona Sud,41.2674566403,2.02890524732,1990,Alt
+312,08089D,Platja de les Marines,Gavà,,mar,Costa Barcelona Sud,41.264337935,2.005087897,2022,Alt
+164,08056B,Platja de la Pineda,Castelldefels,,mar,Costa Barcelona Sud,41.2643947395,1.98912309985,1990,Alt
+165,08056C,Platja de les Lluminetes,Castelldefels,,mar,Costa Barcelona Sud,41.2645146472,1.97381738125,1990,Mitjà
+166,08056D,Platja del Baixador,Castelldefels,,mar,Costa Barcelona Sud,41.2646192295,1.9573917285,1990,Mitjà
+167,08270A,Platja de les Botigues,Sitges,,mar,Costa Barcelona Sud,41.2625351328,1.93449158423,1990,Mitjà
+168,08270B,Platja del Garraf,Sitges,,mar,Costa Barcelona Sud,41.2542151333,1.90429478782,1991,Mitjà
+169,08270C,Platja d'Aiguadolç,Sitges,,mar,Costa Barcelona Sud,41.2364584382,1.8280658899,1991,Mitjà
+170,08270G,Platja dels Balmins,Sitges,,mar,Costa Barcelona Sud,41.2359057294,1.82000540208,1999,Mitjà
+171,08270D,Platja de Sant Sebastià,Sitges,,mar,Costa Barcelona Sud,41.2359486745,1.81434042198,1990,Alt
+173,08270E,Platja de la Ribera,Sitges,,mar,Costa Barcelona Sud,41.2342483282,1.80706636696,1990,Mitjà
+175,08270H,Platja de l'Estanyol,Sitges,,mar,Costa Barcelona Sud,41.2319179788,1.80006643645,1999,Mitjà
+177,08270F,Platja de la Barra,Sitges,,mar,Costa Barcelona Sud,41.2284318423,1.79264465978,1990,Baix
+178,08270I,Platja de Terramar,Sitges,,mar,Costa Barcelona Sud,41.2264477685,1.78963544821,2003,Baix
+180,08307A,Platja del Far de S. Cristòfol,Vilanova i la Geltrú,,mar,Costa Barcelona Sud,41.2167272015,1.73974817186,1990,Alt
+181,08307B,Platja de Ribes-roges,Vilanova i la Geltrú,,mar,Costa Barcelona Sud,41.2130295291,1.72297606047,1990,Mitjà
+182,08307E,Platja d'Adarró,Vilanova i la Geltrú,,mar,Costa Barcelona Sud,41.2113850252,1.71684114918,2001,Mitjà
+183,08307C,Platja de Sant Gervasi,Vilanova i la Geltrú,,mar,Costa Barcelona Sud,41.2100744086,1.71159459087,1991,Baix
+185,08307D,Platja d'Ibersol,Vilanova i la Geltrú,,mar,Costa Barcelona Sud,41.2031949048,1.68481628566,1994,Baix
+186,08074A,Platja Llarga,Cubelles,,mar,Costa Barcelona Sud,41.2011449301,1.6805372147,1990,Baix
+187,08074D,Platja de la Mota de Sant Pere,Cubelles,,mar,Costa Barcelona Sud,41.197687685,1.66558959962,2018,Baix
+188,08074B,Platja de les Salines,Cubelles,,mar,Costa Barcelona Sud,41.1950745556,1.65588361648,1991,Baix
+189,08074C,Platja de les Gavines,Cubelles,,mar,Costa Barcelona Sud,41.1950763516,1.64723920666,2016,Alt
+190,43051B,Platja de Cunit Llevant,Cunit,,mar,Costa Daurada,41.1939073823,1.63932204773,1990,Mitjà
+289,43051C,Platja de Cunit Ponent,Cunit,,mar,Costa Daurada,41.1915762349,1.62485678304,1990,Mitjà
+333,43037D,Platja de Segur Llevant,Calafell,,mar,Costa Daurada,41.18946,1.611498,1990,Mitjà
+353,43037E,Platja de Segur Ponent,Calafell,,mar,Costa Daurada,41.188563,1.600597,1990,Mitjà
+192,43037C,Platja de l'Estany-Mas Mel,Calafell,,mar,Costa Daurada,41.1882563764,1.58913302549,1995,Baix
+193,43037B,Platja de Calafell,Calafell,,mar,Costa Daurada,41.1867675234,1.57435675236,1990,Mitjà
+194,43163A,Platja de Sant Salvador,El Vendrell,,mar,Costa Daurada,41.1842628545,1.5543482787,1990,Mitjà
+373,43163D,Platja de Coma-ruga Llevant,El Vendrell,,mar,Costa Daurada,41.179475,1.529978,1990,Baix
+374,43163E,Platja de Coma-ruga Ponent,El Vendrell,,mar,Costa Daurada,41.178227,1.518146,1990,Baix
+196,43163C,Platja del Francàs,El Vendrell,,mar,Costa Daurada,41.1757024766,1.50512946031,1990,Baix
+197,43131A,Platja de la Costa Daurada,Roda de Berà,,mar,Costa Daurada,41.1717472375,1.49087219962,1990,Baix
+198,43131D,Platja de la Pallisseta,Roda de Berà,,mar,Costa Daurada,41.1691185589,1.48276978653,2017,Mitjà
+199,43131C,Platja de la Punta del Guineu,Roda de Berà,,mar,Costa Daurada,41.168432119,1.47937447276,1999,Molt baix
+200,43131B,Platja Llarga,Roda de Berà,,mar,Costa Daurada,41.1650348788,1.46384389148,1990,Baix
+201,43050A,Platja de Creixell,Creixell,,mar,Costa Daurada,41.1590419736,1.44979029324,1990,Baix
+202,43153B,Platja dels Muntanyans,Torredembarra,,mar,Costa Daurada,41.1512307742,1.43014724614,1990,Baix
+203,43153C,Platja del Barri Marítim,Torredembarra,,mar,Costa Daurada,41.1439070144,1.41361154528,1990,Mitjà
+204,43153D,Platja de la Paella,Torredembarra,,mar,Costa Daurada,41.140115416,1.40517171867,1990,Mitjà
+205,43153E,Platja del Canyadell,Torredembarra,,mar,Costa Daurada,41.1325159286,1.39052551891,2014,Baix
+206,43012A,Platja d'Altafulla,Altafulla,,mar,Costa Daurada,41.1340287242,1.37888209608,1990,Baix
+208,43148A,Platja de Tamarit,Tarragona,,mar,Costa Daurada,41.1310332016,1.36450489863,1990,Alt
+210,43148B,Platja de la Móra,Tarragona,,mar,Costa Daurada,41.1279352309,1.3462480149,1990,Baix
+213,43148C,Platja Llarga,Tarragona,,mar,Costa Daurada,41.1296552209,1.31660286672,1990,Baix
+217,43148D,Platja de la Savinosa,Tarragona,,mar,Costa Daurada,41.123082923,1.28503637845,1991,Molt baix
+218,43148E,Platja de l'Arrabassada,Tarragona,,mar,Costa Daurada,41.119480274,1.27623162294,1990,Mitjà
+219,43148F,Platja del Miracle,Tarragona,,mar,Costa Daurada,41.1139015596,1.26060842715,1990,Alt
+221,43171B,Platja de la Pineda,Vila-seca,,mar,Costa Daurada,41.0786663511,1.18439372261,1990,Baix
+222,43171C,Platja del Racó,Vila-seca,,mar,Costa Daurada,41.0693173822,1.17895649778,1990,Mitjà
+223,43905A,Cala Crancs,Salou,,mar,Costa Daurada,41.0565000268,1.16789229607,1991,Baix
+224,43905B,Cala Font,Salou,,mar,Costa Daurada,41.0594268131,1.16200664392,1991,Mitjà
+225,43905C,Platja Llarga,Salou,,mar,Costa Daurada,41.0657165393,1.15380566408,1991,Mitjà
+226,43905D,Platja Capellans,Salou,,mar,Costa Daurada,41.0684785339,1.14857101114,1993,Mitjà
+227,43905E,Platja de Llevant,Salou,,mar,Costa Daurada,41.0735075342,1.13868155699,1990,Mitjà
+228,43905F,Platja de Ponent,Salou,,mar,Costa Daurada,41.0748431558,1.12389834079,1990,Alt
+229,43038H,Platja del Cap de Sant Pere,Cambrils,,mar,Costa Daurada,41.0719836832,1.11286649281,2001,Alt
+230,43038A,Platja de Vilafortuny,Cambrils,,mar,Costa Daurada,41.0686118745,1.0980574716,1990,Mitjà
+231,43038B,Platja de l'Esquirol,Cambrils,,mar,Costa Daurada,41.0646246637,1.0863469015,1990,Baix
+232,43038I,Platja de Cavet,Cambrils,,mar,Costa Daurada,41.0643206459,1.07894255035,2007,Mitjà
+233,43038C,Platja del Prat d'en Forés-Regueral,Cambrils,,mar,Costa Daurada,41.0663701202,1.07048969727,1990,Baix
+234,43038K,Platja de la Riera,Cambrils,,mar,Costa Daurada,41.0637793868,1.05654173103,2016,Alt
+235,43038D,Platja de l'Horta de Santa Maria,Cambrils,,mar,Costa Daurada,41.0639538855,1.05370529872,1997,Mitjà
+236,43038E,Platja de la Llosa,Cambrils,,mar,Costa Daurada,41.0624413059,1.0450860543,1997,Baix
+238,43038J,Platja de l'Ardiaca,Cambrils,,mar,Costa Daurada,41.056827584,1.03370359746,1997,Baix
+240,43092A,Platja de la Pixerota,Mont-roig del Camp,,mar,Costa Daurada,41.0433358283,1.00317781553,1991,Baix
+241,43092B,Platja de la Porquerola,Mont-roig del Camp,,mar,Costa Daurada,41.0336007311,0.97530597496,1991,Baix
+242,43092C,Platja de la Casa dels lladres,Mont-roig del Camp,,mar,Costa Daurada,41.0256746231,0.96257343828,1990,Baix
+243,43092E,Cala del Vienesos-platja dels Espenyals,Mont-roig del Camp,,mar,Costa Daurada,41.0161762107,0.95145907375,1996,Molt baix
+244,43092D,Platja Cristall,Mont-roig del Camp,,mar,Costa Daurada,40.9965566922,0.93407769708,1990,Baix
+245,43162A,Platja de la Punta del riu,Vandellòs i l'Hospitalet de l'Infant,,mar,Costa Daurada,40.9906830143,0.93051646268,1991,Baix
+246,43162B,Platja de l'Arenal,Vandellòs i l'Hospitalet de l'Infant,,mar,Costa Daurada,40.985449402,0.91211539755,1993,Baix
+247,43162C,Platja del Torn,Vandellòs i l'Hospitalet de l'Infant,,mar,Costa Daurada,40.9719766201,0.89480118792,1993,Baix
+248,43162D,Platja de l'Almadrava,Vandellòs i l'Hospitalet de l'Infant,,mar,Costa Daurada,40.9399989657,0.85807263058,1990,Baix
+249,43013A,Cala Calafató,L'Ametlla de Mar,,mar,Costa Terres de l'Ebre,40.9221671718,0.84127444289,1990,Molt baix
+250,43013B,Platja Sant Jordi d'Alfama,L'Ametlla de Mar,,mar,Costa Terres de l'Ebre,40.912024049,0.83200123123,1993,Molt baix
+251,43013C,Cala Forn,L'Ametlla de Mar,,mar,Costa Terres de l'Ebre,40.9082633122,0.82633580647,1990,Molt baix
+252,43013D,Platja de Pixavaques,L'Ametlla de Mar,,mar,Costa Terres de l'Ebre,40.8868605217,0.80679955289,1991,Mitjà
+253,43013E,Platja de l'Alguer,L'Ametlla de Mar,,mar,Costa Terres de l'Ebre,40.8846792193,0.80556659271,1991,Baix
+254,43013F,Platja de l'Estany,L'Ametlla de Mar,,mar,Costa Terres de l'Ebre,40.868332464,0.79247723801,2010,Molt baix
+255,43104A,Platja del Pont de l'Àlia,El Perelló,,mar,Costa Terres de l'Ebre,40.8459141319,0.75161375698,1993,Molt baix
+256,43104C,Platja de Santa Llúcia,El Perelló,,mar,Costa Terres de l'Ebre,40.8282426719,0.74149714405,1991,Molt baix
+310,43104E,Platja del Morro de Gos,El Perelló,,mar,Costa Terres de l'Ebre,40.826278,0.74205786,2021,Molt baix
+257,43104D,Cala de la Buena,El Perelló,,mar,Costa Terres de l'Ebre,40.8248259502,0.7410551361,1996,Baix
+258,43906A,Platja del Cap Roig,L'Ampolla,,mar,Costa Terres de l'Ebre,40.8212729794,0.73235786042,1991,Baix
+259,43906B,Platja de les Avellanes,L'Ampolla,,mar,Costa Terres de l'Ebre,40.8125576072,0.71467219382,1991,Baix
+260,43906C,Platja de l'Arenal,L'Ampolla,,mar,Costa Terres de l'Ebre,40.794770506,0.70264551107,1990,Baix
+261,43901A,Platja de la Marquesa,Deltebre,,mar,Costa Terres de l'Ebre,40.7591614237,0.8009977477,1993,Baix
+262,43901B,Platja de la Bassa d'Arena,Deltebre,,mar,Costa Terres de l'Ebre,40.7456053666,0.81504963015,1994,Alt
+263,43901C,Platja de Riumar,Deltebre,,mar,Costa Terres de l'Ebre,40.7298417813,0.83806978756,1990,Mitjà
+264,43902A,Platja del Migjorn,Sant Jaume d'Enveja,,mar,Costa Terres de l'Ebre,40.6777520612,0.84057865638,1991,Baix
+265,43902B,Platja del Serrallo,Sant Jaume d'Enveja,,mar,Costa Terres de l'Ebre,40.6684102798,0.82150227825,1992,Baix
+266,43014A,Platja d'Eucaliptus,Amposta,,mar,Costa Terres de l'Ebre,40.6520414385,0.78100940977,1990,Mitjà
+267,43136A,Platja del Trabucador,la Ràpita,,mar,Costa Terres de l'Ebre,40.6299246561,0.74378314265,1994,Molt baix
+268,43136B,Platja de l'Aluet,la Ràpita,,mar,Costa Terres de l'Ebre,40.6274101839,0.74042059133,1992,Molt baix
+269,43136C,Platja del Parc de Garbí,la Ràpita,,mar,Costa Terres de l'Ebre,40.6138976631,0.59299237025,1990,Baix
+591,43136E,Platja dels Hortets,la Ràpita,,mar,Costa Terres de l'Ebre,40.61201633,0.589844358,,Mitjà
+275,43136D,Platja de les Delícies,la Ràpita,,mar,Costa Terres de l'Ebre,40.6063617529,0.5832405398,1997,Baix
+277,43004A,Platja de la Martinenca,Alcanar,,mar,Costa Terres de l'Ebre,40.5730045875,0.5464159831,1991,Baix
+278,43004D,Platja del Maricel,Alcanar,,mar,Costa Terres de l'Ebre,40.5691532493,0.54024902262,1998,Baix
+279,43004E,Platja de les Cases d'Alcanar-Marjal,Alcanar,,mar,Costa Terres de l'Ebre,40.5473297626,0.52601473814,1990,Baix
+292,25161A,Embassament de Sant Antoni 3,Conca de Dalt,,interior,Zones de bany interior,42.223433,0.974651,1994,Molt baix
+290,25190A,Embassament de Sant Antoni 1,Salas de Pallars,,interior,Zones de bany interior,42.204191,0.940466,1994,Molt baix
+291,25215A,Embassament de Sant Antoni 2,Talarn,,interior,Zones de bany interior,42.187111,0.923209,1994,Molt baix
+301,25062A,Segre,Camarasa,,interior,Zones de bany interior,41.881447,0.877883,1994,Molt baix
+309,25082A,Pantà de la Torrassa,Espot,,interior,Zones de bany interior,42.585398461,1.134103833,2018,Mitjà
+298,17060A,Embassament de Darnius Boadella,Darnius,17060,interior,Zones de bany interior,42.354256,2.824386,1994,Molt baix
+299,17015A,Estany de Banyoles 1,Banyoles,17015,interior,Zones de bany interior,42.123186,2.757770,1994,Baix
+300,17015B,Estany de Banyoles 2,Banyoles,17015,interior,Zones de bany interior,42.130747,2.759863,1994,Baix
+302,25075A,Embassament de Sant Ponç,Clariana de Cardener,,interior,Zones de bany interior,41.965793,1.608990,1994,Molt baix
+295,08299A,Embassament de la Baells,Vilada,,interior,Zones de bany interior,42.129314,1.895708,1994,Molt baix
+296,08303A,Embassament de Sau 1,Vilanova de Sau,,interior,Zones de bany interior,41.976594,2.399214,2004,Molt baix
+297,08303B,Embassament de Sau 2,Vilanova de Sau,,interior,Zones de bany interior,41.969087,2.396702,2004,Molt baix
+294,43049A,Embassament de Siurana,Cornudella de Montsant,,interior,Zones de bany interior,41.253692,0.912096,2002,Molt baix

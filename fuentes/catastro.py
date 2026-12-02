@@ -19,14 +19,15 @@ from lxml import etree
 
 from .comun import RAW, carpeta, descargar, get, normaliza
 from .territorio import municipios
+from .ambito import AMBITO
 
-ATOM = "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/17/ES.SDGC.BU.atom_17.xml"
+ATOM = "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/{p}/ES.SDGC.BU.atom_{p}.xml"
 CAMPOS = {"currentUse": "uso", "numberOfDwellings": "viviendas", "numberOfBuildingUnits": "inmuebles",
           "numberOfFloorsAboveGround": "plantas", "value": "superficie_m2"}
 
 
-def _entradas() -> list[tuple[str, str, str]]:
-    xml = etree.fromstring(get(ATOM).content)
+def _entradas(prov: str = "17") -> list[tuple[str, str, str]]:
+    xml = etree.fromstring(get(ATOM.format(p=prov)).content)
     ns = {"a": "http://www.w3.org/2005/Atom"}
     res = []
     for e in xml.findall("a:entry", ns):
@@ -38,9 +39,12 @@ def _entradas() -> list[tuple[str, str, str]]:
     return res
 
 
-def _codigos(entradas) -> pd.DataFrame:
+def _codigos(entradas, prov: str = "17") -> pd.DataFrame:
     mun = municipios()
-    por_nombre = dict(zip(mun["nom_normalitzat"], mun["codi_ine"]))
+    mun = mun[mun["codi_ine"].str[:2] == prov]  # los nombres solo se buscan dentro de la provincia (homónimos)
+    # «Les» (Aran) se queda sin nombre normalizado: todo son artículos. Se usa el nombre en minúsculas
+    claus = mun["nom_normalitzat"].fillna(mun["nom"].str.lower())
+    por_nombre = dict(zip(claus, mun["codi_ine"]))
     # El feed del Catastro pierde la ç y la ï ("CORÇÀ" llega como "COR A")
     for nom, ine in zip(mun["nom"], mun["codi_ine"]):
         por_nombre.setdefault(normaliza(re.sub(r"[çÇïÏüÜ]", " ", nom)), ine)
@@ -92,8 +96,12 @@ def _edificios(zip_path, cod):
 
 def ejecutar() -> str:
     salida = carpeta("catastro")
-    entradas = _entradas()
-    codigos = _codigos(entradas)
+    entradas, trozos = [], []
+    for prov in AMBITO:
+        e = _entradas(prov)
+        entradas += e
+        trozos.append(_codigos(e, prov))
+    codigos = pd.concat(trozos, ignore_index=True)
     codigos.to_csv(salida / "codigos.csv", index=False)
     filas, errores = [], []
     for cod, nombre, url in entradas:

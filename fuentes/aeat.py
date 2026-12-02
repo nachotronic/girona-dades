@@ -20,6 +20,7 @@ from urllib.parse import urljoin
 import pandas as pd
 from bs4 import BeautifulSoup
 
+from .ambito import AMBITO, PROVINCIAS
 from .comun import carpeta, get
 
 BASE = "https://sede.agenciatributaria.gob.es/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Estadisticas/Publicaciones/sites/irpfmunicipios/"
@@ -105,11 +106,13 @@ def ejecutar() -> str:
             s = _sopa(inici)
             u_cat = _enlace(s, inici, r"Cataluña")
             s = _sopa(u_cat)
-            u_gi = _enlace(s, u_cat, r"Girona")
-            s_gi = _sopa(u_gi)
-            filas.append({"any": any_, "ine": "17", "nom": "Provincia", **_conceptos(s_gi)})
-            muns = [(a.get_text(" ", strip=True), urljoin(u_gi, a["href"])) for a in s_gi.find_all("a", href=True)
-                    if re.search(r"-17\d{3}$", a.get_text(" ", strip=True)) and "jrubik" in a["href"]]
+            muns = []
+            for prov in AMBITO:
+                u_gi = _enlace(s, u_cat, PROVINCIAS[prov]["nom"])
+                s_gi = _sopa(u_gi)
+                filas.append({"any": any_, "ine": prov, "nom": "Provincia", **_conceptos(s_gi)})
+                muns += [(a.get_text(" ", strip=True), urljoin(u_gi, a["href"])) for a in s_gi.find_all("a", href=True)
+                         if re.search(rf"-{prov}\d{{3}}$", a.get_text(" ", strip=True)) and "jrubik" in a["href"]]
             for nom, u in muns:
                 try:
                     filas.append({"any": any_, "ine": nom[-5:], "nom": nom[:-6], **_conceptos(_sopa(u))})

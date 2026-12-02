@@ -12,6 +12,7 @@ import pandas as pd
 
 from .comun import RAW, carpeta, get, normaliza, slug
 from .territorio import municipios
+from .ambito import AMBITO, en_ambito, nombres_provincia
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
 
@@ -59,9 +60,9 @@ def _filtra_girona(df: pd.DataFrame) -> tuple[pd.DataFrame, str]:
         # Último recurso: columnas de provincia o demarcación
         for col in df.columns:
             if any(k in normaliza(col) for k in ("provincia", "demarcacio", "regio", "regi")):
-                m = df[col].astype(str).str.contains("Girona", case=False, na=False)
+                m = df[col].astype(str).str.contains("|".join(nombres_provincia()), case=False, na=False)
                 if m.any():
-                    return df[m], f"filtrado por {col}=Girona"
+                    return df[m], f"filtrado por {col}={'/'.join(nombres_provincia())}"
         return df, "SIN FILTRAR (no se encontró columna de municipio)"
     col, tipo = mejor
     v = df[col].astype(str).str.strip()
@@ -89,7 +90,7 @@ def _agregats_autoconsum(df: pd.DataFrame, salida) -> str:
     d["prov"] = d["Codi IDESCAT municipi"].astype(str).str[:2]
     d = d.dropna(subset=["mes"])
     files = []
-    for ambit, g in (("cat", d), ("gi", d[d["prov"] == "17"])):
+    for ambit, g in (("cat", d), ("gi", d[d["prov"].isin(AMBITO)])):
         a = g.groupby("mes").agg(n=("kw", "size"), kw=("kw", "sum")).reset_index()
         a["ambit"] = ambit
         files.append(a)
@@ -107,7 +108,7 @@ def ejecutar() -> str:
             df = descarga_conjunto(ident)
             if ident == "2b4s-skfm" and "Codi IDESCAT municipi" in df.columns:
                 # Por código: el nombre falla con municipios renombrados (Palamós i Sant Joan)
-                filtrado, como = df[df["Codi IDESCAT municipi"].astype(str).str.zfill(6).str[:2] == "17"], "filtrado por Codi IDESCAT municipi (17)"
+                filtrado, como = df[en_ambito(df["Codi IDESCAT municipi"].astype(str).str.zfill(6))], f"filtrado por Codi IDESCAT municipi ({','.join(AMBITO)})"
             else:
                 filtrado, como = _filtra_girona(df)
             filtrado = filtrado.drop(columns=[c for c in filtrado.columns if c.upper() in NO_GUARDAR])
