@@ -243,6 +243,27 @@
     ["a100", "a100", true, true, ["Superfície inundable", "Superfície en zona inundable cada 100 anys (%)"], ["Superficie inundable", "Superficie en zona inundable cada 100 años (%)"], NOTA_INU, P1],
     ["glo", "glo", false, true, ["Habitatges inundats pel Gloria", "Habitatges dins la zona inundada pel temporal Gloria (2020)"], ["Viviendas inundadas por el Gloria", "Viviendas dentro de la zona inundada por el temporal Gloria (2020)"], NOTA_GLO, { sumable: false, ...N0 }],
   ];
+  // Qualitat de l'aigua de bany (ACA, PlatgesCat): nivell «pb» (cada zona de bany, D.arees.pb) i municipi (m.bany)
+  const NOTA_BANY = { ca: "Agència Catalana de l'Aigua (PlatgesCat): classificació oficial de cada zona de bany en acabar la temporada, amb els resultats d'Escherichia coli i enterococs intestinals de les quatre últimes temporades (Directiva 2006/7/CE). Excel·lent, bona, suficient o insuficient. Inclou platges i zones de bany interior (Banyoles, Boadella…). Al nivell «Zones de bany», cada punt és una platja o zona de bany.", es: "Agència Catalana de l'Aigua (PlatgesCat): clasificación oficial de cada zona de baño al acabar la temporada, con los resultados de Escherichia coli y enterococos intestinales de las cuatro últimas temporadas (Directiva 2006/7/CE). Excelente, buena, suficiente o insuficiente. Incluye playas y zonas de baño interior (Banyoles, Boadella…). En el nivel «Zonas de baño», cada punto es una playa o zona de baño." };
+  const NOTA_BANY_ALT = { ca: "Agència Catalana de l'Aigua (PlatgesCat): mostres quinzenals de cada temporada de bany (juny-setembre) amb una qualitat «alteració», és a dir, amb massa E. coli o enterococs. Totes les temporades amb resultats publicats a PlatgesCat. Sol passar després de pluges fortes.", es: "Agència Catalana de l'Aigua (PlatgesCat): muestras quincenales de cada temporada de baño (junio-septiembre) con una calidad «alteración», es decir, con demasiado E. coli o enterococos. Todas las temporadas con resultados publicados en PlatgesCat. Suele pasar tras lluvias fuertes." };
+  const CLS_BANY = { E: ["Excel·lent", "Excelente"], B: ["Bona", "Buena"], S: ["Suficient", "Suficiente"], I: ["Insuficient", "Insuficiente"] };
+  const COL_BANY = { E: "#106b66", B: "#7fbfb2", S: "#ef8f2a", I: "#d7301f" };
+  const nomBany = (v) => (CLS_BANY[v] ? CLS_BANY[v][LANG === "es" ? 1 : 0] : v);
+  const BANYV = (k) => (m) => (m.bany && m.bany[k] != null ? m.bany[k] : null);
+  const BANYT = (m, a) => (a != null && m.bany && m.bany.exc && m.bany.exc[a] != null ? m.bany.exc[a] : null);
+  const BANYP = (a) => { const s = D.bany && D.bany.prov && D.bany.prov.bany_evol && D.bany.prov.bany_evol.series.gi, x = s && s.find((y) => String(y[0]) === String(a)); return x ? x[2] : null; };
+  // Tira de temporades d'una zona de bany (un quadre per any amb el color de la classificació) i mostres de l'última
+  const tiraBany = (g, curt) => {
+    const es = LANG === "es", anys = Object.keys(g.q || {}).sort();
+    if (!anys.length) return `<p class="rel">${es ? "Sin clasificación publicada" : "Sense classificació publicada"}</p>`;
+    const q = anys.map((a) => `<i title="${a}: ${nomBany(g.q[a])}" style="background:${COL_BANY[g.q[a]] || "#a5abb5"}"></i>`).join("");
+    const exc = anys.filter((a) => g.q[a] === "E").length;
+    const ma = Object.keys(g.mo || {}).sort().pop(), mo = ma ? g.mo[ma] : null;
+    const mtxt = mo ? (es ? `${ma}: ${mo[0]} análisis, ${mo[2] ? `<b>${mo[2]} con alteración</b>` : "ninguno con alteración"}${mo[1] ? `, ${mo[1]} buenos` : ""}. Máximo de E. coli: ${fmt(mo[3])} NMP/100 ml.` : `${ma}: ${mo[0]} anàlisis, ${mo[2] ? `<b>${mo[2]} amb alteració</b>` : "cap amb alteració"}${mo[1] ? `, ${mo[1]} bones` : ""}. Màxim d'E. coli: ${fmt(mo[3])} NMP/100 ml.`) : "";
+    return `<div class="bany-tira"><span class="bt-q">${q}</span><span class="bt-a"><span>${anys[0]}</span><span>${anys[anys.length - 1]}</span></span></div>
+      <p class="rel">${es ? `Excelente ${exc} de ${anys.length} temporadas` : `Excel·lent ${exc} de ${anys.length} temporades`}</p>${!curt && mtxt ? `<p class="rel">${mtxt}</p>` : ""}`;
+  };
+  window.tiraBany = tiraBany;
   // Zones de qualitat de l'aire: colors fixos i fitxa de la zona (municipis i estacions de la XVPCA a la província)
   const COL_ZQA = { "Comarques de Girona": "#106b66", "Empordà": "#2f6fc0", "Pirineu Oriental": "#8a4fa8", "Maresme": "#ef8f2a", "Plana de Vic": "#c2577f" };
   const infoZQA = (m, v, k) => {
@@ -1165,6 +1186,16 @@
       notaCat: { ca: "Nombre de municipis de la província a cada zona.", es: "Número de municipios de la provincia en cada zona." } },
     // Risc d'inundació (ACA): municipi, secció i comarca, amb les zones inundables dibuixades a sobre
     ...INU.map(([k, km, sec, com, ca, es, nota, fmtk]) => ({ id: "inu_" + k, tema: "amb", ca, es, capa: "inu", buit: () => !D.inu, v: INUV(km), ...(sec ? { s: S("inu_" + k) } : {}), ...(com ? { com: A("inu_" + k) } : {}), nota, ...fmtk })),
+    // Qualitat de l'aigua de bany (ACA): cada zona de bany (nivell «pb») i municipis amb platges o zones de bany
+    { id: "amb_bany_q", tema: "amb", cat: true, ca: ["Qualitat de l'aigua de bany", "Classificació de cada platja i zona de bany l'última temporada"], es: ["Calidad del agua de baño", "Clasificación de cada playa y zona de baño la última temporada"],
+      buit: () => !D.bany, pb: (x) => x.u || null, f: nomBany, c: nomBany, color: (v) => COL_BANY[v] || "#a5abb5", nota: NOTA_BANY,
+      notaCat: { ca: "Nombre de platges i zones de bany de la província amb cada classificació.", es: "Número de playas y zonas de baño de la provincia con cada clasificación." } },
+    { id: "amb_bany_exc", tema: "amb", ca: ["Platges excel·lents", "Platges i zones de bany del municipi amb qualitat excel·lent (%)"], es: ["Playas excelentes", "Playas y zonas de baño del municipio con calidad excelente (%)"], a: "amb_bany", sumable: false, cob: 0.04,
+      buit: () => !D.bany, v: (m) => BANYT(m, D.anys && D.anys.amb_bany), t: BANYT, pv: BANYP, ref: () => { const a = anyActiu() || (D.anys && D.anys.amb_bany), r = D.bany && D.bany.prov && D.bany.prov.bany_evol; const f = (k) => { const x = r && (r.series[k] || []).find((y) => String(y[0]) === String(a)); return x ? x[2] : null; }; return { gi: f("gi"), cat: f("cat") }; }, nota: NOTA_BANY, ...P0 },
+    { id: "amb_bany_pexc", tema: "amb", ca: ["Temporades excel·lents", "Temporades amb qualitat excel·lent des del 2008 (% de les classificacions)"], es: ["Temporadas excelentes", "Temporadas con calidad excelente desde 2008 (% de las clasificaciones)"], sumable: false,
+      buit: () => !D.bany, v: BANYV("pexc"), pb: A("pexc"), ref: () => ({ gi: D.ref && D.ref.amb_bany_pexc ? D.ref.amb_bany_pexc.gi : null }), nota: NOTA_BANY, ...P0 },
+    { id: "amb_bany_alt", tema: "amb", ca: ["Mostres d'aigua de bany alterades", "Anàlisis amb massa bacteris fecals a les platges i zones de bany"], es: ["Muestras de agua de baño alteradas", "Análisis con demasiadas bacterias fecales en las playas y zonas de baño"], sumable: true,
+      buit: () => !D.bany, v: BANYV("alt"), pb: A("alt"), nota: NOTA_BANY_ALT, ...N0 },
     ...AMB_MET.map(([k, ca, es, fmtk]) => ({ id: "amb_m_" + k, tema: "amb", ca, es, a: "amb_met", sumable: false, met: A(k), nota: NOTA_MET, ...fmtk })),
     // Mapes de soroll: aglomeració de Girona i Salt (secciones), grans carreteres (municipis i seccions) i trams de carretera
     ...SOR_CAR.map(([k, ks, ca, es]) => ({ id: "sor_" + k, tema: "amb", ca, es, a: "sor", sumable: false, v: SORV(k), s: S(ks), nota: NOTA_SOR_CAR, ...P1 })),
@@ -1409,8 +1440,8 @@
 
   let mapa = null, geoMun = null, geoSec = null, SEC = {}, nivell = "mun", ind = null, llindars = [];
   // Niveles por áreas (salud y policía): geometría y datos por código de área
-  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met", "gas", "car"], ZONA = { car: { geo: null, d: {} }, abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} }, gas: { geo: null, d: {} } };
-  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met" || n === "gas" || n === "car";
+  const NIVELLS = ["mun", "sec", "abs", "abp", "aar", "pj", "com", "aire", "met", "gas", "pb", "car"], ZONA = { pb: { geo: null, d: {} }, car: { geo: null, d: {} }, abs: { geo: null, d: {} }, abp: { geo: null, d: {} }, aar: { geo: null, d: {} }, pj: { geo: null, d: {} }, com: { geo: null, d: {} }, aire: { geo: null, d: {} }, met: { geo: null, d: {} }, gas: { geo: null, d: {} } };
+  const esArea = (n) => n === "abs" || n === "abp" || n === "aar" || n === "pj" || n === "com" || n === "aire" || n === "met" || n === "gas" || n === "pb" || n === "car";
   // Colores fijos para las áreas básicas de Agents Rurals (por orden de la lista de Idescat)
   const AREES_AAR = ["Alt Empordà", "Baix Empordà", "Garrotxa", "Gironès", "Pla de l'Estany", "Ripollès", "Selva", "Cerdanya", "Osona - Lluçanès"];
   const colorArea = (v) => { const i = AREES_AAR.indexOf(v); return i >= 0 ? PAIS_COLORS[i] : "#a5abb5"; };
@@ -1441,6 +1472,7 @@
       if (i.tema === "urb") D.municipios.forEach((m) => Object.keys((m.ua || {})[i.uk] || {}).forEach((a) => tots.add(a)));
       if (i.tema === "dp" && i.dk) D.municipios.forEach((m) => Object.keys((m.dp || {})[i.dk] || {}).forEach((a) => tots.add(a)));
       if (i.a === "en_cob") D.municipios.forEach((m) => Object.entries(m.en || {}).forEach(([k, o]) => /^en_cob_/.test(k) && Object.keys(o).forEach((a) => tots.add(a))));
+      if (i.a === "amb_bany") D.municipios.forEach((m) => Object.keys((m.bany && m.bany.exc) || {}).forEach((a) => tots.add(a)));
       if (i.a === "amb_seq") D.municipios.forEach((m) => Object.entries(m.amb || {}).forEach(([k, o]) => /^seq_/.test(k) && Object.keys(o).forEach((a) => tots.add(a))));
       if (i.tema === "veh") D.municipios.forEach((m) => Object.values(m.veh || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (i.sk) D.municipios.forEach((m) => Object.keys((m.soc || {})[i.sk] || {}).forEach((a) => tots.add(a)));
@@ -1569,6 +1601,7 @@
   }
   const codiSec = (p) => `${p.cusec.slice(5, 7)}-${p.cusec.slice(7)}`;
   const nomZona = (p) => {
+    if (nivell === "pb") { const g = ZONA.pb.d[p.id] || {}; return { nom: g.n || p.nom, lloc: `${g.m || ""}${g.t === "int" ? ` · ${t("pb_int")}` : ""}` }; }
     if (nivell === "gas") { const g = ZONA.gas.d[p.id] || {}; return { nom: p.nom, lloc: [g.a, g.h].filter(Boolean).join(" · ") || t("area_gas") }; }
     if (esArea(nivell)) return { nom: p.nom, lloc: t("area_" + nivell) };
     const m = munPerIne[p.ine], nom = m ? m.nom : p.ine;
@@ -1720,6 +1753,14 @@
     if (!props) { el.innerHTML = `<p class="pista">${t("pista")}</p>${mini(null)}`; return; }
     if (ind.el) return infoEl(el, props);
     const z = nomZona(props), v = valorDe(props);
+    if (nivell === "pb") {
+      // Zona de bany: valor de l'indicador, classificació de cada temporada i mostres de l'última
+      const g = ZONA.pb.d[props.id] || {};
+      const gran = ind.cat ? `<i class="punt-bloc" style="background:${v ? colCat(v) : sense()}"></i>${v ? ind.c(v) : "–"}` : v == null ? "–" : ind.f(v);
+      el.innerHTML = `<p class="nom">${z.nom}</p><p class="lloc">${z.lloc}</p><p class="gran">${gran}</p>${tiraBany(g)}${g.ine ? `<button type="button">${t("obrir_fitxa")} →</button>` : ""}`;
+      const b = el.querySelector("button"); if (b) b.addEventListener("click", () => obreFitxa(g.ine, true));
+      return;
+    }
     if (ind.cat && ind.infoCat) {
       const k = (recompte.find((x) => x[0] === v) || [0, 0])[1];
       el.innerHTML = `<p class="nom">${z.nom}</p><p class="lloc">${z.lloc}</p>
