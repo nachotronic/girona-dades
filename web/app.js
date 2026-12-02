@@ -570,6 +570,7 @@ function obreFitxa(ine, desplaca) {
     <div class="fitxa-mob"></div>
     <div class="fitxa-cad"></div>
     <div class="fitxa-trib"></div>
+    <div class="fitxa-ic"></div>
     <div class="fitxa-aig"></div>
     <div class="fitxa-sol"></div>
     <div class="fitxa-ins"></div>
@@ -594,6 +595,7 @@ function obreFitxa(ine, desplaca) {
   if (window.fitxaCadastre) window.fitxaCadastre(f.querySelector(".fitxa-cad"), m);
   if (window.fitxaTributs) window.fitxaTributs(f.querySelector(".fitxa-trib"), m);
   if (window.fitxaAigua) window.fitxaAigua(f.querySelector(".fitxa-aig"), m);
+  if (window.fitxaIneCens) window.fitxaIneCens(f.querySelector(".fitxa-ic"), m);
   if (window.fitxaTurisme) window.fitxaTurisme(f.querySelector(".fitxa-tur"), m);
   if (window.fitxaAllotjaments) window.fitxaAllotjaments(f.querySelector(".fitxa-allot"), m);
   if (window.fitxaMobilitat) window.fitxaMobilitat(f.querySelector(".fitxa-mob"), m);

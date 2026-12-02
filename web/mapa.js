@@ -807,6 +807,21 @@
     ["esc_h", ["Taxa d'escombraries per habitant", "Taxa de recollida i tractament de residus cobrada per l'ajuntament, per habitant (€ l'any)"], ["Tasa de basura por habitante", "Tasa de recogida y tratamiento de residuos cobrada por el ayuntamiento, por habitante (€ al año)"], "esc", NOTA_ESC, EU],
     ["llar", ["Aigua i escombraries d'una llar", "Factura de l'aigua (144 m³) més la taxa d'escombraries per habitatge (€ l'any)"], ["Agua y basura de un hogar", "Factura del agua (144 m³) más la tasa de basura por vivienda (€ al año)"], "esc", { ca: NOTA_AIG.ca + " " + NOTA_ESC.ca, es: NOTA_AIG.es + " " + NOTA_ESC.es }, EU],
   ];
+  // INE, operacions noves (m.ic: {clau: {any: valor}}): índex de preus del lloguer (IPVA) i cens anual
+  const ICV = (k) => (m, a) => (a != null && m.ic && m.ic[k] && m.ic[k][a] != null ? m.ic[k][a] : null);
+  const ICR = (k, z) => (a) => { const r = D.ic && D.ic.ref && D.ic.ref[k] && D.ic.ref[k][a]; return r && r[z] != null ? r[z] : null; };
+  const NOTA_IPVA = { ca: "INE, índex de preus de l'habitatge en lloguer (IPVA), calculat amb les declaracions de l'IRPF dels propietaris: tots els contractes vigents, no només els nous. Només municipis de més de 10.000 habitants. Va amb dos anys de retard.", es: "INE, índice de precios de la vivienda en alquiler (IPVA), calculado con las declaraciones del IRPF de los propietarios: todos los contratos vigentes, no solo los nuevos. Solo municipios de más de 10.000 habitantes. Va con dos años de retraso." };
+  const NOTA_CENS = { ca: "INE, cens anual de població (a partir del padró i registres administratius). Només municipis de 500 habitants o més. Província: total d'aquests municipis.", es: "INE, censo anual de población (a partir del padrón y registros administrativos). Solo municipios de 500 habitantes o más. Provincia: total de esos municipios." };
+  const PS1 = { f: (v) => pct(v, 1, true), c: (v) => pct(v, 0, true) };
+  const PS0 = { f: (v) => pct(v, 0, true), c: (v) => pct(v, 0, true) };
+  const ICI = [
+    ["ipva_var", "hab", "ipva", ["Pujada anual del lloguer (INE)", "Variació anual del preu del lloguer, contractes vigents (%)"], ["Subida anual del alquiler (INE)", "Variación anual del precio del alquiler, contratos vigentes (%)"], NOTA_IPVA, PS1],
+    ["ipva_15", "hab", "ipva", ["Pujada del lloguer des del 2015 (INE)", "Variació del preu del lloguer des del 2015, contractes vigents (%)"], ["Subida del alquiler desde 2015 (INE)", "Variación del precio del alquiler desde 2015, contratos vigentes (%)"], NOTA_IPVA, PS0],
+    ["sp_temp", "tre", "cens", ["Assalariats temporals", "Ocupats amb contracte temporal (% dels ocupats, cens)"], ["Asalariados temporales", "Ocupados con contrato temporal (% de los ocupados, censo)"], NOTA_CENS, P1],
+    ["sp_fix", "tre", "cens", ["Assalariats fixos", "Ocupats amb contracte fix o indefinit (% dels ocupats, cens)"], ["Asalariados fijos", "Ocupados con contrato fijo o indefinido (% de los ocupados, censo)"], NOTA_CENS, P1],
+    ["sp_aut", "tre", "cens", ["Autònoms sense assalariats", "Ocupats per compte propi sense treballadors (% dels ocupats, cens)"], ["Autónomos sin asalariados", "Ocupados por cuenta propia sin trabajadores (% de los ocupados, censo)"], NOTA_CENS, P1],
+    ["sp_emp", "tre", "cens", ["Empresaris amb assalariats", "Ocupats per compte propi que donen feina (% dels ocupats, cens)"], ["Empresarios con asalariados", "Ocupados por cuenta propia que dan trabajo (% de los ocupados, censo)"], NOTA_CENS, P1],
+  ];
   // Mapes de soroll (fase 4, dades del 2022): m.sor = {clave: valor}, secciones en SEC[cusec]["sor_*"], trams de carretera en D.arees.car
   const SORV = (k) => (m) => (m.sor && m.sor[k] != null ? m.sor[k] : null);
   const NOTA_SOR_AG = { ca: "Generalitat, mapa estratègic de soroll de l'aglomeració del Gironès (Girona i Salt), fase 4 (dades del 2022). Cada edifici d'habitatges del Cadastre pren la franja de soroll més alta on cau; el percentatge és sobre els habitatges, i el municipi pondera les seccions per població. Lden: mitjana del dia, el vespre i la nit (amb penalització al vespre i la nit); Ln: nit. La UE considera que hi ha efectes sobre la salut a partir de 55 dB Lden i 50 dB Ln; l'OMS recomana no passar de 53 i 45 pel trànsit.", es: "Generalitat, mapa estratégico de ruido de la aglomeración del Gironès (Girona y Salt), fase 4 (datos de 2022). Cada edificio de viviendas del Catastro toma la franja de ruido más alta en la que cae; el porcentaje es sobre las viviendas, y el municipio pondera las secciones por población. Lden: media del día, la tarde y la noche (con penalización en la tarde y la noche); Ln: noche. La UE considera que hay efectos sobre la salud a partir de 55 dB Lden y 50 dB Ln; la OMS recomienda no pasar de 53 y 45 para el tráfico." };
@@ -1265,6 +1280,8 @@
       v: (m) => { const v = CV("ibi_desoc")(m, CADA("ibi_desoc")); return v == null ? null : v >= 50 ? DESOC[LANG][0] : v > 0 ? DESOC[LANG][1] : DESOC[LANG][2]; },
       f: (v) => v, c: (v) => v, color: (v) => (v === DESOC[LANG][0] ? "#0b4f4b" : v === DESOC[LANG][1] ? "#5fae9f" : "#e2e5e8"),
       nota: { ca: "Direcció General del Cadastre. Recàrrec (fins al 50 %) que l'ajuntament pot cobrar sobre la quota de l'IBI dels habitatges desocupats amb caràcter permanent.", es: "Dirección General del Catastro. Recargo (hasta el 50 %) que el ayuntamiento puede cobrar sobre la cuota del IBI de las viviendas desocupadas con carácter permanente." }, notaCat: { ca: "Nombre de municipis de la província en cada cas (últim any amb dades).", es: "Número de municipios de la provincia en cada caso (último año con datos)." } },
+    ...ICI.map(([k, tema, a, ca, es, nota, fmtk]) => ({ id: "ic_" + k, tema, ca, es, a, icK: k, sumable: false, v: (m) => ICV(k)(m, D.anys && D.anys[a]), t: ICV(k), pv: ICR(k, "gi"),
+      ref: () => { const y = (ind && ind.icK === k && anyActiu()) || (D.anys && D.anys[a]); return { esp: ICR(k, "esp")(y) }; }, nota, ...fmtk })),
     ...AIGI.map(([k, ca, es, a, nota, fmtk]) => ({ id: "aig_" + k, tema: "aig", ca, es, a, ak: k, sumable: false, v: (m) => AGV(k)(m, D.anys && D.anys[a]), t: AGV(k), pv: AGR(k, "gi"),
       ref: () => { const y = (ind && ind.ak === k && anyActiu()) || (D.anys && D.anys[a]); return { cat: AGR(k, "cat")(y), esp: AGR(k, "esp")(y) }; }, nota, ...fmtk })),
     ...TRIB.map(([k, ca, es, ext]) => ({ id: "trib_" + k, tema: "tri", ca, es, a: k === "ibi_coef" ? "trib_coef" : "trib", v: (m) => TV(k)(m, D.anys && (k === "ibi_coef" ? D.anys.trib_coef : D.anys.trib)), t: TV(k), nota: ext.nota || NOTA_TRIB, ...ext })),
@@ -1486,6 +1503,7 @@
     if (!cacheAnys[i.id]) {
       const tots = new Set(); D.municipios.forEach((m) => ["alquiler", "compraventas", "renta_persona", "renta_hogar", "gini", "renda_bruta", "renda_bruta_llar", "renda_mediana"].forEach((k) => Object.keys(m[k] || {}).forEach((a) => tots.add(a))));
       if (i.tema === "aig") D.municipios.forEach((m) => Object.keys((m.aig || {})[i.ak] || {}).forEach((a) => tots.add(a)));
+      if (i.icK) D.municipios.forEach((m) => Object.keys((m.ic || {})[i.icK] || {}).forEach((a) => tots.add(a)));
       if (i.tema === "tri") D.municipios.forEach((m) => Object.values(m.trib || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (i.tema === "acc") D.municipios.forEach((m) => Object.values(m.acc || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (i.tema === "cul") D.municipios.forEach((m) => Object.values(m.cul || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));

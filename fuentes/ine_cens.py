@@ -4,10 +4,8 @@ Operacions de l'INE que encara no es feien servir (vistes al catàleg del servid
 github.com/es-ine/mcp, que fa servir la mateixa API Tempus):
 - Censo de Población anual (CENSOP, 463), municipis de 500 habitants o més, 2021-:
     69993  ocupats per situació professional (empresaris, autònoms, assalariats fixos i temporals)
-    69992  ocupats per activitat (secció CNAE, 1 lletra)
-    76306  població de 16 anys i més per estat civil
-    70381  població per any d'arribada a Espanya
-    70382  població per residència anterior (on vivia l'any anterior)
+    (les altres taules municipals del cens, com estat civil o any d'arribada, l'API no les serveix senceres
+    i municipi a municipi és massa lent: es podran afegir pel CSV quan www.ine.es torni a passar el certificat)
 - Índice de Precios de Vivienda en Alquiler (IPVA, 432), a partir de les declaracions de l'IRPF, 2015-:
     59060  índex i variació anual per municipi (municipis de més de 10.000 habitants)
     59058  índex i variació anual per província
@@ -29,10 +27,6 @@ _MOSTRA: list = []
 API = "https://servicios.ine.es/wstempus/js/ES"
 TAULES = {
     "cens_sitprof": 69993,
-    "cens_activitat": 69992,
-    "cens_civil": 76306,
-    "cens_arribada": 70381,
-    "cens_residencia": 70382,
     "ipva_mun": 59060,
     "ipva_prov": 59058,
     "divorcis": 20173,
@@ -40,33 +34,11 @@ TAULES = {
 }
 
 
-_MUNIS: list = []
-
-
-def _munis() -> list:
-    """Ids dels valors de la variable Municipios (19) de l'àmbit, per filtrar les taules massa grans."""
-    if not _MUNIS:
-        v = get(f"{API}/VALORES_VARIABLE/19", timeout=300).json()
-        _MUNIS.extend(x["Id"] for x in v if str(x.get("Codigo", ""))[:2] in AMBITO and len(str(x.get("Codigo", ""))) == 5)
-    return _MUNIS
-
-
 def _dades(ident: int, nult: int) -> list:
     d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": nult}, timeout=900).json()
-    if isinstance(d, list):
-        return d
-    if "volumen" not in str(d):
+    if not isinstance(d, list):
         raise ValueError(f"taula {ident}: resposta inesperada {str(d)[:200]}")
-    # «No puede mostrarse por restricciones de volumen»: municipi a municipi
-    res = []
-    for i in _munis():
-        try:
-            x = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": nult, "tv": f"19:{i}"}, timeout=300, pausa=0.1).json()
-        except Exception:  # noqa: BLE001
-            continue
-        if isinstance(x, list):
-            res.extend(x)
-    return res
+    return d
 
 
 def _llegeix(ident: int, nult: int = 30) -> pd.DataFrame:
