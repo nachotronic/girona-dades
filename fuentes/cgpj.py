@@ -26,6 +26,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
+from .ambito import AMBITO, en_ambito
 from .comun import PROC, carpeta, get, normaliza
 
 CG = "https://www.poderjudicial.es"
@@ -92,7 +93,18 @@ def partits(lineas: list[str]) -> pd.DataFrame:
     rel = pd.DataFrame(files)
     if rel.empty:
         raise RuntimeError(f"Idescat n=18 sin municipios; niveles: {sorted(nivells)}")
-    gi = rel[rel["ine"].str.startswith("17")].copy()
+    gi = rel[en_ambito(rel["ine"])].copy()
+    if AMBITO != ["17"]:
+        # Partidos del ámbito con el nombre como lo escribe el CGPJ (mayúsculas sin acentos)
+        import unicodedata
+        def cgpj(nom):
+            # «Bisbal d'Empordà, la» -> «LA BISBAL D'EMPORDA»; «Hospitalet de Llobregat, l'» -> «L'HOSPITALET...»
+            nom = nom.replace("’", "'").strip()
+            m = re.match(r"^(.*),\s*(el|la|els|les|l')$", nom, re.I)
+            if m:
+                nom = m.group(2) + ("" if m.group(2).endswith("'") else " ") + m.group(1)
+            return unicodedata.normalize("NFKD", nom).encode("ascii", "ignore").decode().upper().strip()
+        PARTITS[:] = sorted({cgpj(n) for n in gi["pj_nom"]}, key=len, reverse=True)
     sal = carpeta("cgpj")
     gi.to_csv(sal / "municipis_partits.csv", index=False)
     lineas.append(f"partidos judiciales: {gi['pj_nom'].nunique()} en la provincia, {len(gi)} municipios "
@@ -338,11 +350,11 @@ def _vs_codis(z: zipfile.ZipFile) -> dict[str, str]:
 
 
 def _org_zona(codi: str | None, nom: str) -> tuple[str | None, str | None]:
-    """(partido de Girona o None, CCAA). Los órganos llevan el nombre de la sede del partido
+    """(partido del ámbito o None, CCAA). Los órganos llevan el nombre de la sede del partido
     («J1I nr. 1 GIRONA», «S. CIVIL E INSTR. DE BLANES. PLAZA N. 1»); el código, si lo hay, da la CCAA
     y la provincia."""
     ccaa = codi[:2] if codi and re.match(r"^\d{6}", codi) else None
-    if codi and re.match(r"^\d{6}", codi) and codi[2:4] != "17":
+    if codi and re.match(r"^\d{6}", codi) and codi[2:4] not in AMBITO:
         return None, ccaa
     nn = f" {_clau(nom)} "
     for p in PARTITS:

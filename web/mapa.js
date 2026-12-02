@@ -1756,7 +1756,9 @@
     if (!el) return;
     const r = (ind.ref && !absent(ind) ? ind.ref() : (D.ref || {})[ind.id]) || {};
     const files = [[t("ref_gi"), valorProvincia(), "gi"], [t("ref_cat"), r.cat, "cat"], [t("ref_esp"), r.esp, "esp"]]
-      .filter((x) => x[1] != null && isFinite(x[1]));
+      .filter((x) => x[1] != null && isFinite(x[1]))
+      // En la web de toda Cataluña el «ámbito» y Cataluña son lo mismo: vale la cifra oficial de Cataluña
+      .filter((x, _, a) => !(window.TERR && x[2] === "gi" && t("ref_gi") === t("ref_cat") && a.some((y) => y[2] === "cat")));
     const ult = anysDe(ind).slice(-1)[0];
     if (ind.cat || files.length < 2 || (ambSerie() && anyActiu() !== ult)) { el.innerHTML = ""; return; }
     const max = Math.max(...files.map((x) => Math.abs(x[1]))) || 1;

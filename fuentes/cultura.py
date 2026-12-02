@@ -32,6 +32,7 @@ import urllib.parse
 import pandas as pd
 import requests
 
+from .ambito import es_del_ambito, socrata_prefijos
 from .comun import UA, carpeta, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -157,7 +158,7 @@ def dadesbib(sal) -> list[str]:
             try:
                 t1 = time.monotonic()
                 d = DadesBib()
-                txt, n, nv, _ = d.informe("Municipis", lambda v, e: v.startswith("17"), False, [k], VARS_BIB)
+                txt, n, nv, _ = d.informe("Municipis", lambda v, e: es_del_ambito(v), False, [k], VARS_BIB)
                 if f",{a}," not in txt:
                     raise RuntimeError(f"el informe no tiene datos de {a}")
                 f.write_text(txt, encoding="utf-8")
@@ -201,13 +202,13 @@ def idescat_aec(sal) -> list[str]:
 def socrata(sal) -> list[str]:
     res = []
     consultes = {
-        "equipaments": ("48s6-82h2", {"$where": "starts_with(id_municipi, '17')"}),
+        "equipaments": ("48s6-82h2", {"$where": socrata_prefijos("id_municipi")}),
         "biblioteques_cens": ("v366-9743", {}),
-        "entitats": ("pdn2-3bbd", {"$where": "starts_with(codi_municipi, '17')"}),
-        "arxius": ("igtv-wrij", {"$where": "starts_with(codi_ine, '17')"}),
+        "entitats": ("pdn2-3bbd", {"$where": socrata_prefijos("codi_municipi")}),
+        "arxius": ("igtv-wrij", {"$where": socrata_prefijos("codi_ine")}),
         "llibreries": ("kgek-zg4b", {}),
         "programa_cat": ("2xiz-255m", {}),
-        "cpnl": ("q9ct-fkjt", {"$where": "starts_with(codi_municipi, '17')"}),
+        "cpnl": ("q9ct-fkjt", {"$where": socrata_prefijos("codi_municipi")}),
         "agenda": ("rhpv-yr4f", {"$select": "municipi, comarca, date_extract_y(data_inici) as any, count(*) as n",
                                  "$group": "municipi, comarca, any", "$order": "any"}),
     }

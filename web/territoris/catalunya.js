@@ -7,7 +7,7 @@ window.TERR = {
   zoom: 7.2,
   rotuls: ["Barcelona", "Girona", "Lleida", "Tarragona", "Manresa", "Vic", "Reus", "Tortosa", "Figueres", "la Seu d'Urgell", "Olot", "Mataró", "Igualada", "Balaguer", "Tremp", "Vielha e Mijaran", "Puigcerdà", "Amposta"],
   // Secciones de Girona en xifres que todavía no tienen datos de toda Cataluña
-  amaga: ["#pregunta-form", "#pregunta-resposta", ".sec-xifres", "#s-conj", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-salut", "#s-dem", "#s-amb", "#s-ene", "#s-dp", "#s-soc", "#s-urb", "#s-not", "#proposa"],
+  amaga: [".sec-xifres", "#s-conj", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-salut", "#s-dem", "#s-amb", "#s-ene", "#s-dp", "#s-soc", "#s-urb", "#s-not", "#proposa"],
   rotuls_mobil: ["Barcelona", "Girona", "Lleida", "Tarragona", "Tortosa", "Vic", "Manresa"],
   t: {
     ca: {
@@ -39,6 +39,28 @@ window.TERR = {
       ref_gi: "Cataluña",
       fi_nota: "Barra: del valor más bajo al más alto de Cataluña.",
       pr_assumpte: "Propuesta de dato · Catalunya en xifres",
+    },
+  },
+  // Buscador «Pregunta a les dades»: textos que a Girona parlen de la província
+  pregunta: {
+    ambit: ["catalunya", "cataluna", "tot catalunya", "toda cataluna", "el conjunt de catalunya", "el conjunto de cataluna"],
+    ca: {
+      exemples: ["Quants assalariats hi ha a Tremp?", "Quin municipi té més atur?", "Lloguer a Reus vs Tarragona", "Atur i lloguer a Badalona", "Pobles amb el lloguer per sota de 600 €", "Com ha canviat la població de Lleida?", "Qui va guanyar les eleccions a Vic?", "Secció més rica de Barcelona", "Desnonaments a Manresa", "Dades d'habitatge de Sitges"],
+      prov: "Catalunya", gi: "Catalunya", la_prov: "Catalunya", el_prov: "Catalunya",
+      fora: (n) => `${n} no és de Catalunya. Aquest web només cobreix els seus 947 municipis.`,
+      sense_prov: "Aquest indicador no té un valor per al conjunt de Catalunya.",
+      graf_prov: (m) => `Aquesta dada no es publica per municipis: el gràfic és de Catalunya, no de ${m}.`,
+      tema_prov: (tm) => `${tm} a Catalunya`, sec_prov: "Seccions censals de Catalunya",
+      el_bloc_prov: (b, v) => `${b}: <b>${v}</b> a Catalunya.`,
+    },
+    es: {
+      exemples: ["¿Cuántos asalariados hay en Tremp?", "¿Qué municipio tiene más paro?", "Alquiler en Reus vs Tarragona", "Paro y alquiler en Badalona", "Pueblos con el alquiler por debajo de 600 €", "¿Cómo ha cambiado la población de Lleida?", "¿Quién ganó las elecciones en Vic?", "Sección más rica de Barcelona", "Desahucios en Manresa", "Datos de vivienda de Sitges"],
+      prov: "Cataluña", gi: "Cataluña", la_prov: "Cataluña", el_prov: "Cataluña",
+      fora: (n) => `${n} no es de Cataluña. Esta web solo cubre sus 947 municipios.`,
+      sense_prov: "Este indicador no tiene un valor para el conjunto de Cataluña.",
+      graf_prov: (m) => `Este dato no se publica por municipios: el gráfico es de Cataluña, no de ${m}.`,
+      tema_prov: (tm) => `${tm} en Cataluña`, sec_prov: "Secciones censales de Cataluña",
+      el_bloc_prov: (b, v) => `${b}: <b>${v}</b> en Cataluña.`,
     },
   },
 };

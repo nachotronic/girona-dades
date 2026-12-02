@@ -466,7 +466,7 @@ def indicadores_politica(pol):
 
 
 def r(x, n=0):
-    return None if x is None or (isinstance(x, float) and math.isnan(x)) else (round(x, n) if n else int(round(x)))
+    return None if x is None or (isinstance(x, float) and not math.isfinite(x)) else (round(x, n) if n else int(round(x)))
 
 
 # ---------------------------------------------------------------------------
@@ -487,6 +487,8 @@ TITOLS = {
 
 def _dins(x, y, geom):
     """Punto dentro de un (Multi)Polygon GeoJSON, por paridad de cruces."""
+    if geom["type"] == "GeometryCollection":
+        return any(_dins(x, y, g) for g in geom["geometries"] if g["type"] in ("Polygon", "MultiPolygon"))
     polis = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
     for poli in polis:
         dins = False
@@ -631,13 +633,15 @@ def arees():
             fp = pd.read_csv(pol / "fets_penals_abp.csv.gz")
             ult = int(fp["any"].max())
             fp = fp[fp["any"] == ult]
+        from fuentes.policia import clau_abp
+        fp["clau"] = fp["abp"].map(clau_abp)
         pa = pd.read_csv(pol / "poblacio_abp.csv")
         pob = dict(zip(pa["clau"], pa["poblacio"]))
         g = json.loads((pol / "abp.geojson").read_text(encoding="utf-8"))
         claus = [f["properties"]["clau"] for f in g["features"]]
 
         def calcula(x, p):
-            if not p:
+            if not p or x.empty:
                 return {}
             tot = x["coneguts"].sum()
             d = {"fets": r(tot / p * 1000, 1), "resolts": r(x["resolts"].sum() / tot * 100, 1) if tot else None,

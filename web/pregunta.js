@@ -169,6 +169,8 @@
       s_mes: (i) => `Municipios con más ${i.toLowerCase()}`, s_menys: (i) => `Municipios con menos ${i.toLowerCase()}`, s_a: (i, m) => `${i} en ${m}`, s_evol: (i, m) => `Evolución de ${i.toLowerCase()} en ${m}`, s_vs: (i, a, b) => `${i} en ${a} vs ${b}`,
     },
   };
+  // Otra web con el mismo código (TERR): sus textos sustituyen a los de Girona
+  if (window.TERR && window.TERR.pregunta) ["ca", "es"].forEach((l) => Object.assign(X[l], window.TERR.pregunta[l] || {}));
   const tx = (k, ...a) => { const v = X[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -300,7 +302,7 @@
     // Entitats: municipis (amb variants), nuclis, comarques, província, llocs de fora
     const ent = [];
     const add = (frase, e) => { const tk = toks(frase); if (tk.length) ent.push({ tk, k: clau(tk), ...e }); };
-    const perNom = {};
+    const perNom = {}, foraN = [];
     D.municipios.forEach((m) => { perNom[m.nom] = m; });
     D.municipios.forEach((m) => {
       const mm = /^(.*), (el|la|l'|els|les|s')$/.exec(m.nom);
@@ -311,11 +313,32 @@
       if (parts.length > 1) parts.forEach((p, k) => { if (k === 0 || !/^Sant[a]? /.test(p)) add(p, { tipus: "mun", m }); });
       (DIC.ALIES[m.nom] || "").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "mun", m }));
     });
-    Object.entries(DIC.NUCLIS || {}).forEach(([n, mun]) => { if (mun && perNom[mun]) add(n, { tipus: "mun", m: perNom[mun], nucli: n }); else if (!mun) add(n, { tipus: "fora", nom: n.replace(/\b\w/g, (c) => c.toUpperCase()) }); });
+    Object.entries(DIC.NUCLIS || {}).forEach(([n, mun]) => { if (mun && perNom[mun]) add(n, { tipus: "mun", m: perNom[mun], nucli: n }); else if (!mun) foraN.push(n); });
     const coms = [...new Set(D.municipios.map((m) => m.comarca))];
     coms.forEach((c) => { add(c, { tipus: "com", c }); (DIC.COM_ALIES[c] || "").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "com", c })); });
-    ["provincia de girona", "provincia de gerona", "la provincia", "provincia", "comarques gironines", "comarcas gerundenses", "toda la provincia", "tota la provincia", "conjunto de la provincia"].forEach((p) => add(p, { tipus: "prov" }));
-    (DIC.FORA || []).forEach((f) => add(f, { tipus: "fora", nom: f }));
+    ((window.TERR && window.TERR.pregunta && window.TERR.pregunta.ambit) || ["provincia de girona", "provincia de gerona", "la provincia", "provincia", "comarques gironines", "comarcas gerundenses", "toda la provincia", "tota la provincia", "conjunto de la provincia"]).forEach((p) => add(p, { tipus: "prov" }));
+    // Llocs de fora: només si no són ja un municipi del web (a la de Catalunya, Barcelona o Lleida sí que hi són)
+    const pobM = (m) => (typeof m.poblacion === "number" ? m.poblacion : 0);
+    const muns = ent.filter((e) => e.tipus === "mun");
+    const jaMun = new Set(muns.map((e) => e.k));
+    // Al web d'un territori més gran, un nom curt de fora («Sant Cugat», «Hospitalet») pot ser un municipi del web
+    const curt = (tk) => {
+      if (!window.TERR) return null;
+      const ms = new Set(muns.filter((e) => e.tk.some((_, i) => tk.every((t, j) => e.tk[i + j] === t))).map((e) => e.m));
+      return [...ms].sort((a, b) => pobM(b) - pobM(a))[0] || null;
+    };
+    // I nom curt sense «de …» («Sant Boi», «Hospitalet»): el municipi més poblat que el porta
+    if (window.TERR) {
+      const curts = {};
+      D.municipios.forEach((m) => {
+        const mm = /^(.*?) (de|del|d') ?\S.*$/.exec(m.nom.replace(/, (el|la|l'|els|les)$/, ""));
+        if (mm && mm[1].length > 3) { const k = clau(toks(mm[1])); if (!jaMun.has(k) && (!curts[k] || pobM(m) > pobM(curts[k][1]))) curts[k] = [mm[1], m]; }
+      });
+      Object.values(curts).forEach(([n, m]) => add(n, { tipus: "mun", m }));
+    }
+    const fora = (n, nom) => { const tk = toks(n); if (!tk.length || jaMun.has(clau(tk))) return; const m = curt(tk); add(n, m ? { tipus: "mun", m } : { tipus: "fora", nom }); };
+    foraN.forEach((n) => fora(n, n.replace(/\b\w/g, (c) => c.toUpperCase())));
+    (DIC.FORA || []).forEach((f) => fora(f, f));
     ENT = ent;
 
     // Indicadors: municipals numèrics, per àrea (salut, policia, jutjats), virtuals i especials
@@ -684,6 +707,8 @@
     } catch (e) { r = {}; }
     let gi = null;
     try { gi = i.id === "pob" ? D.provincia && D.provincia.poblacion : valorProvincia(i); } catch (e) { gi = null; }
+    // Al web de Catalunya l'àmbit ja és Catalunya: una sola referència (la dada oficial si n'hi ha)
+    if (window.TERR && num(r.cat)) { gi = r.cat; r = { ...r, cat: null }; }
     return { gi: num(gi) ? gi : null, cat: num(r.cat) ? r.cat : null, esp: num(r.esp) ? r.esp : null };
   }
   function clauAny(i, any) {

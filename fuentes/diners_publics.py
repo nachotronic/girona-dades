@@ -19,6 +19,7 @@ import urllib.parse
 import pandas as pd
 
 from .comun import carpeta, get, normaliza
+from .ambito import AMBITO, socrata_prefijos
 from .territorio import municipios
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -50,7 +51,7 @@ def _subvencions(d) -> str:
     c = soql("s9xt-n979", **{
         "$select": "codi_territorial, date_extract_y(data_concessi) as any, administraci_codi, administraci_, finalitat_p_blica_codi, finalitat_p_blica, "
                    "tipus_de_beneficiaris_codi, count(*) as n, sum(import_subvenci_pr_stec_ajut) as import",
-        "$where": "codi_territorial like '%_17' and data_concessi >= '2016-01-01'",
+        "$where": "(" + " OR ".join(f"codi_territorial like '%_{p}'" for p in AMBITO) + ") and data_concessi >= '2016-01-01'",
         "$group": "codi_territorial, any, administraci_codi, administraci_, finalitat_p_blica_codi, finalitat_p_blica, tipus_de_beneficiaris_codi"})
     c.to_csv(d / "subv_comarques.csv.gz", index=False, compression="gzip")
     # Toda Cataluña por año y administración (referencia por habitante)
@@ -84,7 +85,7 @@ def _contractes(d) -> str:
         n=("n", lambda s: pd.to_numeric(s, errors="coerce").sum()), imp=("import", lambda s: pd.to_numeric(s, errors="coerce").sum())
     ).reset_index().to_csv(d / "contractes_registre_cat.csv", index=False)
     # Plataforma: contrato a contrato, órganos de la provincia
-    p = soql("ybgg-dgi6", **{"$select": ",".join(CAMPS_PLAT), "$where": "starts_with(codi_ine10, '17')"})
+    p = soql("ybgg-dgi6", **{"$select": ",".join(CAMPS_PLAT), "$where": socrata_prefijos("codi_ine10")})
     p.to_csv(d / "contractes_plataforma.csv.gz", index=False, compression="gzip")
     return (f"contratos: registro {gi['ine'].nunique()} ayuntamientos de Girona ({len(gi)} filas), ejercicios {gi['exercici'].min()}-{gi['exercici'].max()}; "
             f"plataforma {len(p)} publicaciones")
