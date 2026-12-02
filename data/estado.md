@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-01 23:22 UTC
+Última ejecución: 2026-12-02 21:04 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -62,11 +62,18 @@
 | risc_incendi — Risc d'incendi forestal: perímetres cremats des del 1986, mapa de perill bàsic, municipis d'alt risc i perímetres de protecció prioritària (Departament d'Agricultura) | ok | 2026-12-01 14:43 | 2026-12-01 14:43 | anual |
 | soroll — Mapes de soroll: mapa estratègic de l'aglomeració del Gironès i de les carreteres de la Generalitat (Direcció General de Qualitat Ambiental), carreteres de l'Estat (SICA, MITECO) i mapes de capacitat acústica | — | — | — | per fase (cada 5 anys) |
 | aigua_bany — Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat) | ok | 2026-12-01 23:19 | 2026-12-01 23:19 | anual (anàlisis quinzenals a l'estiu) |
+| aigua — Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua) | ok | 2026-12-01 14:46 | 2026-12-01 14:46 | anual |
+| liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
+| ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 
 ## Detalle de la última ejecución
 
-### aigua_bany: ok (186 s)
+### ine_cens: ok (168 s)
 
 ```
-253 zones de bany a Catalunya, 83 a Girona (3 interiors); classificació 2007-2025 (4368 files); 4199 mostres a Girona
+cens_sitprof (69993): 8220 files, anys 2021-2024, 137 àmbits; dimensions {'Sexo': ['Hombres', 'Mujeres', 'Total'], 'SITUACIÓN PROFESIONAL': ['Total', 'Trabajador por cuenta ajena fijo o indefinido, y otra situación', 'Trabajador por cuenta ajena temporal', 'Trabajador por cuenta propia que emplea personal', 'Trabajador por cuenta propia que no emplea personal'], 'Tipo de dato': ['Dato base'], 'Relación con la actividad': ['Ocupado/a']}
+ipva_mun (59060): 567 files, anys 2011-2024, 21 àmbits; dimensions {'Tamaño de la vivienda': ['Total'], 'Tipo de dato': ['Variación anual', 'Índice']}
+ipva_prov (59058): 162 files, anys 2011-2024, 2 àmbits; dimensions {'Tamaño de la vivienda': ['Total'], 'Tipo de dato': ['Variación anual', 'Índice'], 'Tipo de vivienda': ['Vivienda colectiva', 'Vivienda unifamiliar']}
+divorcis (20173): 100 files, anys 2013-2025, 2 àmbits; dimensions {'Tipo de disolución matrimonial': ['Divorcios', 'Nulidades', 'Separaciones', 'Total'], 'Tipo de dato': ['Dato base']}
+nacionalitat_esp (70011): 234 files, anys 2013-2025, 2 àmbits; dimensions {'Sexo': ['Hombres', 'Mujeres', 'Total'], 'Tipo de dato': ['Dato base'], 'Modo de adquisición de la nacionalidad': ['Otros', 'Residencia', 'Total']}
 ```

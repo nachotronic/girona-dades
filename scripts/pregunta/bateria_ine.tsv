@@ -1,0 +1,13 @@
+# Dades noves de l'INE: índex de preus del lloguer (IPVA), cens anual (situació professional), divorcis i nacionalitzacions
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+subida anual del alquiler en Figueres	ic_ipva_var|ic_ipva_15	Figueres	mun
+contratos temporales en Lloret de Mar	ic_sp_temp	Lloret de Mar	mun
+contractes temporals a Salt	ic_sp_temp	Salt	mun
+autónomos sin asalariados en Cadaqués	ic_sp_aut	Cadaqués	mun
+empresaris a Banyoles	ic_sp_emp	Banyoles	mun
+dónde hay más contratos temporales	ic_sp_temp		rank
+divorcios en la provincia	graf:div_evol		graf
+quants divorcis hi ha	graf:div_evol		graf
+nacionalizaciones en Cataluña	graf:nac_evol		graf
+cuántos extranjeros obtienen la nacionalidad española	graf:nac_evol		graf
+índice de precios del alquiler	graf:ipva_evol|ic_ipva_var		graf|rank|mun
