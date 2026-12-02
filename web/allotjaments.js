@@ -199,7 +199,7 @@
   function pinta(cont, fix) {
     if (!cont) return;
     if (!A) {
-      if (!carregant) carregant = fetch("datos/allotjaments.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { A = d; });
+      if (!carregant) carregant = fetch("datos/allotjaments.json").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => { A = d || {}; }); // sin fichero: objeto vacío, si no pinta() se llamaría sin fin
       carregant.then(() => pinta(cont, fix));
       return;
     }

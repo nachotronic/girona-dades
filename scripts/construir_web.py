@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import glob
 import json
+import os
 import math
 import pathlib
 
@@ -62,10 +63,17 @@ def uno(patron: str) -> str:
 
 
 def territorio():
-    return pd.read_csv(P / "territorio" / "municipios.csv", dtype=str)
+    t = pd.read_csv(P / "territorio" / "municipios.csv", dtype=str)
+    t["nom_normalitzat"] = t["nom_normalitzat"].fillna(t["nom"].str.lower())  # «Les» (Aran)
+    return t
 
 
 def poblacion():
+    if not glob.glob(str(P / "xifra/03020101_*")):
+        # Sin Xifra (fuera de Girona): padrón del INE, último año; sin población estacional
+        d = pd.read_csv(P / "padro" / "poblacio_municipis.csv.gz", dtype={"ine": str, "any": str})
+        d = d[d["any"] == d["any"].max()]
+        return dict(zip(d["ine"].str.zfill(5), d["valor"])), {}
     df = pd.read_csv(uno("xifra/03020101_*"), dtype=str)
     pob = dict(zip(df["Codi INE"].str[:5], pd.to_numeric(df["Total"], errors="coerce")))
     e = pd.read_csv(uno("xifra/03020103_*"), dtype=str).iloc[1:]
@@ -92,7 +100,8 @@ def compraventas(codigo="34010210"):
         if a.startswith("Año"):
             cols.setdefault(int(a.split()[1]), []).append(j)
     # Las filas de la provincia empiezan tras la cabecera "Girona" (fila sin datos)
-    cab = [i for i in range(df.shape[0]) if str(df.iloc[i, 0]).strip() == "Girona" and df.iloc[i, 1:].isna().all()]
+    provs = {"Girona", "Barcelona", "Lleida", "Tarragona"} if os.environ.get("AMBITO", "17") != "17" else {"Girona"}
+    cab = [i for i in range(df.shape[0]) if str(df.iloc[i, 0]).strip() in provs and df.iloc[i, 1:].isna().all()]
     filas = df.iloc[(cab[0] + 1 if cab else 9):]
     nombres = dict(zip(territorio()["nom_normalitzat"], territorio()["codi_ine"]))
     res = {}
@@ -141,6 +150,8 @@ def catastro():
 
 
 def atlas_secciones(fichero, indicador, anyo="2024"):
+    if not (P / "ine" / "atlas_renta" / fichero).exists():
+        return {}
     d = pd.read_csv(P / "ine" / "atlas_renta" / fichero, dtype=str)
     col = d.columns[3]
     d = d[d["Secciones"].notna() & (d[col] == indicador) & (d["Periodo"] == anyo)]
@@ -173,21 +184,21 @@ def secciones():
             "edificis": r(float(f["edificios"])) if f is not None and "edificios" in f else None,
         }
     for clau, k in (("cad_vm2", "vm"), ("cad_sm2", "sm")):
-        _, dis, _, _ = cad_districtes(k)
+        _, dis, _, _ = _seg(lambda: cad_districtes(k), (None, {}, None, None))
         for cusec in list(res):
             if cusec[:7] in dis:
                 res[cusec][clau] = dis[cusec[:7]]
-    _, dis_u, _ = cad_usos_districtes()
+    _, dis_u, _ = _seg(cad_usos_districtes, (None, {}, None))
     for u, dis in dis_u.items():
         for cusec in list(res):
             if cusec[:7] in dis:
                 res[cusec]["cad_vmu_" + u] = dis[cusec[:7]]
-    _, dis_i, _, _ = cad_inm_districtes()
+    _, dis_i, _, _ = _seg(cad_inm_districtes, (None, {}, None, None))
     for k, dis in dis_i.items():
         for cusec in list(res):
             if cusec[:7] in dis:
                 res[cusec]["cad_" + k] = dis[cusec[:7]]
-    _, extra, _ = atlas_extra()
+    _, extra, _ = _seg(atlas_extra, ({}, {}, {}))
     for cusec, x in extra.items():
         res.setdefault(cusec, {}).update(x)
     return res
@@ -2939,85 +2950,96 @@ def solar():
     return mun, refs, ult, ult_mes, prov
 
 
+def _seg(fn, defecto):
+    """Ejecuta un bloque del build; si faltan sus datos (otra web con el mismo código, p. ej. Cataluña,
+    que aún no tiene esa fuente) avisa y devuelve un valor vacío en lugar de parar la publicación."""
+    try:
+        return fn()
+    except Exception as e:  # noqa: BLE001
+        nom = getattr(fn, "__name__", "bloque")
+        print(f"AVISO {nom}: sin datos ({type(e).__name__}: {str(e)[:120]})")
+        return defecto
+
+
 def main():
     t = territorio()
-    pob, etca = poblacion()
-    alq = alquiler()
-    cv = compraventas()
-    cv_nova = compraventas("34010240")
-    cv_usada = compraventas("34010250")
-    cv_prot = compraventas("34010230")
-    renta_p = atlas("31016.csv.gz", "Renta neta media por persona")
-    renta_h = atlas("31016.csv.gz", "Renta neta media por hogar")
-    gini = atlas("37697.csv.gz", "Índice de Gini")
-    hu = hut()
-    cat = catastro()
-    extra_mun, _, anys_extra = atlas_extra()
+    pob, etca = _seg(poblacion, ({}, {}))
+    alq = _seg(alquiler, pd.DataFrame(columns=["ine", "any", "renda", "contratos"]))
+    cv = _seg(compraventas, {})
+    cv_nova = _seg(lambda: compraventas("34010240"), {})
+    cv_usada = _seg(lambda: compraventas("34010250"), {})
+    cv_prot = _seg(lambda: compraventas("34010230"), {})
+    renta_p = _seg(lambda: atlas("31016.csv.gz", "Renta neta media por persona"), {})
+    renta_h = _seg(lambda: atlas("31016.csv.gz", "Renta neta media por hogar"), {})
+    gini = _seg(lambda: atlas("37697.csv.gz", "Índice de Gini"), {})
+    hu = _seg(hut, {})
+    cat = _seg(catastro, pd.DataFrame(columns=["viviendas", "anyo_mediano", "viv_antes_1980", "edificios"]))
+    extra_mun, _, anys_extra = _seg(atlas_extra, ({}, {}, {}))
     viv_mun = {i: cat.loc[i, "viviendas"] for i in cat.index}
-    xi, anys_xi = xifra_indicadores(pob, viv_mun)
+    xi, anys_xi = _seg(lambda: xifra_indicadores(pob, viv_mun), ({}, {}))
     for ine, x in xi.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_xi)
-    ge, anys_ge = generalitat_indicadores(pob)
+    ge, anys_ge = _seg(lambda: generalitat_indicadores(pob), ({}, {}))
     for ine, x in ge.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_ge)
-    em, refs_emex, anys_em = emex_indicadores()
+    em, refs_emex, anys_em = _seg(emex_indicadores, ({}, {}, {}))
     for ine, x in em.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_em)
-    ed, ed_sec, refs_ed, anys_ed = educacio_indicadores(pob)
+    ed, ed_sec, refs_ed, anys_ed = _seg(lambda: educacio_indicadores(pob), ({}, {}, {}, {}))
     for ine, x in ed.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_ed)
-    en, refs_en, anys_en, prov_en = ensenyament_indicadores()
+    en, refs_en, anys_en, prov_en = _seg(ensenyament_indicadores, ({}, {}, {}, {}))
     for ine, x in en.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_en)
     refs_ed.update(refs_en)
-    un, refs_un, anys_un = universitaris_indicadores(pob)
+    un, refs_un, anys_un = _seg(lambda: universitaris_indicadores(pob), ({}, {}, {}))
     for ine, x in un.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_un)
     refs_ed.update(refs_un)
-    nx, nac_mun, paisos, paisos_ordre, refs_nac, anys_nac, prov_nac = nacionalitat_indicadores(pob)
+    nx, nac_mun, paisos, paisos_ordre, refs_nac, anys_nac, prov_nac = _seg(lambda: nacionalitat_indicadores(pob), ({}, {}, {}, [], {}, {}, {}))
     for ine, x in nx.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_nac)
     refs_ed.update(refs_nac)
-    emx, refs_emx, anys_emx, zona_emx = emergencies_indicadores(pob)
+    emx, refs_emx, anys_emx, zona_emx = _seg(lambda: emergencies_indicadores(pob), ({}, {}, {}, {}))
     for ine, x in emx.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_emx)
     refs_ed.update(refs_emx)
-    trib, refs_trib, any_trib = tributs()
-    veh, refs_veh, any_veh = vehicles()
-    com, refs_com, any_com, x_com, fitxa_com, refs_xcom, punts_com = comerc()
+    trib, refs_trib, any_trib = _seg(tributs, ({}, {}, None))
+    veh, refs_veh, any_veh = _seg(vehicles, ({}, {}, None))
+    com, refs_com, any_com, x_com, fitxa_com, refs_xcom, punts_com = _seg(comerc, ({}, {}, None, {}, {}, {}, None))
     for ine, x in x_com.items():
         extra_mun.setdefault(ine, {}).update(x)
     if any_com:
         anys_extra.update({"com_buits": 2022, "com_var": any_com})
-    sol, refs_sol, any_sol, mes_sol, prov_sol = solar()
+    sol, refs_sol, any_sol, mes_sol, prov_sol = _seg(solar, ({}, {}, None, None, {}))
     import anuari_aeat_web
-    aw = anuari_aeat_web.construir()
-    cad, refs_cad, any_cad, usos_cad, usos_cad_ref = cadastre()
+    aw = _seg(anuari_aeat_web.construir, {"mun": {}, "prov": {}})
+    cad, refs_cad, any_cad, usos_cad, usos_cad_ref = _seg(cadastre, ({}, {}, None, {}, {}))
     anys_cd, bice_cad, tit_cad = refs_cad.pop("_anys", {}), refs_cad.pop("_bice", {}), refs_cad.pop("_tit", {})
-    cm, refs_cm, anys_cm, fitxa_cm = complements_indicadores(pob)
-    ats, refs_ats = atur_detall()
+    cm, refs_cm, anys_cm, fitxa_cm = _seg(lambda: complements_indicadores(pob), ({}, {}, {}, {}))
+    ats, refs_ats = _seg(atur_detall, ({}, {}))
     for ine, x in cm.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_cm)
     refs_ed.update(refs_cm)
-    px, anys_px, fitxa_px, prov_pres, noms_pres = pressupostos(pob)
+    px, anys_px, fitxa_px, prov_pres, noms_pres = _seg(lambda: pressupostos(pob), ({}, {}, {}, {}, {}))
     for ine, x in px.items():
         extra_mun.setdefault(ine, {}).update(x)
     for ine, x in fitxa_px.items():
         fitxa_cm.setdefault(ine, {}).update(x)
     anys_extra.update(anys_px)
     import habitatge_web
-    hw = habitatge_web.construir(pob)
-    pol, anys_pol = politica()
-    for ine, x in indicadores_politica(pol).items():
+    hw = _seg(lambda: habitatge_web.construir(pob), {"mun": {}, "fix": {}, "sec": {}, "anys": {}})
+    pol, anys_pol = _seg(politica, ({}, {}))
+    for ine, x in _seg(lambda: indicadores_politica(pol), {}).items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_pol)
 
