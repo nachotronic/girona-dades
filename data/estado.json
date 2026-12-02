@@ -20,6 +20,13 @@
   "durada": 322,
   "resum": "223 ámbitos, meses 2012-03-2026-10, 0 errores"
  },
+ "aigua": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:46:58Z",
+  "ok": "2026-12-01T14:46:58Z",
+  "durada": 3,
+  "resum": "9471 files, 222 municipis de Girona, anys 2017-2026"
+ },
  "aigua_bany": {
   "estat": "ok",
   "intent": "2026-12-01T23:19:50Z",
@@ -195,6 +202,13 @@
   "durada": 60,
   "resum": "10 tablas del Atlas para Girona\n31016 Indicadores de renta media y mediana: 60840 filas\n31017 Distribución por fuente de ingresos: 50700 filas\n31018 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo: 91260 filas\n31019 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad: 273780 filas\n31020 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad: 182520 filas\n31021 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo: 182520 filas\n31022 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad: 547560 filas\n31023 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad: 365040 filas\n37697 Índice de Gini y Distribución de la renta P80/P20: 20280 filas\n31024 Indicadores demográficos: 70980 filas"
  },
+ "ine_cens": {
+  "estat": "avís",
+  "intent": "2026-12-02T20:28:20Z",
+  "ok": null,
+  "durada": 63,
+  "resum": "d with url: /jaxiT3/files/t/es/csv_bdsc/70382.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\nipva_mun (59060): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/59060.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\nipva_prov (59058): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/59058.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\ndivorcis (20173): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/20173.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\nnacionalitat_esp (70011): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/70011.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+ },
  "insolacio": {
   "estat": "ok",
   "intent": "2026-12-01T10:49:39Z",
@@ -215,6 +229,13 @@
   "ok": "2026-12-01T14:27:59Z",
   "durada": 1676,
   "resum": "536 secciones, 221 municipios; t10: 5835 polígonos, 33223 viv; t100: 16709 polígonos, 96020 viv; t500: 23934 polígonos, 122111 viv; zfp: 5768 polígonos, 35850 viv; geo: 2526 polígonos, 44494 viv; gloria: 3050 viv; arpsi: 8 cuencas, 8 pluviales; históricas: 66 municipios"
+ },
+ "liquidacions": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:47:01Z",
+  "ok": "2026-12-01T14:47:01Z",
+  "durada": 3245,
+  "resum": "anys 2010-2025 (avanç); 216 ajuntaments el 2025, 215 amb taxa d'escombraries"
  },
  "llistes_espera": {
   "estat": "ok",
@@ -397,19 +418,5 @@
   "ok": "2026-12-01T10:13:59Z",
   "durada": 7,
   "resum": "WFS 14 zonas, 14 con nombre; ZQA: 947 municipios en 14 zonas; Girona 221 ({'Comarques de Girona': 102, 'Empordà': 85, 'Pirineu Oriental': 30, 'Maresme': 3, 'Plana de Vic': 1}); faltan 0 []"
- },
- "aigua": {
-  "estat": "ok",
-  "intent": "2026-12-01T14:46:58Z",
-  "ok": "2026-12-01T14:46:58Z",
-  "durada": 3,
-  "resum": "9471 files, 222 municipis de Girona, anys 2017-2026"
- },
- "liquidacions": {
-  "estat": "ok",
-  "intent": "2026-12-01T14:47:01Z",
-  "ok": "2026-12-01T14:47:01Z",
-  "durada": 3245,
-  "resum": "anys 2010-2025 (avanç); 216 ajuntaments el 2025, 215 amb taxa d'escombraries"
  }
 }
