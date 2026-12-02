@@ -39,7 +39,14 @@
       x_ocup: "Afiliados extranjeros", xn_ocup: (p, j) => `de los residentes afiliados (${p}); el ${j} tienen menos de 30 años`,
     },
   };
+  if (window.TERR) {
+    // Web de Catalunya: no hay total de Catalunya para comparar
+    TX.ca.taxa_txt = (p, v, g, n, a) => `El ${p}, la taxa d'atur registral era del <b>${v}</b>: ${n} aturats de mitjana sobre ${a} persones actives.`;
+    TX.es.taxa_txt = (p, v, g, n, a) => `En el ${p}, la tasa de paro registral era del <b>${v}</b>: ${n} parados de media sobre ${a} personas activas.`;
+  }
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+  // Tarragona: Mercuri (Diputació de Tarragona), el mismo sistema que Xifra
+  const font = (m) => (m.ine.startsWith("43") ? tx("font").replace("Xifra (Diputació de Girona)", "Mercuri (Diputació de Tarragona)") : tx("font"));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const XT = () => D.cj && D.cj.xt;
   const ultIdx = (s) => { if (!s) return -1; for (let i = s.length - 1; i >= 0; i--) if (s[i] != null) return i; return -1; };
@@ -81,7 +88,7 @@
   };
   // Barras del municipio frente a la provincia (cuota de cada categoría sobre el total)
   function barresCat(s, m, max) {
-    const c = XT().cat, v = c.mun[m.ine] && c.mun[m.ine][s], p = c.prov[s];
+    const c = XT().cat, v = c.mun[m.ine] && c.mun[m.ine][s], p = (c.prov_p && c.prov_p[m.ine.slice(0, 2)] || c.prov)[s];
     if (!v || !p) return "";
     const tot = (l) => l.reduce((u, x) => u + (x && x[0] != null ? x[0] : 0), 0);
     const tm = tot(v), tp = tot(p);
@@ -96,7 +103,7 @@
 
   window.blocTreball = (m) => {
     const x = XT(); if (!x) return "";
-    const s = x.mun[m.ine] || {}, P = x.prov;
+    const s = x.mun[m.ine] || {}, P = (x.prov_p && x.prov_p[m.ine.slice(0, 2)]) || x.prov;
     const it = ultIdx(s.taxa), parts = [];
     if (it >= 0) {
       const ip = P.taxa ? P.taxa[it] : null, ia = it >= 4 && s.taxa[it - 4] != null ? s.taxa[it - 4] : null;
@@ -123,14 +130,15 @@
       <div class="fx-dues"><div><p class="fx-sub2">${tx("g_taxa")}</p><div class="grafic g-tre-taxa"></div></div><div><p class="fx-sub2">${tx("g_contr")}</p><div class="grafic g-tre-contr"></div></div></div>
       ${cats ? `<div class="fx-dues">${cats}</div>` : ""}
       ${act ? `<p class="fx-sub2">${tx("act")}</p><p class="fb-sub">${tx("cat_sub", any)}</p>${act}` : ""}
-      <p class="fb-font">${tx("font")}</p></section>`;
+      <p class="fb-font">${font(m)}</p></section>`;
   };
   window.pintaTreball = (cont, m) => {
     const x = XT(); if (!x || !cont) return;
-    const s = x.mun[m.ine] || {}, P = x.prov;
+    const s = x.mun[m.ine] || {}, P = (x.prov_p && x.prov_p[m.ine.slice(0, 2)]) || x.prov;
     const g1 = cont.querySelector(".g-tre-taxa"), g2 = cont.querySelector(".g-tre-contr");
-    if (g1) grafLinia(g1, [{ nom: m.nom, color: "var(--serie-1)", dades: perAny(s.taxa) }, { nom: tx("prov"), color: "var(--accent)", dades: perAny(P.taxa) }], (v) => pct(v, 1));
-    if (g2) grafLinia(g2, [{ nom: m.nom, color: "var(--serie-1)", dades: perAny(s.contr_h, true) }, { nom: tx("prov"), color: "var(--accent)", dades: perAny(P.contr_h, true) }], (v) => fmt(v, 0));
+    const pr = (k, suma) => (P[k] ? [{ nom: tx("prov"), color: "var(--accent)", dades: perAny(P[k], suma) }] : []);
+    if (g1) grafLinia(g1, [{ nom: m.nom, color: "var(--serie-1)", dades: perAny(s.taxa) }, ...pr("taxa")], (v) => pct(v, 1));
+    if (g2) grafLinia(g2, [{ nom: m.nom, color: "var(--serie-1)", dades: perAny(s.contr_h, true) }, ...pr("contr_h", true)], (v) => fmt(v, 0));
   };
 
   // --- Sección de la provincia ---------------------------------------------------------
@@ -229,7 +237,7 @@
   });
   window.pintaSeccioTreball = () => {
     const sec = document.getElementById("s-tre"), x = XT();
-    if (!x || !x.prov) { if (sec) sec.hidden = true; return; }
+    if (!x || !x.prov || !Object.keys(x.prov).length) { if (sec) sec.hidden = true; return; }
     if (sec) sec.hidden = false;
     const G = grafics();
     window.PG.pintaGrafics(document.getElementById("tre-grafics"), G, ["tr_taxa", "tr_atur", "tr_contr", "tr_contr_pct", "tr_llocs", "tr_ocup", "tr_nf", "tr_go", "tr_act"], () => "font_tre");
