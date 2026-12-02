@@ -32,6 +32,7 @@ import urllib.parse
 import pandas as pd
 import requests
 
+from .ambito import es_del_ambito
 from .comun import UA, carpeta, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -157,7 +158,7 @@ def dadesbib(sal) -> list[str]:
             try:
                 t1 = time.monotonic()
                 d = DadesBib()
-                txt, n, nv, _ = d.informe("Municipis", lambda v, e: v.startswith("17"), False, [k], VARS_BIB)
+                txt, n, nv, _ = d.informe("Municipis", lambda v, e: es_del_ambito(v), False, [k], VARS_BIB)
                 if f",{a}," not in txt:
                     raise RuntimeError(f"el informe no tiene datos de {a}")
                 f.write_text(txt, encoding="utf-8")
