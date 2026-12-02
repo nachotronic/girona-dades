@@ -16,13 +16,15 @@ import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 P = RAIZ / "data" / "processed" / "xifra_treball"
+# Tarragona (Mercuri, el mismo programa que Xifra) va en su propia carpeta
+PS = [P, RAIZ / "data" / "processed" / "xifra_treball_43"]
 
 
 def _llegeix(nom: str) -> pd.DataFrame:
-    f = P / f"{nom}.csv"
-    if not f.exists():
+    fs = [q / f"{nom}.csv" for q in PS if (q / f"{nom}.csv").exists()]
+    if not fs:
         return pd.DataFrame(columns=["ine", "per", "serie", "v"])
-    d = pd.read_csv(f, dtype={"ine": str, "per": str})
+    d = pd.concat([pd.read_csv(f, dtype={"ine": str, "per": str}) for f in fs])
     d["v"] = pd.to_numeric(d["v"], errors="coerce")
     return d
 
@@ -112,9 +114,9 @@ def construir(municipios: list[dict]) -> dict | None:
             prov[k] = vals
     out = {"per": pers, "mun": mun, "prov": prov}
     # Paro por categorías
-    c = P / "atur_cat.csv"
-    if c.exists():
-        dc = pd.read_csv(c, dtype={"ine": str, "per": str})
+    cs = [q / "atur_cat.csv" for q in PS if (q / "atur_cat.csv").exists()]
+    if cs:
+        dc = pd.concat([pd.read_csv(c, dtype={"ine": str, "per": str}) for c in cs])
         dc["v"] = pd.to_numeric(dc["v"], errors="coerce")
         pany = sorted(p for p in set(dc["per"]) if len(p) == 4)
         pmes = sorted(p for p in set(dc["per"]) if len(p) == 7)

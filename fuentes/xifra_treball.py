@@ -34,10 +34,32 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-from .comun import _sesion, carpeta
+from .ambito import AMBITO
+from .comun import _sesion, carpeta as _carpeta
 from .xifra import _html
 
-BASE = "https://www.ddgi.cat/xifra/"
+# El mismo programa lo usan la Diputació de Girona (Xifra) y la de Tarragona (Mercuri).
+# Mercuri numera los menús con 0305… donde Xifra pone 0306….
+SISTEMES = {
+    "17": {"base": "https://www.ddgi.cat/xifra/", "menu": "0306", "dir": "xifra_treball"},
+    "43": {"base": "https://www.dipta.cat/mercuri/", "menu": "0305", "dir": "xifra_treball_43"},
+}
+_S = dict(SISTEMES["17"], prov="17")
+BASE = _S["base"]
+
+
+def carpeta(nom: str):
+    """La carpeta de la demarcación activa (xifra_treball para Girona)."""
+    return _carpeta(_S["dir"] if nom == "xifra_treball" else nom)
+
+
+def _m(idm: str) -> str:
+    """IdMenu de Xifra traducido al sistema activo."""
+    return _S["menu"] + idm[4:] if idm.startswith("0306") else idm
+
+
+def _es_mun(ine: str) -> bool:
+    return bool(re.fullmatch(_S["prov"] + r"\d{3}", ine or ""))
 PAUSA = float(os.environ.get("XIFRA_PAUSA", "0.6"))
 # Minutos como máximo para la población activa en cada ejecución (consulta por municipio)
 LIMIT_MIN = float(os.environ.get("XIFRA_TREBALL_MIN", "150"))
@@ -52,7 +74,7 @@ class Bloqueig(Exception):
 def _peticio(metode: str, url: str, dades: dict | None = None) -> str:
     for intent in range(6):
         try:
-            r = _sesion.request(metode, BASE + url, data=dades, timeout=120)
+            r = _sesion.request(metode, _S["base"] + url, data=dades, timeout=120)
         except requests.RequestException:
             time.sleep(10 * (intent + 1))
             continue
@@ -146,6 +168,7 @@ PERIODES = {
 
 def _comparacio(nom: str) -> str:
     pag, idm, agr, desde, serie = PERIODES[nom]
+    idm = _m(idm)
     html = _peticio("GET", f"{pag}?IdMenu={idm}&agrupat={agr}")
     anys, any_def = _opcions(html, "any2")
     _, mes_def = _opcions(html, "MTSA2")
@@ -167,11 +190,11 @@ def _comparacio(nom: str) -> str:
         if not t:
             continue
         for f in t[1:]:
-            mt = re.match(r"(17\d{3})\s", f[0])
+            mt = re.match(_S["prov"] + r"\d{3}(?=\s)", f[0])
             if not mt or len(f) < 3:
                 continue
             for p, v in ((p1, f[1]), (p2, f[2])):
-                files.append({"ine": mt.group(1), "per": f"{p[0]}T{p[1]}", "serie": serie, "v": _num(v)})
+                files.append({"ine": mt.group(0), "per": f"{p[0]}T{p[1]}", "serie": serie, "v": _num(v)})
         fets.update({f"{p1[0]}T{p1[1]}", f"{p2[0]}T{p2[1]}"})
     if files:
         _guarda(nom, pd.DataFrame(files), fets)
@@ -195,6 +218,7 @@ def _trimestral(nom: str) -> str:
     ultim = None
     resum = []
     for pag, idm, pre, cols in TRIMESTRALS[nom]:
+        idm = _m(idm)
         for _ in range(3):
             html = _peticio("GET", f"{pag}?IdMenu={idm}")
             anys, any_def = _opcions(html, "any1")
@@ -220,7 +244,7 @@ def _trimestral(nom: str) -> str:
             if not t:
                 continue
             for f in t[1:]:
-                if not re.fullmatch(r"17\d{3}", f[0]):
+                if not _es_mun(f[0]):
                     continue
                 for c, v in zip(cols, f[2:]):
                     files.append({"ine": f[0], "per": per, "serie": f"{pre}_{c}", "v": _num(v)})
@@ -253,11 +277,11 @@ def _te_serie(nom: str, per: str, pre: str) -> bool:
 
 def _municipis(html: str) -> list[tuple[str, str]]:
     ops, _ = _opcions(html, "mun_ambit")
-    return [(o[:5], o) for o in ops if o and re.match(r"17\d{3}", o)]
+    return [(o[:5], o) for o in ops if o and _es_mun(o[:5])]
 
 
 def _poblacio_activa(fi: float) -> str:
-    html = _peticio("GET", "atur/aturEpe.asp?IdMenu=030600")
+    html = _peticio("GET", f"atur/aturEpe.asp?IdMenu={_m('030600')}")
     anys, any_def = _opcions(html, "any")
     _, q_def = _opcions(html, "trimestre")
     muns = _municipis(html)
@@ -283,7 +307,7 @@ def _poblacio_activa(fi: float) -> str:
                 continue
             if time.time() > fi:
                 break
-            dades = {"IdMenu": "030600", "mun_ambit": val, "any": p[0], "trimestre": p[1], "dades": "0", "boton": "Actualitzar"}
+            dades = {"IdMenu": _m("030600"), "mun_ambit": val, "any": p[0], "trimestre": p[1], "dades": "0", "boton": "Actualitzar"}
             t = _taula(_peticio("POST", "atur/aturepe.asp", dades), "Edat")
             if not t:
                 continue
@@ -313,7 +337,7 @@ CATEGORIES = {"3": "nf", "6": "go", "4": "act"}
 
 
 def _atur_categories(fi: float) -> str:
-    html = _peticio("GET", "atur/aturPeriodes.asp?IdMenu=03060602&agrupat=3")
+    html = _peticio("GET", f"atur/aturPeriodes.asp?IdMenu={_m('03060602')}&agrupat=3")
     _, any_def = _opcions(html, "any2")
     _, mes_def = _opcions(html, "MTSA2")
     muns = _municipis(html)
@@ -332,7 +356,7 @@ def _atur_categories(fi: float) -> str:
         for agr, pre in CATEGORIES.items():
             if time.time() > fi:
                 break
-            dades = {"IdMenu": "03060602", "any1": any_ple, "MTSA1": "19", "agrupat": agr, "any2": a, "MTSA2": m,
+            dades = {"IdMenu": _m("03060602"), "any1": any_ple, "MTSA1": "19", "agrupat": agr, "any2": a, "MTSA2": m,
                      "mun_ambit": val, "boton": "Actualitza"}
             html = _peticio("POST", "atur/aturperiodes.asp", dades)
             for t in _taules(html):
@@ -353,7 +377,7 @@ def _atur_categories(fi: float) -> str:
     return f"atur_cat: {nou['ine'].nunique()} municipios, {per_any} y {per_mes}"
 
 
-def ejecutar() -> str:
+def _executa_sistema() -> list[str]:
     res = []
     for nom in PERIODES:
         try:
@@ -373,4 +397,16 @@ def ejecutar() -> str:
         res.append(_poblacio_activa(time.time() + 60 * LIMIT_MIN))
     except Exception as e:  # noqa: BLE001
         res.append(f"pa: ERROR {e}")
-    return "; ".join(res)
+    return res
+
+
+def ejecutar() -> str:
+    res = []
+    for p in [p for p in AMBITO if p in SISTEMES]:
+        _S.clear()
+        _S.update(SISTEMES[p], prov=p)
+        _CACHE_SERIES.clear()
+        res.append(f"[{p}] " + "; ".join(_executa_sistema()))
+    _S.clear()
+    _S.update(SISTEMES["17"], prov="17")
+    return " | ".join(res) or "sin demarcación con Xifra/Mercuri"
