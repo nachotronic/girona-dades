@@ -1434,6 +1434,9 @@ def salut_series():
     # Els gràfics amb sèrie de Catalunya passen a tenir-la com a «gi»; els que només tenen Girona es treuen.
     res = {}
     for k, sp in out.items():
+        if k == "le_pacients":  # ja és de tot Catalunya (vegeu es_rg)
+            res[k] = sp
+            continue
         if sp.get("noms") and sp.get("noms") not in ("rgi",):
             continue  # sèries amb un altre sentit (codis, hàbits...): són de la regió de Girona
         if sp.get("tipus") == "barres":
@@ -1455,6 +1458,12 @@ def _salut_series():
     out = {}
     # Listas de espera: tiempo medio (días) ponderado por pacientes, región de Girona frente a Cataluña
     fr, fc = sal / "llistes_espera_regions.csv.gz", sal / "llistes_espera_centres.csv.gz"
+    try:
+        from fuentes.ambito import AMBITO as _amb
+    except ImportError:
+        _amb = ["17"]
+    # A Catalunya, la «regió» són totes les regions sanitàries
+    es_rg = (lambda d: d["regio"] == "Girona") if list(_amb) == ["17"] else (lambda d: pd.Series(True, index=d.index))
     if fr.exists():
         rg = pd.read_csv(fr)
         for c_ in ("pacients", "pond", "activitat"):
@@ -1464,17 +1473,17 @@ def _salut_series():
             if x.empty:
                 continue
             ser = {}
-            for z, filt in (("gi", x["regio"] == "Girona"), ("cat", pd.Series(True, index=x.index))):
+            for z, filt in (("gi", es_rg(x)), ("cat", pd.Series(True, index=x.index))):
                 g = x[filt].groupby("mes")[["pacients", "pond"]].sum()
                 ser[z] = [[_mes_x(m), m, round(float(v.pond / v.pacients), 0)] for m, v in g.iterrows() if v.pacients]
-            g = x[x["regio"] == "Girona"].groupby("mes")["pacients"].sum()
+            g = x[es_rg(x)].groupby("mes")["pacients"].sum()
             ult = x["mes"].max()
             out[k] = {"tipus": "linia", "u": "dies", "dec": 0, "series": ser, "abs": {"pacients": int(g.get(ult, 0)), "mes": ult}}
             if tipus == "quirurgiques":
                 out["le_pacients"] = {"tipus": "linia", "u": "n", "dec": 0, "series": {"gi": [[_mes_x(m), m, int(v)] for m, v in g.items()]}}
             # Procedimientos con más pacientes en Girona: días de espera Girona vs Cataluña
             u = x[x["mes"] == ult]
-            gi = u[u["regio"] == "Girona"].groupby("grup")[["pacients", "pond"]].sum()
+            gi = u[es_rg(u)].groupby("grup")[["pacients", "pond"]].sum()
             ca = u.groupby("grup")[["pacients", "pond"]].sum()
             gi = gi[~gi.index.astype(str).str.startswith("Resta")]
             top = gi.sort_values("pacients", ascending=False).head(10 if tipus != "quirurgiques" else 12)
