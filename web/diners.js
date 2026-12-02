@@ -85,6 +85,29 @@
     h_dp_1of: (v, a) => `En ${a}, el <b>${v}</b> de los concursos de los ayuntamientos gerundenses y sus empresas tuvieron una sola oferta.`,
     font_dp_raisc: "Fuente: RAISC (Generalitat)", font_dp_reg: "Fuente: Registre públic de contractes", font_dp_plat: "Fuente: Plataforma de serveis de contractació pública",
   };
+  // Al web de Catalunya l'àmbit ja és Catalunya: sense «gironins» ni la mateixa xifra repetida
+  if (window.TERR) {
+    Object.assign(ca, {
+      dp_subv_noms: { gi: "Catalunya" }, dp_menor_noms: { gi: "Ajuntaments de Catalunya" }, dp_1of_noms: { gi: "Ens locals de Catalunya" },
+      h_dp_subv: (v, a, c, v0, a0) => `El ${a}, els beneficiaris de Catalunya van rebre <b>${v} per habitant</b> en subvencions de la Generalitat, les diputacions, els consells comarcals i els ajuntaments. El ${a0}, ${v0}.`,
+      h_dp_menor: (v, a) => `Els ajuntaments de Catalunya van adjudicar el <b>${v}</b> dels diners del ${a} en contractes menors, sense concurs.`,
+      h_dp_1of: (v, a) => `El ${a}, el <b>${v}</b> dels concursos dels ajuntaments de Catalunya i les seves empreses van tenir una sola oferta.`,
+    });
+    Object.assign(es, {
+      dp_subv_noms: { gi: "Cataluña" }, dp_menor_noms: { gi: "Ayuntamientos de Cataluña" }, dp_1of_noms: { gi: "Entes locales de Cataluña" },
+      h_dp_subv: (v, a, c, v0, a0) => `En ${a}, los beneficiarios de Cataluña recibieron <b>${v} por habitante</b> en subvenciones de la Generalitat, las diputaciones, los consejos comarcales y los ayuntamientos. En ${a0}, ${v0}.`,
+      h_dp_menor: (v, a) => `Los ayuntamientos de Cataluña adjudicaron el <b>${v}</b> del dinero de ${a} en contratos menores, sin concurso.`,
+      h_dp_1of: (v, a) => `En ${a}, el <b>${v}</b> de los concursos de los ayuntamientos de Cataluña y sus empresas tuvieron una sola oferta.`,
+    });
+    Object.assign(TX.ca, {
+      x_subv: (a) => `Subvencions rebudes a Catalunya, ${a}`, xn_subv: (h, c, g) => `${h} per habitant; el ${g} les dona la Generalitat`,
+      xn_menor: (c, imp) => `de l'import adjudicat; ${imp} adjudicats en total`,
+    });
+    Object.assign(TX.es, {
+      x_subv: (a) => `Subvenciones recibidas en Cataluña, ${a}`, xn_subv: (h, c, g) => `${h} por habitante; el ${g} las da la Generalitat`,
+      xn_menor: (c, imp) => `del importe adjudicado; ${imp} adjudicados en total`,
+    });
+  }
   window.PG.textos(ca, es);
   const T = () => (LANG === "es" ? es : ca);
   const tp = (k, ...a) => { const v = T()[k]; return typeof v === "function" ? v(...a) : v; };
@@ -100,6 +123,7 @@
   window.pintaSeccioDp = () => {
     const A = D.dp && D.dp.prov, sec = document.getElementById("s-dp");
     if (!A || !Object.keys(A).length) { if (sec) sec.hidden = true; return; }
+    if (window.TERR) Object.entries(A).forEach(([k, x]) => { if (x && x.series) { delete x.series.cat; x.noms = k; } });
     const ids = ["dp_subv", "dp_menor", "dp_1of"].filter((k) => A[k]);
     const font = (id) => (id === "dp_subv" ? "font_dp_raisc" : id === "dp_menor" ? "font_dp_reg" : "font_dp_plat");
     window.PG.pintaGrafics(document.getElementById("dp-grafics"), A, ids, font);

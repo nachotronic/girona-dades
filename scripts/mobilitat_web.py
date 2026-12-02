@@ -199,13 +199,14 @@ def _comarques_geo(municipios, sortida, dades_com):
         c = f["comarca"]
         ms = sorted(munis[c])
         feats.append({"type": "Feature", "geometry": json.loads(gpd.GeoSeries([f.geometry]).to_json())["features"][0]["geometry"],
-                      "properties": {"id": c, "nom": c, "munis": f"{len(ms)} municipis" + ("" if c in dades_com else " · fora de l'enquesta de l'ATM de Girona")}})
+                      "properties": {"id": c, "nom": c, "munis": f"{len(ms)} municipis" + ("" if dades_com is None or c in dades_com else " · fora de l'enquesta de l'ATM de Girona")}})
     (sortida / "com.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def construir(municipios, sortida: pathlib.Path) -> dict:
     res = {"mun": {}, "n": {}, "fitxa": {}, "com": {}, "ref": {}, "seccio": {}, "any": None}
     if not (E / "pe_mun.json").exists():
+        _comarques_geo(municipios, sortida, None)  # el mapa de comarques el fan servir altres temes
         return res
     s, meta = _sumes()
     pob = {m["ine"]: m.get("poblacion") for m in municipios}

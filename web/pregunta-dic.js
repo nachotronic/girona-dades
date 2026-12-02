@@ -747,6 +747,8 @@ window.PREGUNTA_DIC = {
     "Pla de l'Estany": "pla de l estany|pla de estany|plana del lago", "Selva": "la selva|comarca de la selva", "Osona": "osona",
   },
   // Llocs de fora de la província pels quals es pregunta sovint
+  // Si un indicador queda buit al web d'un territori (fonts només de Girona), les seves frases passen a aquest altre
+  SUBST: { int_total: "fets", int_conv: "fets", int_domicilis: "mo_robatori_forca", int_violencia: "mo_robatori_violencia", int_sexual: "mo_agressions_sexuals", int_drogues: "mo_drogues", int_ciber: "mo_estafes" },
   FORA: ["Barcelona", "Mataró", "Badalona", "Sabadell", "Terrassa", "L'Hospitalet", "Hospitalet", "Tarragona", "Lleida", "Lérida", "Reus", "Manresa", "Vic", "Granollers",
     "Calella", "Malgrat de Mar", "Pineda de Mar", "Arenys de Mar", "Canet de Mar", "Sitges", "Madrid", "Perpinyà", "Perpiñán", "Perpignan", "Andorra", "Tordera", "Santa Susanna",
     "Palafolls", "Sant Cugat", "Sant Cugat del Vallès", "Cornellà", "Castelldefels", "Vilanova i la Geltrú", "Igualada", "Berga", "Solsona", "La Seu d'Urgell", "Tortosa",

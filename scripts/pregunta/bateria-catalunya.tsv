@@ -14,9 +14,15 @@ Renta en Vielha	renda	Vielha e Mijaran	mun
 Alquiler en Barcelona	lloguer	Barcelona	mun
 Población de Madrid	pob	-	fora
 Renta en Sitges	renda	Sitges	mun
-Delitos en Terrassa	fets|int_total	Terrassa	mun
+Delitos en Terrassa	fets|int_total	Terrassa	area
 ¿Qué municipio tiene más paro?	atur|cj_atur|taxa_atur		rank
 Población de Cataluña	pob		prov
 Renta en el Prat	renda	Prat de Llobregat, el	mun
 Paro en Sant Cugat	atur|cj_atur	Sant Cugat del Vallès	mun
 Alquiler en Sant Boi	lloguer	Sant Boi de Llobregat	mun
+criminaitat manlleu	fets	Manlleu	area
+criminalitat manlleu	fets	Manlleu	area
+delitos en Manlleu	fets	Manlleu	area
+criminalidad en Vic	fets	Vic	area
+inseguridad en Badalona	fets	Badalona	area
+robos en domicilios en Reus	mo_robatori_forca	Reus	area

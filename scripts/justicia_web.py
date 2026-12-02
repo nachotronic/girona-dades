@@ -68,6 +68,16 @@ def _poblacio_prov():
             z = dict(zip(g["zona"], g["valor"]))
             if z.get("ESPANA") and all(z.get(p) for p in CAT_PROV):
                 res[int(a)] = {"gi": z["GIRONA"], "cat": sum(z[p] for p in CAT_PROV), "esp": z["ESPANA"], **{p: z[p] for p in CAT_PROV}}
+    # Web d'un territori més gran (AMBITO): «gi» és la suma de les seves províncies
+    try:
+        from fuentes.ambito import AMBITO
+    except ImportError:
+        AMBITO = ["17"]
+    noms = {"08": "BARCELONA", "17": "GIRONA", "25": "LLEIDA", "43": "TARRAGONA"}
+    if list(AMBITO) != ["17"]:
+        for z in res.values():
+            v = [z.get(noms.get(p)) for p in AMBITO]
+            z["gi"] = sum(v) if all(v) else None
     return res
 
 
