@@ -52,7 +52,9 @@ def _llegeix(ident: int, nult: int = 30) -> pd.DataFrame:
         for md in s.get("MetaData") or []:
             var = md.get("Variable") or {}
             fk = int(md.get("FK_Variable") or var.get("Id") or 0)
-            cv = {19: "MUN", 115: "PROV", 70: "CCAA", 349: "NAC"}.get(fk, str(var.get("Codigo") or fk).upper())
+            nv = str(md.get("T3_Variable") or var.get("Nombre") or "")
+            cv = {19: "MUN", 115: "PROV", 70: "CCAA", 349: "NAC"}.get(fk) or next(
+                (k for k, pre in (("MUN", "Municipio"), ("PROV", "Provincia"), ("CCAA", "Comunidad"), ("NAC", "Total Nacional"), ("NAC", "Totales Territoriales")) if nv.startswith(pre)), nv)
             if cv in ("MUN", "PROV", "CCAA", "NAC") and terr is None:
                 c = str(md.get("Codigo") or "")
                 if c in ("", "00") or cv == "NAC":
@@ -66,7 +68,7 @@ def _llegeix(ident: int, nult: int = 30) -> pd.DataFrame:
                 else:
                     terr = ""
             elif cv not in ("MUN", "PROV", "CCAA", "NAC"):
-                dims[var.get("Nombre") or f"v{fk}"] = md.get("Nombre")
+                dims[nv or f"v{fk}"] = md.get("Nombre")
         if not terr:
             continue
         for o in s.get("Data") or []:
@@ -93,5 +95,5 @@ def ejecutar() -> str:
                           f"{df['ambit'].nunique()} àmbits; dimensions {mostra}")
         except Exception as e:  # noqa: BLE001
             lineas.append(f"{clau} ({ident}): ERROR {type(e).__name__}: {str(e)[:300]}")
-        lineas.append(f"  metadades de la primera sèrie: {_MOSTRA}")
+            lineas.append(f"  metadades de la primera sèrie: {str(_MOSTRA)[:400]}")
     return "\n".join(lineas)
