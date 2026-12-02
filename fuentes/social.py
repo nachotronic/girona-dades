@@ -19,6 +19,7 @@ import urllib.parse
 
 import pandas as pd
 
+from .ambito import socrata_prefijos
 from .comun import carpeta, get, normaliza
 from .territorio import municipios
 
@@ -41,7 +42,7 @@ def _ine(noms: pd.Series) -> pd.Series:
 
 
 def _reses(d) -> str:
-    r = soql("ivft-vegh", **{"$where": "starts_with(cp, '17')"})
+    r = soql("ivft-vegh", **{"$where": socrata_prefijos("cp")})
     r["ine"] = _ine(r["municipi"])
     r.drop(columns=[c for c in r.columns if c.startswith(":@")], errors="ignore").to_csv(d / "reses.csv", index=False)
     return f"RESES: {len(r)} servicios, {r['ine'].notna().mean():.0%} con municipio, {pd.to_numeric(r['capacitat'], errors='coerce').sum():,.0f} plazas"

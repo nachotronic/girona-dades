@@ -25,6 +25,7 @@ sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 from fuentes.comun import normaliza  # noqa: E402
+from fuentes.ambito import en_ambito, es_del_ambito  # noqa: E402
 
 P = RAIZ / "data" / "processed"
 D = P / "social"
@@ -151,7 +152,7 @@ def _cuidadors(municipios, pobs):
     any_ = dt.date.today().year
     mun, fitxa = defaultdict(dict), {}
     for ine, g in c.groupby("ine"):
-        if not ine.startswith("17"):
+        if not es_del_ambito(ine):
             continue
         n = g["n"].sum()
         p = _pob(pobs.get(ine), any_)
@@ -160,7 +161,7 @@ def _cuidadors(municipios, pobs):
         if n >= 10:
             mun[ine]["soc_cuid_d"] = {any_: _r(100 * g.loc[g["sexe"] == "DONA", "n"].sum() / n, 0)}
         fitxa[ine] = {"n": int(n), "d": _r(100 * g.loc[g["sexe"] == "DONA", "n"].sum() / n, 0) if n else None}
-    gi = c[c["ine"].str.startswith("17")]
+    gi = c[en_ambito(c["ine"])]
     x = {"n": int(gi["n"].sum()), "d": _r(100 * gi.loc[gi["sexe"] == "DONA", "n"].sum() / max(1, gi["n"].sum()), 0),
          "cat_n": int(c["n"].sum())}
     return dict(mun), fitxa, (x, any_)
@@ -288,7 +289,7 @@ def _comarcals(municipios, pobs, zon):
             c = None
             if x.nn in ncom:
                 c = ncom[x.nn]
-            elif x.codi.startswith("17") and x.codi[:5] in ine_com:
+            elif es_del_ambito(x.codi) and x.codi[:5] in ine_com:
                 c = ine_com[x.codi[:5]]
             else:
                 c = next((k for k, v in EXTRA_COM.items() if x.nn in v), None)

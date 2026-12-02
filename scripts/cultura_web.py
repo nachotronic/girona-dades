@@ -25,6 +25,7 @@ import pandas as pd
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 from fuentes.comun import normaliza, slug  # noqa: E402
+from fuentes.ambito import en_ambito  # noqa: E402
 
 D = RAIZ / "data" / "processed" / "cultura"
 
@@ -247,7 +248,7 @@ def _comptes(municipios, fitxer, col_ine, clau, any_):
     if not f.exists():
         return {}
     d = pd.read_csv(f, dtype=str)
-    d = d[d[col_ine].str[:2] == "17"]
+    d = d[en_ambito(d[col_ine])]
     c = d[col_ine].str[:5].value_counts().to_dict()
     return {m["ine"]: {clau: {any_: int(c.get(m["ine"], 0))}} for m in municipios}, d
 
@@ -267,7 +268,7 @@ def _programa(municipios):
     import datetime as dt
     ult = min(int(d["any"].max()), dt.date.today().year - 1)
     d = d[(d["any"] >= 2014) & (d["any"] <= ult)]
-    gi = d[d["ine"].str[:2] == "17"]
+    gi = d[en_ambito(d["ine"])]
     g = gi.groupby(["ine", "any"]).size().to_dict()
     pob = {m["ine"]: m.get("poblacion") or 0 for m in municipios}
     anys = sorted(int(a) for a in d["any"].unique())
