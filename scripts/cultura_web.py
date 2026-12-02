@@ -317,16 +317,21 @@ def _agenda(municipios):
     d["prov"] = d["municipi"].str.split("/").str[1]
     d["sl"] = d["municipi"].str.split("/").str[3].str.replace(",", "", regex=False)
     d = d.dropna(subset=["sl"])
-    ine_de = {slug(m["nom"]): m["ine"] for m in municipios}
+    # (provincia, slug) -> ine: hay nombres repetidos entre provincias
+    ine_de = {(m["ine"][:2], slug(m["nom"])): m["ine"] for m in municipios}
     # 'Bisbal d'Empordà, la' -> 'la-bisbal-d-emporda'
     for m in municipios:
         if ", " in m["nom"]:
             base, art = m["nom"].rsplit(", ", 1)
-            ine_de[slug(f"{art} {base}")] = m["ine"]
+            ine_de[(m["ine"][:2], slug(f"{art} {base}"))] = m["ine"]
     # Municipios que han cambiado de nombre: la agenda usa el antiguo
-    ine_de.update({"brunyola": "17028", "calonge": "17034", "castell-platja-d-aro": "17048", "palamos": "17118"})
-    gi = d[d["prov"] == "girona"].copy()
-    gi["ine"] = gi["sl"].map(ine_de)
+    ine_de.update({("17", k): v for k, v in {"brunyola": "17028", "calonge": "17034", "castell-platja-d-aro": "17048", "palamos": "17118"}.items()})
+    ine_de.update({("08", "bigues-i-riells"): "08023", ("43", "la-bisbal-de-falset"): "43027", ("43", "sant-carles-de-la-rapita"): "43136"})
+    # Cada provincia con sus municipios (hay nombres repetidos entre provincias)
+    from fuentes.ambito import AMBITO, PROVINCIAS
+    provs = {slug(PROVINCIAS[p]["nom"]): p for p in AMBITO}
+    gi = d[d["prov"].isin(provs)].copy()
+    gi["ine"] = [ine_de.get((provs[p], sl)) for sl, p in zip(gi["sl"], gi["prov"])]
     sense = sorted(gi.loc[gi["ine"].isna(), "sl"].unique())
     if sense:
         print("AVISO cultura: municipios de la agenda sin casar:", sense[:20])
