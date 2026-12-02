@@ -14,6 +14,7 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from fuentes.comun import normaliza  # noqa: E402
+from fuentes.ambito import en_ambito, es_del_ambito, filas_mitma  # noqa: E402
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 P = RAIZ / "data" / "processed"
@@ -99,22 +100,10 @@ def compraventas(codigo="34010210"):
         a = str(anys.iloc[j])
         if a.startswith("Año"):
             cols.setdefault(int(a.split()[1]), []).append(j)
-    # Las filas de la provincia empiezan tras la cabecera "Girona" (fila sin datos)
-    provs = {"Girona", "Barcelona", "Lleida", "Tarragona"} if os.environ.get("AMBITO", "17") != "17" else {"Girona"}
-    cab = [i for i in range(df.shape[0]) if str(df.iloc[i, 0]).strip() in provs and df.iloc[i, 1:].isna().all()]
-    filas = df.iloc[(cab[0] + 1 if cab else 9):]
-    nombres = dict(zip(territorio()["nom_normalitzat"], territorio()["codi_ine"]))
+    terr = territorio()
+    noms = {p: dict(zip(t["nom_normalitzat"], t["codi_ine"])) for p, t in terr.groupby(terr["codi_ine"].str[:2])}
     res = {}
-    for _, f in filas.iterrows():
-        n = normaliza(f[0])
-        ine = nombres.get(n)
-        if not ine and n:
-            # Municipios renombrados tras fusiones ("Palamós" -> "Palamós i Sant Joan")
-            cand = [k for k in nombres if set(n.split()) <= set(k.split())]
-            ine = nombres[cand[0]] if len(cand) == 1 else None
-        # Si un nombre se repite (pueblos homónimos de otras provincias al final), vale el primero
-        if not ine or ine in res:
-            continue
+    for ine, f in filas_mitma(df, noms):
         serie = {}
         for a, js in cols.items():
             vals = [pd.to_numeric(f[j], errors="coerce") for j in js]
@@ -358,9 +347,10 @@ def generalitat_indicadores(pob):
         g["any"] = pd.to_numeric(g["Any"], errors="coerce")
         g["mes"] = g["Mes"].map({m: i for i, m in enumerate(MESOS)})
         g = g.dropna(subset=["any", "mes"]).sort_values(["any", "mes"])
-        ult = g.groupby(g["Codi municipi"].str[:5]).tail(1)
+        g["ine"] = g["Codi municipi"].str.zfill(6).str[:5]
+        ult = g.groupby("ine").tail(1)
         for _, f in ult.iterrows():
-            ine = f["Codi municipi"][:5]
+            ine = f["ine"]
             b = _xnum(f["Total Beneficiaris"])
             if b is not None and pob.get(ine):
                 pon(ine, "rgc", b / pob[ine] * 1000)
@@ -372,7 +362,7 @@ def generalitat_indicadores(pob):
         w["any"] = pd.to_numeric(w["Any"], errors="coerce")
         ua = int(w["any"].max())
         for _, f in w[w["any"] == ua].iterrows():
-            pon(f["Codi municipi"][:5], "selectiva", _xnum(f["R.S. / R.M. % total"]))
+            pon(f["Codi municipi"].zfill(6)[:5], "selectiva", _xnum(f["R.S. / R.M. % total"]))
         anys["selectiva"] = ua
     except Exception as e:  # noqa: BLE001
         print("AVISO residus:", e)
@@ -1190,8 +1180,10 @@ def complements_indicadores(pob):
                 "rb": c_(row, "RENTA BRUTA"), "quota": c_(row, "CUOTA RESULTANTE DE LA AUTOLIQUIDACIÓN"),
                 "any": int(row["any"]),
             }
-            if ine == "17":
-                fitxa.setdefault("_prov", {})["aeat"] = o
+            if len(ine) == 2:
+                # Fila de la provincia (con varias provincias, la de Girona sigue siendo la de referencia)
+                if ine == "17":
+                    fitxa.setdefault("_prov", {})["aeat"] = o
                 continue
             fitxa.setdefault(ine, {})["aeat"] = {k: (r(v) if isinstance(v, float) else v) for k, v in o.items() if v is not None}
             x = res.setdefault(ine, {})
@@ -1639,7 +1631,7 @@ def educacio_indicadores(pob):
         p_["c"] = p_["curs"].map(_curs_ini)
         ult = p_["c"].max()
         p_ = p_[p_["c"] == ult]
-        for ine, g in p_[p_["codi_municipi_5"].str.startswith("17")].groupby("codi_municipi_5"):
+        for ine, g in p_[en_ambito(p_["codi_municipi_5"])].groupby("codi_municipi_5"):
             if g["assig"].sum() >= 5:
                 put(ine, "edu_primera", 100 * g["primera"].sum() / g["assig"].sum())
         pg = p_[p_["codi_municipi_5"].str.startswith("17")]
@@ -1671,7 +1663,7 @@ def ensenyament_indicadores():
     a["n"] = pd.to_numeric(a["n"], errors="coerce").fillna(0)
     curs = _curs_ini(a["curs"].iloc[0])
     a["estr"] = ~a["zona"].isin(["ESPANYA", ""])
-    gi_mask = a["ine"].str.startswith("17")
+    gi_mask = en_ambito(a["ine"]) & (a["ine"].str.len() == 5)
     put = lambda ine, k, v, dec=1: res.setdefault(ine, {}).__setitem__(k, round(float(v), dec)) if v == v and v is not None and math.isfinite(float(v)) else None  # noqa: E731
 
     def ind(g):
@@ -1715,7 +1707,7 @@ def ensenyament_indicadores():
         ed["n"] = pd.to_numeric(ed["n"], errors="coerce").fillna(0)
         ed["e"] = pd.to_numeric(ed["edat"], errors="coerce").clip(upper=21)
         ed["estr"] = ~ed["zona"].isin(["ESPANYA", ""])
-        ed = ed[ed["e"].notna() & ed["ine"].str.startswith("17")]
+        ed = ed[ed["e"].notna() & en_ambito(ed["ine"]) & (ed["ine"].str.len() == 5)]
         for ine, g in ed.groupby("ine"):
             t = g.groupby("e")["n"].sum()
             x = g[g["estr"]].groupby("e")["n"].sum()
@@ -1739,7 +1731,7 @@ def ensenyament_indicadores():
                 o["edu_docents"] = n
             return o
         al_m = a[a["etapa"].isin(["inf", "pri", "eso", "batx", "fp"])].groupby("ine")["n"].sum()
-        for ine, g in dc[dc["ine"].str.startswith("17")].groupby("ine"):
+        for ine, g in dc[en_ambito(dc["ine"])].groupby("ine"):
             for k, v in doc(g, al_m.get(ine, 0)).items():
                 put(ine, k, v, 0 if k == "edu_docents" else 1)
         al_gi = al_m[al_m.index.str.startswith("17")].sum()
@@ -1761,7 +1753,7 @@ def ensenyament_indicadores():
         def grad(g):
             n = g["n"].sum()
             return 100 * (n - g.loc[g["no"], "n"].sum()) / n if n else None
-        for ine, g in r[r["ine"].str.startswith("17")].groupby("ine"):
+        for ine, g in r[en_ambito(r["ine"])].groupby("ine"):
             if g["n"].sum() >= 20:
                 put(ine, "edu_grad4", grad(g))
         refs["edu_grad4"] = {"cat": round(grad(r[r["ine"] == "CAT"]), 1), "gi": round(grad(r[r["ine"].str.startswith("17")]), 1)}
@@ -2007,7 +1999,7 @@ def emergencies_indicadores(pob):
         return {}, {}, {}, {}
     res, refs, anys, zona = {}, {}, {}, {}
     rel = pd.read_csv(d / "municipis_arees.csv", dtype=str)
-    rel = rel[rel["ine"].str.startswith("17")]
+    rel = rel[en_ambito(rel["ine"])]
     for _, f in rel.iterrows():
         x = res.setdefault(f["ine"], {})
         x["aar"], x["arr"] = f["aar_nom"], f["arr_nom"]
@@ -2136,7 +2128,7 @@ def zona_aar(zona):
         return
     g = json.loads(g_.read_text(encoding="utf-8"))
     rel = pd.read_csv(P / "emergencies" / "municipis_arees.csv", dtype=str)
-    rel = rel[rel["ine"].str.startswith("17")]
+    rel = rel[en_ambito(rel["ine"])]
     t = territorio()
     nom_ine = dict(zip(t["codi_ine"], t["nom"]))
     for f in g["features"]:
@@ -2821,7 +2813,7 @@ def comerc():
         for c in ("localb", "total", "actius", "actius_comercials", "naub", "host", "serv"):
             mc[c] = pd.to_numeric(mc.get(c), errors="coerce")
         mc["ine"] = mc["codi"].str.zfill(6).str[:5]
-        for x in mc[mc["ine"].str.startswith("17")].to_dict("records"):
+        for x in mc[en_ambito(mc["ine"])].to_dict("records"):
             if x["total"]:
                 x_mun.setdefault(x["ine"], {})["com_buits"] = round(x["localb"] / x["total"] * 100, 1)
                 fitxa.setdefault(x["ine"], {})["buits"] = {"any": 2022, "buits": int(x["localb"]), "total": int(x["total"]),
@@ -2865,7 +2857,7 @@ def solar():
     a["any"] = a["data"].dt.year
     a["kw"] = pd.to_numeric(a["Potència"], errors="coerce").fillna(0)
     a["ine"] = a["Codi IDESCAT municipi"].str.zfill(6).str[:5]
-    a = a[a["ine"].str[:2] == "17"]
+    a = a[en_ambito(a["ine"])]
     if a.empty:
         return {}, {}, None, None, {}
     ult_mes = a["data"].max().strftime("%Y-%m")

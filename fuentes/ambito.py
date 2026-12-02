@@ -53,3 +53,39 @@ def socrata_prefijos(columna: str) -> str:
     """
     pref = [x for p in AMBITO for x in ([p, p.lstrip("0")] if p.startswith("0") else [p])]
     return "(" + " OR ".join(f"starts_with({columna}, '{x}')" for x in pref) + ")"
+
+
+# Nombres que la tabla municipal del Ministerio de Vivienda da con el nombre antiguo o cortado (normalizados)
+ALIAS_MITMA = {"bara roda": "43131", "carles rapita sant": "43136", "corco maria santa": "08254",
+               "bisbal falset": "43027", "cruilles he monells sadurni sant": "17901"}
+
+
+def filas_mitma(df: pd.DataFrame, noms: dict[str, dict[str, str]]):
+    """Recorre la tabla municipal del Ministerio de Vivienda y da (ine, fila) de los municipios del ámbito.
+
+    Las filas de cada provincia van tras su cabecera («Girona», fila casi vacía). Los nombres se buscan
+    solo entre los municipios de esa provincia (`noms`: {provincia: {nombre normalizado: ine}}), para
+    no confundir homónimos como Calonge (Girona) y Calonge de Segarra (Barcelona).
+    """
+    from .comun import normaliza
+    provs = {PROVINCIAS[p]["nom"]: p for p in AMBITO}
+    vistos, prov = set(), None
+    for i in range(df.shape[0]):
+        f = df.iloc[i]
+        if f.iloc[1:].notna().sum() <= 2:
+            # Cabecera de provincia o de comunidad (a veces con una celda suelta)
+            prov = provs.get(str(f.iloc[0]).strip())
+            continue
+        if prov is None:
+            continue
+        nombres = noms.get(prov, {})
+        n = normaliza(f.iloc[0]) or str(f.iloc[0]).strip().lower()
+        ine = nombres.get(n) or (ALIAS_MITMA.get(n) if ALIAS_MITMA.get(n, "")[:2] == prov else None)
+        if not ine and n:
+            # Municipios renombrados tras fusiones ("Palamós" -> "Palamós i Sant Joan")
+            cand = [k for k in nombres if set(n.split()) <= set(k.split())]
+            ine = nombres[cand[0]] if len(cand) == 1 else None
+        # La tabla repite algunos bloques: vale la primera fila
+        if ine and ine not in vistos:
+            vistos.add(ine)
+            yield ine, f

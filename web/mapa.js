@@ -1509,6 +1509,15 @@
   }
   const ambSerie = () => ind && ind.t && nivell === "mun" && anysDe(ind).length > 1;
   const anyActiu = () => (ambSerie() ? anySel || anysDe(ind)[anysDe(ind).length - 1] : null);
+  // Municipio sin dato en el año elegido (p. ej. el INE no publica los muy pequeños): último año con dato
+  function darreraDada(props) {
+    if (!ambSerie() || !props.ine) return null;
+    const m = munPerIne[props.ine], as = anysDe(ind), k = as.indexOf(anyActiu());
+    if (!m) return null;
+    for (let j = k - 1; j >= 0; j--) { const x = ind.t(m, as[j]); if (x != null && isFinite(x)) return [as[j], x]; }
+    return null;
+  }
+  const senseDades = (props) => { const d = darreraDada(props); return d ? t("sense_any", anyActiu(), d[0], ind.f(d[1])) : t("sense_dades"); };
   function serieProv(i) {
     if (i.id === "lloguer" && D.provincia && D.provincia.alquiler) return D.provincia.alquiler;
     if (i.pv) { const r = {}; anysDe(i).forEach((a) => { const v = i.pv(a); if (v != null && isFinite(v)) r[a] = v; }); return r; }
@@ -1817,7 +1826,7 @@
     }
     el.innerHTML = `<p class="nom">${z.nom}</p><p class="lloc">${z.lloc}</p>
       <p class="gran">${v == null ? "–" : ind.f(v)}</p>
-      <p class="rel">${v == null ? t("sense_dades") : `${t("posicio", pos + 1, valorsActuals.length)} · ${t("mediana", ind.f(med))}`}</p>
+      <p class="rel">${v == null ? senseDades(props) : `${t("posicio", pos + 1, valorsActuals.length)} · ${t("mediana", ind.f(med))}`}</p>
       ${mini(munPerIne[props.ine])}
       ${esArea(nivell) ? (props.munis ? `<p class="rel munis">${props.munis}</p>` : "") : `<button type="button">${t("obrir_fitxa")} →</button>`}`;
     const b = el.querySelector("button"); if (b) b.addEventListener("click", () => obreFitxa(props.ine, true));
@@ -1863,14 +1872,26 @@
     const c = e.currentTarget; if (c.clientHeight) posHoja = { clau: c.dataset.clau, top: c.scrollTop };
   });
 
-  // En otra web con el mismo código (TERR) se esconden los indicadores sin ningún dato en sus municipios,
+  // En otra web con el mismo código (TERR) se esconden los indicadores sin datos en los municipios de alguna provincia,
   // y los temas que se quedan vacíos. En Girona no se calcula nada: solo cuenta i.buit().
   const cacheBuit = {};
   function buitI(i) {
     if (i.buit && i.buit()) return true;
-    if (!window.TERR || i.el || i.cat || !i.v) return false;
+    if (!window.TERR || i.el || i.cat) return false;
+    if (!i.v) {
+      // Solo por áreas (de salud, policiales...): vacío si ninguna de sus áreas tiene dato
+      if (!(i.id in cacheBuit)) {
+        try { cacheBuit[i.id] = !Object.keys((D.arees || {})).some((n) => i[n] && typeof i[n] === "function" && Object.values(D.arees[n] || {}).some((x) => { const v = i[n](x); return v != null && v === v; })); } catch (e) { cacheBuit[i.id] = true; }
+      }
+      return cacheBuit[i.id];
+    }
     if (!(i.id in cacheBuit)) {
-      try { cacheBuit[i.id] = !D.municipios.some((m) => { const x = i.v(m); return x != null && x === x; }); } catch (e) { cacheBuit[i.id] = true; }
+      // También si alguna provincia se queda sin ningún dato (fuentes que solo se descargan para Girona)
+      try {
+        const amb = new Set(D.municipios.map((m) => m.ine.slice(0, 2))), amb_d = new Set();
+        D.municipios.forEach((m) => { const x = i.v(m); if (x != null && x === x) amb_d.add(m.ine.slice(0, 2)); });
+        cacheBuit[i.id] = amb_d.size < amb.size;
+      } catch (e) { cacheBuit[i.id] = true; }
     }
     return cacheBuit[i.id];
   }
@@ -2035,7 +2056,7 @@
   function tipHtml(props) {
     const z = nomZona(props), v = props.v;
     if (ind.el && ind.cat) { const d = zonaEl(props), c = elCands(d)[0]; return `<b>${z.nom}</b> <span class="t-sub">${z.lloc}</span><br>${c ? `<b>${c.s}</b> · ${pct((c.v / elValids(d)) * 100, 1)}` : t("sense_dades")}`; }
-    return `<b>${z.nom}</b> <span class="t-sub">${z.lloc}</span><br>${v == null ? t("sense_dades") : `<b>${ind.f(v)}</b>`}`;
+    return `<b>${z.nom}</b> <span class="t-sub">${z.lloc}</span><br>${v == null ? senseDades(props) : `<b>${ind.f(v)}</b>`}`;
   }
 
   function caixa(coords) {

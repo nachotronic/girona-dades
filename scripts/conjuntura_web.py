@@ -133,7 +133,7 @@ def _preu12(s: dict, per: list[str]) -> dict:
 
 def _compraventes_trim(nombres):
     """Tabla municipal del Ministerio: columnas por año y trimestre."""
-    from fuentes.comun import normaliza
+    from fuentes.ambito import filas_mitma
     fs = glob.glob(str(P / "mitma" / "34010210_*"))
     if not fs:
         return {}
@@ -146,21 +146,17 @@ def _compraventes_trim(nombres):
             y = int(a.split()[1])
             q = sum(1 for k in range(1, j) if str(anys.iloc[k]) == a) + 1
             cols[j] = f"{y}T{q}"
-    cab = [i for i in range(df.shape[0]) if str(df.iloc[i, 0]).strip() == "Girona" and df.iloc[i, 1:].isna().all()]
+    noms = {}
+    for n, i in nombres.items():
+        noms.setdefault(i[:2], {})[n] = i
     res = {}
-    for _, f in df.iloc[(cab[0] + 1 if cab else 9):].iterrows():
-        n = normaliza(f[0])
-        ine = nombres.get(n)
-        if not ine and n:
-            cand = [k for k in nombres if set(n.split()) <= set(k.split())]
-            ine = nombres[cand[0]] if len(cand) == 1 else None
-        if not ine or ine in res:
-            continue
+    for ine, f in filas_mitma(df, noms):
         res[ine] = {p: v for j, p in cols.items() if not pd.isna(v := pd.to_numeric(f[j], errors="coerce"))}
     return res
 
 
 def _iniciats():
+    from fuentes.ambito import es_del_ambito
     fs = glob.glob(str(P / "generalitat" / "j8h8-vxug_*"))
     if not fs:
         return {}, {}
@@ -168,7 +164,7 @@ def _iniciats():
     ini, aca = {}, {}
     for _, f in d.iterrows():
         ine = str(f.get("Codi INE", "")).strip()[:5].zfill(5)
-        if not ine.startswith("17"):
+        if not es_del_ambito(ine):
             continue
         for q, nom in TRIM.items():
             p = f"{f['Any']}T{nom}"
@@ -279,7 +275,7 @@ def _prestacions():
 def construir(municipios: list[dict], pob1564: dict) -> dict:
     from fuentes.comun import normaliza
     ines = [m["ine"] for m in municipios]
-    nombres = {normaliza(m["nom"]): m["ine"] for m in municipios}
+    nombres = {normaliza(m["nom"]) or m["nom"].lower(): m["ine"] for m in municipios}
     paro, paro_t = _sepe("paro")
     contr, contr_t = _sepe("contratos")
     dtes, dtes_t = _sepe("dtes")
