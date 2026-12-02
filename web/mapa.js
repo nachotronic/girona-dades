@@ -1486,7 +1486,9 @@
     }
     if (i.xt) {
       if (!D.cj || !D.cj.xt) return [];
-      if (!cacheAnys[i.id]) cacheAnys[i.id] = D.cj.xt.per.filter((a) => D.municipios.filter((m) => { const v = i.t(m, a); return v != null && isFinite(v); }).length >= D.municipios.length * (i.cob || 0.3));
+      // Web de Catalunya: la cobertura se mide sobre los municipios que tienen Xifra o Mercuri
+      const nb = parcial(i) ? Object.keys(D.cj.xt.mun).length : D.municipios.length;
+      if (!cacheAnys[i.id]) cacheAnys[i.id] = D.cj.xt.per.filter((a) => D.municipios.filter((m) => { const v = i.t(m, a); return v != null && isFinite(v); }).length >= nb * (i.cob || 0.3));
       return cacheAnys[i.id];
     }
     if (!cacheAnys[i.id]) {
