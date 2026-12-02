@@ -183,8 +183,8 @@ def _tipus(df: pd.DataFrame) -> pd.Series:
 
 
 def _agrega(df: pd.DataFrame, claus: list[str]) -> pd.DataFrame:
-    """Suma por municipio de Girona y añade el total de Cataluña (ine = 'CAT')."""
-    gi = df[df["ine"].str.startswith("17")].groupby(["ine"] + claus, dropna=False)["n"].sum().reset_index()
+    """Suma por municipio del ámbito y añade el total de Cataluña (ine = 'CAT')."""
+    gi = df[en_ambito(df["ine"])].groupby(["ine"] + claus, dropna=False)["n"].sum().reset_index()
     cat = df.groupby(claus, dropna=False)["n"].sum().reset_index()
     cat.insert(0, "ine", "CAT")
     out = pd.concat([gi, cat], ignore_index=True)
