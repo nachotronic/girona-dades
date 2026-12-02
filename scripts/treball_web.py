@@ -101,18 +101,35 @@ def construir(municipios: list[dict]) -> dict | None:
                 o[k] = vals
         mun[ine] = o
     # Provincia: sumas de los municipios. La población activa solo cuando están todos.
-    n_mun = piv.index.get_level_values(0).nunique()
-    tot = piv.groupby(level=1).sum(min_count=1).reindex(pers)
-    n_pa = piv["pa"].groupby(level=1).count().reindex(pers) if "pa" in piv else None
-    if n_pa is not None:
-        tot.loc[n_pa < n_mun * 0.98, ["pa", "pa_h", "pa_d", "pa_16_24"]] = None
-    pob_tot = pd.Series([sum(pob_any(i, int(p[:4])) or 0 for i in pob) for p in pers], index=pers, dtype=float)
-    prov = {}
-    for k, s in derivades(tot, pob_tot).items():
-        vals = [_r(v, 0 if k in ENTERS else 1) for v in s.reindex(pers)]
-        if any(v is not None for v in vals):
-            prov[k] = vals
+    def provincia(pv):
+        n_mun = pv.index.get_level_values(0).nunique()
+        tot = pv.groupby(level=1).sum(min_count=1).reindex(pers)
+        n_pa = pv["pa"].groupby(level=1).count().reindex(pers) if "pa" in pv else None
+        if n_pa is not None:
+            tot.loc[n_pa < n_mun * 0.98, ["pa", "pa_h", "pa_d", "pa_16_24"]] = None
+        ines_p = set(pv.index.get_level_values(0))
+        pob_tot = pd.Series([sum(pob_any(i, int(p[:4])) or 0 for i in pob if i in ines_p or len(AMBITO) == 1) for p in pers], index=pers, dtype=float)
+        res = {}
+        for k, s in derivades(tot, pob_tot).items():
+            vals = [_r(v, 0 if k in ENTERS else 1) for v in s.reindex(pers)]
+            if any(v is not None for v in vals):
+                res[k] = vals
+        return res
+
+    from fuentes.ambito import AMBITO
+    prov_p = {}
+    if len(AMBITO) > 1:
+        # Web de Catalunya: Xifra y Mercuri solo cubren Girona y Tarragona; su suma no es Catalunya.
+        # Cada municipio se compara con su provincia.
+        prov = {}
+        codis = piv.index.get_level_values(0).str[:2]
+        for p in sorted(set(codis)):
+            prov_p[p] = provincia(piv[codis == p])
+    else:
+        prov = provincia(piv)
     out = {"per": pers, "mun": mun, "prov": prov}
+    if prov_p:
+        out["prov_p"] = prov_p
     # Paro por categorías
     cs = [q / "atur_cat.csv" for q in PS if (q / "atur_cat.csv").exists()]
     if cs:
@@ -129,6 +146,10 @@ def construir(municipios: list[dict]) -> dict | None:
                 v = g.set_index(["per", "cat"])["v"]
                 cm.setdefault(ine, {})[s] = [[_r(v.get((pa_, k)), 0), _r(v.get((pmes[-1], k)), 0) if pmes else None] for k in ordre[s]]
             tp = dc.groupby(["serie", "per", "cat"])["v"].sum(min_count=1)
-            cp = {s: [[_r(tp.get((s, pa_, k)), 0), _r(tp.get((s, pmes[-1], k)), 0) if pmes else None] for k in ks] for s, ks in ordre.items()}
-            out["cat"] = {"any": pa_, "mes": pmes[-1] if pmes else None, "noms": ordre, "mun": cm, "prov": cp}
+            def cprov(d):
+                tp = d.groupby(["serie", "per", "cat"])["v"].sum(min_count=1)
+                return {s: [[_r(tp.get((s, pa_, k)), 0), _r(tp.get((s, pmes[-1], k)), 0) if pmes else None] for k in ks] for s, ks in ordre.items()}
+            out["cat"] = {"any": pa_, "mes": pmes[-1] if pmes else None, "noms": ordre, "mun": cm, "prov": {} if len(AMBITO) > 1 else cprov(dc)}
+            if len(AMBITO) > 1:
+                out["cat"]["prov_p"] = {p: cprov(g) for p, g in dc.groupby(dc["ine"].str[:2])}
     return out

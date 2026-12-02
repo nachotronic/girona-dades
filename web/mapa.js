@@ -1442,6 +1442,12 @@
   { const m = IND.find((i) => i.id === "cj_mat"), p = IND.findIndex((i) => i.id === "veh_tur_h"); if (m && p >= 0) IND.splice(p + 1, 0, { ...m, id: "veh_mat", tema: "veh" }); }
   ["cj_trf_vell", "cj_trf"].forEach((id) => { const m = IND.find((i) => i.id === id), p = IND.findIndex((i) => i.id === "veh_mat"); if (m && p >= 0) IND.splice(p + 1, 0, { ...m, id: id.replace("cj_", "veh_"), tema: "veh" }); });
   IND.forEach((i) => { if (i.per || i.xt) i.v = (m) => (D.cj ? i.t(m, anysDe(i).slice(-1)[0]) : null); });
+  // Web de Catalunya: indicadores que solo existen en algunas provincias (Xifra a Girona, Mercuri a Tarragona)
+  const parcial = (i) => !!(window.TERR && window.TERR.parcial && window.TERR.parcial.some((p) => i.id.startsWith(p.prefix)));
+  if (window.TERR && window.TERR.parcial) IND.forEach((i) => {
+    const p = window.TERR.parcial.find((x) => i.id.startsWith(x.prefix));
+    if (p) i.nota = { ca: (i.nota ? i.nota.ca + " " : "") + p.nota.ca, es: (i.nota ? i.nota.es + " " : "") + p.nota.es };
+  });
   const nomInd = (i, curt) => {
     const txt = i[LANG][curt ? 0 : 1];
     if (curt) return txt;
@@ -1892,7 +1898,7 @@
       try {
         const amb = new Set(D.municipios.map((m) => m.ine.slice(0, 2))), amb_d = new Set();
         D.municipios.forEach((m) => { const x = i.v(m); if (x != null && x === x) amb_d.add(m.ine.slice(0, 2)); });
-        cacheBuit[i.id] = amb_d.size < amb.size;
+        cacheBuit[i.id] = parcial(i) ? amb_d.size === 0 : amb_d.size < amb.size;
       } catch (e) { cacheBuit[i.id] = true; }
     }
     return cacheBuit[i.id];
