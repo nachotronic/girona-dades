@@ -23,6 +23,7 @@ import requests
 
 import pandas as pd
 
+from .ambito import AMBITO
 from .comun import carpeta, get
 
 CARB = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"
@@ -112,14 +113,15 @@ def _medianes(x: pd.DataFrame) -> dict:
 
 
 def _hist(dia: dt.date) -> pd.DataFrame:
-    return _df(_json(f"{CARB}/EstacionesTerrestresHist/FiltroProvincia/{dia.strftime('%d-%m-%Y')}/17"), dia.isoformat())
+    return pd.concat([_df(_json(f"{CARB}/EstacionesTerrestresHist/FiltroProvincia/{dia.strftime('%d-%m-%Y')}/{p}"), dia.isoformat())
+                      for p in AMBITO], ignore_index=True)
 
 
 def ejecutar() -> str:
     d = carpeta("energia")
     avui = dt.date.today()
     lineas = []
-    ara = _df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/17"), avui.isoformat())
+    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
     if not len(ara):
         raise RuntimeError("la API no ha devuelto ninguna gasolinera")
     ara.to_csv(d / "gasolineres.csv", index=False)

@@ -16,6 +16,7 @@ import urllib.parse
 
 import pandas as pd
 
+from .ambito import AMBITO
 from .comun import PROC, RAW, carpeta, descargar, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -40,14 +41,14 @@ def _seccions():
 
 def _certificats(d) -> str:
     import geopandas as gpd
-    c = soql("j6ii-t3w2", **{"$select": ",".join(CAMPS_CERT), "$where": "codi_provincia='17'"})
+    c = soql("j6ii-t3w2", **{"$select": ",".join(CAMPS_CERT), "$where": "codi_provincia in (" + ",".join(f"'{q}'" for p in AMBITO for q in {p, p.lstrip("0")}) + ")"})
     c["data_entrada"] = c["data_entrada"].str[:10]
     # Un certificado nuevo de la misma referencia catastral sustituye al anterior
     c = c.sort_values("data_entrada")
     amb_ref = c["referencia_cadastral"].fillna("").str.len() >= 14
     c = pd.concat([c[amb_ref].drop_duplicates("referencia_cadastral", keep="last"), c[~amb_ref]], ignore_index=True)
     x, y = pd.to_numeric(c["utm_x"], errors="coerce"), pd.to_numeric(c["utm_y"], errors="coerce")
-    ok = x.between(380_000, 540_000) & y.between(4_580_000, 4_720_000)
+    ok = (x.between(380_000, 540_000) & y.between(4_580_000, 4_720_000)) if list(AMBITO) == ["17"] else (x.between(240_000, 540_000) & y.between(4_480_000, 4_760_000))
     pts = gpd.GeoDataFrame(c[ok].copy(), geometry=gpd.points_from_xy(x[ok], y[ok]), crs=25831).to_crs(4326)
     sec = _seccions()
     j = gpd.sjoin(pts, sec, predicate="within", how="left")
@@ -62,7 +63,7 @@ def _certificats(d) -> str:
 
 
 def _recarrega(d) -> str:
-    r = soql("tb2m-m33b", **{"$where": "codiprov='17'"})
+    r = soql("tb2m-m33b", **{"$where": "codiprov in (" + ",".join(f"'{q}'" for p in AMBITO for q in {p, p.lstrip("0")}) + ")"})
     r.drop(columns=[k for k in r.columns if k.startswith(":@") or k == "geocoded_column"], errors="ignore").to_csv(d / "recarrega.csv", index=False)
     return f"recarga: {len(r)} puntos"
 
@@ -90,13 +91,17 @@ def _cobertura(d) -> str:
             t.columns = [re.sub(r"\s+", " ", str(c)).strip() for c in df.iloc[cap]]
             t = t.loc[:, ~pd.Index(t.columns).duplicated()]
             cm = t["CMUN"].astype(str).str.strip().str.replace(r"\.0$", "", regex=True)
-            if cm.str.match(r"^17\d{3}$").any():
+            if cm.str.match(r"^\d{5}$").any():
                 ine = cm.str.zfill(5)
             else:
-                ine = "17" + cm.str.zfill(3)
-                ine = ine.where(t["Provincia"].astype(str).str.contains(r"(?i)girona|gerona"))
+                # Sense codi de província: es dedueix del nom de la província
+                pv = t["Provincia"].astype(str)
+                cp = pd.Series(None, index=t.index, dtype=object)
+                for codi, rx in (("08", r"(?i)barcelona"), ("17", r"(?i)girona|gerona"), ("25", r"(?i)lleida|l[eé]rida"), ("43", r"(?i)tarragona")):
+                    cp[pv.str.contains(rx)] = codi
+                ine = cp + cm.str.zfill(3)
             t["ine"] = ine
-            t = t[t["ine"].fillna("").str.match(r"^17\d{3}$")]
+            t = t[t["ine"].fillna("").str[:2].isin(AMBITO) & t["ine"].fillna("").str.match(r"^\d{5}$")]
             base = "habitatges" if re.search(r"(?i)vivienda", full) else "llars"
             cols = [c for c in t.columns if re.search(r"\((?:[a-zA-Záéíóú]+\.?\s+)?\d{4}\)$", c)]
             for c in cols:
