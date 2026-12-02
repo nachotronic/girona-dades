@@ -1,3 +1,349 @@
 {
- "": "Expecting value: line 1 column 1 (char 0)"
+ "59060": {
+  "n": 1530,
+  "ej": [
+   "Total Nacional. Total. Índice. ",
+   "Total Nacional. Total. Variación anual. ",
+   "Albacete. Índice. Total. ",
+   "Albacete. Variación anual. Total. ",
+   "Almansa. Índice. Total. ",
+   "Almansa. Variación anual. Total. "
+  ],
+  "girona": [
+   "Girona. Índice. Total. ",
+   "Girona. Variación anual. Total. ",
+   "Resto Girona. Índice. Total. ",
+   "Resto Girona. Variación anual. Total. "
+  ],
+  "ult": {
+   "Fecha": 1704063600000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2024,
+   "Valor": 122.92,
+   "Secreto": false
+  }
+ },
+ "59058": {
+  "n": 294,
+  "ej": [
+   "Total Nacional. Total. Índice. ",
+   "Total Nacional. Total. Variación anual. ",
+   "Total Nacional. Vivienda unifamiliar. Índice. ",
+   "Total Nacional. Vivienda unifamiliar. Variación anual. ",
+   "Total Nacional. Vivienda colectiva. Índice. ",
+   "Total Nacional. Vivienda colectiva. Variación anual. "
+  ],
+  "girona": [
+   "Girona. Total. Índice. ",
+   "Girona. Total. Variación anual. ",
+   "Girona. Vivienda unifamiliar. Índice. ",
+   "Girona. Vivienda unifamiliar. Variación anual. ",
+   "Girona. Vivienda colectiva. Índice. ",
+   "Girona. Vivienda colectiva. Variación anual. "
+  ],
+  "ult": {
+   "Fecha": 1704063600000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2024,
+   "Valor": 122.92,
+   "Secreto": false
+  }
+ },
+ "71118": {
+  "n": 24567,
+  "ej": [
+   "Total Nacional. Ambos sexos. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Total Nacional. Mujeres. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Total Nacional. Hombres. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Ababuj. Ambos sexos. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Ababuj. Mujeres. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Ababuj. Hombres. Dato base. Población española residente en el extranjero. Todas las edades. "
+  ],
+  "girona": [
+   "Girona. Ambos sexos. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Girona. Mujeres. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Girona. Hombres. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Girona. Ambos sexos. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Girona. Mujeres. Dato base. Población española residente en el extranjero. Todas las edades. ",
+   "Girona. Hombres. Dato base. Población española residente en el extranjero. Todas las edades. "
+  ],
+  "ult": {
+   "Fecha": 1767222000000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2026,
+   "Valor": 3202002.0,
+   "Secreto": false
+  }
+ },
+ "69767": {
+  "n": 73665,
+  "ej": [
+   "Total Nacional. Ambos sexos. Saldo total. Dato base. ",
+   "Total Nacional. Ambos sexos. Saldo exterior. Dato base. ",
+   "Total Nacional. Ambos sexos. Saldo interior. Dato base. ",
+   "Total Nacional. Hombres. Saldo total. Dato base. ",
+   "Total Nacional. Hombres. Saldo exterior. Dato base. ",
+   "Total Nacional. Hombres. Saldo interior. Dato base. "
+  ],
+  "girona": [
+   "Girona. Ambos sexos. Saldo total. Dato base. ",
+   "Girona. Ambos sexos. Saldo exterior. Dato base. ",
+   "Girona. Ambos sexos. Saldo interior. Dato base. ",
+   "Girona. Hombres. Saldo total. Dato base. ",
+   "Girona. Hombres. Saldo exterior. Dato base. ",
+   "Girona. Hombres. Saldo interior. Dato base. ",
+   "Girona. Mujeres. Saldo total. Dato base. ",
+   "Girona. Mujeres. Saldo exterior. Dato base. ",
+   "Girona. Mujeres. Saldo interior. Dato base. ",
+   "Girona. Ambos sexos. Saldo total. Dato base. ",
+   "Girona. Ambos sexos. Saldo exterior. Dato base. ",
+   "Girona. Ambos sexos. Saldo interior. Dato base. ",
+   "Girona. Hombres. Saldo total. Dato base. ",
+   "Girona. Hombres. Saldo exterior. Dato base. ",
+   "Girona. Hombres. Saldo interior. Dato base. ",
+   "Girona. Mujeres. Saldo total. Dato base. ",
+   "Girona. Mujeres. Saldo exterior. Dato base. ",
+   "Girona. Mujeres. Saldo interior. Dato base. "
+  ],
+  "ult": {
+   "Fecha": 1735686000000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2025,
+   "Valor": 612770.0,
+   "Secreto": false
+  }
+ },
+ "69696": {
+  "n": 24555,
+  "ej": [
+   "Total Nacional. Ambos sexos. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Total Nacional. Hombres. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Total Nacional. Mujeres. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Araba/Álava. Ambos sexos. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Araba/Álava. Hombres. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Araba/Álava. Mujeres. Dato base. Inmigraciones procedentes del extranjero. "
+  ],
+  "girona": [
+   "Girona. Ambos sexos. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Girona. Hombres. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Girona. Mujeres. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Girona. Ambos sexos. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Girona. Hombres. Dato base. Inmigraciones procedentes del extranjero. ",
+   "Girona. Mujeres. Dato base. Inmigraciones procedentes del extranjero. "
+  ],
+  "ult": {
+   "Fecha": 1735686000000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2025,
+   "Valor": 1318586.0,
+   "Secreto": false
+  }
+ },
+ "69711": {
+  "n": 24555,
+  "ej": [
+   "Total Nacional. Ambos sexos. Dato base. Emigraciones con destino al extranjero. ",
+   "Total Nacional. Hombres. Dato base. Emigraciones con destino al extranjero. ",
+   "Total Nacional. Mujeres. Dato base. Emigraciones con destino al extranjero. ",
+   "Araba/Álava. Ambos sexos. Dato base. Emigraciones con destino al extranjero. ",
+   "Araba/Álava. Hombres. Dato base. Emigraciones con destino al extranjero. ",
+   "Araba/Álava. Mujeres. Dato base. Emigraciones con destino al extranjero. "
+  ],
+  "girona": [
+   "Girona. Ambos sexos. Dato base. Emigraciones con destino al extranjero. ",
+   "Girona. Hombres. Dato base. Emigraciones con destino al extranjero. ",
+   "Girona. Mujeres. Dato base. Emigraciones con destino al extranjero. ",
+   "Girona. Ambos sexos. Dato base. Emigraciones con destino al extranjero. ",
+   "Girona. Hombres. Dato base. Emigraciones con destino al extranjero. ",
+   "Girona. Mujeres. Dato base. Emigraciones con destino al extranjero. "
+  ],
+  "ult": {
+   "Fecha": 1735686000000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2025,
+   "Valor": 705816.0,
+   "Secreto": false
+  }
+ },
+ "75690": {
+  "n": 77904,
+  "ej": [
+   "Aldezaharra (Vitoria-Gasteiz). Residen en la misma área submunicipal. Ambos sexos. Total. Dato base. Migraciones submunicipales. ",
+   "Aldezaharra (Vitoria-Gasteiz). Residen en la misma área submunicipal. Ambos sexos. España. Dato base. Migraciones submunicipales. ",
+   "Aldezaharra (Vitoria-Gasteiz). Residen en la misma área submunicipal. Ambos sexos. Extranjero. Dato base. Migraciones submunicipales. ",
+   "Aldezaharra (Vitoria-Gasteiz). Residen en la misma área submunicipal. Hombres. Total. Dato base. Migraciones submunicipales. ",
+   "Aldezaharra (Vitoria-Gasteiz). Residen en la misma área submunicipal. Hombres. España. Dato base. Migraciones submunicipales. ",
+   "Aldezaharra (Vitoria-Gasteiz). Residen en la misma área submunicipal. Hombres. Extranjero. Dato base. Migraciones submunicipales. "
+  ],
+  "girona": [],
+  "ult": {
+   "Fecha": 1735686000000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2025,
+   "Valor": 7900.0,
+   "Secreto": false
+  }
+ },
+ "66620": "'str' object has no attribute 'get'",
+ "69992": "'str' object has no attribute 'get'",
+ "69993": {
+  "n": 62160,
+  "ej": [
+   "Olvera. Total. Total. Dato base. Ocupado/a. ",
+   "Olvera. Total. Trabajador por cuenta propia que emplea personal. Dato base. Ocupado/a. ",
+   "Olvera. Total. Trabajador por cuenta propia que no emplea personal. Dato base. Ocupado/a. ",
+   "Olvera. Total. Trabajador por cuenta ajena fijo o indefinido, y otra situación. Dato base. Ocupado/a. ",
+   "Olvera. Total. Trabajador por cuenta ajena temporal. Dato base. Ocupado/a. ",
+   "Olvera. Hombres. Total. Dato base. Ocupado/a. "
+  ],
+  "girona": [
+   "Girona. Total. Total. Dato base. Ocupado/a. ",
+   "Girona. Total. Trabajador por cuenta propia que emplea personal. Dato base. Ocupado/a. ",
+   "Girona. Total. Trabajador por cuenta propia que no emplea personal. Dato base. Ocupado/a. ",
+   "Girona. Total. Trabajador por cuenta ajena fijo o indefinido, y otra situación. Dato base. Ocupado/a. ",
+   "Girona. Total. Trabajador por cuenta ajena temporal. Dato base. Ocupado/a. ",
+   "Girona. Hombres. Total. Dato base. Ocupado/a. ",
+   "Girona. Hombres. Trabajador por cuenta propia que emplea personal. Dato base. Ocupado/a. ",
+   "Girona. Hombres. Trabajador por cuenta propia que no emplea personal. Dato base. Ocupado/a. ",
+   "Girona. Hombres. Trabajador por cuenta ajena fijo o indefinido, y otra situación. Dato base. Ocupado/a. ",
+   "Girona. Hombres. Trabajador por cuenta ajena temporal. Dato base. Ocupado/a. ",
+   "Girona. Mujeres. Total. Dato base. Ocupado/a. ",
+   "Girona. Mujeres. Trabajador por cuenta propia que emplea personal. Dato base. Ocupado/a. ",
+   "Girona. Mujeres. Trabajador por cuenta propia que no emplea personal. Dato base. Ocupado/a. ",
+   "Girona. Mujeres. Trabajador por cuenta ajena fijo o indefinido, y otra situación. Dato base. Ocupado/a. ",
+   "Girona. Mujeres. Trabajador por cuenta ajena temporal. Dato base. Ocupado/a. "
+  ],
+  "ult": {
+   "Fecha": 1704063600000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2024,
+   "Valor": 2882.0,
+   "Secreto": false
+  }
+ },
+ "3233": {
+  "n": 106,
+  "ej": [
+   "Total Nacional. Número de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. ",
+   "Total Nacional. Importe de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. ",
+   "Albacete. Número de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. ",
+   "Albacete. Importe de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. ",
+   "Alicante/Alacant. Número de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. ",
+   "Alicante/Alacant. Importe de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. "
+  ],
+  "girona": [
+   "Girona. Número de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. ",
+   "Girona. Importe de hipotecas. Total fincas rústicas y urbanas. Base antigua. Mensual. "
+  ],
+  "ult": {
+   "Fecha": 1070233200000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 12,
+   "Anyo": 2003,
+   "Valor": 69746.0,
+   "Secreto": false
+  }
+ },
+ "3241": {
+  "n": 636,
+  "ej": [
+   "Total fincas rústicas y urbanas. Número de hipotecas. Total Nacional. Base antigua. Anual. ",
+   "Total fincas rústicas y urbanas. Número de hipotecas. Albacete. Base antigua. Anual. ",
+   "Total fincas rústicas y urbanas. Número de hipotecas. Alicante/Alacant. Base antigua. Anual. ",
+   "Total fincas rústicas y urbanas. Número de hipotecas. Almería. Base antigua. Anual. ",
+   "Total fincas rústicas y urbanas. Número de hipotecas. Araba/Álava. Base antigua. Anual. ",
+   "Total fincas rústicas y urbanas. Número de hipotecas. Asturias. Base antigua. Anual. "
+  ],
+  "girona": [
+   "Total fincas rústicas y urbanas. Número de hipotecas. Girona. Base antigua. Anual. ",
+   "Total fincas rústicas y urbanas. Importe de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas rústicas: secano. Número de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas rústicas: secano. Importe de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas rústicas: regadío. Número de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas rústicas: regadío. Importe de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas urbanas: viviendas. Número de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas urbanas: viviendas. Importe de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas urbanas: solares. Número de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas urbanas: solares. Importe de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas urbanas: otros. Número de hipotecas. Girona. Base antigua. Anual. ",
+   "Fincas urbanas: otros. Importe de hipotecas. Girona. Base antigua. Anual. "
+  ],
+  "ult": {
+   "Fecha": 1041375600000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2003,
+   "Valor": 927629.0,
+   "Secreto": false
+  }
+ },
+ "20173": {
+  "n": 212,
+  "ej": [
+   "Total. Total Nacional. Dato base. ",
+   "Total. Albacete. Dato base. ",
+   "Total. Alicante/Alacant. Dato base. ",
+   "Total. Almería. Dato base. ",
+   "Total. Araba/Álava. Dato base. ",
+   "Total. Asturias. Dato base. "
+  ],
+  "girona": [
+   "Total. Girona. Dato base. ",
+   "Nulidades. Girona. Dato base. ",
+   "Separaciones. Girona. Dato base. ",
+   "Divorcios. Girona. Dato base. "
+  ],
+  "ult": {
+   "Fecha": 1735686000000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2025,
+   "Valor": 83683.0,
+   "Secreto": false
+  }
+ },
+ "70011": {
+  "n": 180,
+  "ej": [
+   "Total. Total Nacional. Dato base. Total. ",
+   "Total. Total Nacional. Dato base. Residencia. ",
+   "Total. Total Nacional. Dato base. Otros. ",
+   "Total. Andalucía. Dato base. Total. ",
+   "Total. Andalucía. Dato base. Residencia. ",
+   "Total. Andalucía. Dato base. Otros. "
+  ],
+  "girona": [],
+  "ult": {
+   "Fecha": 1735686000000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 28,
+   "Anyo": 2025,
+   "Valor": 299732.0,
+   "Secreto": false
+  }
+ },
+ "72975": {
+  "n": 1,
+  "ej": [
+   "Total Nacional. Índice general. Variación anual. "
+  ],
+  "girona": [],
+  "ult": {
+   "Fecha": 1790805600000,
+   "FK_TipoDato": 1,
+   "FK_Periodo": 10,
+   "Anyo": 2026,
+   "Valor": 2.57,
+   "Secreto": false
+  }
+ },
+ "80107": "'str' object has no attribute 'get'"
 }
