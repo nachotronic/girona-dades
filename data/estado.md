@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-02 20:33 UTC
+Última ejecución: 2026-12-02 20:36 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -64,29 +64,29 @@
 | aigua_bany — Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat) | ok | 2026-12-01 23:19 | 2026-12-01 23:19 | anual (anàlisis quinzenals a l'estiu) |
 | aigua — Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua) | ok | 2026-12-01 14:46 | 2026-12-01 14:46 | anual |
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
-| ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | avís | — | 2026-12-02 20:30 | anual |
+| ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | avís | — | 2026-12-02 20:34 | anual |
 
 ## Detalle de la última ejecución
 
-### ine_cens: avís (167 s)
+### ine_cens: avís (160 s)
 
 ```
 cens_sitprof (69993): ERROR ValueError: taula 69993: cap sèrie de l'àmbit (62160 sèries)
-  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
-cens_activitat (69992): ERROR AttributeError: 'str' object has no attribute 'get'
-  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
-cens_civil (76306): ERROR AttributeError: 'str' object has no attribute 'get'
-  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
-cens_arribada (70381): ERROR AttributeError: 'str' object has no attribute 'get'
-  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
-cens_residencia (70382): ERROR AttributeError: 'str' object has no attribute 'get'
-  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
+  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a', 'Codigo': '2'}]
+cens_activitat (69992): ERROR ValueError: taula 69992: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
+  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a', 'Codigo': '2'}]
+cens_civil (76306): ERROR ValueError: taula 76306: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
+  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a', 'Codigo': '2'}]
+cens_arribada (70381): ERROR ValueError: taula 70381: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
+  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a', 'Codigo': '2'}]
+cens_residencia (70382): ERROR ValueError: taula 70382: resposta inesperada {'status': 'No puede mostrarse por restricciones de volumen'}
+  metadades de la primera sèrie: [{'Id': 4991, 'T3_Variable': 'Municipios', 'Nombre': 'Olvera', 'Codigo': '11024'}, {'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 283976, 'T3_Variable': 'SITUACIÓN PROFESIONAL', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 21332, 'T3_Variable': 'Relación con la actividad', 'Nombre': 'Ocupado/a', 'Codigo': '2'}]
 ipva_mun (59060): ERROR ValueError: taula 59060: cap sèrie de l'àmbit (1530 sèries)
-  metadades de la primera sèrie: ['=00', '=', '=']
+  metadades de la primera sèrie: [{'Id': 16473, 'T3_Variable': 'Total Nacional', 'Nombre': 'Total Nacional', 'Codigo': '00'}, {'Id': 391802, 'T3_Variable': 'Tamaño de la vivienda', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 83, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Índice', 'Codigo': ''}]
 ipva_prov (59058): ERROR ValueError: taula 59058: cap sèrie de l'àmbit (294 sèries)
-  metadades de la primera sèrie: ['=00', '=', '=']
+  metadades de la primera sèrie: [{'Id': 16473, 'T3_Variable': 'Total Nacional', 'Nombre': 'Total Nacional', 'Codigo': '00'}, {'Id': 391802, 'T3_Variable': 'Tamaño de la vivienda', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 83, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Índice', 'Codigo': ''}]
 divorcis (20173): ERROR ValueError: taula 20173: cap sèrie de l'àmbit (212 sèries)
-  metadades de la primera sèrie: ['=', '=00', '=']
+  metadades de la primera sèrie: [{'Id': 303983, 'T3_Variable': 'Tipo de disolución matrimonial', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 16473, 'T3_Variable': 'Total Nacional', 'Nombre': 'Total Nacional', 'Codigo': '00'}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}]
 nacionalitat_esp (70011): ERROR ValueError: taula 70011: cap sèrie de l'àmbit (180 sèries)
-  metadades de la primera sèrie: ['=', '=00', '=', '=']
+  metadades de la primera sèrie: [{'Id': 451, 'T3_Variable': 'Sexo', 'Nombre': 'Total', 'Codigo': ''}, {'Id': 16473, 'T3_Variable': 'Total Nacional', 'Nombre': 'Total Nacional', 'Codigo': '00'}, {'Id': 72, 'T3_Variable': 'Tipo de dato', 'Nombre': 'Dato base', 'Codigo': ''}, {'Id': 303821, 'T3_Variable': 'Modo de adquisición de la nacionalidad', 'Nombre': 'Total', 'Codigo': ''}]
 ```
