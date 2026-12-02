@@ -14,21 +14,19 @@ github.com/es-ine/mcp, que fa servir la mateixa API Tempus):
 - Nulidades, separaciones y divorcios (ENSD, 66), 20173: per província des del 2013
 - Adquisiciones de nacionalidad española de residentes (ANES, 336), 70011: només per comunitat autònoma
 
-Es baixa el CSV complet de cada taula i es guarden, en llarg, només les files del municipi, la província,
+Es baixa cada taula sencera (API Tempus amb metadades) i es guarden, en llarg, només les files del municipi, la província,
 Catalunya i el total nacional, amb totes les dimensions de la taula. La forma final la fa scripts/ine_cens_web.py.
 Escriu data/processed/ine_cens/<clau>.csv.gz
 """
 from __future__ import annotations
 
-import io
-import re
-
 import pandas as pd
 
-from .ambito import AMBITO, PROVINCIAS
+from .ambito import AMBITO, CCAA
 from .comun import carpeta, get
 
-CSV = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{}.csv"
+_MOSTRA: list = []
+API = "https://servicios.ine.es/wstempus/js/ES"
 TAULES = {
     "cens_sitprof": 69993,
     "cens_activitat": 69992,
@@ -42,50 +40,41 @@ TAULES = {
 }
 
 
-def _etiquetes() -> set[str]:
-    """Etiquetes de província, comunitat i total nacional que es guarden."""
-    s = {"Total Nacional", "Total nacional", "09 Cataluña", "Cataluña"}
-    for p in AMBITO:
-        for n in [PROVINCIAS[p]["nom"], *PROVINCIAS[p].get("alt", [])]:
-            s |= {f"{p} {n}", n, f"Resto {n}", f"Resto de {n}"}
-    return s
-
-
 def _llegeix(ident: int) -> pd.DataFrame:
-    r = get(CSV.format(ident), timeout=900)
-    df = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig", keep_default_na=False)
-    df.columns = [c.strip() for c in df.columns]
-    dims = [c for c in df.columns if c not in ("Total", "Periodo")]
-    for c in dims:
-        df[c] = df[c].str.strip()
-    codi = re.compile(r"^(" + "|".join(AMBITO) + r")\d{3}\b")
-    et = _etiquetes()
-    terr = None  # columna territorial més detallada: municipi si n'hi ha, si no província o comunitat
-    for c in dims:
-        if df[c].str.match(codi).any():
-            terr = c
-            break
-    if terr is None:
-        for c in dims:
-            if df[c].isin(et).any():
-                terr = c
-    if terr is None:
-        raise ValueError(f"taula {ident}: no trobo la columna territorial ({dims})")
-    v = df[terr]
-    # municipis: el codi és a la mateixa columna; agregats: es busca a la columna territorial i a les superiors
-    mun = v.str.match(codi)
-    agr = v.isin(et) | (v.eq("") & df[[c for c in dims if c != terr]].isin(et).any(axis=1))
-    df = df[mun | agr].copy()
-    df["ambit"] = [x[:5] if re.match(r"^\d{5}\b", x) else x for x in df[terr]]
-    # Agregats amb la columna territorial buida (Total Nacional en una columna superior)
-    buits = df["ambit"].eq("")
-    if buits.any():
-        sup = [c for c in dims if c != terr]
-        df.loc[buits, "ambit"] = df.loc[buits, sup].apply(lambda r: next((x for x in r if x in et), ""), axis=1)
-    df["valor"] = pd.to_numeric(df["Total"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
-    df["periode"] = df["Periodo"]
-    fora = [c for c in dims if c == terr or c.startswith(("Total Nacional", "Comunidades", "Provincias", "Municipios"))]
-    return df.drop(columns=[*fora, "Total", "Periodo"]).rename(columns=lambda c: c.split(" (")[0])
+    """Taula sencera per l'API Tempus amb metadades (tip=AM): el codi de cada municipi i província ve a MetaData.
+    (El CSV de www.ine.es falla des dels runners de GitHub per la cadena del certificat.)"""
+    d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": 30}, timeout=900).json()
+    files = []
+    for s in d:
+        terr, dims = None, {}
+        for md in s.get("MetaData") or []:
+            var = (md.get("Variable") or {})
+            cv = str(var.get("Codigo") or "").upper()
+            if cv in ("MUN", "PROV", "CCAA", "NAC") and terr is None:
+                c = str(md.get("Codigo") or "")
+                if c in ("", "00") or cv == "NAC":
+                    terr = "esp"
+                elif cv == "MUN" and c[:2] in AMBITO:
+                    terr = c[:5]
+                elif cv == "PROV" and c.zfill(2) in AMBITO:
+                    terr = "p" + c.zfill(2)
+                elif cv == "CCAA" and c.zfill(2) in CCAA:
+                    terr = "c" + c.zfill(2)
+                else:
+                    terr = ""
+            elif cv not in ("MUN", "PROV", "CCAA", "NAC"):
+                dims[var.get("Nombre") or cv] = md.get("Nombre")
+        if not terr:
+            continue
+        for o in s.get("Data") or []:
+            if o.get("Valor") is None or o.get("Secreto"):
+                continue
+            files.append({"ambit": terr, **dims, "any": o.get("Anyo"), "fk_periode": o.get("FK_Periodo"), "valor": o["Valor"]})
+    global _MOSTRA
+    _MOSTRA = [(m.get("Variable") or {}).get("Codigo", "") + "=" + str(m.get("Codigo")) for m in (d[0].get("MetaData") or [])] if d else []
+    if not files:
+        raise ValueError(f"taula {ident}: cap sèrie de l'àmbit ({len(d)} sèries)")
+    return pd.DataFrame(files)
 
 
 def ejecutar() -> str:
@@ -95,10 +84,11 @@ def ejecutar() -> str:
         try:
             df = _llegeix(ident)
             df.to_csv(sal / f"{clau}.csv.gz", index=False)
-            dims = [c for c in df.columns if c not in ("ambit", "valor", "periode")]
-            mostra = {c: sorted(df[c].unique())[:12] for c in dims}
-            lineas.append(f"{clau} ({ident}): {len(df)} files, períodes {df['periode'].min()}-{df['periode'].max()}, "
+            dims = [c for c in df.columns if c not in ("ambit", "valor", "any", "fk_periode")]
+            mostra = {c: sorted(df[c].dropna().astype(str).unique())[:14] for c in dims}
+            lineas.append(f"{clau} ({ident}): {len(df)} files, anys {df['any'].min()}-{df['any'].max()}, "
                           f"{df['ambit'].nunique()} àmbits; dimensions {mostra}")
         except Exception as e:  # noqa: BLE001
             lineas.append(f"{clau} ({ident}): ERROR {type(e).__name__}: {str(e)[:300]}")
+        lineas.append(f"  metadades de la primera sèrie: {_MOSTRA}")
     return "\n".join(lineas)
