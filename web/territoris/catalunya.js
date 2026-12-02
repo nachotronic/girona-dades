@@ -7,7 +7,7 @@ window.TERR = {
   zoom: 7.2,
   rotuls: ["Barcelona", "Girona", "Lleida", "Tarragona", "Manresa", "Vic", "Reus", "Tortosa", "Figueres", "la Seu d'Urgell", "Olot", "Mataró", "Igualada", "Balaguer", "Tremp", "Vielha e Mijaran", "Puigcerdà", "Amposta"],
   // Secciones de Girona en xifres que todavía no tienen datos de toda Cataluña
-  amaga: [".sec-xifres", "#s-conj", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-salut", "#s-dem", "#s-amb", "#s-ene", "#s-dp", "#s-soc", "#s-urb", "#s-not", "#proposa"],
+  amaga: [".sec-xifres", "#s-conj", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-salut", "#s-dem", "#s-amb", "#s-ene", "#s-soc", "#s-urb", "#s-not", "#proposa"],
   rotuls_mobil: ["Barcelona", "Girona", "Lleida", "Tarragona", "Tortosa", "Vic", "Manresa"],
   t: {
     ca: {
@@ -22,6 +22,9 @@ window.TERR = {
       lead_evol: "El conjunt de Catalunya, any a any.",
       h_prov: "Catalunya en xifres",
       ref_gi: "Catalunya",
+      ref_gi_curt: "Catalunya",
+      prov_curt: "Catalunya",
+      lead_dp: "Quants diners reparteixen en subvencions la Generalitat, les diputacions i els ajuntaments, i com contracten els ajuntaments: quant, quanta part a dit en contractes menors i quants concursos tenen una sola oferta. Al mapa, el tema «Diners públics» ho baixa a cada municipi i comarca.",
       fi_nota: "Barra: del valor més baix al més alt de Catalunya.",
       pr_assumpte: "Proposta de dada · Catalunya en xifres",
     },
@@ -37,6 +40,9 @@ window.TERR = {
       lead_evol: "El conjunto de Cataluña, año a año.",
       h_prov: "Cataluña en cifras",
       ref_gi: "Cataluña",
+      ref_gi_curt: "Cataluña",
+      prov_curt: "Cataluña",
+      lead_dp: "Cuánto dinero reparten en subvenciones la Generalitat, las diputaciones y los ayuntamientos, y cómo contratan los ayuntamientos: cuánto, qué parte a dedo en contratos menores y cuántos concursos tienen una sola oferta. En el mapa, el tema «Dinero público» lo baja a cada municipio y comarca.",
       fi_nota: "Barra: del valor más bajo al más alto de Cataluña.",
       pr_assumpte: "Propuesta de dato · Catalunya en xifres",
     },
