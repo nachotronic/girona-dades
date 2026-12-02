@@ -1423,6 +1423,34 @@ def sem_series():
 
 
 def salut_series():
+    out = _salut_series()
+    try:
+        from fuentes.ambito import AMBITO
+    except ImportError:
+        AMBITO = ["17"]
+    if list(AMBITO) == ["17"]:
+        return out
+    # Web de Catalunya: les dades de la regió sanitària de Girona («gi») no valen; la referència és Catalunya.
+    # Els gràfics amb sèrie de Catalunya passen a tenir-la com a «gi»; els que només tenen Girona es treuen.
+    res = {}
+    for k, sp in out.items():
+        if sp.get("noms") and sp.get("noms") not in ("rgi",):
+            continue  # sèries amb un altre sentit (codis, hàbits...): són de la regió de Girona
+        if sp.get("tipus") == "barres":
+            if "cat" not in (sp.get("claus") or []):
+                continue
+            sp = {**sp, "claus": ["gi"], "grups": [{**g, "gi": g.get("cat")} for g in sp.get("grups", [])]}
+        else:
+            ser = sp.get("series") or {}
+            if not ser.get("cat"):
+                continue
+            sp = {**sp, "series": {"gi": ser["cat"]}}
+            sp.pop("noms", None)
+        res[k] = sp
+    return res
+
+
+def _salut_series():
     sal = P / "salut"
     out = {}
     # Listas de espera: tiempo medio (días) ponderado por pacientes, región de Girona frente a Cataluña
