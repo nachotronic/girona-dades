@@ -342,7 +342,7 @@
     ENT = ent;
 
     // Indicadors: municipals numèrics, per àrea (salut, policia, jutjats), virtuals i especials
-    const base = IND.filter((i) => !i.cat && !i.el && (i.v || zonaDe(i)) && window.mapaApi.ok(i));
+    const base = IND.filter((i) => !i.cat && !i.el && (i.v || zonaDe(i)) && window.mapaApi.ok(i) && !(window.TERR && window.indBuit && window.indBuit(i)));
     const especials = [
       { id: "alcalde", especial: true, ca: ["Alcalde", "Alcalde o alcaldessa"], es: ["Alcalde", "Alcalde o alcaldesa"] },
       { id: "comarca", especial: true, ca: ["Comarca", "Comarca"], es: ["Comarca", "Comarca"] },
@@ -354,8 +354,9 @@
         toks(i[l][0]).filter((w) => !STOP.has(w)).forEach((w) => { sh.add(stem(w)); VOCAB.add(w); });
         toks(i[l][1]).filter((w) => !STOP.has(w)).forEach((w) => { lg.add(stem(w)); VOCAB.add(w); });
       });
-      const fr = (DIC.SIN[i.id] || "").split(",").map((f) => toks(f).map(stem)).filter((f) => f.length);
-      toks(DIC.SIN[i.id] || "").forEach((w) => VOCAB.add(w));
+      const sin = [DIC.SIN[i.id] || ""].concat(window.TERR ? Object.entries(DIC.SUBST || {}).filter(([o, d]) => d === i.id && !base.some((b) => b.id === o)).map(([o]) => DIC.SIN[o] || "") : []).filter(Boolean).join(", ");
+      const fr = sin.split(",").map((f) => toks(f).map(stem)).filter((f) => f.length);
+      toks(sin).forEach((w) => VOCAB.add(w));
       return { i, sh, lg, synTk: fr.filter((f) => f.length === 1).map((f) => f[0]), synFr: fr.filter((f) => f.length > 1), pri: PRI.indexOf(i.id) };
     });
     NIND = INDS.length;
