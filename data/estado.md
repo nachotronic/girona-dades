@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-02 20:29 UTC
+Última ejecución: 2026-12-02 20:33 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -64,20 +64,29 @@
 | aigua_bany — Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat) | ok | 2026-12-01 23:19 | 2026-12-01 23:19 | anual (anàlisis quinzenals a l'estiu) |
 | aigua — Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua) | ok | 2026-12-01 14:46 | 2026-12-01 14:46 | anual |
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
-| ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | avís | — | 2026-12-02 20:28 | anual |
+| ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | avís | — | 2026-12-02 20:30 | anual |
 
 ## Detalle de la última ejecución
 
-### ine_cens: avís (63 s)
+### ine_cens: avís (167 s)
 
 ```
-cens_sitprof (69993): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/69993.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-cens_activitat (69992): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/69992.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-cens_civil (76306): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/76306.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-cens_arribada (70381): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/70381.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-cens_residencia (70382): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/70382.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-ipva_mun (59060): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/59060.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-ipva_prov (59058): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/59058.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-divorcis (20173): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/20173.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
-nacionalitat_esp (70011): ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /jaxiT3/files/t/es/csv_bdsc/70011.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
+cens_sitprof (69993): ERROR ValueError: taula 69993: cap sèrie de l'àmbit (62160 sèries)
+  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
+cens_activitat (69992): ERROR AttributeError: 'str' object has no attribute 'get'
+  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
+cens_civil (76306): ERROR AttributeError: 'str' object has no attribute 'get'
+  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
+cens_arribada (70381): ERROR AttributeError: 'str' object has no attribute 'get'
+  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
+cens_residencia (70382): ERROR AttributeError: 'str' object has no attribute 'get'
+  metadades de la primera sèrie: ['=11024', '=', '=', '=', '=2']
+ipva_mun (59060): ERROR ValueError: taula 59060: cap sèrie de l'àmbit (1530 sèries)
+  metadades de la primera sèrie: ['=00', '=', '=']
+ipva_prov (59058): ERROR ValueError: taula 59058: cap sèrie de l'àmbit (294 sèries)
+  metadades de la primera sèrie: ['=00', '=', '=']
+divorcis (20173): ERROR ValueError: taula 20173: cap sèrie de l'àmbit (212 sèries)
+  metadades de la primera sèrie: ['=', '=00', '=']
+nacionalitat_esp (70011): ERROR ValueError: taula 70011: cap sèrie de l'àmbit (180 sèries)
+  metadades de la primera sèrie: ['=', '=00', '=', '=']
 ```
