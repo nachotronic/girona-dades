@@ -72,6 +72,12 @@
       llegenda: (p, a) => `<i class="cj-l-ult"></i>${p} <i class="cj-l-ant"></i>${a}`,
     },
   };
+  if (window.TERR) {
+    // Web de Catalunya: el territorio es Catalunya
+    TX.ca.gi = "Catalunya"; TX.es.gi = "Cataluña";
+    TX.ca.afil = [TX.ca.afil[0], "Residents a Catalunya, a final de mes"];
+    TX.es.afil = [TX.es.afil[0], "Residentes en Cataluña, a final de mes"];
+  }
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
 
   // flux: se suman los últimos 12 meses (4 trimestres); pp: la variación se da en puntos

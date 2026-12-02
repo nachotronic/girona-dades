@@ -7,7 +7,7 @@ window.TERR = {
   zoom: 7.2,
   rotuls: ["Barcelona", "Girona", "Lleida", "Tarragona", "Manresa", "Vic", "Reus", "Tortosa", "Figueres", "la Seu d'Urgell", "Olot", "Mataró", "Igualada", "Balaguer", "Tremp", "Vielha e Mijaran", "Puigcerdà", "Amposta"],
   // Secciones de Girona en xifres que todavía no tienen datos de toda Cataluña
-  amaga: [".sec-xifres", "#s-conj", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-dem", "#s-amb", "#s-urb", "#s-not", "#proposa"],
+  amaga: [".sec-xifres", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-dem", "#s-amb", "#s-urb", "#s-not", "#proposa"],
   rotuls_mobil: ["Barcelona", "Girona", "Lleida", "Tarragona", "Tortosa", "Vic", "Manresa"],
   t: {
     ca: {
@@ -28,6 +28,8 @@ window.TERR = {
       lead_salut: "Quant s'espera per operar-se, per veure l'especialista o per fer-se una prova, quants medicaments es receten i com circulen la grip i les infeccions respiratòries a Catalunya.",
       lead_dp: "Quants diners reparteixen en subvencions la Generalitat, les diputacions i els ajuntaments, i com contracten els ajuntaments: quant, quanta part a dit en contractes menors i quants concursos tenen una sola oferta. Al mapa, el tema «Diners públics» ho baixa a cada municipi i comarca.",
       fi_nota: "Barra: del valor més baix al més alt de Catalunya.",
+      h_conj: "Com va Catalunya, mes a mes",
+      f_ine_mes: "compravendes, hipoteques, IPC i ocupació hotelera de Catalunya",
       pr_assumpte: "Proposta de dada · Catalunya en xifres",
     },
     es: {
@@ -48,6 +50,8 @@ window.TERR = {
       lead_salut: "Cuánto se espera para operarse, para ver al especialista o para hacerse una prueba, cuántos medicamentos se recetan y cómo circulan la gripe y las infecciones respiratorias en Cataluña.",
       lead_dp: "Cuánto dinero reparten en subvenciones la Generalitat, las diputaciones y los ayuntamientos, y cómo contratan los ayuntamientos: cuánto, qué parte a dedo en contratos menores y cuántos concursos tienen una sola oferta. En el mapa, el tema «Dinero público» lo baja a cada municipio y comarca.",
       fi_nota: "Barra: del valor más bajo al más alto de Cataluña.",
+      h_conj: "Cómo va Cataluña, mes a mes",
+      f_ine_mes: "compraventas, hipotecas, IPC y ocupación hotelera de Cataluña",
       pr_assumpte: "Propuesta de dato · Catalunya en xifres",
     },
   },

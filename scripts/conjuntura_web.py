@@ -502,4 +502,15 @@ def construir(municipios: list[dict], pob1564: dict) -> dict:
         for c in ("contrib", "subsidi", "rai"):
             if c in tp:
                 prov["prest_" + c] = {"per": "m", "gi": arr(tp[c].dropna().to_dict(), M)}
+    from fuentes.ambito import AMBITO
+    if len(AMBITO) > 1:
+        # Web de Catalunya: el territorio es Catalunya. Donde hay serie de Catalunya, esa es la buena
+        # (las de «gi» de fuentes provinciales serían Girona); se quita la comparación consigo misma.
+        for k in ("hip", "hip_imp", "aena", "extra"):  # solo existen para la provincia de Girona
+            prov.pop(k, None)
+        for k in list(prov):
+            if prov[k].get("cat") and any(v is not None for v in prov[k]["cat"]):
+                prov[k]["gi"] = prov[k].pop("cat")
+            else:
+                prov[k].pop("cat", None)
     return {"per": {"m": M, "t": T}, "mun": mun, "pob1564": {k: int(v) for k, v in pob1564.items() if v}, "prov": prov}
