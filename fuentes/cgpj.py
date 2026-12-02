@@ -97,8 +97,14 @@ def partits(lineas: list[str]) -> pd.DataFrame:
     if AMBITO != ["17"]:
         # Partidos del ámbito con el nombre como lo escribe el CGPJ (mayúsculas sin acentos)
         import unicodedata
-        PARTITS[:] = sorted({unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().upper().strip()
-                             for n in gi["pj_nom"]}, key=len, reverse=True)
+        def cgpj(nom):
+            # «Bisbal d'Empordà, la» -> «LA BISBAL D'EMPORDA»; «Hospitalet de Llobregat, l'» -> «L'HOSPITALET...»
+            nom = nom.replace("’", "'").strip()
+            m = re.match(r"^(.*),\s*(el|la|els|les|l')$", nom, re.I)
+            if m:
+                nom = m.group(2) + ("" if m.group(2).endswith("'") else " ") + m.group(1)
+            return unicodedata.normalize("NFKD", nom).encode("ascii", "ignore").decode().upper().strip()
+        PARTITS[:] = sorted({cgpj(n) for n in gi["pj_nom"]}, key=len, reverse=True)
     sal = carpeta("cgpj")
     gi.to_csv(sal / "municipis_partits.csv", index=False)
     lineas.append(f"partidos judiciales: {gi['pj_nom'].nunique()} en la provincia, {len(gi)} municipios "
