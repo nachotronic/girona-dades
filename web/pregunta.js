@@ -604,7 +604,9 @@
     // Diverses dades: cada part de la pregunta amb el seu indicador
     let inds = ind ? [ind] : [];
     const segsOk = segs.filter((s) => s.length);
-    if (!forcat && segsOk.length > 1) {
+    // …llevat que la dada principal tingui un sinònim que ja porta la «y/i» («agua y basura»): és una sola dada
+    const ambConj = ind && cands.length && cands[0].x.i === ind && cands[0].x.synFr.some((f) => f.length > 2 && f.some((w) => w === "y" || w === "i") && qall.some((_, k) => k + f.length <= qall.length && f.every((w, j) => eqTok(qall[k + j], w))));
+    if (!forcat && segsOk.length > 1 && !ambConj) {
       const r = segsOk.map((sg) => { const c = puntua(sg, sg.map((o) => o.s)); return c.length && c[0].sc >= 2 ? c[0].x.i : null; });
       const u = [...new Set(r.filter(Boolean))];
       if (u.length > 1) inds = u;

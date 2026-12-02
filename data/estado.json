@@ -397,5 +397,19 @@
   "ok": "2026-12-01T10:13:59Z",
   "durada": 7,
   "resum": "WFS 14 zonas, 14 con nombre; ZQA: 947 municipios en 14 zonas; Girona 221 ({'Comarques de Girona': 102, 'Empordà': 85, 'Pirineu Oriental': 30, 'Maresme': 3, 'Plana de Vic': 1}); faltan 0 []"
+ },
+ "aigua": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:46:58Z",
+  "ok": "2026-12-01T14:46:58Z",
+  "durada": 3,
+  "resum": "9471 files, 222 municipis de Girona, anys 2017-2026"
+ },
+ "liquidacions": {
+  "estat": "ok",
+  "intent": "2026-12-01T14:47:01Z",
+  "ok": "2026-12-01T14:47:01Z",
+  "durada": 3245,
+  "resum": "anys 2010-2025 (avanç); 216 ajuntaments el 2025, 215 amb taxa d'escombraries"
  }
 }

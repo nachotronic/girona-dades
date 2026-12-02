@@ -1,0 +1,16 @@
+# Dades noves: preu de l'aigua (ACA) i taxa d'escombraries (Hisenda, liquidacions)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+precio del agua en Figueres	aig_fact	Figueres	mun
+quant costa l'aigua a Olot	aig_fact	Olot	mun
+factura del agua en Lloret de Mar	aig_fact	Lloret de Mar	mun
+dónde es más cara el agua	aig_fact		rank
+on és més barata l'aigua	aig_fact		rank
+precio del metro cúbico de agua en Girona	aig_preu	Girona	mun
+alcantarillado en Blanes	aig_clav	Blanes	mun
+canon del agua en Salt	aig_canon	Salt	mun
+tasa de basura en Roses	aig_esc_v	Roses	mun
+quant es paga d'escombraries a Cadaqués	aig_esc_v	Cadaqués	mun
+dónde se paga más de basura	aig_esc_v		rank
+tasa de basura por habitante en Palafrugell	aig_esc_h	Palafrugell	mun
+lo que paga un hogar tipo de agua y basura en Banyoles	aig_llar	Banyoles	mun
+precio del agua en Girona y Figueres	aig_fact	Girona;Figueres	comp

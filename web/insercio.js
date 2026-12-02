@@ -45,7 +45,7 @@
     // Bloques que ya llevan su propia fuente
     com: { sel: ".fx-com", font: ["Generalitat, cens d'establiments comercials", "Generalitat, censo de establecimientos comerciales"] },
     tur: { sel: ".fitxa-tur" }, hab: { sel: ".fitxa-hab" }, mob: { sel: ".fitxa-mob" }, cad: { sel: ".fitxa-cad" },
-    sol: { sel: ".fitxa-sol" }, cul: { sel: ".fx-cul" }, ens: { sel: ".fx-ens" }, amb: { sel: ".fx-amb" }, inu: { sel: ".fx-inu" }, bany: { sel: ".fx-bany" }, ene: { sel: ".fx-ene" }, ins: { sel: ".fx-ins" }, inc: { sel: ".fx-inc" }, sor: { sel: ".fx-sor" }, dp: { sel: ".fx-dp" }, soc: { sel: ".fx-soc" }, tre: { sel: ".fx-tre" }, air: { sel: ".fx-air" },
+    sol: { sel: ".fitxa-sol" }, cul: { sel: ".fx-cul" }, ens: { sel: ".fx-ens" }, amb: { sel: ".fx-amb" }, inu: { sel: ".fx-inu" }, bany: { sel: ".fx-bany" }, ene: { sel: ".fx-ene" }, ins: { sel: ".fx-ins" }, aig: { sel: ".fx-aig" }, inc: { sel: ".fx-inc" }, sor: { sel: ".fx-sor" }, dp: { sel: ".fx-dp" }, soc: { sel: ".fx-soc" }, tre: { sel: ".fx-tre" }, air: { sel: ".fx-air" },
   };
   // Secciones con gráficos insertables: contenedor, ancla de la sección y función que la vuelve a dibujar
   const SECCIONS = {
@@ -61,6 +61,7 @@
     bany: { sel: "#amb-bany .pg-fig", ancla: "#s-amb", pinta: "pintaSeccioBany" },
     ene: { sel: "#ene-grafics .pg-fig", ancla: "#s-ene", pinta: "pintaSeccioEne" },
     ins: { sel: "#ene-ins .pg-fig", ancla: "#s-ene", pinta: "pintaSeccioIns" },
+    aig: { sel: "#amb-aig .pg-fig", ancla: "#s-amb", pinta: "pintaSeccioAig" },
     sor: { sel: "#amb-sor .pg-fig", ancla: "#s-amb", pinta: "pintaSeccioSor" },
     inc: { sel: "#amb-inc .pg-fig", ancla: "#s-amb", pinta: "pintaSeccioInc" },
     dp: { sel: "#dp-grafics .pg-fig", ancla: "#s-dp", pinta: "pintaSeccioDp" },
@@ -80,6 +81,7 @@
     veh: ["DGT", "DGT"], ajt: ["Generalitat i Ministeri d'Hisenda", "Generalitat y Ministerio de Hacienda"], tri: ["Ministeri d'Hisenda, tipus impositius municipals", "Ministerio de Hacienda, tipos impositivos municipales"],
     ene: ["Generalitat, ICAEN, Xifra (Diputació de Girona) i ministeris de Transició Ecològica i de Transformació Digital", "Generalitat, ICAEN, Xifra (Diputació de Girona) y ministerios de Transición Ecológica y de Transformación Digital"], ele: ["Generalitat, resultats per secció censal", "Generalitat, resultados por sección censal"],
     pol: ["Generalitat, ens locals", "Generalitat, entes locales"],
+    aig: ["Agència Catalana de l'Aigua, Ministeri d'Hisenda i Cadastre", "Agència Catalana de l'Aigua, Ministerio de Hacienda y Catastro"],
     agr: ["INE, cens agrari 2020, via Idescat", "INE, censo agrario 2020, vía Idescat"],
     amb: ["Meteocat, XVPCA, Agència Catalana de l'Aigua i MITECO", "Meteocat, XVPCA, Agència Catalana de l'Aigua y MITECO"],
     cul: ["Departament de Cultura (DadesBib, cens d'equipaments, Programa.cat i agenda cultural)", "Departament de Cultura (DadesBib, censo de equipamientos, Programa.cat y agenda cultural)"],
