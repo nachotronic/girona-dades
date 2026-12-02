@@ -40,16 +40,19 @@ TAULES = {
 }
 
 
-def _llegeix(ident: int) -> pd.DataFrame:
+def _llegeix(ident: int, nult: int = 30) -> pd.DataFrame:
     """Taula sencera per l'API Tempus amb metadades (tip=AM): el codi de cada municipi i província ve a MetaData.
     (El CSV de www.ine.es falla des dels runners de GitHub per la cadena del certificat.)"""
-    d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": 30}, timeout=900).json()
+    d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": nult}, timeout=900).json()
+    if not isinstance(d, list):
+        raise ValueError(f"taula {ident}: resposta inesperada {str(d)[:200]}")
     files = []
     for s in d:
         terr, dims = None, {}
         for md in s.get("MetaData") or []:
-            var = (md.get("Variable") or {})
-            cv = str(var.get("Codigo") or "").upper()
+            var = md.get("Variable") or {}
+            fk = int(md.get("FK_Variable") or var.get("Id") or 0)
+            cv = {19: "MUN", 115: "PROV", 70: "CCAA", 349: "NAC"}.get(fk, str(var.get("Codigo") or fk).upper())
             if cv in ("MUN", "PROV", "CCAA", "NAC") and terr is None:
                 c = str(md.get("Codigo") or "")
                 if c in ("", "00") or cv == "NAC":
@@ -63,7 +66,7 @@ def _llegeix(ident: int) -> pd.DataFrame:
                 else:
                     terr = ""
             elif cv not in ("MUN", "PROV", "CCAA", "NAC"):
-                dims[var.get("Nombre") or cv] = md.get("Nombre")
+                dims[var.get("Nombre") or f"v{fk}"] = md.get("Nombre")
         if not terr:
             continue
         for o in s.get("Data") or []:
@@ -71,7 +74,7 @@ def _llegeix(ident: int) -> pd.DataFrame:
                 continue
             files.append({"ambit": terr, **dims, "any": o.get("Anyo"), "fk_periode": o.get("FK_Periodo"), "valor": o["Valor"]})
     global _MOSTRA
-    _MOSTRA = [(m.get("Variable") or {}).get("Codigo", "") + "=" + str(m.get("Codigo")) for m in (d[0].get("MetaData") or [])] if d else []
+    _MOSTRA = (d[0].get("MetaData") or [])[:6] if d else []
     if not files:
         raise ValueError(f"taula {ident}: cap sèrie de l'àmbit ({len(d)} sèries)")
     return pd.DataFrame(files)
@@ -82,7 +85,7 @@ def ejecutar() -> str:
     lineas = []
     for clau, ident in TAULES.items():
         try:
-            df = _llegeix(ident)
+            df = _llegeix(ident, 4 if clau.startswith("cens_") else 30)
             df.to_csv(sal / f"{clau}.csv.gz", index=False)
             dims = [c for c in df.columns if c not in ("ambit", "valor", "any", "fk_periode")]
             mostra = {c: sorted(df[c].dropna().astype(str).unique())[:14] for c in dims}
