@@ -23,6 +23,7 @@ import zipfile
 import pandas as pd
 
 from . import cadastre_detall
+from .ambito import AMBITO
 from .comun import RAW, carpeta, descargar, get
 
 C = "https://www.catastro.hacienda.gob.es/documentos/estadisticas/"
@@ -35,8 +36,8 @@ ECO_SUMA = ["RECIBOS_URBANA", "BINTEGRA_NO_EXENTA_URBANA", "BLIQ_NO_EXENTA_URBAN
 ECO_COLS = ["TIPO_GENERAL_U", "TIPOS_DIFERENCIADOS", "TIPO_GENERAL_R", "RECARGO_DESOCUPADOS", "EXEN_URB", "EXEN_RUS"]
 # Series históricas por municipio del paquete PC-Axis completo (desde los años noventa)
 PXZIP = C + "px.zip"
-HISTORICS = {"urbana": "px/datoshistoricos/urbana/H1M117.px", "rustica": "px/datoshistoricos/rustica/H1M217.px",
-             "ibi": "px/datoshistoricos/IBI/H1M317.px"}
+HISTORICS = {"urbana": "px/datoshistoricos/urbana/H1M1{p}.px", "rustica": "px/datoshistoricos/rustica/H1M2{p}.px",
+             "ibi": "px/datoshistoricos/IBI/H1M3{p}.px"}
 # Las cabeceras cambian un poco con los años
 SINONIMOS = {"REVISION": "ULT_REVISION", "C_INE": "COD_INE_MUNI", "COD_INE": "COD_INE_MUNI", "INE": "COD_INE_MUNI",
              "SUPER_SOLAR": "SUP_SOLAR", "SUPER_CONST": "SUP_CONST",
@@ -104,10 +105,10 @@ def _municipis(res: list[str]) -> tuple[pd.DataFrame, dict]:
     suma = [c for c in tot.columns if c not in NO_SUMA and c != "any"]
     refs = {}
     for z, filtre in (("esp", tot["COD_INE_MUNI"].str.len() == 5), ("cat", tot["COD_INE_MUNI"].str[:2].isin(["08", "17", "25", "43"])),
-                      ("gi", tot["COD_INE_MUNI"].str[:2] == "17")):
+                      ("gi", tot["COD_INE_MUNI"].str[:2].isin(AMBITO))):
         g = tot[filtre].groupby("any")[suma].sum(min_count=1)
         refs[z] = {str(a): {k: (None if pd.isna(v) else round(float(v), 2)) for k, v in fila.items()} for a, fila in g.iterrows()}
-    gi = tot[tot["COD_INE_MUNI"].str[:2] == "17"].rename(columns={"COD_INE_MUNI": "codi_ine"})
+    gi = tot[tot["COD_INE_MUNI"].str[:2].isin(AMBITO)].rename(columns={"COD_INE_MUNI": "codi_ine"})
     return gi, refs
 
 
@@ -127,7 +128,7 @@ def _districtes(res: list[str]) -> pd.DataFrame | None:
         files = []
         for l in linies[1:]:
             c = l.split(",")
-            if len(c) >= len(cap) and c[1].startswith("17"):
+            if len(c) >= len(cap) and c[1][:2] in AMBITO:
                 files.append([int(c[0]), c[1], *c[len(c) - len(cols):]])
         d = pd.DataFrame(files, columns=["any", "districte", *[f"{k}_{c.lower()}" for c in cols]])
         for c in d.columns[2:]:
@@ -148,7 +149,7 @@ def _eco_fin(res: list[str]) -> tuple[pd.DataFrame, dict]:
     for c in ECO_SUMA + [c for c in ECO_COLS if c != "TIPOS_DIFERENCIADOS"]:
         d[c] = pd.to_numeric(d[c], errors="coerce")
     refs = {}
-    for z, filtre in (("esp", d["CODINE"].str.len() == 5), ("cat", d["CODINE"].str[:2].isin(["08", "17", "25", "43"])), ("gi", d["CODINE"].str[:2] == "17")):
+    for z, filtre in (("esp", d["CODINE"].str.len() == 5), ("cat", d["CODINE"].str[:2].isin(["08", "17", "25", "43"])), ("gi", d["CODINE"].str[:2].isin(AMBITO))):
         g = d[filtre].groupby("EJERCICIO")[ECO_SUMA].sum(min_count=1)
         refs[z] = {str(a): {k: (None if pd.isna(v) else round(float(v), 2)) for k, v in fila.items()} for a, fila in g.iterrows()}
         # Municipios que aplican el recargo a los inmuebles desocupados
@@ -158,7 +159,7 @@ def _eco_fin(res: list[str]) -> tuple[pd.DataFrame, dict]:
         n = d[filtre].groupby("EJERCICIO")["CODINE"].nunique()
         for a, v in n.items():
             refs[z].setdefault(str(a), {})["N_MUNICIPIOS"] = int(v)
-    gi = d[d["CODINE"].str[:2] == "17"][["EJERCICIO", "CODINE", *ECO_SUMA, *ECO_COLS]].rename(columns={"EJERCICIO": "any", "CODINE": "codi_ine"})
+    gi = d[d["CODINE"].str[:2].isin(AMBITO)][["EJERCICIO", "CODINE", *ECO_SUMA, *ECO_COLS]].rename(columns={"EJERCICIO": "any", "CODINE": "codi_ine"})
     res.append(f"IBI económico-financiero: {gi['codi_ine'].nunique()} municipios, años {gi['any'].min()}-{gi['any'].max()}")
     return gi, refs
 
@@ -169,11 +170,14 @@ def _historics(out, res: list[str]) -> None:
     descargar(PXZIP, ruta, timeout=900)
     with zipfile.ZipFile(ruta) as z:
         for k, n in HISTORICS.items():
-            try:
-                (out / f"historic_{k}.px").write_bytes(z.read(n))
-                res.append(f"histórico {k}: {n}")
-            except KeyError:
-                res.append(f"ERROR histórico {k}: no está {n}")
+            for p in AMBITO:
+                # Girona: historic_{k}.px; un àmbit de diverses províncies, un fitxer per província
+                nom = f"historic_{k}.px" if list(AMBITO) == ["17"] else f"historic_{k}_{p}.px"
+                try:
+                    (out / nom).write_bytes(z.read(n.format(p=p)))
+                    res.append(f"histórico {k}: {n.format(p=p)}")
+                except KeyError:
+                    res.append(f"ERROR histórico {k}: no está {n.format(p=p)}")
 
 
 def ejecutar() -> str:
@@ -183,7 +187,7 @@ def ejecutar() -> str:
     gi.to_csv(out / "municipis.csv.gz", index=False)
     (out / "referencies.json").write_text(json.dumps(refs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     res.append(f"Girona: {gi['codi_ine'].nunique()} municipios, años {gi['any'].min()}-{gi['any'].max()}, {len(gi.columns)} columnas")
-    if gi["codi_ine"].nunique() < 200:
+    if gi["codi_ine"].nunique() < 200 * len(AMBITO):
         res.append("ERROR: faltan municipios de Girona")
     try:
         dis = _districtes(res)

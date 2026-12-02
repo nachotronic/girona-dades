@@ -2374,7 +2374,16 @@ def _px(ruta):
 
 def cad_historic():
     """Catastro urbano 1990-2009 por municipio (paquete PC-Axis): {ine: {año: (inmuebles, valor en €)}}."""
-    f = P / "cadastre" / "historic_urbana.px"
+    fs = sorted((P / "cadastre").glob("historic_urbana*.px"))  # Girona: un fitxer; Catalunya: un per província
+    if len(fs) > 1:
+        res = {}
+        for f in fs:
+            res.update(_cad_historic(f))
+        return res
+    return _cad_historic(P / "cadastre" / "historic_urbana.px")
+
+
+def _cad_historic(f):
     if not f.exists():
         return {}
     try:
