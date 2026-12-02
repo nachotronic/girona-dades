@@ -25,7 +25,7 @@ sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 from fuentes.comun import normaliza  # noqa: E402
-from fuentes.ambito import en_ambito, es_del_ambito  # noqa: E402
+from fuentes.ambito import AMBITO, en_ambito, es_del_ambito  # noqa: E402
 
 P = RAIZ / "data" / "processed"
 D = P / "social"
@@ -268,6 +268,8 @@ def _comarcals(municipios, pobs, zon):
                 sg.append([y, str(y), _r(1000 * n_gi / zp["gi"], 1)])
             if zp.get("cat") and tot_cat.get(y):
                 sc.append([y, str(y), _r(1000 * tot_cat[y] / zp["cat"], 1)])
+        if len(AMBITO) > 1:  # Catalunya sencera: la sèrie del territori és la de Catalunya
+            sg = list(sc)
         refs["soc_c_" + clau] = {a: {"gi": g, "cat": next((v for b, _, v in sc if b == a), None)} for a, _, g in sg}
         if sg:
             ser[clau] = {"gi": sg, "cat": sc}
