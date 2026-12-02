@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests pypdf
-      - run: python scripts/ine_explora.py "40,66,336,432,230,463,455,450,490,481,7" ""
+      - run: python scripts/ine_explora.py "490" "59060,59058,71118,69767,69696,69711,75690,66620,69992,69993,3233,3241,20173,70011,72975,80107"
       - name: Guardar resultados
         run: |
           git config user.name "github-actions[bot]"
