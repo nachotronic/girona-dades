@@ -20,7 +20,8 @@ import urllib.parse
 
 import pandas as pd
 
-from .comun import PROC, carpeta, get
+from .ambito import socrata_prefijos
+from .comun import PROC, carpeta, get, retalla_ambit
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
 
@@ -41,12 +42,7 @@ def _abs_girona(sal) -> tuple[set[str], str]:
     g = g[g[col].astype(str).str.contains("POLYGON", na=False)].copy()
     g = gpd.GeoDataFrame(g.drop(columns=[col]), geometry=g[col].map(wkt.loads), crs=4326)
     g["codi"] = g["codi"].astype(str).str.lstrip("0")
-    prov = gpd.read_file(PROC / "geo" / "municipis.geojson").to_crs(25831)
-    limit = prov.union_all() if hasattr(prov, "union_all") else prov.unary_union
-    g = g.to_crs(25831)
-    dins = g[g.intersection(limit).area > 0.05 * g.area].copy()
-    dins["geometry"] = dins.intersection(limit).simplify(40, preserve_topology=True)
-    dins = dins.to_crs(4326)
+    dins = retalla_ambit(g).to_crs(4326)
     dins[["codi", "nom", "nom_sector_sanitari", "nom_regio_sanitaria", "geometry"]].to_file(
         sal / "abs.geojson", driver="GeoJSON", COORDINATE_PRECISION=5)
     return set(dins["codi"]), f"{len(dins)} ABS en la provincia (de {len(g)})"
@@ -203,7 +199,7 @@ def _centres(sal, codis) -> str:
     """CAP, hospitales y otros centros sanitarios con coordenadas (Equipaments de Catalunya, 8gmd-gz7i)."""
     import json
     e = soql("8gmd-gz7i", **{"$select": "idequipament, nom, categoria, poblacio, codi_municipi, longitud, latitud",
-                              "$where": "categoria like '%Centres sanitaris%' AND codi_municipi like '17%'"})
+                              "$where": "categoria like '%Centres sanitaris%' AND " + socrata_prefijos("codi_municipi")})
     feats = []
     for _, x in e.iterrows():
         tipus = [v for k, v in TIPUS_CENTRE.items() if f"|{k}" in str(x["categoria"])]
@@ -211,7 +207,7 @@ def _centres(sal, codis) -> str:
             lon, lat = float(x["longitud"]), float(x["latitud"])
         except (TypeError, ValueError):
             continue
-        if not tipus or not (0.5 < lon < 3.5 and 41.5 < lat < 42.6):
+        if not tipus or not (0.1 < lon < 3.5 and 40.4 < lat < 42.9):
             continue
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lon, 5), round(lat, 5)]},
                       "properties": {"id": str(x["idequipament"]), "nom": str(x["nom"]).strip(), "t": tipus[0],

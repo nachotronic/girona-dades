@@ -487,6 +487,8 @@ TITOLS = {
 
 def _dins(x, y, geom):
     """Punto dentro de un (Multi)Polygon GeoJSON, por paridad de cruces."""
+    if geom["type"] == "GeometryCollection":
+        return any(_dins(x, y, g) for g in geom["geometries"] if g["type"] in ("Polygon", "MultiPolygon"))
     polis = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
     for poli in polis:
         dins = False

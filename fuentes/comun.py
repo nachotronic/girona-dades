@@ -68,3 +68,29 @@ def normaliza(nombre: str) -> str:
 def slug(texto: str, largo: int = 60) -> str:
     s = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:largo]
+
+
+def retalla_ambit(g, crs: int = 25831):
+    """Áreas (GeoDataFrame) que caen en el ámbito, recortadas por su contorno y solo con polígonos.
+
+    El contorno es la unión de los municipios (geo/municipis.geojson) arreglada con make_valid:
+    con toda Cataluña la unión sale inválida y la intersección falla («side location conflict»).
+    """
+    import geopandas as gpd
+    from shapely import make_valid
+    from shapely.geometry import MultiPolygon, Polygon
+
+    def poligons(x):
+        if x is None or x.is_empty or isinstance(x, (Polygon, MultiPolygon)):
+            return x
+        ps = [p for q in getattr(x, "geoms", []) for p in ([q] if isinstance(q, Polygon) else getattr(q, "geoms", []) if isinstance(q, MultiPolygon) else [])]
+        return MultiPolygon(ps) if ps else None
+
+    mun = gpd.read_file(PROC / "geo" / "municipis.geojson").to_crs(crs)
+    limit = make_valid(mun.union_all() if hasattr(mun, "union_all") else mun.unary_union)
+    g = g.to_crs(crs).copy()
+    g["geometry"] = g.geometry.map(make_valid)
+    tall = g.intersection(limit)
+    dins = g[tall.area > 0.05 * g.area].copy()
+    dins["geometry"] = tall[dins.index].simplify(40, preserve_topology=True).map(poligons)
+    return dins[dins.geometry.notna()]

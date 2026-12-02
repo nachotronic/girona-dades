@@ -16,7 +16,7 @@ import io
 
 import pandas as pd
 
-from .comun import PROC, carpeta, get, normaliza
+from .comun import PROC, carpeta, get, normaliza, retalla_ambit
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
 
@@ -102,9 +102,8 @@ def ejecutar() -> str:
     g = gpd.GeoDataFrame(g.drop(columns=[col]), geometry=g[col].map(wkt.loads), crs=4326)
     if g.total_bounds[0] > 1000:  # coordenadas proyectadas
         g = g.set_crs(25831, allow_override=True)
-    prov = gpd.read_file(PROC / "geo" / "municipis.geojson").to_crs(25831)
-    limit = prov.union_all() if hasattr(prov, "union_all") else prov.unary_union
     g = g.to_crs(25831)
+    g["geometry"] = g.geometry.make_valid()
     # Población por ABP: población de las ABS (CatSalut) repartida por superficie
     from .salut import soql
     ab = soql("tqzv-uu8e")
@@ -128,8 +127,7 @@ def ejecutar() -> str:
     g.assign(clau=g[nall].map(clau_abp))[[ccol0, nall, "clau", "poblacio"]].to_csv(sal / "poblacio_abp.csv", index=False)
     lineas.append(f"población ABP (año {int(pa['any'].max())}): total {g['poblacio'].sum():,.0f}")
 
-    dins = g[g.intersection(limit).area > 0.05 * g.area].copy()
-    dins["geometry"] = dins.intersection(limit).simplify(40, preserve_topology=True)
+    dins = retalla_ambit(g)
     ncol = next(c for c in dins.columns if "NOM_ABP" in c.upper())
     ccol = next(c for c in dins.columns if "CODI_ABP" in c.upper())
     dins = dins.rename(columns={ncol: "nom", ccol: "codi"})
