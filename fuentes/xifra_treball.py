@@ -406,6 +406,12 @@ def ejecutar() -> str:
         _S.clear()
         _S.update(SISTEMES[p], prov=p)
         _CACHE_SERIES.clear()
+        # Mercuri devuelve el menú de inicio si la sesión no ha pasado antes por los menús
+        try:
+            _peticio("GET", "menu_ini.asp")
+            _peticio("GET", "menu_mun.asp")
+        except Exception:  # noqa: BLE001
+            pass
         res.append(f"[{p}] " + "; ".join(_executa_sistema()))
     _S.clear()
     _S.update(SISTEMES["17"], prov="17")
