@@ -40,12 +40,39 @@ TAULES = {
 }
 
 
+_MUNIS: list = []
+
+
+def _munis() -> list:
+    """Ids dels valors de la variable Municipios (19) de l'àmbit, per filtrar les taules massa grans."""
+    if not _MUNIS:
+        v = get(f"{API}/VALORES_VARIABLE/19", timeout=300).json()
+        _MUNIS.extend(x["Id"] for x in v if str(x.get("Codigo", ""))[:2] in AMBITO and len(str(x.get("Codigo", ""))) == 5)
+    return _MUNIS
+
+
+def _dades(ident: int, nult: int) -> list:
+    d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": nult}, timeout=900).json()
+    if isinstance(d, list):
+        return d
+    if "volumen" not in str(d):
+        raise ValueError(f"taula {ident}: resposta inesperada {str(d)[:200]}")
+    # «No puede mostrarse por restricciones de volumen»: municipi a municipi
+    res = []
+    for i in _munis():
+        try:
+            x = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": nult, "tv": f"19:{i}"}, timeout=300, pausa=0.1).json()
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(x, list):
+            res.extend(x)
+    return res
+
+
 def _llegeix(ident: int, nult: int = 30) -> pd.DataFrame:
     """Taula sencera per l'API Tempus amb metadades (tip=AM): el codi de cada municipi i província ve a MetaData.
     (El CSV de www.ine.es falla des dels runners de GitHub per la cadena del certificat.)"""
-    d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": nult}, timeout=900).json()
-    if not isinstance(d, list):
-        raise ValueError(f"taula {ident}: resposta inesperada {str(d)[:200]}")
+    d = _dades(ident, nult)
     files = []
     for s in d:
         terr, dims = None, {}
