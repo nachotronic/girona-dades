@@ -2079,8 +2079,11 @@ def emergencies_indicadores(pob):
     rel = rel[en_ambito(rel["ine"])]
     for _, f in rel.iterrows():
         x = res.setdefault(f["ine"], {})
-        x["aar"], x["arr"] = f["aar_nom"], f["arr_nom"]
-        x["reb"] = f"{f['reb_nom']} ({f['reb_acron']})" if isinstance(f.get("reb_acron"), str) else f["reb_nom"]
+        # Con toda Cataluña hay municipios sin área de Agents Rurals o sin región de Bombers en Idescat
+        if isinstance(f.get("aar_nom"), str):
+            x["aar"], x["arr"] = f["aar_nom"], f["arr_nom"]
+        if isinstance(f.get("reb_nom"), str):
+            x["reb"] = f"{f['reb_nom']} ({f['reb_acron']})" if isinstance(f.get("reb_acron"), str) else f["reb_nom"]
     aar_de = dict(zip(rel["ine"], rel["aar_codi"]))
     sup = pd.read_csv(d / "superficie_municipis.csv", dtype={"ine": str}).set_index("ine")["ha"]
     # Cataluña: población y superficie (Idescat EMEX)

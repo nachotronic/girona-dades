@@ -746,7 +746,14 @@
   };
   window.terrText = terrText;
   const terrSp = (sp) => {
-    if (!window.TERR || !sp || sp.noms) return sp;
+    if (!window.TERR || !sp) return sp;
+    // Gràfics amb noms propis «Província de Girona» / «Catalunya»: a Catalunya les dues sèries són la mateixa
+    if (sp.noms) {
+      const nn = TP[LANG][sp.noms + "_noms"];
+      if (!nn || !/Prov[ií]ncia de Girona/.test(nn.gi || "")) return sp;
+      sp = { ...sp };
+      delete sp.noms;
+    }
     if (sp.tipus === "barres") return sp.claus && sp.claus.includes("gi") && sp.claus.includes("cat") ? { ...sp, claus: sp.claus.filter((k) => k !== "cat") } : sp;
     if (sp.series && sp.series.gi && sp.series.cat) { const series = { ...sp.series }; delete series.cat; return { ...sp, series }; }
     return sp;
