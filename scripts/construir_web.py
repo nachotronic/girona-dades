@@ -71,10 +71,17 @@ def territorio():
 
 def poblacion():
     if not glob.glob(str(P / "xifra/03020101_*")):
-        # Sin Xifra (fuera de Girona): padrón del INE, último año; sin población estacional
+        # Sin Xifra (fuera de Girona): padrón del INE, último año
         d = pd.read_csv(P / "padro" / "poblacio_municipis.csv.gz", dtype={"ine": str, "any": str})
         d = d[d["any"] == d["any"].max()]
-        return dict(zip(d["ine"].str.zfill(5), d["valor"])), {}
+        # Población estacional (ETCA): la de Idescat que da El municipi en xifres (municipios de más de 5.000 habitantes)
+        etca = {}
+        fe = P / "emex" / "emex_municipis.csv.gz"
+        if fe.exists():
+            e = pd.read_csv(fe, dtype={"ine": str, "id": str})
+            e = e[e["id"] == "f343"]
+            etca = {i: float(v) for i, v in zip(e["ine"], pd.to_numeric(e["mun"], errors="coerce")) if v == v}
+        return dict(zip(d["ine"].str.zfill(5), d["valor"])), etca
     df = pd.read_csv(uno("xifra/03020101_*"), dtype=str)
     pob = dict(zip(df["Codi INE"].str[:5], pd.to_numeric(df["Total"], errors="coerce")))
     e = pd.read_csv(uno("xifra/03020103_*"), dtype=str).iloc[1:]
@@ -1136,6 +1143,35 @@ def complements_indicadores(pob):
             "ram_aviram": (lambda d: col(d, "f145"), "f145", 0),
             "ram_conills": (lambda d: col(d, "f146"), "f146", 0),
             "ram_equins": (lambda d: col(d, "f147"), "f147", 0),
+            # Lo que aún faltaba del EMEX (2026-12-03)
+            "menors15": (lambda d: pc(col(d, "f167"), col(d, "f171")), "f167", 1),
+            "educ_sec1": (lambda d: col(d, "f387"), "f387", 1),
+            "educ_sec2": (lambda d: col(d, "f388"), "f388", 1),
+            "parlar_cat": (lambda d: pc(col(d, "f92"), col(d, "f96")), "f92", 0),
+            "no_enten_cat": (lambda d: pc(col(d, "f95"), col(d, "f96")), "f95", 1),
+            "llars_2": (lambda d: pc(col(d, "f99"), col(d, "f107")), "f99", 1),
+            "llars_3": (lambda d: pc(col(d, "f100"), col(d, "f107")), "f100", 1),
+            "llars_4": (lambda d: pc(col(d, "f101"), col(d, "f107")), "f101", 1),
+            "viv_61_90": (lambda d: pc(col(d, "f190"), col(d, "f193")), "f190", 1),
+            "viv_91_120": (lambda d: pc(col(d, "f191"), col(d, "f193")), "f191", 1),
+            # Afiliaciones según el lugar de trabajo (cuenta de cotización o actividad), último mes
+            "llocs_treball": (lambda d: pc(col(d, "f282") + col(d, "f291"), col(d, "f171"), 100, 100), "f282", 0),
+            "llocs_autonoms": (lambda d: pc(col(d, "f291"), col(d, "f282") + col(d, "f291"), 100, 20), "f291", 1),
+            "llocs_agri": (lambda d: pc(col(d, "f273") + col(d, "f229"), col(d, "f282") + col(d, "f291"), 100, 20), "f273", 1),
+            "llocs_ind": (lambda d: pc(col(d, "f278") + col(d, "f288"), col(d, "f282") + col(d, "f291"), 100, 20), "f278", 1),
+            "llocs_const": (lambda d: pc(col(d, "f279") + col(d, "f289"), col(d, "f282") + col(d, "f291"), 100, 20), "f279", 1),
+            "llocs_serv": (lambda d: pc(col(d, "f280") + col(d, "f290"), col(d, "f282") + col(d, "f291"), 100, 20), "f280", 1),
+            "comptes_cot": (lambda d: pc(col(d, "f239"), col(d, "f171"), 1000, 100), "f239", 1),
+            # VAB por rama (solo los municipios grandes)
+            "vab_alim": (lambda d: pc(col(d, "f365"), col(d, "f251")), "f365", 1),
+            "vab_maquinaria": (lambda d: pc(col(d, "f207"), col(d, "f251")), "f207", 1),
+            "vab_energia": (lambda d: pc(col(d, "f364"), col(d, "f251")), "f364", 1),
+            "vab_comerc": (lambda d: pc(col(d, "f209"), col(d, "f251")), "f209", 1),
+            "vab_hostaleria": (lambda d: pc(col(d, "f210"), col(d, "f251")), "f210", 1),
+            "vab_transport": (lambda d: pc(col(d, "f211"), col(d, "f251")), "f211", 1),
+            "vab_financer": (lambda d: pc(col(d, "f212"), col(d, "f251")), "f212", 1),
+            "vab_immob": (lambda d: pc(col(d, "f213"), col(d, "f251")), "f213", 1),
+            "vab_admin": (lambda d: pc(col(d, "f214"), col(d, "f251")), "f214", 1),
         }
         # Recuentos: el valor de Cataluña no se puede comparar con el de un municipio
         RECOMPTES = {"piscines", "pib", "hpo_iniciats", "altitud", "pavellons", "pistes_poli", "camps_esport", "sales_esport", "atletisme",

@@ -240,7 +240,7 @@
   fid("renda renda_llar gini pobresa pobresa_sev pobresa_esp pobresa_ext alts salari pensio prest_atur edat majors65 menors18 llar unipersonals estrangers esforc", "atlas");
   fid("hut tur_hut_c", "registre"); fid("antics anyo viv_edif", "catastro");
   fid("pob pob_var deute irpf empreses llocs visats buits kwh natalitat mortalitat catala ocupats_dones atur_estr prest_atur_ben pensions pnc residencies farmacies sanitaris pmp sector_serveis sector_ind sector_const sector_agri", "xifra");
-  fid("educ_sup educ_prim nascuts_estr ist rfdb pib_hab segones lloguer_pct petits grans monoparentals places_tur residus pensio_mitjana creixement immigracio densitat sau esports motos enten_cat estacional tur_estacional_c tur_segones_c", "emex");
+  fid("educ_sup educ_prim nascuts_estr ist rfdb pib_hab segones lloguer_pct petits grans monoparentals places_tur residus pensio_mitjana creixement immigracio densitat sau esports motos enten_cat estacional tur_estacional_c tur_segones_c menors15 educ_sec1 educ_sec2 parlar_cat no_enten_cat llars_2 llars_3 llars_4 viv_61_90 viv_91_120 llocs_treball llocs_autonoms llocs_agri llocs_ind llocs_const llocs_serv comptes_cot vab_alim vab_maquinaria vab_energia vab_comerc vab_hostaleria vab_transport vab_financer vab_immob vab_admin", "emex");
   fid("rgc selectiva", "generalitat"); fid("iniciats", "habitatge");
   const PERIODE_FIX = { var5: "2020-2025", nova: "2021-2025", protegida: "2021-2025" };
 
@@ -342,7 +342,7 @@
     ENT = ent;
 
     // Indicadors: municipals numèrics, per àrea (salut, policia, jutjats), virtuals i especials
-    const base = IND.filter((i) => !i.cat && !i.el && (i.v || zonaDe(i)) && window.mapaApi.ok(i) && !(window.TERR && window.indBuit && window.indBuit(i)));
+    const base = IND.filter((i) => !i.cat && !i.el && (i.v || zonaDe(i)) && window.mapaApi.ok(i) && !(i.buit && i.buit()) && !(window.TERR && window.indBuit && window.indBuit(i)));
     const especials = [
       { id: "alcalde", especial: true, ca: ["Alcalde", "Alcalde o alcaldessa"], es: ["Alcalde", "Alcalde o alcaldesa"] },
       { id: "comarca", especial: true, ca: ["Comarca", "Comarca"], es: ["Comarca", "Comarca"] },
@@ -410,6 +410,8 @@
         const buidaIni = STOP.has(fin[0]) && !ART.has(fin[0]) && !ABREV[fin[0]];
         if (buidaIni && n === 1) continue;
         if (n > 1 && (STOP.has(fin[n - 1]) && !ART.has(fin[n - 1]))) continue;
+        // Només paraules buides («de la», «de les»): no és cap lloc (si no, «de la» = «Dellà»)
+        if (n > 1 && fin.every((w) => STOP.has(w) || ART.has(w) || ABREV[w])) continue;
         const k = clau(fin);
         if (k.length < 3) continue;
         const sencer = fin.join(" ");

@@ -2,8 +2,8 @@
 
 Un Excel anual con todos los municipios de España: población, censo de conductores, parque
 por tipo, antigüedad, carburante y distintivo ambiental. Se guarda:
-  data/processed/vehicles/dgt_mun_<año>.csv   municipios de Girona, columnas cortas
-  data/processed/vehicles/agregats.csv        any, ambit (gi/cat/esp) y las mismas columnas sumadas
+  data/processed/vehicles/dgt_mun_<año>.csv   municipios del ámbito (AMBITO), columnas cortas
+  data/processed/vehicles/agregats.csv        any, ambit (gi = total del ámbito / cat / esp) y las mismas columnas sumadas
 Los años ya guardados no se vuelven a descargar (salvo el último, por si se corrige).
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ import io
 
 import pandas as pd
 
+from .ambito import en_ambito
 from .comun import carpeta, get
 
 URL = ("https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/"
@@ -42,9 +43,12 @@ def _any(a: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     df["ine"] = pd.to_numeric(df["Código INE"], errors="coerce").astype("Int64").astype(str).str.zfill(5)
     num = list(COLS.values())
     df[num] = df[num].apply(pd.to_numeric, errors="coerce")
-    gi = df[(df["Provincia"].astype(str).str.strip() == "Girona") & (df["ine"] != "17000")]
+    # Ámbito por código INE (Girona sola o las cuatro provincias). Las filas «xx000» (vehículos sin
+    # municipio) cuentan en el total del ámbito pero no son un municipio.
+    amb = df[en_ambito(df["ine"])]
+    gi = amb[~amb["ine"].str.endswith("000")]
     agr = []
-    for ambit, d in (("gi", df[df["Provincia"].astype(str).str.strip() == "Girona"]),
+    for ambit, d in (("gi", amb),
                      ("cat", df[df["Comunidad Autónoma"].astype(str).str.strip() == "Cataluña"]), ("esp", df)):
         fila = {"any": a, "ambit": ambit}
         for c in num:
@@ -78,6 +82,6 @@ def ejecutar() -> str:
         gi.to_csv(desti, index=False)
         agr = pd.concat([agr[agr["any"] != a], ag])
         t = ag.set_index("ambit")["total"]
-        linies.append(f"{a}: {len(gi)} municipios, parque Girona {t['gi']:.0f}, Cataluña {t['cat']:.0f}, España {t['esp']:.0f}")
+        linies.append(f"{a}: {len(gi)} municipios, parque del ámbito {t['gi']:.0f}, Cataluña {t['cat']:.0f}, España {t['esp']:.0f}")
     agr.sort_values(["any", "ambit"]).to_csv(fa, index=False)
     return "\n".join(linies)
