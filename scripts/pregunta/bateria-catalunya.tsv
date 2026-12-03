@@ -34,3 +34,12 @@ Bachillerato en Lleida	educ_sec2	Lleida	mun
 Hogares de cuatro personas en Sant Cugat del Vallès	llars_4	Sant Cugat del Vallès	mun
 Empresas con asalariados en Reus	comptes_cot	Reus	mun
 Niños menores de 15 en Tremp	menors15	Tremp	mun
+# Medi ambient i Emergències per a tot Catalunya (PR medi ambient Catalunya)
+riesgo de inundación en Sabadell	inu_p100	Sabadell	mun
+perill d'incendi a Sant Cugat del Vallès	inc_perill	Sant Cugat del Vallès	mun
+incendios forestales en Tortosa	inc_forestals|ha_cremades	Tortosa	mun
+¿Cuántos días de sequía grave ha tenido Igualada?	amb_seq_exc|amb_seq_exc_tot	Igualada	mun
+actuaciones de bomberos en Lleida	bombers	Lleida	mun
+Red Natura 2000 en Tremp	amb_n2000_pct	Tremp	mun
+municipios con más riesgo de inundación	inu_p100		rank
+precio del agua en Reus	aig_fact|aig_preu|aig_llar	Reus	mun
