@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-02 21:04 UTC
+Última ejecución: 2026-12-03 07:15 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-11-30 17:03 | 2026-11-30 17:03 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-01 10:13 | 2026-12-01 10:13 | anual |
 | energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital) | avís | 2026-11-23 20:40 | 2026-11-30 17:07 | setmanal/anual |
-| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | ok | 2026-12-01 10:55 | 2026-12-01 10:55 | diari |
+| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-03 07:13 | diari |
 | diners_publics — Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública) | ok | 2026-11-30 17:08 | 2026-11-30 17:08 | setmanal/anual |
 | culte — Centres de culte: llocs de culte per municipi i confessió (Afers Religiosos, Generalitat) i edificis religiosos per secció (OpenStreetMap) | ok | 2026-11-30 17:10 | 2026-11-30 17:10 | anual |
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-11-30 17:11 | 2026-11-30 17:11 | setmanal/anual |
@@ -68,12 +68,20 @@
 
 ## Detalle de la última ejecución
 
-### ine_cens: ok (168 s)
+### carburants: error (156 s)
 
 ```
-cens_sitprof (69993): 8220 files, anys 2021-2024, 137 àmbits; dimensions {'Sexo': ['Hombres', 'Mujeres', 'Total'], 'SITUACIÓN PROFESIONAL': ['Total', 'Trabajador por cuenta ajena fijo o indefinido, y otra situación', 'Trabajador por cuenta ajena temporal', 'Trabajador por cuenta propia que emplea personal', 'Trabajador por cuenta propia que no emplea personal'], 'Tipo de dato': ['Dato base'], 'Relación con la actividad': ['Ocupado/a']}
-ipva_mun (59060): 567 files, anys 2011-2024, 21 àmbits; dimensions {'Tamaño de la vivienda': ['Total'], 'Tipo de dato': ['Variación anual', 'Índice']}
-ipva_prov (59058): 162 files, anys 2011-2024, 2 àmbits; dimensions {'Tamaño de la vivienda': ['Total'], 'Tipo de dato': ['Variación anual', 'Índice'], 'Tipo de vivienda': ['Vivienda colectiva', 'Vivienda unifamiliar']}
-divorcis (20173): 100 files, anys 2013-2025, 2 àmbits; dimensions {'Tipo de disolución matrimonial': ['Divorcios', 'Nulidades', 'Separaciones', 'Total'], 'Tipo de dato': ['Dato base']}
-nacionalitat_esp (70011): 234 files, anys 2013-2025, 2 àmbits; dimensions {'Sexo': ['Hombres', 'Mujeres', 'Total'], 'Tipo de dato': ['Dato base'], 'Modo de adquisición de la nacionalidad': ['Otros', 'Residencia', 'Total']}
+Traceback (most recent call last):
+  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 187, in main
+    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 124, in ejecutar
+    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 86, in _json
+    raise RuntimeError("; ".join(errs[-3:]))
+RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) Th
+
 ```
