@@ -19,7 +19,7 @@ import urllib.parse
 import pandas as pd
 
 from .comun import PROC, carpeta, get
-from .ambito import en_ambito
+from .ambito import en_ambito, socrata_prefijos
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
 CODIS = "https://www.idescat.cat/codis/?id=50&n={n}&f=ssv"
@@ -81,8 +81,8 @@ def ejecutar() -> str:
     rel = relacio()
     rel.to_csv(sal / "municipis_arees.csv", index=False)
     gi = rel[en_ambito(rel["ine"])]
-    lineas.append(f"relación Idescat: {len(rel)} municipios ({len(gi)} con código 17); "
-                  f"regiones Bombers en Girona: {gi.groupby('reb_nom').size().to_dict()}; "
+    lineas.append(f"relación Idescat: {len(rel)} municipios ({len(gi)} del ámbito); "
+                  f"regiones Bombers en el ámbito: {gi.groupby('reb_nom').size().to_dict()}; "
                   f"áreas regionales AR: {gi.groupby('arr_nom').size().to_dict()}")
     lineas.append(geometries(rel, sal))
 
@@ -97,9 +97,9 @@ def ejecutar() -> str:
                   f"grupos {sorted(a['tga_nom_grupo'].dropna().unique())}")
     # Mensual: municipios de la provincia por mes y grupo (para los últimos 12 meses y el gráfico mes a mes)
     am = soql("g2ay-3vnj", **{"$select": "codi_ine, any, mes, tga_nom_grupo, count(*) as n",
-                               "$where": "codi_ine like '17%'", "$group": "codi_ine, any, mes, tga_nom_grupo"})
+                               "$where": socrata_prefijos("codi_ine"), "$group": "codi_ine, any, mes, tga_nom_grupo"})
     am.to_csv(sal / "actuacions_bombers_mes.csv.gz", index=False)
-    lineas.append(f"actuaciones Bombers mensuales (Girona): {len(am)} filas, último mes {am['any'].max()}-{am[am['any'] == am['any'].max()]['mes'].astype(int).max():02d}"
+    lineas.append(f"actuaciones Bombers mensuales (ámbito): {len(am)} filas, último mes {am['any'].max()}-{am[am['any'] == am['any'].max()]['mes'].astype(int).max():02d}"
                   if len(am) else "ERROR actuaciones Bombers mensuales vacías")
     lineas.append("años: " + "; ".join(f"{x['any']} {str(x['ini'])[:10]}→{str(x['fi'])[:10]} ({x['n']})" for _, x in lim.tail(4).iterrows()))
 

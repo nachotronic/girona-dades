@@ -8,7 +8,7 @@ La geometría oficial está en el WFS público del SIG de la Generalitat (capa A
 revisión 2022). Solo trae el número de zona, así que el nombre se pone con un municipio conocido de cada una.
 
 Escribe en data/processed/medi_ambient/:
-  zqa_municipis.csv   ine (5 cifras, solo provincia de Girona), municipi, zqa; el resto de Cataluña sin ine
+  zqa_municipis.csv   ine (5 cifras, solo municipios del ámbito), municipi, zqa; el resto de Cataluña sin ine
                       (municipio y comarca en el mismo texto), para contar municipios por zona
   zqa_pdf.txt         texto del PDF, para revisar el análisis si cambia el formato
   zqa_zones.geojson   polígonos oficiales de las 14 zonas (WGS84, simplificados a ~10 m), con número y nombre
@@ -20,6 +20,7 @@ import re
 
 import pandas as pd
 
+from .ambito import en_ambito
 from .comun import PROC, carpeta, get, normaliza
 
 URL = ("https://mediambient.gencat.cat/web/.content/home/ambits_dactuacio/atmosfera/qualitat_de_laire/"
@@ -107,12 +108,12 @@ def ejecutar() -> str:
     df = pd.DataFrame(files)
     df = pd.concat([df[df["ine"] != ""].drop_duplicates("ine"), df[df["ine"] == ""]])
     df.to_csv(d / "zqa_municipis.csv", index=False)
-    gi = df[df["ine"].str.startswith("17")]
+    gi = df[(df["ine"] != "") & en_ambito(df["ine"])]
     falten = sorted(set(ter["codi_ine"]) - set(gi["ine"]))
     per = gi["zqa"].value_counts().to_dict()
     try:
         zz = _zones(d)
     except Exception as e:  # noqa: BLE001 - la lista de municipios basta para la web
         zz = f"WFS ERROR {type(e).__name__}: {e}"
-    return (f"{zz}; ZQA: {len(df)} municipios en {df['zqa'].nunique()} zonas; Girona {len(gi)} ({per}); "
+    return (f"{zz}; ZQA: {len(df)} municipios en {df['zqa'].nunique()} zonas; ámbito {len(gi)} ({per}); "
             f"faltan {len(falten)} {falten[:10]}")

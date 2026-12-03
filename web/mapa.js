@@ -1951,7 +1951,9 @@
   const cacheBuit = {};
   function buitI(i) {
     if (i.buit && i.buit()) return true;
-    if (!window.TERR || i.el || i.cat) return false;
+    if (!window.TERR || i.el) return false;
+    // Categóricos solo por zonas (playas, etc.): no se pueden comprobar por municipio
+    if (i.cat && !i.v) return false;
     if (!i.v) {
       // Solo por áreas (de salud, policiales...): vacío si ninguna de sus áreas tiene dato
       if (!(i.id in cacheBuit)) {

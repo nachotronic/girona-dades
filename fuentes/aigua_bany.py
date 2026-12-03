@@ -24,6 +24,7 @@ import time
 
 import pandas as pd
 
+from .ambito import en_ambito, es_del_ambito
 from .comun import PROC, carpeta, get, normaliza
 
 WEB = "https://platgescat.aca.gencat.cat/platgescat/"
@@ -114,7 +115,7 @@ def ejecutar() -> str:
         it = (det.get("items") or {}).get("playa") or {}
         punts = it.get("coordenadasPC") or []
         codi = punts[0]["id"][:-1] if punts and punts[0].get("id") else None
-        ine = codi[:5] if codi and codi.startswith("17") else None
+        ine = codi[:5] if codi and es_del_ambito(codi[:5]) else None
         if not ine and str(p.get("municipio") or ""):
             ine = ine_nom.get(normaliza(p["municipio"]))
         costa = str(p.get("costa") or "")
@@ -131,7 +132,7 @@ def ejecutar() -> str:
             cl = _classificacions(it)
         for a, c in sorted(cl.items()):
             classif.append({"id": pid, "any": a, "classe": c})
-        if ine and ine.startswith("17"):
+        if ine and es_del_ambito(ine):
             for bloc in (it.get("tablaAnalisis") or []) + (it.get("tablaAnalisisTemporadaCurso") or []):
                 for r in bloc.get("datos") or []:
                     mostres.append({"id": pid, "punt": r.get("id_punto"), "data": str(r.get("fechadato") or "")[:10],
@@ -150,10 +151,10 @@ def ejecutar() -> str:
     c.to_csv(d / "classificacio.csv", index=False)
     m = pd.DataFrame(mostres, columns=["id", "punt", "data", "ec", "ef", "qualitat", "estat"])
     m.to_csv(d / "mostres.csv", index=False)
-    gi = z[z["ine"].fillna("").str.startswith("17")]
+    gi = z[z["ine"].notna() & en_ambito(z["ine"].fillna("xx"))]
     anys = sorted(c["any"].unique()) if len(c) else []
-    res = (f"{len(z)} zones de bany a Catalunya, {len(gi)} a Girona ({(gi['tipus'] == 'interior').sum()} interiors); "
-           f"classificació {anys[0] if anys else '–'}-{anys[-1] if anys else '–'} ({len(c)} files); {len(m)} mostres a Girona")
+    res = (f"{len(z)} zones de bany a Catalunya, {len(gi)} a l'àmbit ({(gi['tipus'] == 'interior').sum()} interiors); "
+           f"classificació {anys[0] if anys else '–'}-{anys[-1] if anys else '–'} ({len(c)} files); {len(m)} mostres a l'àmbit")
     if errors:
         res += f"; ERROR en {errors} zones"
     if not len(c):

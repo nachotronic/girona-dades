@@ -19,6 +19,7 @@ import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
+from fuentes.ambito import en_ambito  # noqa: E402
 P = RAIZ / "data" / "processed"
 MIN_ESC = 20  # € per habitatge: per sota, la taxa la cobra un altre ens (consell comarcal) o és residual
 M3 = 144  # 12 m³ al mes: el consum de referència de l'ACA (habitatge de 3 persones)
@@ -93,12 +94,12 @@ def construir(municipios) -> dict:
         aig = pd.read_csv(fa, dtype={"ine": str})
         aig = aig[aig["preu_aigua"].notna() & (aig["preu_aigua"] > 0)]
         aig["fact"] = aig["preu_aigua"] * M3
-        for _, r in aig[aig["ine"].str.startswith("17")].iterrows():
+        for _, r in aig[en_ambito(aig["ine"])].iterrows():
             for k, c in AIG.items():
                 posa(r["ine"], k, r["any"], r[c], 3)
             posa(r["ine"], "fact", r["any"], r["fact"], 0)
         ult = int(aig["any"].max())
-        u = aig[(aig["any"] == ult) & aig["ine"].str.startswith("17")]
+        u = aig[(aig["any"] == ult) & en_ambito(aig["ine"])]
         for _, r in u.iterrows():
             if r["ine"] in noms:
                 res["info"][r["ine"]] = {"g": _gestora(r["gestora"]) if pd.notna(r["gestora"]) else None,
@@ -106,7 +107,7 @@ def construir(municipios) -> dict:
                                         "gc": r["gestio_clav"] if pd.notna(r["gestio_clav"]) else None,
                                         "ts": r["tarifes_socials"] if pd.notna(r["tarifes_socials"]) else None}
         for a, g in aig.groupby("any"):
-            for z, x in (("gi", g[g["ine"].str.startswith("17")]), ("cat", g)):
+            for z, x in (("gi", g[en_ambito(g["ine"])]), ("cat", g)):
                 for k, c in AIG.items():
                     ref(k, a, z, _wavg(x, c), 3)
                 ref("fact", a, z, _wavg(x, "fact"), 0)
@@ -167,7 +168,7 @@ def construir(municipios) -> dict:
             v = (R.get(k) or {}).get(str(ult), {})
             gs.append({"g": k, "c": "aig:" + k, "gi": v.get("gi"), "cat": v.get("cat")})
         res["prov"]["aig_conc"] = {"tipus": "barres", "u": "€/m³", "dec": 2, "noms": "aig_z", "claus": ["gi", "cat"], "grups": gs, "any": ult}
-        u = aig[(aig["any"] == ult) & aig["ine"].str.startswith("17") & aig["ine"].isin(noms)].sort_values("fact", ascending=False)
+        u = aig[(aig["any"] == ult) & en_ambito(aig["ine"]) & aig["ine"].isin(noms)].sort_values("fact", ascending=False)
         sel = pd.concat([u.head(8), u.tail(8)])
         res["prov"]["aig_munis"] = {"tipus": "barres", "u": "€", "dec": 0, "claus": ["gi"], "noms": "aig_m", "any": ult,
                                     "grups": [{"g": noms[r["ine"]], "c": f"ine:{r['ine']}", "gi": _r(r["fact"], 0)} for _, r in sel.iterrows()]}

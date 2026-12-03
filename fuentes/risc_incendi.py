@@ -33,6 +33,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .ambito import en_ambito
 from .comun import PROC, carpeta, get, normaliza
 
 BASES = "https://www.gencat.cat/agricultura/sig/bases/"
@@ -240,7 +241,7 @@ def _decret(tmp: Path, mun, d: Path, lineas: list) -> None:
     g = _llegeix(_shp(_zip("alriscin.zip", tmp)))
     g.columns = [c.lower() for c in g.columns]
     g["ine"] = g["cod_ine"].astype(str).str.zfill(5)
-    g = g[g["ine"].str.startswith("17")]
+    g = g[en_ambito(g["ine"])]
     g["alt_risc"] = g["alt_risc"].astype(str).map(lambda s: 1 if normaliza(s).startswith("si") else 0)
     t = g.drop_duplicates("ine")[["ine", "alt_risc"]].sort_values("ine")
     t.to_csv(d / "alt_risc.csv", index=False)

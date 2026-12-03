@@ -9,7 +9,7 @@ window.TERR = {
   // Secciones de Girona en xifres que todavía no tienen datos de toda Cataluña
   // Indicadores con datos solo en parte de Catalunya: se muestran, con el resto en gris
   parcial: [{ prefix: "xt_", nota: { ca: "Només hi ha aquestes dades per a les comarques de Girona (Xifra, Diputació de Girona) i de Tarragona (Mercuri, Diputació de Tarragona); la resta de Catalunya surt en gris. Mercuri publica la població activa (i, per tant, la taxa d'atur) fins al 4t trimestre del 2022.", es: "Solo hay estos datos para las comarcas de Girona (Xifra, Diputació de Girona) y de Tarragona (Mercuri, Diputació de Tarragona); el resto de Cataluña sale en gris. Mercuri publica la población activa (y, por tanto, la tasa de paro) hasta el 4.º trimestre de 2022." } }],
-  amaga: [".sec-xifres", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-dem", "#s-amb", "#s-urb", "#s-not", "#proposa"],
+  amaga: [".sec-xifres", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-dem", "#s-urb", "#s-not", "#proposa"],
   rotuls_mobil: ["Barcelona", "Girona", "Lleida", "Tarragona", "Tortosa", "Vic", "Manresa"],
   t: {
     ca: {
@@ -32,6 +32,10 @@ window.TERR = {
       fi_nota: "Barra: del valor més baix al més alt de Catalunya.",
       h_conj: "Com va Catalunya, mes a mes",
       f_ine_mes: "compravendes, hipoteques, IPC i ocupació hotelera de Catalunya",
+      lead_amb: "Com és l'aire que es respira a les estacions de Catalunya, com s'escalfa el clima, quanta aigua queda als embassaments, quants municipis han patit la sequera, quanta aigua gastem, quant paguem per l'aigua i les escombraries i quants habitatges són en zona inundable. Al mapa, els temes «Medi ambient», «Emergències» i «Aigua i escombraries» ho baixen a cada estació, municipi, secció censal i comarca.",
+      f_amb_aire: "qualitat de l'aire hora a hora a les estacions automàtiques de Catalunya",
+      aar_info: (r, k) => `Àrea regional ${r}${k ? ` · ${k} municipis` : ""}`,
+      reb_k: (k) => `${k} municipis en aquesta regió`,
       pr_assumpte: "Proposta de dada · Catalunya en xifres",
     },
     es: {
@@ -54,6 +58,10 @@ window.TERR = {
       fi_nota: "Barra: del valor más bajo al más alto de Cataluña.",
       h_conj: "Cómo va Cataluña, mes a mes",
       f_ine_mes: "compraventas, hipotecas, IPC y ocupación hotelera de Cataluña",
+      lead_amb: "Cómo es el aire que se respira en las estaciones de Cataluña, cómo se calienta el clima, cuánta agua queda en los embalses, cuántos municipios han sufrido la sequía, cuánta agua gastamos, cuánto pagamos por el agua y la basura y cuántas viviendas están en zona inundable. En el mapa, los temas «Medio ambiente», «Emergencias» y «Agua y basura» lo bajan a cada estación, municipio, sección censal y comarca.",
+      f_amb_aire: "calidad del aire hora a hora en las estaciones automáticas de Cataluña",
+      aar_info: (r, k) => `Área regional ${r}${k ? ` · ${k} municipios` : ""}`,
+      reb_k: (k) => `${k} municipios en esta región`,
       pr_assumpte: "Propuesta de dato · Catalunya en xifres",
     },
   },

@@ -738,11 +738,13 @@
       .replace(/([.;:])\s*(?:A|a|En|en) (?:Catalunya|Cataluña),?[^.;<]*\./g, ".")
       .replace(/;\s*(?:a|en) (?:Catalunya|Cataluña),?[^.;<]*/g, "")
       .replace(/,?\s*(?:davant (?:de|del|dels)|frente a) [^.,;<]*? (?:a|de|en) (?:Catalunya|Cataluña)/g, "")
+      .replace(/(A|a) les comarques de Girona/g, "$1 Catalunya").replace(/(En|en) las comarcas de Girona/g, "$1 Cataluña")
       .replace(/la regió sanitària de Girona|la regió de Girona/g, C).replace(/la región sanitaria de Girona|la región de Girona/g, C)
       .replace(/de la província/g, "de Catalunya").replace(/a la província/g, "a Catalunya").replace(/la província/g, "Catalunya")
       .replace(/de la provincia/g, "de Cataluña").replace(/en la provincia/g, "en Cataluña").replace(/la provincia/g, "Cataluña")
       .replace(/\s+\./g, ".").replace(/\.\./g, ".");
   };
+  window.terrText = terrText;
   const terrSp = (sp) => {
     if (!window.TERR || !sp || sp.noms) return sp;
     if (sp.tipus === "barres") return sp.claus && sp.claus.includes("gi") && sp.claus.includes("cat") ? { ...sp, claus: sp.claus.filter((k) => k !== "cat") } : sp;
