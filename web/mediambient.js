@@ -42,6 +42,11 @@
       font: "Fuentes: MITECO, Agència Catalana de l'Aigua, Departament de Territori (ZQA y XVPCA) y Meteocat.",
     },
   };
+  // Catalunya en xifres: l'àmbit és tot Catalunya
+  if (window.TERR) {
+    Object.assign(TX.ca, { zqa: (z, n) => `Zona de qualitat de l'aire: <b>${z}</b>, amb ${n} municipis.`, zqa_sense: "La zona no té cap estació de la XVPCA." });
+    Object.assign(TX.es, { zqa: (z, n) => `Zona de calidad del aire: <b>${z}</b>, con ${n} municipios.`, zqa_sense: "La zona no tiene ninguna estación de la XVPCA." });
+  }
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const sg = (v, d = 1) => `${v > 0 ? "+" : ""}${fmt(v, d)}`;
@@ -73,6 +78,22 @@
       <div>${seqTxt ? `<p class="fx-sub2">${tx("seq")}</p>${seqTxt}` : ""}${metTxt}${zqaTxt}</div></div>
       <p class="fb-font">${tx("font")}</p></section>`;
   };
+
+  // Catalunya en xifres: els blocs de la secció (aigua, inundacions, platges...) es van escriure per a la província;
+  // es reescriuen amb el mateix criteri que els gràfics (provincia.js, terrText)
+  if (window.TERR && window.MutationObserver) {
+    const sec = document.getElementById("s-amb");
+    const net = (arrel) => {
+      if (!window.terrText) return;
+      const w = document.createTreeWalker(arrel, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (!/prov[ií]nc|comarques de Girona|comarcas de Girona/.test(n.nodeValue)) continue;
+        const v = window.terrText(n.nodeValue);
+        if (v !== n.nodeValue) n.nodeValue = v;
+      }
+    };
+    if (sec) new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((x) => { if (x.nodeType === 1) net(x); else if (x.nodeType === 3 && x.parentNode) net(x.parentNode); }))).observe(sec, { childList: true, subtree: true });
+  }
 
   if (!window.PG) return;
   const ca = {

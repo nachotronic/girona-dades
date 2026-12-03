@@ -2151,7 +2151,7 @@ def emergencies_indicadores(pob):
         a = a[a["tga_nom_grupo"].isin(GRUPS_URGENTS)]
         defs = {"bombers": GRUPS_URGENTS, "bomb_inc_urba": ("incendi urbà",), "bomb_inc_veg": ("incendi vegetació",),
                 "bomb_salvaments": ("salvaments",), "bomb_mobilitat": ("mobilitat",)}
-        gi_pob = sum(v or 0 for k_, v in pob.items() if k_.startswith("17"))
+        gi_pob = sum(v or 0 for k_, v in pob.items() if es_del_ambito(k_))
         for k, grups in defs.items():
             x = a[a["tga_nom_grupo"].isin(grups)]
             n = x.groupby("ine")["n"].sum()
@@ -2161,7 +2161,7 @@ def emergencies_indicadores(pob):
                 if ine in aar_de:
                     n_aar[aar_de[ine]] = n_aar.get(aar_de[ine], 0) + v
             por_aar = {c: n_aar.get(c, 0) / p * 1000 for c, p in pob_aar.items() if p}
-            GI_TOT[k] = n[n.index.str.startswith("17")].sum() / gi_pob * 1000 if gi_pob else None
+            GI_TOT[k] = n[en_ambito(pd.Series(n.index, index=n.index))].sum() / gi_pob * 1000 if gi_pob else None
             # Sin referencia de Cataluña: la ciudad de Barcelona tiene su propio cuerpo de bomberos
             poner(k, por_ine, por_aar, None, ult, 2 if k != "bombers" else 1)
 

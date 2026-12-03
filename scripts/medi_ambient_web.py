@@ -30,7 +30,9 @@ D = RAIZ / "data" / "processed" / "medi_ambient"
 TER = RAIZ / "data" / "processed" / "territorio" / "municipios.csv"
 GEO = RAIZ / "data" / "processed" / "geo" / "municipis.geojson"
 # Comarcas que solo están en parte en la provincia: sus cifras comarcales no son de Girona
-FORA = {"Cerdanya", "Osona"}
+# (con toda Cataluña no hay ninguna partida)
+from fuentes.ambito import AMBITO  # noqa: E402
+FORA = {"Cerdanya", "Osona"} if AMBITO == ["17"] else set()
 # Gravedad de los estados de sequía (hidrológica)
 GRAU = {"NORMALITAT": 0, "PREALERTA": 1, "ALERTA": 2, "EXCEPCIONALITAT": 3, "EMERGÈNCIA": 4, "EMERGENCIA": 4,
         "EMERGÈNCIA I": 4, "EMERGÈNCIA II": 5, "EMERGÈNCIA III": 6}
@@ -87,7 +89,7 @@ def _sequera(municipios):
     if not f.exists():
         return {}, None, {}, {}
     s = pd.read_csv(f, dtype=str)
-    s["ine"] = s["codi_municipi"].str[:5]
+    s["ine"] = s["codi_municipi"].str.zfill(6).str[:5]  # Barcelona puede venir sin el cero inicial
     s["data"] = pd.to_datetime(s["data_canvi_estat_sequera"].str[:10], errors="coerce")
     s["g"] = s["estat_sequera_hidrol_gic"].map(_grau)
     s = s.dropna(subset=["data"]).sort_values("data")
@@ -157,9 +159,10 @@ def _platges():
     if not f.exists():
         return {}, {}
     p = pd.read_csv(f, dtype=str)
-    n = p.groupby("ide_municipi").size().to_dict()
-    noms = p.groupby("ide_municipi")["des_nom_platja"].apply(lambda s: sorted(s.dropna())).to_dict()
-    return {k[:5]: int(v) for k, v in n.items()}, {k[:5]: v for k, v in noms.items()}
+    p["ine"] = p["ide_municipi"].str.zfill(6).str[:5]
+    n = p.groupby("ine").size().to_dict()
+    noms = p.groupby("ine")["des_nom_platja"].apply(lambda s: sorted(s.dropna())).to_dict()
+    return {k: int(v) for k, v in n.items()}, noms
 
 
 def _aigua(municipios):
@@ -233,6 +236,7 @@ def _aire():
     if not fe.exists() or not fa.exists():
         return {}, None, {}, []
     est = pd.read_csv(fe, dtype={"codi_eoi": str, "ine": str})
+    est["ine"] = est["ine"].str.zfill(5)
     an = pd.read_csv(fa, dtype={"codi_eoi": str})
     # Año completo: cada contaminante con al menos el 75 % de las horas
     an = an[(an["hores"] >= 0.75 * 8760) & (an["any"] < dt.date.today().year)]
@@ -296,6 +300,7 @@ def _zqa(ai, any_aire):
     fe = D / "aire_estacions.csv"
     if fe.exists():
         est = pd.read_csv(fe, dtype={"codi_eoi": str, "ine": str})
+        est["ine"] = est["ine"].str.zfill(5)
         for _, e in est.iterrows():
             k = mun.get(e["ine"])
             if k and e["codi_eoi"] in ai:
@@ -351,7 +356,7 @@ def _meteo():
         if len(pb) >= 10 and "p" in o and pb.mean():
             o["pa"] = _r((o["p"] / pb.mean() - 1) * 100, 0)
         res[c] = o
-        info[c] = (float(e["longitud"]), float(e["latitud"]), str(e["nom_estacio"]), str(e.get("codi_municipi") or "")[:5])
+        info[c] = (float(e["longitud"]), float(e["latitud"]), str(e["nom_estacio"]), str(e.get("codi_municipi") or "").zfill(6)[:5])
         feats.append({"type": "Feature", "geometry": _cercle(float(e["longitud"]), float(e["latitud"]), 2.2),
                       "properties": {"id": c, "nom": str(e["nom_estacio"]), "munis": f"Meteocat (XEMA) · {e['nom_municipi']} · {e['altitud']} m · dades del {any_}"}})
     # Gráficos: media de las estaciones con todos los años completos desde el 2002

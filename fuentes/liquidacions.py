@@ -27,6 +27,7 @@ import zipfile
 
 import pandas as pd
 
+from .ambito import en_ambito
 from .comun import carpeta, get
 
 URL = "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL/Consulta/DescargaFichero"
@@ -65,12 +66,12 @@ def _any(any_: int, tmp: pathlib.Path) -> tuple[pd.DataFrame, pd.DataFrame] | No
     p.columns = ["t" + c for c in p.columns]
     inv = inv[inv["id"].isin(amb_dades)].set_index("id")[["ine", "pob"]].join(p)
     inv["any"] = any_
-    # Referències: sumes de Girona, Catalunya i Espanya (els que no tenen la taxa compten com a 0)
+    # Referències: sumes de l'àmbit («gi»), Catalunya i Espanya (els que no tenen la taxa compten com a 0)
     refs = []
-    for amb, m in (("gi", inv["ine"].str.startswith("17")), ("cat", inv["ine"].str[:2].isin(CAT)), ("esp", inv["ine"].notna())):
+    for amb, m in (("gi", en_ambito(inv["ine"])), ("cat", inv["ine"].str[:2].isin(CAT)), ("esp", inv["ine"].notna())):
         x = inv[m]
         refs.append({"ambit": amb, "any": any_, "pob": x["pob"].sum(), "n": len(x), **{c: x[c].sum() for c in p.columns}})
-    gi = inv[inv["ine"].str.startswith("17")].reset_index(drop=True)
+    gi = inv[en_ambito(inv["ine"])].reset_index(drop=True)
     return gi[["ine", "any", "pob", *p.columns]], pd.DataFrame(refs)
 
 

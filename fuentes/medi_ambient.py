@@ -1,4 +1,4 @@
-"""Medio ambiente: aire, clima, agua y territorio protegido de la provincia de Girona.
+"""Medio ambiente: aire, clima, agua y territorio protegido de las provincias del ámbito (AMBITO).
 
 Dades obertes de la Generalitat (Socrata, analisi.transparenciacatalunya.cat):
 - tasf-thgu  calidad del aire, valores horarios de las estaciones automáticas de la XVPCA
@@ -24,6 +24,7 @@ import zipfile
 
 import pandas as pd
 
+from .ambito import AMBITO, socrata_prefijos
 from .comun import PROC, RAW, carpeta, descargar, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -52,27 +53,8 @@ def _num(s):
 # ---------------------------------------------------------------------------
 # Calidad del aire (XVPCA)
 
-def _aire(d) -> str:
-    df = soql("tasf-thgu", **{"$where": "starts_with(codi_ine,'17')"})
-    hores = [f"h{i:02d}" for i in range(1, 25)]
-    df["contaminant"] = df["contaminant"].str.strip().str.upper().str.replace("PM2,5", "PM2.5")
-    df = df[df["contaminant"].isin(CONTAMINANTS)].copy()
-    for h in hores:
-        df[h] = _num(df[h])
-    df["data"] = pd.to_datetime(df["data"].str[:10], errors="coerce")
-    df = df.dropna(subset=["data"]).drop_duplicates(["codi_eoi", "data", "contaminant"], keep="last")
-    df["any"] = df["data"].dt.year
-    est = (df.sort_values("data").groupby("codi_eoi")
-           .agg(nom=("nom_estacio", "last"), municipi=("municipi", "last"), ine=("codi_ine", "last"), tipus=("tipus_estacio", "last"),
-                area=("area_urbana", "last"), lat=("latitud", "last"), lon=("longitud", "last"), d0=("data", "min"), d1=("data", "max"))
-           .reset_index())
-    est["d0"] = est["d0"].dt.date
-    est["d1"] = est["d1"].dt.date
-    cont = df.groupby("codi_eoi")["contaminant"].apply(lambda s: " ".join(sorted(set(s)))).rename("contaminants")
-    est = est.merge(cont, on="codi_eoi", how="left")
-    est.to_csv(d / "aire_estacions.csv", index=False)
-
-    # Media diaria (con al menos 18 horas válidas) y máximo de la media móvil de 8 horas (ozono)
+def _aire_any(df: pd.DataFrame, hores: list[str]) -> tuple[list[dict], pd.DataFrame]:
+    """Agregados anuales y mensuales de un bloque de datos horarios (un año)."""
     v = df[hores].to_numpy()
     df["n_h"] = (~pd.isna(v)).sum(axis=1)
     df["mitjana_dia"] = df[hores].mean(axis=1)
@@ -103,21 +85,65 @@ def _aire(d) -> str:
                 "dies120": int(dies120.get(a, 0)) if c == "O3" else None,
                 "max_h": float(ga["max_h"].max()) if hores_valides else None,
             })
-    an = pd.DataFrame(files)
-    an.to_csv(d / "aire_anual.csv", index=False)
     # Mensual para los gráficos (media de las horas válidas)
     df["mes"] = df["data"].dt.strftime("%Y-%m")
     mens = (df.groupby(["codi_eoi", "contaminant", "mes"])[hores].apply(lambda x: x.stack().mean()).rename("mitjana").round(2).reset_index())
-    mens.to_csv(d / "aire_mensual.csv", index=False)
+    return files, mens
+
+
+def _aire(d) -> str:
+    # Año a año: con toda Cataluña son millones de filas horarias y no caben de una vez en memoria
+    on = socrata_prefijos("codi_ine")
+    lim = soql("tasf-thgu", **{"$select": "min(data) as d0, max(data) as d1", "$where": on})
+    a0, a1 = int(str(lim["d0"].iloc[0])[:4]), int(str(lim["d1"].iloc[0])[:4])
+    hores = [f"h{i:02d}" for i in range(1, 25)]
+    files, mens, metas = [], [], []
+    ult = None
+    for any_ in range(a0, a1 + 1):
+        df = soql("tasf-thgu", **{"$where": f"{on} and data between '{any_}-01-01T00:00:00' and '{any_}-12-31T23:59:59'"})
+        if not len(df):
+            continue
+        df["contaminant"] = df["contaminant"].str.strip().str.upper().str.replace("PM2,5", "PM2.5")
+        df = df[df["contaminant"].isin(CONTAMINANTS)].copy()
+        for h in hores:
+            df[h] = _num(df[h])
+        df["data"] = pd.to_datetime(df["data"].str[:10], errors="coerce")
+        df = df.dropna(subset=["data"]).drop_duplicates(["codi_eoi", "data", "contaminant"], keep="last")
+        if not len(df):
+            continue
+        df["any"] = df["data"].dt.year
+        metas.append(df.sort_values("data").groupby("codi_eoi")
+                     .agg(nom=("nom_estacio", "last"), municipi=("municipi", "last"), ine=("codi_ine", "last"), tipus=("tipus_estacio", "last"),
+                          area=("area_urbana", "last"), lat=("latitud", "last"), lon=("longitud", "last"), d0=("data", "min"), d1=("data", "max"),
+                          contaminants=("contaminant", lambda s: " ".join(sorted(set(s)))))
+                     .reset_index())
+        f, m = _aire_any(df, hores)
+        files += f
+        mens.append(m)
+        ult = df["data"].max()
+    meta = pd.concat(metas, ignore_index=True)
+    est = (meta.sort_values("d1").groupby("codi_eoi")
+           .agg(nom=("nom", "last"), municipi=("municipi", "last"), ine=("ine", "last"), tipus=("tipus", "last"), area=("area", "last"),
+                lat=("lat", "last"), lon=("lon", "last"), d0=("d0", "min"), d1=("d1", "max"),
+                contaminants=("contaminants", lambda s: " ".join(sorted(set(" ".join(s).split())))))
+           .reset_index())
+    est["ine"] = est["ine"].astype(str).str.zfill(5)
+    est["d0"] = est["d0"].dt.date
+    est["d1"] = est["d1"].dt.date
+    est.to_csv(d / "aire_estacions.csv", index=False)
+    an = pd.DataFrame(files)
+    an.to_csv(d / "aire_anual.csv", index=False)
+    pd.concat(mens, ignore_index=True).to_csv(d / "aire_mensual.csv", index=False)
     actives = est[est["d1"] >= (pd.Timestamp.today() - pd.Timedelta(days=60)).date()]
-    return f"aire: {len(est)} estaciones ({len(actives)} activas), {len(an)} filas anuales, hasta {df['data'].max().date()}"
+    return f"aire: {len(est)} estaciones ({len(actives)} activas), {len(an)} filas anuales, hasta {ult.date() if ult is not None else '-'}"
 
 
 # ---------------------------------------------------------------------------
 # Clima (Meteocat, XEMA)
 
 def _meteo(d) -> str:
-    est = soql("yqwd-vj5e", **{"$where": "codi_provincia='17'"})
+    provs = ",".join(f"'{x}'" for p in AMBITO for x in dict.fromkeys([p, p.lstrip("0")]))
+    est = soql("yqwd-vj5e", **{"$where": f"codi_provincia in({provs})"})
     est = est[["codi_estacio", "nom_estacio", "nom_municipi", "codi_municipi", "nom_comarca", "altitud", "latitud", "longitud", "data_inici", "data_fi", "nom_estat_ema"]]
     est.to_csv(d / "meteo_estacions.csv", index=False)
     codis = ",".join(f"'{c}'" for c in est["codi_estacio"])
@@ -151,11 +177,11 @@ def _aigua(d) -> str:
     e["embassament"] = e["estaci"].map(EMBASSAMENTS)
     e["dia"] = e["dia"].str[:10]
     e[["dia", "embassament", "percentatge_volum_embassat", "volum_embassat"]].to_csv(d / "embassaments.csv", index=False)
-    s = soql("i5n8-43cw", **{"$where": "starts_with(codi_municipi,'17')"})
+    s = soql("i5n8-43cw", **{"$where": socrata_prefijos("codi_municipi")})
     s.to_csv(d / "sequera.csv", index=False)
     c = soql("2gws-ubmt")
     c.to_csv(d / "aigua_comarques.csv", index=False)
-    p = soql("83qv-sib8", **{"$where": "starts_with(ide_municipi,'17')"})
+    p = soql("83qv-sib8", **{"$where": socrata_prefijos("ide_municipi")})
     p.to_csv(d / "platges.csv", index=False)
     return (f"aigua: embalses {e['dia'].min()}-{e['dia'].max()} ({len(e)} filas), sequía {s['municipi'].nunique()} municipios "
             f"(último cambio {str(s['data_canvi_estat_sequera'].max())[:10]}), consumo {c['any'].min()}-{c['any'].max()}, {len(p)} playas")
