@@ -159,7 +159,8 @@ def _platges():
     if not f.exists():
         return {}, {}
     p = pd.read_csv(f, dtype=str)
-    p["ine"] = p["ide_municipi"].str.zfill(6).str[:5]
+    # INE de 5 cifras (Barcelona puede venir sin el cero inicial); si llega con dígito de control, se recorta
+    p["ine"] = p["ide_municipi"].str.strip().str.zfill(5).str[:5]
     n = p.groupby("ine").size().to_dict()
     noms = p.groupby("ine")["des_nom_platja"].apply(lambda s: sorted(s.dropna())).to_dict()
     return {k: int(v) for k, v in n.items()}, noms
@@ -413,9 +414,10 @@ def construir(municipios, sortida: pathlib.Path) -> dict:
         res["anys"]["amb_terr"] = any_terr
         resum.append(f"territorio {len(mt)} municipios")
     pl, noms_pl = _platges()
+    # Solo los municipios con playas: con un 0 en los de interior la escala del mapa se queda en un solo color
     for ine in ines:
-        if pl:
-            res["mun"].setdefault(ine, {})["platges"] = {any_terr: pl.get(ine, 0)}
+        if pl.get(ine):
+            res["mun"].setdefault(ine, {})["platges"] = {any_terr: pl[ine]}
     # Agua por comarcas
     com, refs, aa, _ = _aigua(municipios)
     if aa:

@@ -2072,10 +2072,31 @@
   window.mapaMenuInd = menuInd;
 
   // Selecciona un indicador; si no existe al nivel actual, cambia de nivel
+  // Indicadors amb dades només a uns pocs municipis (p. ex. el soroll de l'aglomeració de Girona i Salt): a escala de
+  // província quasi no es veuen, així que en triar-los el mapa s'acosta a aquests municipis i, si n'hi ha, baixa a seccions
+  const FOCUS_MAX = 5;
+  function focusDe(i) {
+    if (!i || !i.v || !geoMun) return null;
+    const ines = [];
+    for (const m of D.municipios) {
+      let v = null; try { v = i.v(m); } catch (e) { v = null; }
+      if (v != null && v !== "") { ines.push(m.ine); if (ines.length > FOCUS_MAX) return null; }
+    }
+    if (!ines.length) return null;
+    const fs = geoMun.features.filter((f) => ines.includes(f.properties.ine));
+    return fs.length ? caixa(fs.map((f) => f.geometry.coordinates)) : null;
+  }
+  let enfocat = false, baixat = false;
   async function tria(i) {
-    if (i !== ind) { anySel = null; para(); }
+    const nou = i !== ind;
+    if (nou) { anySel = null; para(); }
     ind = i; tema = i.tema;
+    const focus = nou && mapa ? focusDe(i) : null;
+    if (!focus && nou && baixat) { baixat = false; if (nivell === "sec") { nivell = "mun"; fixat = null; } }
     if (!disponible(i, nivell)) { nivell = NIVELLS.find((n) => disponible(i, n)); fixat = null; }
+    if (focus && disponible(i, "sec") && nivell === "mun") { nivell = "sec"; fixat = null; baixat = true; }
+    if (focus) { mapa.fitBounds(focus, { padding: 40, maxZoom: 12.5, duration: 800 }); enfocat = true; }
+    else if (nou && enfocat && mapa) { enfocat = false; mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: 24, duration: 800 }); }
     await carregaNivell(nivell);
     if (i.el) await carregaConv(elConv);
     omplirSelector(); botonsNivell(); pinta();
@@ -2421,7 +2442,7 @@
       avisa("zona", { punt: e.point });
     });
 
-    document.querySelectorAll(".segment button[data-nivell]").forEach((b) => b.addEventListener("click", () => canviaNivell(b.dataset.nivell)));
+    document.querySelectorAll(".segment button[data-nivell]").forEach((b) => b.addEventListener("click", () => { baixat = false; canviaNivell(b.dataset.nivell); }));
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colorsBase(); pinta(); });
     let amplePrev = innerWidth;
     addEventListener("resize", () => { if (Math.abs(innerWidth - amplePrev) > 40) { amplePrev = innerWidth; llegenda(); } });
