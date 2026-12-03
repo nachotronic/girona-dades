@@ -67,6 +67,7 @@
 
 <main>
   <section class="hero amplada">
+   <div class="hero-text">
     <p class="sobre" data-t="sobre_hero">Dades obertes · Província de Girona</p>
     <h1 data-t="titol">Com és cada poble de Girona</h1>
     <p class="entradeta" data-t="entradeta">Lloguers, compravendes, pisos turístics i renda de les llars, municipi a municipi, amb dades oficials que s'actualitzen cada setmana.</p>
@@ -82,6 +83,20 @@
       <div class="pq-exemples" id="pregunta-exemples"></div>
       <p class="pq-avis-ia" data-t="pq_sense_ia">Sense intel·ligència artificial: només respon amb les dades publicades en aquest web i, si no ho sap, ho diu.</p>
     </form>
+   </div>
+    <figure class="portada" id="portada" hidden>
+      <div class="pt-tabs" role="tablist"></div>
+      <figcaption class="pt-cap"><p class="pt-tit"></p><p class="pt-ind"></p></figcaption>
+      <div class="pt-cos">
+        <svg class="pt-mapa" role="img" data-ta="mapa_aria" aria-label="Mapa"></svg>
+        <div class="pt-dades">
+          <p class="pt-xifra"></p>
+          <ul class="pt-extrems"></ul>
+          <p class="pt-nota"></p>
+        </div>
+      </div>
+      <div class="pt-peu"><div class="pt-llegenda"></div><button type="button" class="pt-obre"></button></div>
+    </figure>
     <div id="pregunta-resposta" class="pq-resposta" aria-live="polite" hidden></div>
     <p class="meta"><span data-t="meta_mun">221 municipis · 536 seccions censals</span> · <span data-t="actualitzat">Actualitzat el</span> <span class="data-gen"></span></p>
   </section>
@@ -525,6 +540,7 @@
 <script src="app.js"></script>
 <script src="urbans-cat.js"></script>
 <script src="mapa.js"></script>
+<script src="portada.js"></script>
 <script src="conjuntura.js"></script>
 <script src="provincia.js"></script>
 <script src="transit.js"></script>
