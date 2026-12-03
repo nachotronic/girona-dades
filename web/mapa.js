@@ -1805,7 +1805,7 @@
     const el = document.getElementById("info");
     const mini = (m) => (ind.t && !esArea(nivell) ? minigrafic([
       ...(m ? [{ nom: m.nom, cls: "s-mun", d: serieMun(ind, m) }] : []),
-      ...(!ind.uk ? [{ nom: t("prov_curt"), cls: "s-prov", d: serieProv(ind) }] : window.UA_ABS.has(ind.uk) ? [] : [{ nom: t("ref_esp"), cls: "s-prov", d: (D.ua && D.ua.z && D.ua.z.esp && D.ua.z.esp[ind.uk]) || {} }]),
+      ...(!ind.uk ? (parcial(ind) ? [] : [{ nom: t("prov_curt"), cls: "s-prov", d: serieProv(ind) }]) : window.UA_ABS.has(ind.uk) ? [] : [{ nom: t("ref_esp"), cls: "s-prov", d: (D.ua && D.ua.z && D.ua.z.esp && D.ua.z.esp[ind.uk]) || {} }]),
     ]) : "");
     if (!props) { el.innerHTML = `<p class="pista">${t("pista")}</p>${mini(null)}`; return; }
     if (ind.el) return infoEl(el, props);
