@@ -8,7 +8,7 @@ window.TERR = {
   rotuls: ["Barcelona", "Girona", "Lleida", "Tarragona", "Manresa", "Vic", "Reus", "Tortosa", "Figueres", "la Seu d'Urgell", "Olot", "Mataró", "Igualada", "Balaguer", "Tremp", "Vielha e Mijaran", "Puigcerdà", "Amposta"],
   // Secciones de Girona en xifres que todavía no tienen datos de toda Cataluña
   // Indicadores con datos solo en parte de Catalunya: se muestran, con el resto en gris
-  parcial: [{ prefix: "xt_", nota: { ca: "Només hi ha aquestes dades per a les comarques de Girona (Xifra, Diputació de Girona) i de Tarragona (Mercuri, Diputació de Tarragona); la resta de Catalunya surt en gris.", es: "Solo hay estos datos para las comarcas de Girona (Xifra, Diputació de Girona) y de Tarragona (Mercuri, Diputació de Tarragona); el resto de Cataluña sale en gris." } }],
+  parcial: [{ prefix: "xt_", nota: { ca: "Només hi ha aquestes dades per a les comarques de Girona (Xifra, Diputació de Girona) i de Tarragona (Mercuri, Diputació de Tarragona); la resta de Catalunya surt en gris. Mercuri publica la població activa (i, per tant, la taxa d'atur) fins al 4t trimestre del 2022.", es: "Solo hay estos datos para las comarcas de Girona (Xifra, Diputació de Girona) y de Tarragona (Mercuri, Diputació de Tarragona); el resto de Cataluña sale en gris. Mercuri publica la población activa (y, por tanto, la tasa de paro) hasta el 4.º trimestre de 2022." } }],
   amaga: [".sec-xifres", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-dem", "#s-amb", "#s-urb", "#s-not", "#proposa"],
   rotuls_mobil: ["Barcelona", "Girona", "Lleida", "Tarragona", "Tortosa", "Vic", "Manresa"],
   t: {

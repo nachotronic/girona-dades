@@ -1504,8 +1504,12 @@
     if (i.xt) {
       if (!D.cj || !D.cj.xt) return [];
       // Web de Catalunya: la cobertura se mide sobre los municipios que tienen Xifra o Mercuri
-      const nb = parcial(i) ? Object.keys(D.cj.xt.mun).length : D.municipios.length;
-      if (!cacheAnys[i.id]) cacheAnys[i.id] = D.cj.xt.per.filter((a) => D.municipios.filter((m) => { const v = i.t(m, a); return v != null && isFinite(v); }).length >= nb * (i.cob || 0.3));
+      // y basta con que una de esas provincias llegue a la cobertura (Mercuri va más atrasado que Xifra)
+      if (!cacheAnys[i.id] && parcial(i)) {
+        const tot = {}; Object.keys(D.cj.xt.mun).forEach((k) => { tot[k.slice(0, 2)] = (tot[k.slice(0, 2)] || 0) + 1; });
+        cacheAnys[i.id] = D.cj.xt.per.filter((a) => { const n = {}; D.municipios.forEach((m) => { const v = i.t(m, a); if (v != null && isFinite(v)) n[m.ine.slice(0, 2)] = (n[m.ine.slice(0, 2)] || 0) + 1; }); return Object.keys(tot).some((p) => (n[p] || 0) >= tot[p] * (i.cob || 0.3)); });
+      }
+      if (!cacheAnys[i.id]) cacheAnys[i.id] = D.cj.xt.per.filter((a) => D.municipios.filter((m) => { const v = i.t(m, a); return v != null && isFinite(v); }).length >= D.municipios.length * (i.cob || 0.3));
       return cacheAnys[i.id];
     }
     if (!cacheAnys[i.id]) {
