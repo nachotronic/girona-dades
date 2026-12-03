@@ -36,7 +36,7 @@ from .ambito import AMBITO
 from .comun import PROC, carpeta, get
 
 API = "https://api.gbif.org/v1"
-FILS = 6
+FILS = 4
 DIES_REFRESC = 25
 PREC_MUN = 1000  # metros de incertidumbre como máximo para contar un registro en un municipio
 PREC_SEC = 100  # ídem para la sección censal
@@ -54,19 +54,23 @@ VERSIO = 3  # sube cuando cambia lo que se guarda: obliga a descargar otra vez
 def _cerca(**p) -> dict:
     q = {**BASE, "limit": 0, **p}
     url = f"{API}/occurrence/search?{urllib.parse.urlencode(q, doseq=True, safe=',()', quote_via=urllib.parse.quote)}"
-    for intent in range(5):
+    for intent in range(8):
+        espera = 5 * (intent + 1)
         try:
             return get(url, reintentos=1, timeout=120).json()
         except requests.HTTPError as e:
+            codi = e.response.status_code if e.response is not None else 500
             # Un 400 (polígono que GBIF no acepta) no se arregla repitiendo
-            if e.response is not None and e.response.status_code < 500 and e.response.status_code != 429:
+            if codi < 500 and codi != 429:
                 raise
-            if intent == 4:
+            if codi == 429:  # demasiadas peticiones: esperar lo que pida GBIF o, si no lo dice, cada vez más
+                espera = int(e.response.headers.get("Retry-After") or 0) or 30 * (intent + 1)
+            if intent == 7:
                 raise
         except Exception:  # noqa: BLE001
-            if intent == 4:
+            if intent == 7:
                 raise
-        time.sleep(5 * (intent + 1))
+        time.sleep(espera)
     raise RuntimeError("inalcanzable")
 
 
@@ -219,16 +223,25 @@ def ejecutar() -> str:
         files.append({"ine": r["codi"], "km2": r["km2"], "reg": r["reg"], "esp": r["esp"], "tallat": r["tallat"],
                       "reg_esp": sum(n for _, n in r["llista"]), "top": "|".join(f"{k}:{n}" for k, n in r["top"])})
     dm = pd.DataFrame(files)
+    fm = d / "municipis.csv"
+    if fm.exists() and len(dm) < len(mun):  # los que han fallado se quedan con el dato de la descarga anterior
+        ant = pd.read_csv(fm, dtype={"ine": str})
+        falten = ant[~ant["ine"].isin(dm["ine"]) & ant["ine"].isin({m[0] for m in mun})]
+        dm = pd.concat([dm, falten[[c for c in dm.columns if c in falten.columns]]], ignore_index=True).sort_values("ine")
     if len(dm) < 0.9 * len(mun):
         raise RuntimeError(f"solo {len(dm)} de {len(mun)} municipios: {'; '.join(errors[:3])}")
-    dm.to_csv(d / "municipis.csv", index=False)
+    dm.to_csv(fm, index=False)
     lineas.append(f"municipios: {len(dm)}, {int(dm['reg'].sum())} registros precisos (≤{PREC_MUN} m), {int(dm['tallat'].sum())} con la lista de especies cortada")
 
     sec = _poligons("sec")
     rs = tots(sec, PREC_SEC, 0)
     ds = pd.DataFrame([{"cusec": r["codi"], "ine": r["ine"], "km2": r["km2"], "reg": r["reg"], "esp": r["esp"]} for r in rs])
+    fs = d / "seccions.csv"
+    if fs.exists() and len(ds) < len(sec):  # las que han fallado se quedan con el dato anterior
+        ant = pd.read_csv(fs, dtype={"cusec": str, "ine": str})
+        ds = pd.concat([ds, ant[~ant["cusec"].isin(ds["cusec"]) & ant["cusec"].isin({x[0] for x in sec})]], ignore_index=True).sort_values("cusec")
     if len(ds) >= 0.9 * len(sec):
-        ds.to_csv(d / "seccions.csv", index=False)
+        ds.to_csv(fs, index=False)
         lineas.append(f"secciones: {len(ds)}, {int(ds['reg'].sum())} registros precisos (≤{PREC_SEC} m)")
     else:
         lineas.append(f"secciones: ERROR solo {len(ds)} de {len(sec)}")
