@@ -1,0 +1,12 @@
+# Registres de plantes de GBIF: espècies, registres i densitat per municipi i secció; gràfics de la secció Medi ambient
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+especies de plantas en Cadaqués	gb_esp	Cadaqués	mun
+biodiversitat vegetal a Olot	gb_esp	Olot	mun
+quantes espècies de plantes hi ha a Setcases	gb_esp	Setcases	mun
+registros de plantas en Girona	gb_reg	Girona	mun
+observacions de plantes a Begur	gb_reg	Begur	mun
+densidad de registros de plantas en Figueres	gb_dens	Figueres	mun
+qué municipio tiene más especies de plantas	gb_esp		rank
+flora de Queralbs	gb_esp	Queralbs	mun
+plantas más anotadas	graf:gb_top		graf
+evolución de los registros de plantas	graf:gb_anys		graf

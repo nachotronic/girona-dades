@@ -3451,6 +3451,19 @@ def main():
         anys_extra["ri_p"] = "2024"  # mapa de peligro básico y edificios del Catastro
     if riw.get("geo"):
         (SALIDA.parent / "incendis.geojson").write_text(json.dumps(riw["geo"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Registros de plantas de GBIF: tema «amb», bloque de la ficha y gráficos en Medi ambient
+    import gbif_web
+    try:
+        gbw = gbif_web.construir(municipios)
+        print("gbif:", gbw["resum"])
+    except Exception as e:  # noqa: BLE001 - la web se publica igual sin los registros de plantas
+        print("gbif: ERROR", type(e).__name__, e)
+        gbw = {"mun": {}, "sec": {}, "refs": {}, "prov": {}, "noms": {}, "xifres": {}, "data": None}
+    for m in municipios:
+        if m["ine"] in gbw["mun"]:
+            m["gb"] = gbw["mun"][m["ine"]]
+    if gbw["data"]:
+        anys_extra["gb"] = gbw["data"][:7]
     # Dinero público: contratos de los ayuntamientos y subvenciones (RAISC). Tema «dp» y sección Diners públics
     import diners_web
     try:
@@ -3524,6 +3537,8 @@ def main():
         refs.setdefault(k, {}).update(v)
     for k, v in riw["refs"].items():
         refs.setdefault(k, {}).update(v)
+    for k, v in gbw["refs"].items():
+        refs.setdefault(k, {}).update(v)
     for k, v in srw["refs"].items():
         refs.setdefault(k, {}).update(v)
     for k, v in refs_xcom.items():
@@ -3536,7 +3551,7 @@ def main():
         "generado": dt.date.today().isoformat(),
         "arees": zones, "ref": refs, "prov": {**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"]}, "salut": salut_series(), "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
         "anys": {**anys_extra, **hw["anys"], **({"trib": any_trib} if any_trib else {}), **({"trib_coef": max(y for x in trib.values() for y in x.get("ibi_coef", {}))} if any(x.get("ibi_coef") for x in trib.values()) else {}), **({"veh": any_veh} if any_veh else {}), **({"sol": any_sol} if any_sol else {}), **({"irpf": aw["any"]} if aw["any"] else {}), **({"com": any_com} if any_com else {}), **({"cad": any_cad} if any_cad else {}), **anys_cd, **({"cad_vm2": cad_districtes()[3], "cad_ibi": max(refs_cad.get("ibi_rec") or {0: 0}) or None} if any_cad else {})},
-        "acc_ref": trw["refs"], "cul_ref": cuw["refs"], "xm_ref": xmw["refs"], "xm": xmw["prov"], "amb_ref": maw["refs"], "en_ref": enw["refs"], "dp_ref": dpw["refs"], "dp": {"prov": dpw["prov"], "x": dpw["xifres"]}, "soc_ref": sow["refs"], "soc": {"prov": sow["prov"], "x": sow["xifres"]}, "mc_ref": mcw["refs"], "mort": {"prov": mcw["prov"], "x": mcw["xifres"]} if mcw["prov"] else None, "en": {"prov": enw["prov"], "x": enw["xifres"]}, "ins": {"prov": iw["prov"], "x": iw["xifres"]} if iw["mun"] else None, "ic": {"ref": inw["refs"], "x": inw["xifres"]} if inw["refs"] else None, "aig": {"prov": agw["prov"], "x": agw["xifres"], "ref": agw["refs"], **({"esc_avanc": 1} if agw["anys"].get("esc_avanc") else {})} if agw["mun"] else None, "inu": {"prov": nw["prov"], "x": nw["xifres"]} if nw["mun"] else None, "bany": {"prov": bw["prov"], "x": bw["xifres"]} if bw["pb"] else None, "ri": {"prov": riw["prov"], "x": riw["xifres"]} if riw["mun"] else None, "sor": {"prov": srw["prov"], "x": srw["xifres"], "ref": srw["refs"]} if srw["mun"] else None, "ua": {"z": uaw["zones"], "n": uaw["n"]} if uaw["mun"] else None, "amb": {"prov": maw["prov"], **({"emb": maw["emb"]} if maw.get("emb") else {}), **({"zqa": maw["zqa_info"]} if maw.get("zqa_info") else {})}, "trib_ref": refs_trib, "veh_ref": refs_veh, "ats_ref": refs_ats, "sol_ref": refs_sol, "irpf_ref": aw["refs"], "cad_ref": refs_cad, "hb_ref": hw["refs"], "cad_u_ref": usos_cad_ref, "cad_t_ref": {k[1:]: v for k, v in tit_cad.items() if k.startswith("_")}, "com_ref": refs_com, "sol_mes": mes_sol, "tur": tw["prov"], "tur_ref": tw["refs"], "mob": {"ref": mw["ref"], "s": mw["seccio"], "min_n": mobilitat_web.MIN_N} if mw["any"] else None,
+        "acc_ref": trw["refs"], "cul_ref": cuw["refs"], "xm_ref": xmw["refs"], "xm": xmw["prov"], "amb_ref": maw["refs"], "en_ref": enw["refs"], "dp_ref": dpw["refs"], "dp": {"prov": dpw["prov"], "x": dpw["xifres"]}, "soc_ref": sow["refs"], "soc": {"prov": sow["prov"], "x": sow["xifres"]}, "mc_ref": mcw["refs"], "mort": {"prov": mcw["prov"], "x": mcw["xifres"]} if mcw["prov"] else None, "en": {"prov": enw["prov"], "x": enw["xifres"]}, "ins": {"prov": iw["prov"], "x": iw["xifres"]} if iw["mun"] else None, "ic": {"ref": inw["refs"], "x": inw["xifres"]} if inw["refs"] else None, "aig": {"prov": agw["prov"], "x": agw["xifres"], "ref": agw["refs"], **({"esc_avanc": 1} if agw["anys"].get("esc_avanc") else {})} if agw["mun"] else None, "inu": {"prov": nw["prov"], "x": nw["xifres"]} if nw["mun"] else None, "bany": {"prov": bw["prov"], "x": bw["xifres"]} if bw["pb"] else None, "ri": {"prov": riw["prov"], "x": riw["xifres"]} if riw["mun"] else None, "gb": {"prov": gbw["prov"], "x": gbw["xifres"], "noms": gbw["noms"]} if gbw["mun"] else None, "sor": {"prov": srw["prov"], "x": srw["xifres"], "ref": srw["refs"]} if srw["mun"] else None, "ua": {"z": uaw["zones"], "n": uaw["n"]} if uaw["mun"] else None, "amb": {"prov": maw["prov"], **({"emb": maw["emb"]} if maw.get("emb") else {}), **({"zqa": maw["zqa_info"]} if maw.get("zqa_info") else {})}, "trib_ref": refs_trib, "veh_ref": refs_veh, "ats_ref": refs_ats, "sol_ref": refs_sol, "irpf_ref": aw["refs"], "cad_ref": refs_cad, "hb_ref": hw["refs"], "cad_u_ref": usos_cad_ref, "cad_t_ref": {k[1:]: v for k, v in tit_cad.items() if k.startswith("_")}, "com_ref": refs_com, "sol_mes": mes_sol, "tur": tw["prov"], "tur_ref": tw["refs"], "mob": {"ref": mw["ref"], "s": mw["seccio"], "min_n": mobilitat_web.MIN_N} if mw["any"] else None,
         "provincia": {
             "poblacion": sum(m["poblacion"] or 0 for m in municipios),
             "alquiler": prov_alq, "compraventas": prov_cv, "renta_persona": prov_renta,
@@ -3574,6 +3589,8 @@ def main():
     for cusec, x in nw["sec"].items():
         sec.setdefault(cusec, {}).update(x)
     for cusec, x in riw["sec"].items():
+        sec.setdefault(cusec, {}).update(x)
+    for cusec, x in gbw["sec"].items():
         sec.setdefault(cusec, {}).update(x)
     for cusec, x in srw["sec"].items():
         sec.setdefault(cusec, {}).update(x)
