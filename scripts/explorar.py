@@ -272,12 +272,6 @@ def extension(tipo: str) -> str:
     return "txt"
 
 
-# Plantas exóticas invasoras: Catálogo español (RD 630/2013, BOE consolidado) y archivo GRIIS de España
-CANDIDATAS_E = {
-    "ine_boe_eei_texto": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2013-8565/texto",
-    "griis_es": "https://cloud.gbif.org/griis/archive.do?r=griis-spain&f=.zip",
-}
-
 def main() -> None:
     MUESTRAS.mkdir(parents=True, exist_ok=True)
     filas = ["| id | estado | tipo | tamaño | url final |", "| --- | --- | --- | --- | --- |"]

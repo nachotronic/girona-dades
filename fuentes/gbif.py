@@ -12,9 +12,9 @@ Por eso los mapas solo usan los registros con coordenadas precisas:
 y los totales del ámbito (años, fuentes, especies más citadas) usan todos los registros.
 
 Se pregunta a la API de búsqueda (sin cuenta) con el polígono de cada municipio y sección:
-número de registros y lista de especies con sus registros (facet speciesKey). Las especies
-introducidas son las plantas de la lista GRIIS de España (Global Register of Introduced and
-Invasive Species), con la marca de invasora que da GRIIS.
+número de registros y lista de especies con sus registros (facet speciesKey).
+No se marcan las plantas introducidas: la lista GRIIS de España mezcla especies que solo son
+exóticas en Canarias o Baleares (encina, hiedra, milenrama) y no sirve para Cataluña.
 
 GBIF cambia cada día, pero poco: se vuelve a descargar si han pasado DIES_REFRESC días desde la
 última descarga completa o cambian los polígonos (GBIF_FORCAR=1 para forzarlo).
@@ -42,15 +42,13 @@ PREC_MUN = 1000  # metros de incertidumbre como máximo para contar un registro 
 PREC_SEC = 100  # ídem para la sección censal
 MAX_WKT = 2800  # GBIF responde 400 si la URL es demasiado larga (falla a partir de unos 3.300 caracteres de WKT)
 LIMIT_ESP = 20000  # especies como máximo en la lista de un polígono
-GRIIS = "c7873d63-4c63-419f-8d84-a7a6cb29c5e8"  # GRIIS - Spain
-GRIIS_DWCA = "https://cloud.gbif.org/griis/archive.do?r=griis-spain"
 INAT = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
 PLANTNET = ["14d5676a-2c54-4f94-9023-1e8dcd822aa0", "7a3679ef-5582-4aaa-81f0-8c2545cafc81"]  # identificadas por la máquina y por la comunidad
 GADM = {"08": "ESP.6.1_1", "17": "ESP.6.2_1", "25": "ESP.6.3_1", "43": "ESP.6.4_1"}
 GADM_CAT = "ESP.6_1"
 BASE = {"kingdomKey": 6, "hasCoordinate": "true", "hasGeospatialIssue": "false", "occurrenceStatus": "PRESENT"}
 TOP_MUN = 5  # especies más citadas que se guardan de cada municipio
-VERSIO = 2  # sube cuando cambia lo que se guarda: obliga a descargar otra vez
+VERSIO = 3  # sube cuando cambia lo que se guarda: obliga a descargar otra vez
 
 
 def _cerca(**p) -> dict:
@@ -119,52 +117,6 @@ def _consulta(codi: str, ine: str, wkt: str, km2: float, prec: int, top: int) ->
             "tallat": int(len(esp) >= LIMIT_ESP), "llista": esp, "top": esp[:top]}
 
 
-def _invasores() -> dict[str, int]:
-    """Marca de invasora de GRIIS por taxonID, del archivo Darwin Core (la API de GBIF no la da)."""
-    import io
-    import zipfile
-    r = get(GRIIS_DWCA, timeout=180)
-    z = zipfile.ZipFile(io.BytesIO(r.content))
-    nom = next((n for n in z.namelist() if "speciesprofile" in n.lower().replace("_", "")), None)
-    if not nom:
-        raise RuntimeError(f"sin speciesprofile en el archivo GRIIS: {z.namelist()}")
-    sp = pd.read_csv(z.open(nom), sep="\t", dtype=str)
-    cols = {c.lower(): c for c in sp.columns}
-    cid = cols.get("id") or cols.get("taxonid") or sp.columns[0]
-    cinv = cols.get("isinvasive")
-    if not cinv:
-        raise RuntimeError(f"sin isInvasive en {nom}: {list(sp.columns)}")
-    v = sp[cinv].fillna("").str.strip().str.lower()
-    return {str(t): int(x in ("invasive", "yes", "true", "1")) for t, x in zip(sp[cid], v)}
-
-
-def _griis(d) -> tuple[dict[int, int], str]:
-    """Plantas introducidas en España según GRIIS: {clave GBIF: 1 si es invasora, 0 si no}."""
-    files, off = [], 0
-    while True:
-        j = get(f"{API}/species/search?datasetKey={GRIIS}&limit=1000&offset={off}", timeout=120).json()
-        for r in j["results"]:
-            if r.get("kingdom") == "Plantae" and r.get("nubKey"):
-                files.append({"taxon": str(r.get("taxonID")), "clau": r["nubKey"], "nom": r.get("canonicalName") or r.get("scientificName")})
-        off += 1000
-        if j.get("endOfRecords") or off >= j.get("count", 0):
-            break
-    df = pd.DataFrame(files).drop_duplicates("clau")
-    if len(df) < 100:
-        raise RuntimeError(f"GRIIS: solo {len(df)} plantas")
-    avis = ""
-    try:
-        inv = _invasores()
-        df["invasora"] = df["taxon"].map(inv)
-    except Exception as e:  # noqa: BLE001
-        f = d / "griis.csv"
-        ant = pd.read_csv(f) if f.exists() else None
-        df["invasora"] = df["clau"].map(dict(zip(ant["clau"], ant["invasora"]))) if ant is not None and "invasora" in ant else None
-        avis = f"GRIIS invasoras: ERROR {type(e).__name__} {str(e)[:150]} (se usa la marca anterior)"
-    df.to_csv(d / "griis.csv", index=False)
-    return {int(c): int(v) if v == v and v is not None else 0 for c, v in zip(df["clau"], df["invasora"])}, avis
-
-
 def _noms(d, claus: set[int]) -> pd.DataFrame:
     """Nombre científico, familia y nombres comunes en catalán y castellano de cada especie (con caché)."""
     f = d / "noms.csv"
@@ -192,7 +144,7 @@ def _noms(d, claus: set[int]) -> pd.DataFrame:
     return df
 
 
-def _ambit(d, griis: dict[int, int]) -> dict:
+def _ambit(d) -> dict:
     """Totales del ámbito con todos los registros: años, fuentes, tipo de registro, especies."""
     gadm = [GADM[p] for p in AMBITO if p in GADM]
     out = {}
@@ -200,26 +152,19 @@ def _ambit(d, griis: dict[int, int]) -> dict:
         if clau == "cat" and sorted(AMBITO) == ["08", "17", "25", "43"]:
             out["cat"] = out["gi"]
             continue
-        tot = _cerca(gadmGid=g, facet=["year", "datasetKey", "basisOfRecord", "iucnRedListCategory"], facetLimit=400)
+        tot = _cerca(gadmGid=g, facet=["year", "datasetKey", "basisOfRecord"], facetLimit=400)
         cit = _cerca(gadmGid=g, datasetKey=[INAT, *PLANTNET], facet="year", facetLimit=400)
         prec = _cerca(gadmGid=g, coordinateUncertaintyInMeters=f"0,{PREC_MUN}", facet="speciesKey", facetLimit=LIMIT_ESP, facetMincount=1)
         prec_s = _cerca(gadmGid=g, coordinateUncertaintyInMeters=f"0,{PREC_SEC}")
         tots = _cerca(gadmGid=g, facet="speciesKey", facetLimit=LIMIT_ESP, facetMincount=1)
-        amen = _cerca(gadmGid=g, iucnRedListCategory=["CR", "EN", "VU"], facet="speciesKey", facetLimit=200, facetMincount=1)
         esp_t = _facet(tots, "speciesKey")
         esp_p = _facet(prec, "speciesKey")
         o = {
             "reg": tot.get("count"), "reg_prec": prec.get("count"), "reg_prec_s": prec_s.get("count"),
             "esp": len(esp_t), "esp_prec": len(esp_p),
             "anys": dict(_facet(tot, "year")), "anys_cit": dict(_facet(cit, "year")),
-            "fonts": _facet(tot, "datasetKey")[:15], "tipus": _facet(tot, "basisOfRecord"), "uicn": _facet(tot, "iucnRedListCategory"),
-            "top": esp_t[:40], "amen": _facet(amen, "speciesKey")[:40],
-            "intro": [(k, n) for k, n in esp_t if int(k) in griis][:40],
-            "intro_esp": sum(1 for k, _ in esp_t if int(k) in griis), "inv_esp": sum(1 for k, _ in esp_t if griis.get(int(k))),
-            "intro_reg": sum(n for k, n in esp_t if int(k) in griis), "reg_esp": sum(n for _, n in esp_t),
-            # Lo mismo con los registros precisos, para comparar con los municipios
-            "intro_esp_p": sum(1 for k, _ in esp_p if int(k) in griis), "inv_esp_p": sum(1 for k, _ in esp_p if griis.get(int(k))),
-            "intro_reg_p": sum(n for k, n in esp_p if int(k) in griis), "reg_esp_p": sum(n for _, n in esp_p),
+            "fonts": _facet(tot, "datasetKey")[:15], "tipus": _facet(tot, "basisOfRecord"),
+            "top": esp_t[:40], "top_prec": esp_p[:40],
         }
         out[clau] = o
     # Títulos de las fuentes
@@ -257,10 +202,6 @@ def ejecutar() -> str:
         e = json.loads((d / "estat.json").read_text())
         return f"sin cambios: última descarga completa el {e['data']} (se repite cada {DIES_REFRESC} días; GBIF_FORCAR=1 para forzarla)"
     lineas, errors = [], []
-    griis, avis = _griis(d)
-    lineas.append(f"GRIIS: {len(griis)} plantas introducidas en España, {sum(griis.values())} invasoras")
-    if avis:
-        lineas.append(avis)
 
     def tots(polis, prec, top):
         def una(p):
@@ -275,13 +216,8 @@ def ejecutar() -> str:
     rm = tots(mun, PREC_MUN, TOP_MUN)
     files = []
     for r in rm:
-        intro = [(k, n) for k, n in r["llista"] if int(k) in griis]
         files.append({"ine": r["codi"], "km2": r["km2"], "reg": r["reg"], "esp": r["esp"], "tallat": r["tallat"],
-                      "reg_esp": sum(n for _, n in r["llista"]),
-                      "intro_esp": len(intro), "intro_reg": sum(n for _, n in intro),
-                      "inv_esp": sum(1 for k, _ in intro if griis.get(int(k))),
-                      "top": "|".join(f"{k}:{n}" for k, n in r["top"]),
-                      "top_intro": "|".join(f"{k}:{n}" for k, n in intro[:3])})
+                      "reg_esp": sum(n for _, n in r["llista"]), "top": "|".join(f"{k}:{n}" for k, n in r["top"])})
     dm = pd.DataFrame(files)
     if len(dm) < 0.9 * len(mun):
         raise RuntimeError(f"solo {len(dm)} de {len(mun)} municipios: {'; '.join(errors[:3])}")
@@ -297,13 +233,13 @@ def ejecutar() -> str:
     else:
         lineas.append(f"secciones: ERROR solo {len(ds)} de {len(sec)}")
 
-    amb = _ambit(d, griis)
+    amb = _ambit(d)
     (d / "ambit.json").write_text(json.dumps(amb, ensure_ascii=False), encoding="utf-8")
     lineas.append(f"ámbito: {amb['gi']['reg']} registros, {amb['gi']['esp']} especies; precisos {amb['gi']['reg_prec']}")
 
-    claus = {int(k) for t in dm["top"].dropna().tolist() + dm["top_intro"].dropna().tolist() for k in (x.split(":")[0] for x in str(t).split("|")) if k}
+    claus = {int(k) for t in dm["top"].dropna().tolist() for k in (x.split(":")[0] for x in str(t).split("|")) if k}
     for o in (amb["gi"], amb.get("cat") or {}):
-        for camp in ("top", "amen", "intro"):
+        for camp in ("top",):
             claus |= {int(k) for k, _ in o.get(camp, [])}
     noms = _noms(d, claus)
     lineas.append(f"nombres: {len(noms)} especies, {int(noms['ca'].notna().sum())} con nombre en catalán, {int(noms['es'].notna().sum())} en castellano")

@@ -1,7 +1,7 @@
 """Registros de plantas de GBIF para la web (fuente gbif).
 
 construir(municipios) devuelve un dict con:
-  mun    {ine: {reg, dens, esp, intro, intro_p, inv, top: [[clau, n]], ti: [[clau, n]]}}
+  mun    {ine: {reg, dens, esp, top: [[clau, n]]}}
   sec    {cusec: {"gb_reg": .., "gb_dens": .., "gb_esp": ..}}
   refs   {"gb_esp": {"gi": .., "cat": ..}, ...}   valor del ámbito (y de Cataluña en la web de Girona)
   prov   gráficos de la sección Medi ambient
@@ -64,13 +64,11 @@ def construir(municipios) -> dict:
     dm = dm[dm["ine"].isin(noms_m)]
     usats: set[int] = set()
     for _, r in dm.iterrows():
-        top, ti = _parells(r.get("top")), _parells(r.get("top_intro"))
-        usats |= {k for k, _ in top + ti}
+        top = _parells(r.get("top"))
+        usats |= {k for k, _ in top}
         res["mun"][r["ine"]] = {
             "reg": int(r["reg"]), "dens": _r(r["reg"] / r["km2"], 1) if r["km2"] else None, "esp": int(r["esp"]),
-            "intro": int(r["intro_esp"]), "inv": int(r["inv_esp"]),
-            "intro_p": _r(100 * r["intro_reg"] / r["reg_esp"], 1) if r["reg_esp"] else None,
-            "top": top, "ti": ti,
+            "top": top,
         }
     fs = D / "seccions.csv"
     if fs.exists():
@@ -85,20 +83,10 @@ def construir(municipios) -> dict:
     res["refs"] = {"gb_reg": {"gi": int(dm["reg"].sum())}, "gb_dens": {"gi": _r(dm["reg"].sum() / km2, 1)}}
     if gi.get("esp_prec") is not None:
         res["refs"]["gb_esp"] = {"gi": gi["esp_prec"]}
-    for k_ref, k in (("gb_intro", "intro_esp_p"), ("gb_inv", "inv_esp_p")):
-        if gi.get(k) is not None:
-            res["refs"][k_ref] = {"gi": gi[k]}
-    if gi.get("reg_esp_p"):
-        res["refs"]["gb_intro_p"] = {"gi": _r(100 * gi["intro_reg_p"] / gi["reg_esp_p"], 1)}
     cat = amb.get("cat")
     if cat and cat is not gi and cat != gi:
         if cat.get("esp_prec") is not None:
             res["refs"]["gb_esp"]["cat"] = cat["esp_prec"]
-        if cat.get("reg_esp_p"):
-            res["refs"].setdefault("gb_intro_p", {})["cat"] = _r(100 * cat["intro_reg_p"] / cat["reg_esp_p"], 1)
-        for k_ref, k in (("gb_intro", "intro_esp_p"), ("gb_inv", "inv_esp_p")):
-            if cat.get(k) is not None:
-                res["refs"].setdefault(k_ref, {})["cat"] = cat[k]
 
     if gi:
         # Registros por año: todos y los de las aplicaciones ciudadanas (iNaturalist y Pl@ntNet)
@@ -117,8 +105,8 @@ def construir(municipios) -> dict:
         if fonts:
             res["prov"]["gb_fonts"] = {"tipus": "barres", "u": "", "dec": 0, "claus": ["gi"],
                                        "grups": [{"g": FONTS_CURT.get(k) or (tit.get(k) or {}).get("titol") or k, "c": f"gbf:{k}", "gi": n} for k, n in fonts]}
-        # Especies con más registros, introducidas y amenazadas
-        for id_, camp, top in (("gb_top", "top", 15), ("gb_intro_top", "intro", 12), ("gb_amen", "amen", 12)):
+        # Especies con más registros
+        for id_, camp, top in (("gb_top", "top", 15),):
             xs = [(int(k), n) for k, n in gi.get(camp, [])[:top]]
             if xs:
                 usats |= {k for k, _ in xs}
@@ -142,9 +130,7 @@ def construir(municipios) -> dict:
         res["xifres"] = {
             "reg": gi.get("reg"), "esp": gi.get("esp"), "reg_prec": gi.get("reg_prec"), "esp_prec": gi.get("esp_prec"),
             "p_prec": _r(100 * gi["reg_prec"] / gi["reg"], 0) if gi.get("reg") else None,
-            "cit": sum(n for a, n in gi.get("anys_cit", {}).items()), "intro": gi.get("intro_esp"), "inv": gi.get("inv_esp"),
-            "intro_p": _r(100 * gi["intro_reg"] / gi["reg_esp"], 1) if gi.get("reg_esp") else None,
-            "amen": len(gi.get("amen", [])),
+            "cit": sum(n for a, n in gi.get("anys_cit", {}).items()),
             "max": [noms_m[mx["ine"]], int(mx["esp"])] if mx is not None else None,
             "data": res["data"], "prec_mun": estat.get("prec_mun", 1000), "prec_sec": estat.get("prec_sec", 100),
             "des10": sum(n for a, n in gi.get("anys", {}).items() if int(a) >= (int(str(res["data"])[:4]) - 10 if res["data"] else 2016)),
