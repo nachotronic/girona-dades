@@ -30,23 +30,27 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
+import requests
 
 from .ambito import AMBITO
 from .comun import PROC, carpeta, get
 
 API = "https://api.gbif.org/v1"
-FILS = 4
+FILS = 6
 DIES_REFRESC = 25
 PREC_MUN = 1000  # metros de incertidumbre como máximo para contar un registro en un municipio
 PREC_SEC = 100  # ídem para la sección censal
+MAX_WKT = 2800  # GBIF responde 400 si la URL es demasiado larga (falla a partir de unos 3.300 caracteres de WKT)
 LIMIT_ESP = 20000  # especies como máximo en la lista de un polígono
 GRIIS = "c7873d63-4c63-419f-8d84-a7a6cb29c5e8"  # GRIIS - Spain
+GRIIS_DWCA = "https://cloud.gbif.org/griis/archive.do?r=griis-spain"
 INAT = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
 PLANTNET = ["14d5676a-2c54-4f94-9023-1e8dcd822aa0", "7a3679ef-5582-4aaa-81f0-8c2545cafc81"]  # identificadas por la máquina y por la comunidad
 GADM = {"08": "ESP.6.1_1", "17": "ESP.6.2_1", "25": "ESP.6.3_1", "43": "ESP.6.4_1"}
 GADM_CAT = "ESP.6_1"
 BASE = {"kingdomKey": 6, "hasCoordinate": "true", "hasGeospatialIssue": "false", "occurrenceStatus": "PRESENT"}
 TOP_MUN = 5  # especies más citadas que se guardan de cada municipio
+VERSIO = 2  # sube cuando cambia lo que se guarda: obliga a descargar otra vez
 
 
 def _cerca(**p) -> dict:
@@ -54,11 +58,17 @@ def _cerca(**p) -> dict:
     url = f"{API}/occurrence/search?{urllib.parse.urlencode(q, doseq=True, safe=',()', quote_via=urllib.parse.quote)}"
     for intent in range(5):
         try:
-            return get(url, reintentos=2, timeout=120).json()
+            return get(url, reintentos=1, timeout=120).json()
+        except requests.HTTPError as e:
+            # Un 400 (polígono que GBIF no acepta) no se arregla repitiendo
+            if e.response is not None and e.response.status_code < 500 and e.response.status_code != 429:
+                raise
+            if intent == 4:
+                raise
         except Exception:  # noqa: BLE001
             if intent == 4:
                 raise
-            time.sleep(5 * (intent + 1))
+        time.sleep(5 * (intent + 1))
     raise RuntimeError("inalcanzable")
 
 
@@ -69,14 +79,14 @@ def _facet(j: dict, camp: str) -> list[tuple[str, int]]:
     return []
 
 
-def _wkt(g, tol: float) -> str:
+def _wkt(g, tol: float, dec: int = 5) -> str:
     """Polígono en WGS84 para GBIF: simplificado en metros, anillo exterior antihorario, 5 decimales."""
     import geopandas as gpd
     from shapely import wkt as swkt
     from shapely.geometry import MultiPolygon, Polygon
     from shapely.geometry.polygon import orient
 
-    for t in (tol, tol * 2, tol * 4, tol * 8, tol * 16, tol * 40):
+    for t in (tol, tol * 2, tol * 4, tol * 8, tol * 16, tol * 40, tol * 100):
         s = g.simplify(t, preserve_topology=True)
         s = gpd.GeoSeries([s], crs=25831).to_crs(4326).iloc[0]
         ps = [s] if isinstance(s, Polygon) else list(getattr(s, "geoms", []))
@@ -84,12 +94,12 @@ def _wkt(g, tol: float) -> str:
         if not ps:
             continue
         geo = ps[0] if len(ps) == 1 else MultiPolygon(ps)
-        txt = swkt.dumps(geo, rounding_precision=5, trim=True)
-        if len(txt) <= 6000:
+        txt = swkt.dumps(geo, rounding_precision=dec, trim=True)
+        if len(txt) <= MAX_WKT and swkt.loads(txt).is_valid:
             return txt
     # Último recurso: la envolvente convexa
     h = gpd.GeoSeries([g.convex_hull], crs=25831).to_crs(4326).iloc[0]
-    return swkt.dumps(orient(h, 1.0), rounding_precision=5, trim=True)
+    return swkt.dumps(orient(h, 1.0), rounding_precision=dec, trim=True)
 
 
 def _poligons(nivell: str):
@@ -98,8 +108,8 @@ def _poligons(nivell: str):
     g = gpd.read_file(f).to_crs(25831)
     g = g[g["ine"].astype(str).str[:2].isin(AMBITO)]
     clau = "ine" if nivell == "mun" else "cusec"
-    tol = 30 if nivell == "mun" else 5
-    return [(str(r[clau]), str(r["ine"]), _wkt(r.geometry, tol), r.geometry.area / 1e6) for _, r in g.iterrows()]
+    tol, dec = (30, 4) if nivell == "mun" else (5, 5)  # 4 decimales son unos 10 m
+    return [(str(r[clau]), str(r["ine"]), _wkt(r.geometry, tol, dec), r.geometry.area / 1e6) for _, r in g.iterrows()]
 
 
 def _consulta(codi: str, ine: str, wkt: str, km2: float, prec: int, top: int) -> dict:
@@ -109,33 +119,50 @@ def _consulta(codi: str, ine: str, wkt: str, km2: float, prec: int, top: int) ->
             "tallat": int(len(esp) >= LIMIT_ESP), "llista": esp, "top": esp[:top]}
 
 
-def _griis(d) -> dict[int, int]:
+def _invasores() -> dict[str, int]:
+    """Marca de invasora de GRIIS por taxonID, del archivo Darwin Core (la API de GBIF no la da)."""
+    import io
+    import zipfile
+    r = get(GRIIS_DWCA, timeout=180)
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    nom = next((n for n in z.namelist() if "speciesprofile" in n.lower().replace("_", "")), None)
+    if not nom:
+        raise RuntimeError(f"sin speciesprofile en el archivo GRIIS: {z.namelist()}")
+    sp = pd.read_csv(z.open(nom), sep="\t", dtype=str)
+    cols = {c.lower(): c for c in sp.columns}
+    cid = cols.get("id") or cols.get("taxonid") or sp.columns[0]
+    cinv = cols.get("isinvasive")
+    if not cinv:
+        raise RuntimeError(f"sin isInvasive en {nom}: {list(sp.columns)}")
+    v = sp[cinv].fillna("").str.strip().str.lower()
+    return {str(t): int(x in ("invasive", "yes", "true", "1")) for t, x in zip(sp[cid], v)}
+
+
+def _griis(d) -> tuple[dict[int, int], str]:
     """Plantas introducidas en España según GRIIS: {clave GBIF: 1 si es invasora, 0 si no}."""
     files, off = [], 0
     while True:
         j = get(f"{API}/species/search?datasetKey={GRIIS}&limit=1000&offset={off}", timeout=120).json()
         for r in j["results"]:
             if r.get("kingdom") == "Plantae" and r.get("nubKey"):
-                files.append({"clau_griis": r["key"], "clau": r["nubKey"], "nom": r.get("canonicalName") or r.get("scientificName")})
+                files.append({"taxon": str(r.get("taxonID")), "clau": r["nubKey"], "nom": r.get("canonicalName") or r.get("scientificName")})
         off += 1000
         if j.get("endOfRecords") or off >= j.get("count", 0):
             break
-
-    def inv(r):
-        try:
-            p = get(f"{API}/species/{r['clau_griis']}/speciesProfiles", timeout=60).json().get("results", [])
-            return int(any(x.get("isInvasive") for x in p))
-        except Exception:  # noqa: BLE001
-            return None
-    with ThreadPoolExecutor(FILS) as ex:
-        invs = list(ex.map(inv, files))
-    for r, v in zip(files, invs):
-        r["invasora"] = v
     df = pd.DataFrame(files).drop_duplicates("clau")
     if len(df) < 100:
         raise RuntimeError(f"GRIIS: solo {len(df)} plantas")
+    avis = ""
+    try:
+        inv = _invasores()
+        df["invasora"] = df["taxon"].map(inv)
+    except Exception as e:  # noqa: BLE001
+        f = d / "griis.csv"
+        ant = pd.read_csv(f) if f.exists() else None
+        df["invasora"] = df["clau"].map(dict(zip(ant["clau"], ant["invasora"]))) if ant is not None and "invasora" in ant else None
+        avis = f"GRIIS invasoras: ERROR {type(e).__name__} {str(e)[:150]} (se usa la marca anterior)"
     df.to_csv(d / "griis.csv", index=False)
-    return {int(c): int(v or 0) for c, v in zip(df["clau"], df["invasora"])}
+    return {int(c): int(v) if v == v and v is not None else 0 for c, v in zip(df["clau"], df["invasora"])}, avis
 
 
 def _noms(d, claus: set[int]) -> pd.DataFrame:
@@ -190,6 +217,9 @@ def _ambit(d, griis: dict[int, int]) -> dict:
             "intro": [(k, n) for k, n in esp_t if int(k) in griis][:40],
             "intro_esp": sum(1 for k, _ in esp_t if int(k) in griis), "inv_esp": sum(1 for k, _ in esp_t if griis.get(int(k))),
             "intro_reg": sum(n for k, n in esp_t if int(k) in griis), "reg_esp": sum(n for _, n in esp_t),
+            # Lo mismo con los registros precisos, para comparar con los municipios
+            "intro_esp_p": sum(1 for k, _ in esp_p if int(k) in griis), "inv_esp_p": sum(1 for k, _ in esp_p if griis.get(int(k))),
+            "intro_reg_p": sum(n for k, n in esp_p if int(k) in griis), "reg_esp_p": sum(n for _, n in esp_p),
         }
         out[clau] = o
     # Títulos de las fuentes
@@ -212,6 +242,8 @@ def _cal_refrescar(d, mun) -> bool:
     if not f.exists() or not fm.exists():
         return True
     e = json.loads(f.read_text())
+    if e.get("versio") != VERSIO:
+        return True
     ant = set(pd.read_csv(fm, dtype={"ine": str})["ine"])
     if ant != {m[0] for m in mun}:
         return True
@@ -225,8 +257,10 @@ def ejecutar() -> str:
         e = json.loads((d / "estat.json").read_text())
         return f"sin cambios: última descarga completa el {e['data']} (se repite cada {DIES_REFRESC} días; GBIF_FORCAR=1 para forzarla)"
     lineas, errors = [], []
-    griis = _griis(d)
+    griis, avis = _griis(d)
     lineas.append(f"GRIIS: {len(griis)} plantas introducidas en España, {sum(griis.values())} invasoras")
+    if avis:
+        lineas.append(avis)
 
     def tots(polis, prec, top):
         def una(p):
@@ -275,5 +309,5 @@ def ejecutar() -> str:
     lineas.append(f"nombres: {len(noms)} especies, {int(noms['ca'].notna().sum())} con nombre en catalán, {int(noms['es'].notna().sum())} en castellano")
     if errors:
         lineas.append(f"ERROR en {len(errors)} polígonos: " + "; ".join(errors[:5]))
-    (d / "estat.json").write_text(json.dumps({"data": dt.date.today().isoformat(), "prec_mun": PREC_MUN, "prec_sec": PREC_SEC}), encoding="utf-8")
+    (d / "estat.json").write_text(json.dumps({"data": dt.date.today().isoformat(), "versio": VERSIO, "prec_mun": PREC_MUN, "prec_sec": PREC_SEC}), encoding="utf-8")
     return "\n".join(lineas)
