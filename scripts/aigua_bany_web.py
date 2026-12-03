@@ -121,7 +121,7 @@ def construir(municipios, sortida: pathlib.Path | None = None) -> dict:
     # Municipis amb menys temporades excel·lents
     mu = sorted(((i, x) for i, x in res["mun"].items() if x["pexc"] is not None and x["pexc"] < 100), key=lambda t: (t[1]["pexc"], noms[t[0]]))[:15]
     if mu:
-        res["prov"]["bany_munis"] = {"tipus": "barres", "u": "%", "dec": 0, "noms": "bany_munis", "claus": ["gi"],
+        res["prov"]["bany_munis"] = {"tipus": "barres", "u": "%", "dec": 0, "noms": "bany_munis", "claus": ["gi"], "nu": "bany_zb",
                                      "grups": [{"g": noms[i], "c": f"ine:{i}", "gi": x["pexc"], "n": x["n"]} for i, x in mu]}
 
     # Xifres

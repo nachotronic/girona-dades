@@ -94,7 +94,7 @@ def construir(municipios) -> dict:
         if len(prov):
             r = prov.iloc[0]
             tot = sum(r[k] for k in CL)
-            res["prov"]["inc_perill_cl"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi"], "noms": "inc_cl",
+            res["prov"]["inc_perill_cl"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi"], "noms": "inc_cl", "nu": "ha",
                                             "grups": [{"g": str(c), "c": f"inc_cl:{c}", "gi": _r(100 * r[f"c{c}"] / tot, 1), "n": int(round(r[f"c{c}"]))} for c in range(10, 0, -1)]}
             res["xifres"]["bosc_ha"] = int(round(tot))
             res["xifres"]["alt_ha"] = int(round(sum(r[k] for k in CL[ALT - 1:])))
