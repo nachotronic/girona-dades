@@ -174,6 +174,13 @@
   "durada": 91,
   "resum": "población INE (2852?nult=10): 53 zonas, años 2012-2021\nSin cambios (99 periodos publicados, último 2026-09)"
  },
+ "gbif": {
+  "estat": "avís",
+  "intent": "2026-12-03T09:48:20Z",
+  "ok": null,
+  "durada": 1475,
+  "resum": "GRIIS: 932 plantas introducidas en España, 0 invasoras\nmunicipios: 205, 122770 registros precisos (≤1000 m), 0 con la lista de especies cortada\nsecciones: ERROR solo 474 de 536\námbito: 1026980 registros, 6341 especies; precisos 150118\nnombres: 376 especies, 209 con nombre en catalán, 275 en castellano\nERROR en 78 polígonos: 17003: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17032: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17039: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17096: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17109: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo"
+ },
  "generalitat": {
   "estat": "ok",
   "intent": "2026-11-30T14:44:48Z",
