@@ -2294,7 +2294,7 @@
     ind = IND.find((i) => i.id === "renda");
     if (buitI(ind)) { ind = ["renda", "pob", "estrangers", "atur"].map((id) => IND.find((i) => i.id === id)).find((i) => i && !buitI(i)) || IND.find((i) => !buitI(i) && i.v && !i.el && !i.cat) || ind; tema = ind.tema; }
     D.municipios.forEach((m) => { munPerIne[m.ine] = m; });
-    geoMun = await (window.geoMunP = fetch("datos/municipis.geojson").then((r) => r.json()));
+    geoMun = await fetch("datos/municipis.geojson").then((r) => r.json());
     geoMun.features.forEach((f, i) => { f.id = i; });
 
     // Sin mapa base: solo el territorio, sobre el color del papel
