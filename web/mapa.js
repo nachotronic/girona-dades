@@ -1974,6 +1974,7 @@
   const temaBuit = (id) => !IND.some((i) => i.tema === id && !buitI(i));
   window.indBuit = buitI;
 
+  let temesObert = false;
   function omplirSelector() {
     const cont = document.getElementById("indicadors");
     const q = normal(consulta.trim());
@@ -1995,12 +1996,21 @@
     const pos = mateixa && fila0 ? fila0.scrollTop : 0, posCaixa = mateixa ? cont.scrollTop : 0;
     const act = document.activeElement, focus = act && cont.contains(act) ? (act.dataset.id ? `.xip[data-id="${act.dataset.id}"]` : act.dataset.tema ? `.tema[data-tema="${act.dataset.tema}"]` : null) : null;
     cont.dataset.clau = clau;
-    cont.innerHTML = `<div class="temes" role="group">${temes}</div><div class="xips-fila">${xips || `<p class="cap-ind">${t("cap_ind")}</p>`}</div>`;
+    // Escritorio con poca altura: los temas se pliegan en un desplegable para que quepa la lista de indicadores
+    const tmAct = TEMES.find((tm) => tm.id === tema);
+    const plega = `<button type="button" class="temes-plega" aria-expanded="${temesObert}"><span class="temes-plega-et">Tema</span><span class="temes-plega-nom">${q ? (LANG === "es" ? "Búsqueda" : "Cerca") : tmAct ? tmAct[LANG] : ""}</span></button>`;
+    cont.classList.toggle("temes-obert", temesObert);
+    cont.innerHTML = `${plega}<div class="temes" role="group">${temes}</div><div class="xips-fila">${xips || `<p class="cap-ind">${t("cap_ind")}</p>`}</div>`;
     const fila = cont.querySelector(".xips-fila");
     fila.scrollTop = pos; cont.scrollTop = posCaixa;
     if (focus) { const f = cont.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
     mostraTriat();
+    cont.querySelector(".temes-plega").addEventListener("click", () => {
+      temesObert = !temesObert; cont.classList.toggle("temes-obert", temesObert);
+      cont.querySelector(".temes-plega").setAttribute("aria-expanded", temesObert);
+    });
     cont.querySelectorAll(".tema").forEach((b) => b.addEventListener("click", () => {
+      temesObert = false;
       tema = b.dataset.tema; consulta = ""; document.getElementById("cerca-ind").value = "";
       const prim = IND.find((i) => i.tema === tema && !buitI(i) && disponible(i, nivell)) || IND.find((i) => i.tema === tema && !buitI(i)) || IND.find((i) => i.tema === tema);
       tria(prim);
