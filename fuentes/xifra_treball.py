@@ -72,6 +72,7 @@ class Bloqueig(Exception):
 
 
 def _peticio(metode: str, url: str, dades: dict | None = None) -> str:
+    estat = None
     for intent in range(6):
         try:
             r = _sesion.request(metode, _S["base"] + url, data=dades, timeout=120)
@@ -79,12 +80,13 @@ def _peticio(metode: str, url: str, dades: dict | None = None) -> str:
             time.sleep(10 * (intent + 1))
             continue
         if r.status_code == 429 or r.status_code >= 500:
+            estat = r.status_code
             time.sleep(60 * (intent + 1))
             continue
         r.raise_for_status()
         time.sleep(PAUSA)
         return _html(r)
-    raise Bloqueig(url)
+    raise Bloqueig(f"{url} (HTTP {estat})")
 
 
 def _taules(html: str) -> list[list[list[str]]]:
@@ -186,6 +188,8 @@ def _comparacio(nom: str) -> str:
     idm = _m(idm)
     html = _peticio("GET", f"{pag}?IdMenu={idm}&agrupat={agr}")
     agr = _agrupat(html, "Municipis", agr)
+    # Mercuri da el nombre del municipio sin el código: se busca en el desplegable
+    per_nom = {v[5:].strip().lower(): ine for ine, v in _municipis(html)}
     anys, any_def = _opcions(html, "any2")
     _, mes_def = _opcions(html, "MTSA2")
     if not anys or not mes_def:
@@ -207,14 +211,15 @@ def _comparacio(nom: str) -> str:
             continue
         for f in t[1:]:
             mt = re.match(_S["prov"] + r"\d{3}(?=\s|$)", f[0])
-            if not mt:
+            ine = mt.group(0) if mt else per_nom.get(f[0].strip().lower())
+            if not ine:
                 continue
-            # «17001 Agullana» en una celda (Xifra) o código y nombre en dos (Mercuri)
-            k = 2 if f[0] == mt.group(0) and len(f) > 3 and _num(f[1]) is None else 1
+            # «17001 Agullana» en una celda (Xifra), código y nombre en dos, o solo el nombre (Mercuri)
+            k = 2 if mt and f[0] == mt.group(0) and len(f) > 3 and _num(f[1]) is None else 1
             if len(f) < k + 2:
                 continue
             for p, v in ((p1, f[k]), (p2, f[k + 1])):
-                files.append({"ine": mt.group(0), "per": f"{p[0]}T{p[1]}", "serie": serie, "v": _num(v)})
+                files.append({"ine": ine, "per": f"{p[0]}T{p[1]}", "serie": serie, "v": _num(v)})
         fets.update({f"{p1[0]}T{p1[1]}", f"{p2[0]}T{p2[1]}"})
     if files:
         _guarda(nom, pd.DataFrame(files), fets)
@@ -315,7 +320,7 @@ def _poblacio_activa(fi: float) -> str:
     # De lo más nuevo a lo más viejo; los dos últimos se revisan cada vez
     ordre = [p for p in reversed(tots) if fets.get(f"{p[0]}T{p[1]}", 0) < len(muns)]
     ordre = list(dict.fromkeys(list(reversed(tots[-REFRESCA:])) + ordre))
-    baixats = 0
+    baixats = errors = 0
     for p in ordre:
         if time.time() > fi:
             break
@@ -328,12 +333,20 @@ def _poblacio_activa(fi: float) -> str:
             if time.time() > fi:
                 break
             dades = {"IdMenu": _m("030600"), "mun_ambit": val, "any": p[0], "trimestre": p[1], "dades": "0", "boton": "Actualitzar"}
-            t = _taula(_peticio("POST", "atur/aturepe.asp", dades), "Edat")
+            try:
+                t = _taula(_peticio("POST", "atur/aturepe.asp", dades), "Edat")
+                errors = 0
+            except Bloqueig:
+                # Un municipio o trimestre sin datos no debe parar los demás
+                errors += 1
+                if errors >= 10:
+                    raise
+                continue
             if not t:
                 continue
             for fila in t[1:]:
                 et = fila[0].lower()
-                clau = "t" if et.startswith("total") else "16_24" if et.startswith("16") else None
+                clau = "t" if et.startswith("total") else "16_24" if re.match(r"(de )?16\D", et) else None
                 if not clau or len(fila) < 4:
                     continue
                 if clau == "t":
