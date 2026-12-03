@@ -697,7 +697,6 @@ function pintaTot() {
   if (window.pintaSeccioDemografia) window.pintaSeccioDemografia();
   if (window.pintaSeccioTreball) window.pintaSeccioTreball();
   if (window.pintaSeccioXM) window.pintaSeccioXM();
-  if (window.pintaPortada) window.pintaPortada();
   pintaTaula();
   const dg = new Date(D.generado).toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
   document.querySelectorAll(".data-gen").forEach((e) => { e.textContent = dg; });
