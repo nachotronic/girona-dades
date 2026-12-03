@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-03 10:12 UTC
+Última ejecución: 2026-12-03 10:24 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -65,17 +65,16 @@
 | aigua — Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua) | ok | 2026-12-01 14:46 | 2026-12-01 14:46 | anual |
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
-| gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) i plantes introduïdes de la llista GRIIS | avís | — | 2026-12-03 09:48 | mensual |
+| gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) i plantes introduïdes de la llista GRIIS | ok | 2026-12-03 10:16 | 2026-12-03 10:16 | mensual |
 
 ## Detalle de la última ejecución
 
-### gbif: avís (1475 s)
+### gbif: ok (443 s)
 
 ```
-GRIIS: 932 plantas introducidas en España, 0 invasoras
-municipios: 205, 122770 registros precisos (≤1000 m), 0 con la lista de especies cortada
-secciones: ERROR solo 474 de 536
+GRIIS: 932 plantas introducidas en España, 12 invasoras
+municipios: 221, 150171 registros precisos (≤1000 m), 0 con la lista de especies cortada
+secciones: 536, 108166 registros precisos (≤100 m)
 ámbito: 1026980 registros, 6341 especies; precisos 150118
-nombres: 376 especies, 209 con nombre en catalán, 275 en castellano
-ERROR en 78 polígonos: 17003: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17032: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17039: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17096: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo; 17109: HTTPError 400 Client Error: Bad Request for url: https://api.gbif.org/v1/occurrence/search?kingdomKey=6&hasCoo
+nombres: 383 especies, 214 con nombre en catalán, 279 en castellano
 ```
