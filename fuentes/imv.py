@@ -5,11 +5,14 @@ provincia» con las prestaciones en nómina (hogares), las personas beneficiaria
 importe, por provincia. No hay datos por municipio.
 
 Página: seg-social.es > Estadísticas > Ingreso Mínimo Vital > Año 2024, 2025, 2026…
-Se guardan los Excel en data/processed/imv/xlsx/ (solo se bajan los meses nuevos) y se resume
-en data/processed/imv/imv_provincia.csv (todas las provincias, para comparar).
+Se resume en data/processed/imv/imv_provincia.csv (todas las comunidades y provincias, para comparar);
+solo se bajan los Excel de los meses que aún no están. La población para las tasas (total y menores de 18,
+por provincia catalana y España) va a data/processed/imv/poblacio.csv.
 """
 from __future__ import annotations
 
+import io
+import pathlib
 import re
 import urllib.parse
 
@@ -41,27 +44,84 @@ def _excels() -> dict[str, str]:
     return out
 
 
+# (hoja, {columna: nombre}) de cada dosier; las columnas cuentan desde 0 (0 = comunidad, 1 = provincia)
+HOJAS = [("1.1", {2: "llars", 3: "benef", 5: "import", 6: "quantia_llar"}),
+         ("1.4", {2: "llars_capi", 4: "menors_capi"}),
+         ("1.5", {4: "tit_dones", 6: "tit_ext"})]
+
+
+def _full(xl: pd.ExcelFile, codi: str) -> pd.DataFrame:
+    nom = next(n for n in xl.sheet_names if re.match(rf"IMV\. ?{re.escape(codi)}\.", n))
+    return pd.read_excel(xl, sheet_name=nom, header=None)
+
+
+def _llegeix(fitxer, mes: str) -> pd.DataFrame:
+    """Una fila por zona: España (Total), cada comunidad (prov = «Total») y cada provincia."""
+    xl = pd.ExcelFile(fitxer)
+    out = None
+    for codi, cols in HOJAS:
+        x = _full(xl, codi)
+        ini = x.index[x[0].astype(str).str.strip() == "Total"][0]
+        x = x.loc[ini:].copy()
+        x[0] = x[0].ffill()
+        x = x[x[1].notna() | (x[0].astype(str).str.strip() == "Total")]
+        x = x[pd.to_numeric(x[2], errors="coerce").notna()]
+        t = pd.DataFrame({"ccaa": x[0].astype(str).str.strip(), "prov": x[1].fillna("Total").astype(str).str.strip()})
+        for c, n in cols.items():
+            t[n] = pd.to_numeric(x[c], errors="coerce").values
+        out = t if out is None else out.merge(t, on=["ccaa", "prov"], how="outer")
+    out.insert(0, "mes", f"{mes[:4]}-{mes[4:]}")
+    return out
+
+
 def ejecutar() -> str:
     d = carpeta("imv")
-    dx = carpeta("imv", "xlsx")
+    f = d / "imv_provincia.csv"
+    ant = pd.read_csv(f, dtype={"mes": str}) if f.exists() else pd.DataFrame(columns=["mes"])
+    tenim = set(ant["mes"])
     urls = _excels()
-    nous = []
+    nous, errs = [], []
     for mes, u in sorted(urls.items()):
-        f = dx / f"{mes}.xlsx"
-        if f.exists() and f.stat().st_size > 1000:
+        if f"{mes[:4]}-{mes[4:]}" in tenim:
             continue
-        f.write_bytes(get(u, timeout=300).content)
-        nous.append(mes)
-    lin = [f"IMV: {len(urls)} dosieres ({min(urls)}–{max(urls)}), nuevos {nous or 'ninguno'}"]
+        try:
+            nous.append(_llegeix(io.BytesIO(get(u, timeout=300).content), mes))
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{mes}: {type(e).__name__} {str(e)[:120]}")
+    t = pd.concat([ant, *nous], ignore_index=True).sort_values(["mes", "ccaa", "prov"]) if nous else ant
+    t.to_csv(f, index=False)
+    gi = t[t["prov"] == "Girona"].tail(1)
+    lin = [f"IMV: {len(urls)} dosieres ({min(urls)}–{max(urls)}), {len(nous)} meses nuevos, {t['mes'].nunique()} en total",
+           f"Girona {gi['mes'].iloc[0]}: {gi['llars'].iloc[0]:,.0f} hogares, {gi['benef'].iloc[0]:,.0f} personas" if len(gi) else "Girona: ERROR sin fila"]
+    if errs:
+        lin.append("ERROR " + "; ".join(errs))
     try:
-        t = _resumen(dx)
-        t.to_csv(d / "imv_provincia.csv", index=False)
-        lin.append(f"resumen: {len(t)} filas, {t['mes'].nunique()} meses")
+        lin.append(_poblacio(d))
     except Exception as e:  # noqa: BLE001
-        x = pd.ExcelFile(dx / f"{max(urls)}.xlsx")
-        lin.append(f"resumen: ERROR {type(e).__name__}: {str(e)[:200]}; hojas {x.sheet_names}")
+        lin.append(f"población: ERROR {type(e).__name__}: {str(e)[:200]}")
     return "\n".join(lin)
 
 
-def _resumen(dx) -> pd.DataFrame:
-    raise NotImplementedError("pendiente de ver el formato")
+def _poblacio(d) -> str:
+    """Población total y menores de 18 por provincia catalana y España (INE 56947, 1 de enero y 1 de julio).
+
+    En Girona la baja ya la fuente «condemnats»; si no está (web de Cataluña) o tiene más de 40 días, se baja aquí.
+    Menores de 18: grupos de 0 a 14 años y 3/5 del de 15 a 19.
+    """
+    import tempfile
+    import time
+
+    f = d.parent / "condemnats" / "poblacio.csv.gz"
+    if not f.exists() or time.time() - f.stat().st_mtime > 40 * 86400:
+        from . import condemnats
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        condemnats._poblacio(tmp)
+        f = tmp / "poblacio.csv.gz"
+    p = pd.read_csv(f)
+    p = p[(p["nac"] == "Total") & (p["sexe"] == "Total")]
+    w = {"De 0 a 4 años": 1, "De 5 a 9 años": 1, "De 10 a 14 años": 1, "De 15 a 19 años": 0.6}
+    tot = p[p["edat"] == "Todas las edades"].groupby(["zona", "data"])["n"].sum()
+    men = p[p["edat"].isin(w)].assign(n=lambda x: x["n"] * x["edat"].map(w)).groupby(["zona", "data"])["n"].sum()
+    o = pd.DataFrame({"tot": tot, "men": men.round(0)}).reset_index()
+    o.to_csv(d / "poblacio.csv", index=False)
+    return f"población: {len(o)} filas, {o['data'].min()}–{o['data'].max()}"
