@@ -66,7 +66,7 @@ def _url(taula: str, filtres: dict, geo) -> str:
         q.append(("geoLevel", "nuts3"))
     else:
         q += [("geo", g) for g in geo]
-    q.append(("lang", "EN"))
+    q += [("sinceTimePeriod", "2000"), ("lang", "EN")]
     return API + taula + "?" + urllib.parse.urlencode(q)
 
 

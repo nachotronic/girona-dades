@@ -1,0 +1,13 @@
+# Dades noves: Eurostat (regions NUTS 3)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+pib por habitante de Girona frente a Europa	graf:eu_pib	Girona	graf
+som rics comparats amb la mitjana europea	graf:eu_pib		graf
+Girona y la Cataluña Norte	graf:eu_regions	Girona	graf
+regiones vecinas en Europa	graf:eu_regions		graf
+valor añadido por sectores	graf:eu_vab		graf
+productividad por trabajador	graf:eu_prod		graf
+quants llocs de treball des del 2000	graf:eu_ocup|llocs		graf|rank|prov
+regiones más turísticas de Europa	graf:eu_tur		graf
+noches turísticas por habitante	graf:eu_tur		graf
+saldo migratorio	graf:eu_pob|creixement		graf|rank|prov
+per què creix la població	graf:eu_pob|creixement		graf|rank|prov
