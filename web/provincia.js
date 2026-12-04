@@ -808,7 +808,7 @@
     if (!S || !Object.keys(S).length) { if (sec) sec.hidden = true; return; }
     ["le_quir_hosp", "le_ext_hosp", "le_diag_hosp"].forEach((k) => { if (S[k]) S[k].noms = "hosp"; });
     if (S.le_pacients) S.le_pacients.noms = "rgi";
-    const ids = ["le_quir", "le_quir_hosp", "le_quir_proc", "le_pacients", "le_ext", "le_ext_hosp", "le_ext_proc", "le_diag", "le_diag_hosp", "le_diag_proc", "rec_hab", "rec_euros", "rec_grups", "inf_setm", "grip_setm", "esca_salut", "esca_habits", "esca_serveis", "esca_infants", "esca_evol", "sem_lent", "sem_rapid", "sem_codis", "sem_codis_evol", "sem_recursos"];
-    pintaGrafics(document.getElementById("salut-grafics"), S, ids, (id) => (/^le_/.test(id) ? "font_le" : /^rec_/.test(id) ? "font_rec" : /^esca_/.test(id) ? "font_esca" : /^sem_/.test(id) ? "font_sem" : "font_inf"));
+    const ids = ["le_quir", "le_quir_hosp", "le_quir_proc", "le_pacients", "le_ext", "le_ext_hosp", "le_ext_proc", "le_diag", "le_diag_hosp", "le_diag_proc", "rec_hab", "rec_euros", "rec_grups", "inf_setm", "grip_setm", "esca_salut", "esca_habits", "esca_serveis", "esca_infants", "esca_evol", "sem_lent", "sem_rapid", "sem_codis", "sem_codis_evol", "sem_recursos", "hosp_llits", "hosp_evol", "hosp_dep", "hosp_equip", "hosp_llista"];
+    pintaGrafics(document.getElementById("salut-grafics"), S, ids, (id) => (/^hosp_/.test(id) ? "font_hosp" : /^le_/.test(id) ? "font_le" : /^rec_/.test(id) ? "font_rec" : /^esca_/.test(id) ? "font_esca" : /^sem_/.test(id) ? "font_sem" : "font_inf"));
   };
 })();

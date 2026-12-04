@@ -465,3 +465,10 @@ europa:
     frecuencia: mensual
     estado: comprobada
     nota: Solo se publica el último mes; se acumula mes a mes desde 2026-11.
+  - id: hospitals
+    nombre: Catálogo Nacional de Hospitales (camas, clase, dependencia, concierto y equipos de alta tecnología)
+    organismo: Ministerio de Sanidad
+    url: https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/home.htm
+    nivel: [hospital, municipio, provincia]
+    frecuencia: anual
+    estado: comprobada

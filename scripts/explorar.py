@@ -148,6 +148,13 @@ for k, u in {"eat_c_https": "https://www.mites.gob.es/estadisticas/eat/eat24/TAB
              "idescat_sinistralitat": "https://www.idescat.cat/indicadors/?id=aec&n=15420"}.items():
     CANDIDATAS_E[k] = u
 
+# Quinta ronda: accidentes de trabajo en el Anuario de Idescat
+CANDIDATAS_E = {}
+for n in (14931, 15240, 15905, 15881):
+    CANDIDATAS_E[f"idescat_aec_{n}"] = f"https://www.idescat.cat/indicadors/?id=aec&m=i&n={n}"
+CANDIDATAS_E["idescat_taules"] = "https://api.idescat.cat/taules/v2?lang=ca"
+CANDIDATAS_E["idescat_paae_sinistralitat"] = "https://idescat.cat/paae/2024/040308"
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
