@@ -1561,3 +1561,18 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
   .mapa-eines .cerca-ind { min-width: 0; }
   .mapa-eines .cerca-ind input { min-width: 0; width: 100%; box-sizing: border-box; }
 }
+
+/* ---------- Todas las fuentes oficiales (totes-fonts.js) ---------- */
+.tf-cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 20px; }
+.tf-cap h2 { margin: 0; }
+.tf-sub { margin: 0; font: 400 13px/1.3 var(--mono); color: var(--text-2); }
+.tf-llista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; }
+.tf-llista li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0 10px; border-top: 1px solid var(--vora-2); }
+.tf-nom { font: 600 14px/1.25 var(--sans); color: var(--tinta); }
+.tf-n { font: 400 14px/1.25 var(--mono); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.tf-ademes { margin: 0; padding-top: 16px; border-top: 3px solid var(--tinta); font: 400 15px/1.5 var(--sans); color: var(--text); }
+.tf-tag { display: inline-block; margin-right: 8px; padding: 2px 8px; background: var(--accent); color: #fff; font: 600 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+.tf-nota { margin: 12px 0 0; max-width: 52em; font-size: 13px; color: var(--text-3); }
+.tf-nota b { color: var(--text-2); font-weight: 600; }
+@media (max-width: 1000px) { .tf-llista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tf-llista { grid-template-columns: minmax(0, 1fr); } }
