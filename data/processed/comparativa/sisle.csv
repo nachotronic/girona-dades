@@ -1,0 +1,2655 @@
+serie,zona,periodo,valor
+pacients,andalucia,2016-12,64125.0
+pacients,aragon,2016-12,20878.0
+pacients,asturias,2016-12,18282.0
+pacients,baleares,2016-12,13021.0
+pacients,canarias,2016-12,34327.0
+pacients,cantabria,2016-12,8334.0
+pacients,castilla y leon,2016-12,28210.0
+pacients,castilla-la mancha,2016-12,36096.0
+pacients,cat,2016-12,157701.0
+pacients,valencia,2016-12,55290.0
+pacients,extremadura,2016-12,22905.0
+pacients,galicia,2016-12,35919.0
+pacients,madrid,2016-12,60385.0
+pacients,murcia,2016-12,26710.0
+pacients,navarra,2016-12,8974.0
+pacients,pais vasco,2016-12,17228.0
+pacients,rioja,2016-12,4870.0
+pacients,ceuta,2016-12,525.0
+pacients,melilla,2016-12,321.0
+taxa,andalucia,2016-12,7.9399999999999995
+taxa,aragon,2016-12,16.15
+taxa,asturias,2016-12,17.8
+taxa,baleares,2016-12,12.14
+taxa,canarias,2016-12,17.43
+taxa,cantabria,2016-12,14.71
+taxa,castilla y leon,2016-12,11.959999999999999
+taxa,castilla-la mancha,2016-12,18.66
+taxa,cat,2016-12,22.09
+taxa,valencia,2016-12,11.65
+taxa,extremadura,2016-12,21.759999999999998
+taxa,galicia,2016-12,13.600000000000001
+taxa,madrid,2016-12,9.4
+taxa,murcia,2016-12,18.88
+taxa,navarra,2016-12,14.41
+taxa,pais vasco,2016-12,7.87
+taxa,rioja,2016-12,15.67
+taxa,ceuta,2016-12,6.8100000000000005
+taxa,melilla,2016-12,4.39
+dies,andalucia,2016-12,75.88191812865497
+dies,aragon,2016-12,99.2391512596992
+dies,asturias,2016-12,73.18023192210917
+dies,baleares,2016-12,77.54112587358881
+dies,canarias,2016-12,181.76380108952137
+dies,cantabria,2016-12,88.59155267578593
+dies,castilla y leon,2016-12,105.22676355902162
+dies,castilla-la mancha,2016-12,162.3945035460993
+dies,cat,2016-12,172.23081654523435
+dies,valencia,2016-12,87.57411828540424
+dies,extremadura,2016-12,133.38061558611656
+dies,galicia,2016-12,68.42715554441939
+dies,madrid,2016-12,55.51550881841517
+dies,murcia,2016-12,100.9251591164358
+dies,navarra,2016-12,97.70280811232449
+dies,pais vasco,2016-12,50.39604132807058
+dies,rioja,2016-12,48.450718685831625
+dies,ceuta,2016-12,37.161904761904765
+dies,melilla,2016-12,32.84423676012461
+mes6,andalucia,2016-12,7.871795711500975
+mes6,aragon,2016-12,12.054425711275027
+mes6,asturias,2016-12,2.5972322503008423
+mes6,baleares,2016-12,4.623700176637739
+mes6,canarias,2016-12,37.3298744428584
+mes6,cantabria,2016-12,12.923626109911208
+mes6,castilla y leon,2016-12,17.66366182204892
+mes6,castilla-la mancha,2016-12,33.139993351063836
+mes6,cat,2016-12,33.88633109492013
+mes6,valencia,2016-12,13.086796889130042
+mes6,extremadura,2016-12,25.95180964854835
+mes6,galicia,2016-12,5.646749631114451
+mes6,madrid,2016-12,1.516949573569595
+mes6,murcia,2016-12,19.37624859603145
+mes6,navarra,2016-12,17.29332516157789
+mes6,pais vasco,2016-12,0.0
+mes6,rioja,2016-12,1.9253593429158111
+mes6,ceuta,2016-12,0.0
+mes6,melilla,2016-12,0.0
+cons_pacients,andalucia,2016-12,208731.0
+cons_pacients,aragon,2016-12,95393.0
+cons_pacients,asturias,2016-12,72326.0
+cons_pacients,baleares,2016-12,30425.0
+cons_pacients,canarias,2016-12,139541.0
+cons_pacients,cantabria,2016-12,46746.0
+cons_pacients,castilla y leon,2016-12,122940.0
+cons_pacients,castilla-la mancha,2016-12,64133.0
+cons_pacients,cat,2016-12,337221.0
+cons_pacients,valencia,2016-12,226001.0
+cons_pacients,extremadura,2016-12,58497.0
+cons_pacients,galicia,2016-12,170461.0
+cons_pacients,madrid,2016-12,270097.0
+cons_pacients,murcia,2016-12,79350.0
+cons_pacients,navarra,2016-12,40221.0
+cons_pacients,pais vasco,2016-12,33704.0
+cons_pacients,rioja,2016-12,16248.0
+cons_pacients,ceuta,2016-12,3963.0
+cons_pacients,melilla,2016-12,2450.0
+cons_taxa,andalucia,2016-12,25.85
+cons_taxa,aragon,2016-12,73.81
+cons_taxa,asturias,2016-12,70.42
+cons_taxa,baleares,2016-12,28.34
+cons_taxa,canarias,2016-12,70.89
+cons_taxa,cantabria,2016-12,82.54
+cons_taxa,castilla y leon,2016-12,52.15
+cons_taxa,castilla-la mancha,2016-12,33.15
+cons_taxa,cat,2016-12,47.23
+cons_taxa,valencia,2016-12,47.68
+cons_taxa,extremadura,2016-12,55.55
+cons_taxa,galicia,2016-12,64.58
+cons_taxa,madrid,2016-12,42.06
+cons_taxa,murcia,2016-12,55.82
+cons_taxa,navarra,2016-12,64.63
+cons_taxa,pais vasco,2016-12,15.4
+cons_taxa,rioja,2016-12,52.25
+cons_taxa,ceuta,2016-12,51.41
+cons_taxa,melilla,2016-12,33.56
+cons_dies,andalucia,2016-12,54.0
+cons_dies,aragon,2016-12,79.0
+cons_dies,asturias,2016-12,71.0
+cons_dies,baleares,2016-12,49.0
+cons_dies,canarias,2016-12,117.0
+cons_dies,cantabria,2016-12,75.0
+cons_dies,castilla y leon,2016-12,59.0
+cons_dies,castilla-la mancha,2016-12,42.0
+cons_dies,cat,2016-12,138.0
+cons_dies,valencia,2016-12,48.0
+cons_dies,extremadura,2016-12,69.0
+cons_dies,galicia,2016-12,47.0
+cons_dies,madrid,2016-12,42.0
+cons_dies,murcia,2016-12,73.0
+cons_dies,navarra,2016-12,47.0
+cons_dies,pais vasco,2016-12,27.0
+cons_dies,rioja,2016-12,32.0
+cons_dies,ceuta,2016-12,38.0
+cons_dies,melilla,2016-12,21.0
+pacients,esp,2016-12,614101.0
+dies,esp,2016-12,115.07593702013187
+mes6,esp,2016-12,18.86695624986769
+taxa,esp,2016-12,13.650378756222585
+cons_pacients,esp,2016-12,2018448.0
+cons_dies,esp,2016-12,71.98812652097057
+cons_taxa,esp,2016-12,44.87207149237341
+pacients,andalucia,2017-06,62399.0
+pacients,aragon,2017-06,18719.0
+pacients,asturias,2017-06,16857.0
+pacients,baleares,2017-06,11849.0
+pacients,canarias,2017-06,32817.0
+pacients,cantabria,2017-06,8706.0
+pacients,castilla y leon,2017-06,25992.0
+pacients,castilla-la mancha,2017-06,33836.0
+pacients,cat,2017-06,156862.0
+pacients,valencia,2017-06,59639.0
+pacients,extremadura,2017-06,20970.0
+pacients,galicia,2017-06,37904.0
+pacients,madrid,2017-06,58331.0
+pacients,murcia,2017-06,27122.0
+pacients,navarra,2017-06,7422.0
+pacients,pais vasco,2017-06,18270.0
+pacients,rioja,2017-06,5611.0
+pacients,ceuta,2017-06,558.0
+pacients,melilla,2017-06,239.0
+taxa,andalucia,2017-06,7.72
+taxa,aragon,2017-06,14.46
+taxa,asturias,2017-06,16.41
+taxa,baleares,2017-06,11.040000000000001
+taxa,canarias,2017-06,16.66
+taxa,cantabria,2017-06,15.370000000000001
+taxa,castilla y leon,2017-06,11.03
+taxa,castilla-la mancha,2017-06,17.49
+taxa,cat,2017-06,21.97
+taxa,valencia,2017-06,12.59
+taxa,extremadura,2017-06,19.91
+taxa,galicia,2017-06,14.37
+taxa,madrid,2017-06,9.08
+taxa,murcia,2017-06,19.07
+taxa,navarra,2017-06,11.92
+taxa,pais vasco,2017-06,8.36
+taxa,rioja,2017-06,18.02
+taxa,ceuta,2017-06,7.34
+taxa,melilla,2017-06,3.28
+dies,andalucia,2017-06,66.49207519351272
+dies,aragon,2017-06,82.82402906138148
+dies,asturias,2017-06,59.05902592394851
+dies,baleares,2017-06,72.49455650265845
+dies,canarias,2017-06,178.4726513697169
+dies,cantabria,2017-06,77.28244888582587
+dies,castilla y leon,2017-06,79.9216297322253
+dies,castilla-la mancha,2017-06,177.03978011585295
+dies,cat,2017-06,148.41151457969426
+dies,valencia,2017-06,89.10442831033384
+dies,extremadura,2017-06,125.32164997615641
+dies,galicia,2017-06,62.141884761502745
+dies,madrid,2017-06,47.75945894978656
+dies,murcia,2017-06,87.51434260010323
+dies,navarra,2017-06,70.3542171921315
+dies,pais vasco,2017-06,48.05374931581828
+dies,rioja,2017-06,62.850294065229015
+dies,ceuta,2017-06,49.18637992831541
+dies,melilla,2017-06,24.543933054393307
+mes6,andalucia,2017-06,4.187392426160676
+mes6,aragon,2017-06,7.777023345264171
+mes6,asturias,2017-06,0.0
+mes6,baleares,2017-06,5.331344417250401
+mes6,canarias,2017-06,32.921705213761165
+mes6,cantabria,2017-06,7.007029634734665
+mes6,castilla y leon,2017-06,9.073903508771929
+mes6,castilla-la mancha,2017-06,33.57033928360326
+mes6,cat,2017-06,25.01418189236399
+mes6,valencia,2017-06,12.65592146078908
+mes6,extremadura,2017-06,22.275445875059606
+mes6,galicia,2017-06,3.4359065006331786
+mes6,madrid,2017-06,0.8714302857828597
+mes6,murcia,2017-06,10.776144827077648
+mes6,navarra,2017-06,5.225639989221234
+mes6,pais vasco,2017-06,0.0
+mes6,rioja,2017-06,3.861379433256104
+mes6,ceuta,2017-06,0.0
+mes6,melilla,2017-06,0.0
+cons_pacients,andalucia,2017-06,206765.0
+cons_pacients,aragon,2017-06,93646.0
+cons_pacients,asturias,2017-06,59884.0
+cons_pacients,baleares,2017-06,22960.0
+cons_pacients,canarias,2017-06,131926.0
+cons_pacients,cantabria,2017-06,45582.0
+cons_pacients,castilla y leon,2017-06,133798.0
+cons_pacients,castilla-la mancha,2017-06,48703.0
+cons_pacients,cat,2017-06,286442.0
+cons_pacients,valencia,2017-06,221386.0
+cons_pacients,extremadura,2017-06,49278.0
+cons_pacients,galicia,2017-06,162221.0
+cons_pacients,madrid,2017-06,241315.0
+cons_pacients,murcia,2017-06,67036.0
+cons_pacients,navarra,2017-06,35949.0
+cons_pacients,pais vasco,2017-06,32447.0
+cons_pacients,rioja,2017-06,16680.0
+cons_pacients,ceuta,2017-06,4594.0
+cons_pacients,melilla,2017-06,2458.0
+cons_taxa,andalucia,2017-06,25.61
+cons_taxa,aragon,2017-06,72.46
+cons_taxa,asturias,2017-06,58.3
+cons_taxa,baleares,2017-06,21.39
+cons_taxa,canarias,2017-06,67.02
+cons_taxa,cantabria,2017-06,80.48
+cons_taxa,castilla y leon,2017-06,56.76
+cons_taxa,castilla-la mancha,2017-06,25.18
+cons_taxa,cat,2017-06,40.12
+cons_taxa,valencia,2017-06,46.68
+cons_taxa,extremadura,2017-06,46.8
+cons_taxa,galicia,2017-06,61.45
+cons_taxa,madrid,2017-06,37.58
+cons_taxa,murcia,2017-06,47.15
+cons_taxa,navarra,2017-06,57.76
+cons_taxa,pais vasco,2017-06,14.82
+cons_taxa,rioja,2017-06,53.64
+cons_taxa,ceuta,2017-06,60.31
+cons_taxa,melilla,2017-06,33.58
+cons_dies,andalucia,2017-06,52.0
+cons_dies,aragon,2017-06,75.0
+cons_dies,asturias,2017-06,60.0
+cons_dies,baleares,2017-06,29.0
+cons_dies,canarias,2017-06,107.0
+cons_dies,cantabria,2017-06,63.0
+cons_dies,castilla y leon,2017-06,59.0
+cons_dies,castilla-la mancha,2017-06,31.0
+cons_dies,cat,2017-06,87.0
+cons_dies,valencia,2017-06,42.0
+cons_dies,extremadura,2017-06,61.0
+cons_dies,galicia,2017-06,38.0
+cons_dies,madrid,2017-06,32.0
+cons_dies,murcia,2017-06,52.0
+cons_dies,navarra,2017-06,77.0
+cons_dies,pais vasco,2017-06,20.0
+cons_dies,rioja,2017-06,37.0
+cons_dies,ceuta,2017-06,36.0
+cons_dies,melilla,2017-06,29.0
+pacients,esp,2017-06,604103.0
+dies,esp,2017-06,103.74805455361088
+mes6,esp,2017-06,14.339661779530973
+taxa,esp,2017-06,13.42820873205975
+cons_pacients,esp,2017-06,1863070.0
+cons_dies,esp,2017-06,57.58964826871776
+cons_taxa,esp,2017-06,41.417026159441676
+pacients,andalucia,2017-12,67585.0
+pacients,aragon,2017-12,19269.0
+pacients,asturias,2017-12,17886.0
+pacients,baleares,2017-12,12615.0
+pacients,canarias,2017-12,28678.0
+pacients,cantabria,2017-12,8689.0
+pacients,castilla y leon,2017-12,24495.0
+pacients,castilla-la mancha,2017-12,36180.0
+pacients,cat,2017-12,156394.0
+pacients,valencia,2017-12,52312.0
+pacients,extremadura,2017-12,21863.0
+pacients,galicia,2017-12,36135.0
+pacients,madrid,2017-12,52941.0
+pacients,murcia,2017-12,26950.0
+pacients,navarra,2017-12,7643.0
+pacients,pais vasco,2017-12,17085.0
+pacients,rioja,2017-12,4354.0
+pacients,ceuta,2017-12,821.0
+pacients,melilla,2017-12,270.0
+taxa,andalucia,2017-12,8.36
+taxa,aragon,2017-12,14.85
+taxa,asturias,2017-12,17.48
+taxa,baleares,2017-12,11.56
+taxa,canarias,2017-12,14.41
+taxa,cantabria,2017-12,15.35
+taxa,castilla y leon,2017-12,10.48
+taxa,castilla-la mancha,2017-12,18.73
+taxa,cat,2017-12,21.72
+taxa,valencia,2017-12,11.22
+taxa,extremadura,2017-12,20.88
+taxa,galicia,2017-12,13.69
+taxa,madrid,2017-12,8.15
+taxa,murcia,2017-12,18.81
+taxa,navarra,2017-12,12.15
+taxa,pais vasco,2017-12,7.8
+taxa,rioja,2017-12,14.09
+taxa,ceuta,2017-12,10.78
+taxa,melilla,2017-12,3.83
+dies,andalucia,2017-12,77.99815047717689
+dies,aragon,2017-12,89.03093051014584
+dies,asturias,2017-12,70.05954377725595
+dies,baleares,2017-12,76.2175188267935
+dies,canarias,2017-12,176.38754445916732
+dies,cantabria,2017-12,85.61687190700886
+dies,castilla y leon,2017-12,77.82718922229026
+dies,castilla-la mancha,2017-12,163.26871199557766
+dies,cat,2017-12,146.76360985715564
+dies,valencia,2017-12,82.76030356323596
+dies,extremadura,2017-12,145.52609431459544
+dies,galicia,2017-12,66.3144596651446
+dies,madrid,2017-12,51.378610150922725
+dies,murcia,2017-12,95.78137291280149
+dies,navarra,2017-12,73.04330760172707
+dies,pais vasco,2017-12,49.51676909569798
+dies,rioja,2017-12,54.98392282958199
+dies,ceuta,2017-12,75.03775883069427
+dies,melilla,2017-12,29.237037037037037
+mes6,andalucia,2017-12,8.669904564622328
+mes6,aragon,2017-12,9.152312003736572
+mes6,asturias,2017-12,0.5894442580789445
+mes6,baleares,2017-12,4.08140309155767
+mes6,canarias,2017-12,34.19097728620774
+mes6,cantabria,2017-12,11.143192542294857
+mes6,castilla y leon,2017-12,9.260114309042661
+mes6,castilla-la mancha,2017-12,36.39058872305141
+mes6,cat,2017-12,29.72879138585879
+mes6,valencia,2017-12,12.448866416883318
+mes6,extremadura,2017-12,27.93803686593789
+mes6,galicia,2017-12,4.214451362944514
+mes6,madrid,2017-12,0.46625299862110653
+mes6,murcia,2017-12,16.732753246753248
+mes6,navarra,2017-12,7.751668193117886
+mes6,pais vasco,2017-12,0.0
+mes6,rioja,2017-12,4.3356683509416625
+mes6,ceuta,2017-12,3.652009744214373
+mes6,melilla,2017-12,0.0
+cons_pacients,andalucia,2017-12,222531.0
+cons_pacients,aragon,2017-12,102032.0
+cons_pacients,asturias,2017-12,61798.0
+cons_pacients,baleares,2017-12,27345.0
+cons_pacients,canarias,2017-12,132267.0
+cons_pacients,cantabria,2017-12,47145.0
+cons_pacients,castilla y leon,2017-12,133438.0
+cons_pacients,castilla-la mancha,2017-12,49889.0
+cons_pacients,cat,2017-12,275044.0
+cons_pacients,valencia,2017-12,232524.0
+cons_pacients,extremadura,2017-12,55626.0
+cons_pacients,galicia,2017-12,175253.0
+cons_pacients,madrid,2017-12,254482.0
+cons_pacients,murcia,2017-12,72562.0
+cons_pacients,navarra,2017-12,34842.0
+cons_pacients,pais vasco,2017-12,34749.0
+cons_pacients,rioja,2017-12,20721.0
+cons_pacients,ceuta,2017-12,3755.0
+cons_pacients,melilla,2017-12,1779.0
+cons_taxa,andalucia,2017-12,27.11
+cons_taxa,aragon,2017-12,77.07
+cons_taxa,asturias,2017-12,61.95
+cons_taxa,baleares,2017-12,23.5
+cons_taxa,canarias,2017-12,63.51
+cons_taxa,cantabria,2017-12,83.02
+cons_taxa,castilla y leon,2017-12,58.06
+cons_taxa,castilla-la mancha,2017-12,25.55
+cons_taxa,cat,2017-12,36.74
+cons_taxa,valencia,2017-12,48.4
+cons_taxa,extremadura,2017-12,54.43
+cons_taxa,galicia,2017-12,66.87
+cons_taxa,madrid,2017-12,37.66
+cons_taxa,murcia,2017-12,47.96
+cons_taxa,navarra,2017-12,53.89
+cons_taxa,pais vasco,2017-12,15.56
+cons_taxa,rioja,2017-12,65.83
+cons_taxa,ceuta,2017-12,50.75
+cons_taxa,melilla,2017-12,24.31
+cons_dies,andalucia,2017-12,56.0
+cons_dies,aragon,2017-12,91.0
+cons_dies,asturias,2017-12,69.0
+cons_dies,baleares,2017-12,35.0
+cons_dies,canarias,2017-12,123.0
+cons_dies,cantabria,2017-12,77.0
+cons_dies,castilla y leon,2017-12,70.0
+cons_dies,castilla-la mancha,2017-12,46.0
+cons_dies,cat,2017-12,98.0
+cons_dies,valencia,2017-12,51.0
+cons_dies,extremadura,2017-12,74.0
+cons_dies,galicia,2017-12,47.0
+cons_dies,madrid,2017-12,37.0
+cons_dies,murcia,2017-12,64.0
+cons_dies,navarra,2017-12,67.0
+cons_dies,pais vasco,2017-12,28.0
+cons_dies,rioja,2017-12,51.0
+cons_dies,ceuta,2017-12,37.0
+cons_dies,melilla,2017-12,21.0
+pacients,esp,2017-12,592165.0
+dies,esp,2017-12,105.86937593407242
+mes6,esp,2017-12,16.997986619631124
+taxa,esp,2017-12,13.137414459823813
+cons_pacients,esp,2017-12,1937782.0
+cons_dies,esp,2017-12,66.19364252532019
+cons_taxa,esp,2017-12,41.997773504811825
+pacients,andalucia,2018-06,65615.0
+pacients,aragon,2018-06,17074.0
+pacients,asturias,2018-06,17365.0
+pacients,baleares,2018-06,13210.0
+pacients,canarias,2018-06,27165.0
+pacients,cantabria,2018-06,8694.0
+pacients,castilla y leon,2018-06,23576.0
+pacients,castilla-la mancha,2018-06,35633.0
+pacients,cat,2018-06,154686.0
+pacients,valencia,2018-06,53491.0
+pacients,extremadura,2018-06,20838.0
+pacients,galicia,2018-06,36361.0
+pacients,madrid,2018-06,52407.0
+pacients,murcia,2018-06,26595.0
+pacients,navarra,2018-06,7827.0
+pacients,pais vasco,2018-06,17617.0
+pacients,rioja,2018-06,4569.0
+pacients,ceuta,2018-06,1057.0
+pacients,melilla,2018-06,238.0
+taxa,andalucia,2018-06,7.99
+taxa,aragon,2018-06,12.9
+taxa,asturias,2018-06,17.41
+taxa,baleares,2018-06,11.35
+taxa,canarias,2018-06,13.04
+taxa,cantabria,2018-06,15.31
+taxa,castilla y leon,2018-06,10.26
+taxa,castilla-la mancha,2018-06,18.25
+taxa,cat,2018-06,20.66
+taxa,valencia,2018-06,11.13
+taxa,extremadura,2018-06,20.39
+taxa,galicia,2018-06,13.87
+taxa,madrid,2018-06,7.75
+taxa,murcia,2018-06,17.58
+taxa,navarra,2018-06,12.11
+taxa,pais vasco,2018-06,7.89
+taxa,rioja,2018-06,14.52
+taxa,ceuta,2018-06,14.29
+taxa,melilla,2018-06,3.25
+dies,andalucia,2018-06,73.0
+dies,aragon,2018-06,80.0
+dies,asturias,2018-06,63.0
+dies,baleares,2018-06,72.0
+dies,canarias,2018-06,147.0
+dies,cantabria,2018-06,71.0
+dies,castilla y leon,2018-06,65.0
+dies,castilla-la mancha,2018-06,137.0
+dies,cat,2018-06,132.0
+dies,valencia,2018-06,73.0
+dies,extremadura,2018-06,105.0
+dies,galicia,2018-06,60.0
+dies,madrid,2018-06,47.0
+dies,murcia,2018-06,82.0
+dies,navarra,2018-06,62.0
+dies,pais vasco,2018-06,48.0
+dies,rioja,2018-06,47.0
+dies,ceuta,2018-06,107.0
+dies,melilla,2018-06,24.0
+mes6,andalucia,2018-06,6.1
+mes6,aragon,2018-06,7.5
+mes6,asturias,2018-06,0.0
+mes6,baleares,2018-06,4.7
+mes6,canarias,2018-06,24.5
+mes6,cantabria,2018-06,6.2
+mes6,castilla y leon,2018-06,5.2
+mes6,castilla-la mancha,2018-06,27.5
+mes6,cat,2018-06,22.9
+mes6,valencia,2018-06,7.9
+mes6,extremadura,2018-06,16.1
+mes6,galicia,2018-06,2.8
+mes6,madrid,2018-06,0.3
+mes6,murcia,2018-06,9.1
+mes6,navarra,2018-06,3.8
+mes6,pais vasco,2018-06,0.0
+mes6,rioja,2018-06,0.6
+mes6,ceuta,2018-06,16.7
+mes6,melilla,2018-06,0.0
+cons_pacients,andalucia,2018-06,222962.0
+cons_pacients,aragon,2018-06,78315.0
+cons_pacients,asturias,2018-06,52511.0
+cons_pacients,baleares,2018-06,36633.0
+cons_pacients,canarias,2018-06,124796.0
+cons_pacients,cantabria,2018-06,41821.0
+cons_pacients,castilla y leon,2018-06,119076.0
+cons_pacients,castilla-la mancha,2018-06,46797.0
+cons_pacients,cat,2018-06,282042.0
+cons_pacients,valencia,2018-06,237551.0
+cons_pacients,extremadura,2018-06,43822.0
+cons_pacients,galicia,2018-06,161527.0
+cons_pacients,madrid,2018-06,172517.0
+cons_pacients,murcia,2018-06,59077.0
+cons_pacients,navarra,2018-06,28302.0
+cons_pacients,pais vasco,2018-06,30577.0
+cons_pacients,rioja,2018-06,16033.0
+cons_pacients,ceuta,2018-06,5093.0
+cons_pacients,melilla,2018-06,1362.0
+cons_taxa,andalucia,2018-06,27.69
+cons_taxa,aragon,2018-06,60.24
+cons_taxa,asturias,2018-06,51.49
+cons_taxa,baleares,2018-06,33.18
+cons_taxa,canarias,2018-06,62.36
+cons_taxa,cantabria,2018-06,74.11
+cons_taxa,castilla y leon,2018-06,51.02
+cons_taxa,castilla-la mancha,2018-06,24.22
+cons_taxa,cat,2018-06,39.09
+cons_taxa,valencia,2018-06,50.7
+cons_taxa,extremadura,2018-06,42.01
+cons_taxa,galicia,2018-06,61.39
+cons_taxa,madrid,2018-06,26.51
+cons_taxa,murcia,2018-06,41.09
+cons_taxa,navarra,2018-06,44.79
+cons_taxa,pais vasco,2018-06,13.93
+cons_taxa,rioja,2018-06,52.0
+cons_taxa,ceuta,2018-06,66.6
+cons_taxa,melilla,2018-06,18.49
+cons_dies,andalucia,2018-06,53.0
+cons_dies,aragon,2018-06,77.0
+cons_dies,asturias,2018-06,63.0
+cons_dies,baleares,2018-06,28.0
+cons_dies,canarias,2018-06,105.0
+cons_dies,cantabria,2018-06,60.0
+cons_dies,castilla y leon,2018-06,62.0
+cons_dies,castilla-la mancha,2018-06,32.0
+cons_dies,cat,2018-06,78.0
+cons_dies,valencia,2018-06,46.0
+cons_dies,extremadura,2018-06,59.0
+cons_dies,galicia,2018-06,37.0
+cons_dies,madrid,2018-06,32.0
+cons_dies,murcia,2018-06,53.0
+cons_dies,navarra,2018-06,65.0
+cons_dies,pais vasco,2018-06,22.0
+cons_dies,rioja,2018-06,43.0
+cons_dies,ceuta,2018-06,29.0
+cons_dies,melilla,2018-06,21.0
+pacients,esp,2018-06,584018.0
+dies,esp,2018-06,92.85163813444106
+mes6,esp,2018-06,12.195522911965043
+taxa,esp,2018-06,12.654449189192702
+cons_pacients,esp,2018-06,1760814.0
+cons_dies,esp,2018-06,56.901239994684275
+cons_taxa,esp,2018-06,39.030934806202396
+pacients,andalucia,2018-12,143887.0
+pacients,aragon,2018-12,19391.0
+pacients,asturias,2018-12,18201.0
+pacients,baleares,2018-12,12998.0
+pacients,canarias,2018-12,24629.0
+pacients,cantabria,2018-12,8663.0
+pacients,castilla y leon,2018-12,22524.0
+pacients,castilla-la mancha,2018-12,34779.0
+pacients,cat,2018-12,163742.0
+pacients,valencia,2018-12,54905.0
+pacients,extremadura,2018-12,21377.0
+pacients,galicia,2018-12,35372.0
+pacients,madrid,2018-12,51483.0
+pacients,murcia,2018-12,24750.0
+pacients,navarra,2018-12,8123.0
+pacients,pais vasco,2018-12,17582.0
+pacients,rioja,2018-12,4557.0
+pacients,ceuta,2018-12,1019.0
+pacients,melilla,2018-12,306.0
+taxa,andalucia,2018-12,17.87
+taxa,aragon,2018-12,14.87
+taxa,asturias,2018-12,17.88
+taxa,baleares,2018-12,11.65
+taxa,canarias,2018-12,12.23
+taxa,cantabria,2018-12,15.34
+taxa,castilla y leon,2018-12,9.64
+taxa,castilla-la mancha,2018-12,17.95
+taxa,cat,2018-12,22.650000000000002
+taxa,valencia,2018-12,11.77
+taxa,extremadura,2018-12,20.55
+taxa,galicia,2018-12,13.44
+taxa,madrid,2018-12,7.86
+taxa,murcia,2018-12,17.07
+taxa,navarra,2018-12,12.74
+taxa,pais vasco,2018-12,7.98
+taxa,rioja,2018-12,14.71
+taxa,ceuta,2018-12,13.28
+taxa,melilla,2018-12,4.14
+dies,andalucia,2018-12,213.7883547506029
+dies,aragon,2018-12,89.9926770151101
+dies,asturias,2018-12,73.32163067963299
+dies,baleares,2018-12,80.9936913371288
+dies,canarias,2018-12,139.9696292987941
+dies,cantabria,2018-12,86.95705875562739
+dies,castilla y leon,2018-12,65.17221630261055
+dies,castilla-la mancha,2018-12,134.04108801288135
+dies,cat,2018-12,150.4401680692797
+dies,valencia,2018-12,91.85121573627174
+dies,extremadura,2018-12,118.21017916452261
+dies,galicia,2018-12,61.49635304760828
+dies,madrid,2018-12,50.26196997066993
+dies,murcia,2018-12,87.33389898989898
+dies,navarra,2018-12,77.09331527760679
+dies,pais vasco,2018-12,48.97252872255716
+dies,rioja,2018-12,43.364933070002195
+dies,ceuta,2018-12,81.24337585868498
+dies,melilla,2018-12,34.189542483660134
+mes6,andalucia,2018-12,25.678045897127607
+mes6,aragon,2018-12,8.746376669588985
+mes6,asturias,2018-12,2.193313004779957
+mes6,baleares,2018-12,5.956884905370057
+mes6,canarias,2018-12,23.587110723131268
+mes6,cantabria,2018-12,11.98019161953134
+mes6,castilla y leon,2018-12,5.833025661516603
+mes6,castilla-la mancha,2018-12,35.80835705454441
+mes6,cat,2018-12,31.709835839308177
+mes6,valencia,2018-12,15.355268372643657
+mes6,extremadura,2018-12,22.912472751087616
+mes6,galicia,2018-12,3.2729687323306575
+mes6,madrid,2018-12,0.5647642911252259
+mes6,murcia,2018-12,14.110096565656564
+mes6,navarra,2018-12,8.927174689154254
+mes6,pais vasco,2018-12,0.0
+mes6,rioja,2018-12,0.24108624094799214
+mes6,ceuta,2018-12,7.653640824337585
+mes6,melilla,2018-12,0.0
+cons_pacients,andalucia,2018-12,685523.0
+cons_pacients,aragon,2018-12,85974.0
+cons_pacients,asturias,2018-12,58772.0
+cons_pacients,baleares,2018-12,35509.0
+cons_pacients,canarias,2018-12,132667.0
+cons_pacients,cantabria,2018-12,42376.0
+cons_pacients,castilla y leon,2018-12,119712.0
+cons_pacients,castilla-la mancha,2018-12,47634.0
+cons_pacients,cat,2018-12,345715.0
+cons_pacients,valencia,2018-12,238209.0
+cons_pacients,extremadura,2018-12,48067.0
+cons_pacients,galicia,2018-12,173332.0
+cons_pacients,madrid,2018-12,278844.0
+cons_pacients,murcia,2018-12,67169.0
+cons_pacients,navarra,2018-12,33049.0
+cons_pacients,pais vasco,2018-12,39946.0
+cons_pacients,rioja,2018-12,17127.0
+cons_pacients,ceuta,2018-12,4273.0
+cons_pacients,melilla,2018-12,1130.0
+cons_taxa,andalucia,2018-12,85.14
+cons_taxa,aragon,2018-12,65.89
+cons_taxa,asturias,2018-12,57.72
+cons_taxa,baleares,2018-12,31.83
+cons_taxa,canarias,2018-12,65.83
+cons_taxa,cantabria,2018-12,75.07
+cons_taxa,castilla y leon,2018-12,51.33
+cons_taxa,castilla-la mancha,2018-12,24.58
+cons_taxa,cat,2018-12,47.85
+cons_taxa,valencia,2018-12,50.96
+cons_taxa,extremadura,2018-12,46.17
+cons_taxa,galicia,2018-12,65.87
+cons_taxa,madrid,2018-12,42.63
+cons_taxa,murcia,2018-12,46.38
+cons_taxa,navarra,2018-12,51.86
+cons_taxa,pais vasco,2018-12,18.14
+cons_taxa,rioja,2018-12,55.37
+cons_taxa,ceuta,2018-12,55.7
+cons_taxa,melilla,2018-12,15.31
+cons_dies,andalucia,2018-12,176.0
+cons_dies,aragon,2018-12,90.0
+cons_dies,asturias,2018-12,62.0
+cons_dies,baleares,2018-12,34.0
+cons_dies,canarias,2018-12,117.0
+cons_dies,cantabria,2018-12,67.0
+cons_dies,castilla y leon,2018-12,62.0
+cons_dies,castilla-la mancha,2018-12,41.0
+cons_dies,cat,2018-12,91.0
+cons_dies,valencia,2018-12,54.0
+cons_dies,extremadura,2018-12,68.0
+cons_dies,galicia,2018-12,45.0
+cons_dies,madrid,2018-12,39.0
+cons_dies,murcia,2018-12,64.0
+cons_dies,navarra,2018-12,62.0
+cons_dies,pais vasco,2018-12,29.0
+cons_dies,rioja,2018-12,44.0
+cons_dies,ceuta,2018-12,31.0
+cons_dies,melilla,2018-12,17.0
+pacients,esp,2018-12,668288.0
+dies,esp,2018-12,128.88162289312393
+mes6,esp,2018-12,19.6678040605248
+taxa,esp,2018-12,14.782016212022409
+cons_pacients,esp,2018-12,2455028.0
+cons_dies,esp,2018-12,95.98894961686791
+cons_taxa,esp,2018-12,54.314027287502164
+pacients,andalucia,2019-06,137721.0
+pacients,aragon,2019-06,22247.0
+pacients,asturias,2019-06,18864.0
+pacients,baleares,2019-06,11906.0
+pacients,canarias,2019-06,24862.0
+pacients,cantabria,2019-06,9622.0
+pacients,castilla y leon,2019-06,22145.0
+pacients,castilla-la mancha,2019-06,36772.0
+pacients,cat,2019-06,168108.0
+pacients,valencia,2019-06,56725.0
+pacients,extremadura,2019-06,21646.0
+pacients,galicia,2019-06,34468.0
+pacients,madrid,2019-06,52579.0
+pacients,murcia,2019-06,22353.0
+pacients,navarra,2019-06,7118.0
+pacients,pais vasco,2019-06,18357.0
+pacients,rioja,2019-06,4765.0
+pacients,ceuta,2019-06,877.0
+pacients,melilla,2019-06,359.0
+taxa,andalucia,2019-06,17.08
+taxa,aragon,2019-06,17.1
+taxa,asturias,2019-06,18.68
+taxa,baleares,2019-06,10.66
+taxa,canarias,2019-06,12.27
+taxa,cantabria,2019-06,17.04
+taxa,castilla y leon,2019-06,9.6
+taxa,castilla-la mancha,2019-06,19.06
+taxa,cat,2019-06,23.31
+taxa,valencia,2019-06,12.1
+taxa,extremadura,2019-06,21.0
+taxa,galicia,2019-06,13.09
+taxa,madrid,2019-06,8.0
+taxa,murcia,2019-06,15.3
+taxa,navarra,2019-06,11.19
+taxa,pais vasco,2019-06,8.31
+taxa,rioja,2019-06,15.39
+taxa,ceuta,2019-06,11.67
+taxa,melilla,2019-06,4.85
+dies,andalucia,2019-06,164.11030271345692
+dies,aragon,2019-06,98.97500786622915
+dies,asturias,2019-06,71.45806827820186
+dies,baleares,2019-06,72.64286914160927
+dies,canarias,2019-06,127.1708229426434
+dies,cantabria,2019-06,87.80326335481189
+dies,castilla y leon,2019-06,66.84741476631294
+dies,castilla-la mancha,2019-06,149.02322419232024
+dies,cat,2019-06,145.3993147262474
+dies,valencia,2019-06,83.02736007051564
+dies,extremadura,2019-06,110.564723274508
+dies,galicia,2019-06,56.358274341418124
+dies,madrid,2019-06,46.006143136993856
+dies,murcia,2019-06,79.31123339149107
+dies,navarra,2019-06,61.353891542568135
+dies,pais vasco,2019-06,49.06972816909081
+dies,rioja,2019-06,46.554039874081845
+dies,ceuta,2019-06,74.39908779931585
+dies,melilla,2019-06,60.23676880222841
+mes6,andalucia,2019-06,18.119840038919264
+mes6,aragon,2019-06,11.938418213691733
+mes6,asturias,2019-06,1.3892785199321458
+mes6,baleares,2019-06,5.157962371913321
+mes6,canarias,2019-06,20.53288916613007
+mes6,cantabria,2019-06,11.889934525046767
+mes6,castilla y leon,2019-06,6.299241363738994
+mes6,castilla-la mancha,2019-06,29.37983248123572
+mes6,cat,2019-06,26.784990303852286
+mes6,valencia,2019-06,10.063249008373734
+mes6,extremadura,2019-06,19.75135221287998
+mes6,galicia,2019-06,1.907466345595915
+mes6,madrid,2019-06,0.5943893950056106
+mes6,murcia,2019-06,8.260636603587885
+mes6,navarra,2019-06,2.8389364990165777
+mes6,pais vasco,2019-06,0.010974560113308275
+mes6,rioja,2019-06,0.0
+mes6,ceuta,2019-06,3.4202622576966935
+mes6,melilla,2019-06,7.800835654596102
+cons_pacients,andalucia,2019-06,695367.0
+cons_pacients,aragon,2019-06,80252.0
+cons_pacients,asturias,2019-06,59977.0
+cons_pacients,baleares,2019-06,45984.0
+cons_pacients,canarias,2019-06,132834.0
+cons_pacients,cantabria,2019-06,39567.0
+cons_pacients,castilla y leon,2019-06,116479.0
+cons_pacients,castilla-la mancha,2019-06,48407.0
+cons_pacients,cat,2019-06,322576.0
+cons_pacients,valencia,2019-06,206517.0
+cons_pacients,extremadura,2019-06,44564.0
+cons_pacients,galicia,2019-06,168540.0
+cons_pacients,madrid,2019-06,274892.0
+cons_pacients,murcia,2019-06,64727.0
+cons_pacients,navarra,2019-06,36264.0
+cons_pacients,pais vasco,2019-06,34221.0
+cons_pacients,rioja,2019-06,18317.0
+cons_pacients,ceuta,2019-06,2584.0
+cons_pacients,melilla,2019-06,1393.0
+cons_taxa,andalucia,2019-06,86.19
+cons_taxa,aragon,2019-06,61.61
+cons_taxa,asturias,2019-06,59.42
+cons_taxa,baleares,2019-06,40.9
+cons_taxa,canarias,2019-06,65.66
+cons_taxa,cantabria,2019-06,70.08
+cons_taxa,castilla y leon,2019-06,50.42
+cons_taxa,castilla-la mancha,2019-06,25.1
+cons_taxa,cat,2019-06,44.74
+cons_taxa,valencia,2019-06,44.1
+cons_taxa,extremadura,2019-06,43.25
+cons_taxa,galicia,2019-06,64.37
+cons_taxa,madrid,2019-06,41.82
+cons_taxa,murcia,2019-06,44.31
+cons_taxa,navarra,2019-06,57.02
+cons_taxa,pais vasco,2019-06,15.51
+cons_taxa,rioja,2019-06,59.15
+cons_taxa,ceuta,2019-06,34.37
+cons_taxa,melilla,2019-06,18.84
+cons_dies,andalucia,2019-06,130.0
+cons_dies,aragon,2019-06,73.0
+cons_dies,asturias,2019-06,59.0
+cons_dies,baleares,2019-06,36.0
+cons_dies,canarias,2019-06,107.0
+cons_dies,cantabria,2019-06,61.0
+cons_dies,castilla y leon,2019-06,55.0
+cons_dies,castilla-la mancha,2019-06,37.0
+cons_dies,cat,2019-06,95.0
+cons_dies,valencia,2019-06,51.0
+cons_dies,extremadura,2019-06,82.0
+cons_dies,galicia,2019-06,38.0
+cons_dies,madrid,2019-06,35.0
+cons_dies,murcia,2019-06,49.0
+cons_dies,navarra,2019-06,61.0
+cons_dies,pais vasco,2019-06,23.0
+cons_dies,rioja,2019-06,35.0
+cons_dies,ceuta,2019-06,28.0
+cons_dies,melilla,2019-06,13.0
+pacients,esp,2019-06,671494.0
+dies,esp,2019-06,115.13034368140296
+mes6,esp,2019-06,15.640415000652762
+taxa,esp,2019-06,14.849810995354169
+cons_pacients,esp,2019-06,2393462.0
+cons_dies,esp,2019-06,81.06827808421441
+cons_taxa,esp,2019-06,52.944184919029986
+pacients,andalucia,2019-12,150655.0
+pacients,aragon,2019-12,23357.0
+pacients,asturias,2019-12,19326.0
+pacients,baleares,2019-12,12057.0
+pacients,canarias,2019-12,25888.0
+pacients,cantabria,2019-12,10570.0
+pacients,castilla y leon,2019-12,29263.0
+pacients,castilla-la mancha,2019-12,35779.0
+pacients,cat,2019-12,173694.0
+pacients,valencia,2019-12,54152.0
+pacients,extremadura,2019-12,22602.0
+pacients,galicia,2019-12,35720.0
+pacients,madrid,2019-12,58146.0
+pacients,murcia,2019-12,22681.0
+pacients,navarra,2019-12,8038.0
+pacients,pais vasco,2019-12,17059.0
+pacients,rioja,2019-12,4672.0
+pacients,ceuta,2019-12,960.0
+pacients,melilla,2019-12,378.0
+taxa,andalucia,2019-12,18.59
+taxa,aragon,2019-12,17.86
+taxa,asturias,2019-12,19.17
+taxa,baleares,2019-12,10.61
+taxa,canarias,2019-12,12.709999999999999
+taxa,cantabria,2019-12,18.7
+taxa,castilla y leon,2019-12,12.66
+taxa,castilla-la mancha,2019-12,18.49
+taxa,cat,2019-12,24.03
+taxa,valencia,2019-12,11.51
+taxa,extremadura,2019-12,21.97
+taxa,galicia,2019-12,13.620000000000001
+taxa,madrid,2019-12,8.78
+taxa,murcia,2019-12,15.41
+taxa,navarra,2019-12,12.52
+taxa,pais vasco,2019-12,7.68
+taxa,rioja,2019-12,14.98
+taxa,ceuta,2019-12,12.71
+taxa,melilla,2019-12,5.09
+dies,andalucia,2019-12,160.90776276924097
+dies,aragon,2019-12,112.57408913815986
+dies,asturias,2019-12,83.1884507916796
+dies,baleares,2019-12,78.5455751845401
+dies,canarias,2019-12,133.25135197775032
+dies,cantabria,2019-12,100.49971617786187
+dies,castilla y leon,2019-12,93.66476437822506
+dies,castilla-la mancha,2019-12,162.93535314011012
+dies,cat,2019-12,154.29729869770978
+dies,valencia,2019-12,90.36646845915202
+dies,extremadura,2019-12,125.10357490487567
+dies,galicia,2019-12,54.65022396416573
+dies,madrid,2019-12,51.515977023355006
+dies,murcia,2019-12,77.36382875534588
+dies,navarra,2019-12,80.04702662353819
+dies,pais vasco,2019-12,48.22234597573129
+dies,rioja,2019-12,53.34888698630137
+dies,ceuta,2019-12,91.93645833333333
+dies,melilla,2019-12,37.6005291005291
+mes6,andalucia,2019-12,22.479532906309114
+mes6,aragon,2019-12,16.924244551954448
+mes6,asturias,2019-12,5.484902204284384
+mes6,baleares,2019-12,5.316642614248984
+mes6,canarias,2019-12,22.811832509270705
+mes6,cantabria,2019-12,17.265253547776727
+mes6,castilla y leon,2019-12,16.795548645046644
+mes6,castilla-la mancha,2019-12,36.836201962044775
+mes6,cat,2019-12,32.5658805715799
+mes6,valencia,2019-12,14.291727544689024
+mes6,extremadura,2019-12,25.097113972214846
+mes6,galicia,2019-12,0.8862222844344905
+mes6,madrid,2019-12,0.2804213531455302
+mes6,murcia,2019-12,8.931544464529784
+mes6,navarra,2019-12,10.166413286887286
+mes6,pais vasco,2019-12,0.0
+mes6,rioja,2019-12,0.8979559075342466
+mes6,ceuta,2019-12,14.167447916666667
+mes6,melilla,2019-12,0.0
+cons_pacients,andalucia,2019-12,727294.0
+cons_pacients,aragon,2019-12,97957.0
+cons_pacients,asturias,2019-12,71036.0
+cons_pacients,baleares,2019-12,41353.0
+cons_pacients,canarias,2019-12,141386.0
+cons_pacients,cantabria,2019-12,42182.0
+cons_pacients,castilla y leon,2019-12,120643.0
+cons_pacients,castilla-la mancha,2019-12,50659.0
+cons_pacients,cat,2019-12,338308.0
+cons_pacients,valencia,2019-12,196863.0
+cons_pacients,extremadura,2019-12,43385.0
+cons_pacients,galicia,2019-12,166827.0
+cons_pacients,madrid,2019-12,303741.0
+cons_pacients,murcia,2019-12,63310.0
+cons_pacients,navarra,2019-12,42203.0
+cons_pacients,pais vasco,2019-12,36628.0
+cons_pacients,rioja,2019-12,20478.0
+cons_pacients,ceuta,2019-12,3565.0
+cons_pacients,melilla,2019-12,1741.0
+cons_taxa,andalucia,2019-12,89.75
+cons_taxa,aragon,2019-12,74.9
+cons_taxa,asturias,2019-12,70.46
+cons_taxa,baleares,2019-12,36.38
+cons_taxa,canarias,2019-12,69.41
+cons_taxa,cantabria,2019-12,74.64
+cons_taxa,castilla y leon,2019-12,52.21
+cons_taxa,castilla-la mancha,2019-12,26.19
+cons_taxa,cat,2019-12,46.77
+cons_taxa,valencia,2019-12,41.86
+cons_taxa,extremadura,2019-12,42.13
+cons_taxa,galicia,2019-12,63.66
+cons_taxa,madrid,2019-12,45.85
+cons_taxa,murcia,2019-12,43.02
+cons_taxa,navarra,2019-12,65.77
+cons_taxa,pais vasco,2019-12,16.52
+cons_taxa,rioja,2019-12,65.72
+cons_taxa,ceuta,2019-12,47.25
+cons_taxa,melilla,2019-12,23.51
+cons_dies,andalucia,2019-12,131.0
+cons_dies,aragon,2019-12,100.0
+cons_dies,asturias,2019-12,78.0
+cons_dies,baleares,2019-12,39.0
+cons_dies,canarias,2019-12,122.0
+cons_dies,cantabria,2019-12,73.0
+cons_dies,castilla y leon,2019-12,66.0
+cons_dies,castilla-la mancha,2019-12,42.0
+cons_dies,cat,2019-12,101.0
+cons_dies,valencia,2019-12,57.0
+cons_dies,extremadura,2019-12,79.0
+cons_dies,galicia,2019-12,42.0
+cons_dies,madrid,2019-12,40.0
+cons_dies,murcia,2019-12,61.0
+cons_dies,navarra,2019-12,78.0
+cons_dies,pais vasco,2019-12,29.0
+cons_dies,rioja,2019-12,47.0
+cons_dies,ceuta,2019-12,39.0
+cons_dies,melilla,2019-12,18.0
+pacients,esp,2019-12,704997.0
+dies,esp,2019-12,121.34772204704417
+mes6,esp,2019-12,19.691253352851145
+taxa,esp,2019-12,15.525618527393512
+cons_pacients,esp,2019-12,2509559.0
+cons_dies,esp,2019-12,87.65132280213376
+cons_taxa,esp,2019-12,55.26887430418877
+pacients,andalucia,2020-06,143115.0
+pacients,aragon,2020-06,22525.0
+pacients,asturias,2020-06,20028.0
+pacients,baleares,2020-06,12083.0
+pacients,canarias,2020-06,25460.0
+pacients,cantabria,2020-06,11940.0
+pacients,castilla y leon,2020-06,25347.0
+pacients,castilla-la mancha,2020-06,41997.0
+pacients,cat,2020-06,167516.0
+pacients,valencia,2020-06,45936.0
+pacients,extremadura,2020-06,26037.0
+pacients,galicia,2020-06,36576.0
+pacients,madrid,2020-06,60615.0
+pacients,murcia,2020-06,23355.0
+pacients,navarra,2020-06,7087.0
+pacients,pais vasco,2020-06,17185.0
+pacients,rioja,2020-06,3818.0
+pacients,ceuta,2020-06,725.0
+pacients,melilla,2020-06,163.0
+taxa,andalucia,2020-06,17.62
+taxa,aragon,2020-06,17.21
+taxa,asturias,2020-06,19.94
+taxa,baleares,2020-06,10.59
+taxa,canarias,2020-06,12.46
+taxa,cantabria,2020-06,21.12
+taxa,castilla y leon,2020-06,11.03
+taxa,castilla-la mancha,2020-06,21.78
+taxa,cat,2020-06,23.16
+taxa,valencia,2020-06,9.74
+taxa,extremadura,2020-06,25.34
+taxa,galicia,2020-06,14.0
+taxa,madrid,2020-06,9.16
+taxa,murcia,2020-06,15.85
+taxa,navarra,2020-06,11.09
+taxa,pais vasco,2020-06,7.7299999999999995
+taxa,rioja,2020-06,12.25
+taxa,ceuta,2020-06,9.6
+taxa,melilla,2020-06,2.2
+dies,andalucia,2020-06,211.9230339237676
+dies,aragon,2020-06,170.69833518312984
+dies,baleares,2020-06,139.01812463792103
+dies,canarias,2020-06,163.51197957580519
+dies,cantabria,2020-06,149.77378559463986
+dies,castilla y leon,2020-06,160.84964690101393
+dies,castilla-la mancha,2020-06,268.8187965807081
+dies,cat,2020-06,222.53710093364217
+dies,valencia,2020-06,153.83768721699755
+dies,extremadura,2020-06,130.91819334024657
+dies,galicia,2020-06,101.0123031496063
+dies,madrid,2020-06,42.3473232698177
+dies,murcia,2020-06,117.62603296938558
+dies,navarra,2020-06,112.16805418371666
+dies,pais vasco,2020-06,95.8098923479779
+dies,rioja,2020-06,66.40099528548978
+dies,ceuta,2020-06,133.4303448275862
+dies,melilla,2020-06,51.57055214723926
+mes6,aragon,2020-06,37.39338379578246
+mes6,baleares,2020-06,30.2228941488041
+mes6,canarias,2020-06,31.68507894736842
+mes6,castilla y leon,2020-06,35.43462618850357
+mes6,cat,2020-06,50.791705389335945
+mes6,valencia,2020-06,32.003351837338904
+mes6,extremadura,2020-06,25.601823558781735
+mes6,galicia,2020-06,12.765504155730534
+mes6,ceuta,2020-06,29.102275862068968
+cons_pacients,andalucia,2020-06,516010.0
+cons_pacients,aragon,2020-06,82614.0
+cons_pacients,asturias,2020-06,68185.0
+cons_pacients,baleares,2020-06,37117.0
+cons_pacients,canarias,2020-06,95548.0
+cons_pacients,cantabria,2020-06,26189.0
+cons_pacients,castilla y leon,2020-06,53444.0
+cons_pacients,castilla-la mancha,2020-06,14342.0
+cons_pacients,cat,2020-06,255047.0
+cons_pacients,extremadura,2020-06,44049.0
+cons_pacients,galicia,2020-06,110367.0
+cons_pacients,madrid,2020-06,138080.0
+cons_pacients,murcia,2020-06,35098.0
+cons_pacients,navarra,2020-06,34711.0
+cons_pacients,pais vasco,2020-06,9873.0
+cons_pacients,rioja,2020-06,7590.0
+cons_taxa,melilla,2020-06,328.0
+cons_taxa,andalucia,2020-06,63.51
+cons_taxa,aragon,2020-06,63.05
+cons_taxa,asturias,2020-06,67.89
+cons_taxa,baleares,2020-06,32.52
+cons_taxa,canarias,2020-06,46.72
+cons_taxa,cantabria,2020-06,46.43
+cons_taxa,castilla y leon,2020-06,23.23
+cons_taxa,castilla-la mancha,2020-06,7.43
+cons_taxa,cat,2020-06,35.23
+cons_taxa,extremadura,2020-06,42.89
+cons_taxa,galicia,2020-06,42.17
+cons_taxa,madrid,2020-06,20.85
+cons_taxa,murcia,2020-06,23.8
+cons_taxa,navarra,2020-06,54.29
+cons_taxa,pais vasco,2020-06,4.44
+cons_taxa,rioja,2020-06,24.34
+cons_dies,melilla,2020-06,4.42
+cons_dies,andalucia,2020-06,132.0
+cons_dies,aragon,2020-06,139.0
+cons_dies,asturias,2020-06,38.0
+cons_dies,baleares,2020-06,71.0
+cons_dies,canarias,2020-06,149.0
+cons_dies,cantabria,2020-06,81.0
+cons_dies,castilla y leon,2020-06,127.0
+cons_dies,castilla-la mancha,2020-06,83.0
+cons_dies,cat,2020-06,158.0
+cons_dies,extremadura,2020-06,112.0
+cons_dies,galicia,2020-06,66.0
+cons_dies,madrid,2020-06,44.0
+cons_dies,murcia,2020-06,86.0
+cons_dies,navarra,2020-06,102.0
+cons_dies,pais vasco,2020-06,49.0
+cons_dies,rioja,2020-06,32.0
+pacients,esp,2020-06,691508.0
+dies,esp,2020-06,173.84693363912552
+taxa,esp,2020-06,15.22639411152371
+cons_pacients,esp,2020-06,1528264.0
+cons_dies,esp,2020-06,114.53191398868259
+cons_taxa,esp,2020-06,37.66353737760192
+pacients,andalucia,2020-12,126172.0
+pacients,aragon,2020-12,23380.0
+pacients,asturias,2020-12,20153.0
+pacients,baleares,2020-12,11421.0
+pacients,canarias,2020-12,24495.0
+pacients,cantabria,2020-12,11399.0
+pacients,castilla y leon,2020-12,30322.0
+pacients,castilla-la mancha,2020-12,38956.0
+pacients,cat,2020-12,138398.0
+pacients,valencia,2020-12,49308.0
+pacients,extremadura,2020-12,24665.0
+pacients,galicia,2020-12,35817.0
+pacients,madrid,2020-12,64558.0
+pacients,murcia,2020-12,21877.0
+pacients,navarra,2020-12,7034.0
+pacients,pais vasco,2020-12,16127.0
+pacients,rioja,2020-12,4744.0
+pacients,ceuta,2020-12,865.0
+pacients,melilla,2020-12,188.0
+taxa,andalucia,2020-12,15.51
+taxa,aragon,2020-12,17.81
+taxa,asturias,2020-12,20.13
+taxa,baleares,2020-12,9.96
+taxa,canarias,2020-12,11.94
+taxa,cantabria,2020-12,20.150000000000002
+taxa,castilla y leon,2020-12,13.16
+taxa,castilla-la mancha,2020-12,20.169999999999998
+taxa,cat,2020-12,18.75
+taxa,valencia,2020-12,10.44
+taxa,extremadura,2020-12,24.07
+taxa,galicia,2020-12,13.66
+taxa,madrid,2020-12,9.719999999999999
+taxa,murcia,2020-12,14.790000000000001
+taxa,navarra,2020-12,10.94
+taxa,pais vasco,2020-12,7.25
+taxa,rioja,2020-12,15.14
+taxa,ceuta,2020-12,11.47
+taxa,melilla,2020-12,2.54
+dies,andalucia,2020-12,187.9543004787116
+dies,aragon,2020-12,180.32399486740803
+dies,asturias,2020-12,60.3998908351114
+dies,baleares,2020-12,133.39873916469662
+dies,canarias,2020-12,150.73194529495817
+dies,cantabria,2020-12,145.11544872357226
+dies,castilla y leon,2020-12,151.7679242794011
+dies,castilla-la mancha,2020-12,285.7656586918575
+dies,cat,2020-12,189.59536987528722
+dies,valencia,2020-12,125.52928530867202
+dies,extremadura,2020-12,174.96720048651935
+dies,galicia,2020-12,72.65826283608342
+dies,madrid,2020-12,80.00989807614857
+dies,murcia,2020-12,98.2040042053298
+dies,navarra,2020-12,92.71168609610463
+dies,pais vasco,2020-12,67.94735536677621
+dies,rioja,2020-12,75.73334738617201
+dies,ceuta,2020-12,126.36763005780347
+dies,melilla,2020-12,40.430851063829785
+mes6,baleares,2020-12,26.379143682689783
+mes6,canarias,2020-12,26.58379914268218
+mes6,castilla y leon,2020-12,29.248470747312183
+mes6,castilla-la mancha,2020-12,56.1302736420577
+mes6,cat,2020-12,36.19777908640299
+mes6,valencia,2020-12,23.178206173440415
+mes6,extremadura,2020-12,40.15313602270424
+mes6,madrid,2020-12,14.237433005979119
+mes6,ceuta,2020-12,23.23616184971098
+cons_pacients,andalucia,2020-12,605890.0
+cons_pacients,aragon,2020-12,88794.0
+cons_pacients,asturias,2020-12,60497.0
+cons_pacients,baleares,2020-12,30014.0
+cons_pacients,canarias,2020-12,104657.0
+cons_pacients,cantabria,2020-12,30190.0
+cons_pacients,castilla y leon,2020-12,101674.0
+cons_pacients,castilla-la mancha,2020-12,28292.0
+cons_pacients,cat,2020-12,233604.0
+cons_pacients,valencia,2020-12,194379.0
+cons_pacients,extremadura,2020-12,42522.0
+cons_pacients,galicia,2020-12,124404.0
+cons_pacients,madrid,2020-12,226042.0
+cons_pacients,murcia,2020-12,32899.0
+cons_pacients,navarra,2020-12,45741.0
+cons_pacients,pais vasco,2020-12,19620.0
+cons_pacients,rioja,2020-12,11290.0
+cons_pacients,ceuta,2020-12,954.0
+cons_pacients,melilla,2020-12,1373.0
+cons_taxa,andalucia,2020-12,74.46
+cons_taxa,aragon,2020-12,67.64
+cons_taxa,asturias,2020-12,60.47
+cons_taxa,baleares,2020-12,26.21
+cons_taxa,canarias,2020-12,51.04
+cons_taxa,cantabria,2020-12,53.4
+cons_taxa,castilla y leon,2020-12,44.21
+cons_taxa,castilla-la mancha,2020-12,14.63
+cons_taxa,cat,2020-12,32.24
+cons_taxa,valencia,2020-12,41.23
+cons_taxa,extremadura,2020-12,41.48
+cons_taxa,galicia,2020-12,47.47
+cons_taxa,madrid,2020-12,34.06
+cons_taxa,murcia,2020-12,22.23
+cons_taxa,navarra,2020-12,71.1
+cons_taxa,pais vasco,2020-12,8.82
+cons_taxa,rioja,2020-12,36.07
+cons_taxa,ceuta,2020-12,12.66
+cons_taxa,melilla,2020-12,18.55
+cons_dies,andalucia,2020-12,112.0
+cons_dies,aragon,2020-12,147.0
+cons_dies,asturias,2020-12,37.0
+cons_dies,baleares,2020-12,47.0
+cons_dies,canarias,2020-12,134.0
+cons_dies,cantabria,2020-12,66.0
+cons_dies,castilla y leon,2020-12,114.0
+cons_dies,castilla-la mancha,2020-12,51.0
+cons_dies,cat,2020-12,152.0
+cons_dies,valencia,2020-12,97.0
+cons_dies,extremadura,2020-12,126.0
+cons_dies,galicia,2020-12,49.0
+cons_dies,madrid,2020-12,41.0
+cons_dies,murcia,2020-12,72.0
+cons_dies,navarra,2020-12,112.0
+cons_dies,pais vasco,2020-12,30.0
+cons_dies,rioja,2020-12,40.0
+cons_dies,ceuta,2020-12,17.0
+cons_dies,melilla,2020-12,10.0
+pacients,esp,2020-12,649879.0
+dies,esp,2020-12,154.8547606554451
+taxa,esp,2020-12,14.236054386433944
+cons_pacients,esp,2020-12,1982836.0
+cons_dies,esp,2020-12,99.48249880474229
+cons_taxa,esp,2020-12,43.580984749053435
+pacients,andalucia,2021-06,113380.0
+pacients,aragon,2021-06,23465.0
+pacients,asturias,2021-06,19629.0
+pacients,baleares,2021-06,12856.0
+pacients,canarias,2021-06,27499.0
+pacients,cantabria,2021-06,11357.0
+pacients,castilla y leon,2021-06,37319.0
+pacients,castilla-la mancha,2021-06,32558.0
+pacients,cat,2021-06,141164.0
+pacients,valencia,2021-06,50375.0
+pacients,extremadura,2021-06,21924.0
+pacients,galicia,2021-06,40316.0
+pacients,madrid,2021-06,75426.0
+pacients,murcia,2021-06,21887.0
+pacients,navarra,2021-06,6376.0
+pacients,pais vasco,2021-06,19327.0
+pacients,rioja,2021-06,5491.0
+pacients,ceuta,2021-06,612.0
+pacients,melilla,2021-06,201.0
+taxa,andalucia,2021-06,13.89
+taxa,aragon,2021-06,17.85
+taxa,asturias,2021-06,19.64
+taxa,baleares,2021-06,11.15
+taxa,canarias,2021-06,13.34
+taxa,cantabria,2021-06,20.07
+taxa,castilla y leon,2021-06,16.25
+taxa,castilla-la mancha,2021-06,16.79
+taxa,cat,2021-06,18.98
+taxa,valencia,2021-06,10.65
+taxa,extremadura,2021-06,21.43
+taxa,galicia,2021-06,15.38
+taxa,madrid,2021-06,11.35
+taxa,murcia,2021-06,14.71
+taxa,navarra,2021-06,9.94
+taxa,pais vasco,2021-06,8.68
+taxa,rioja,2021-06,17.51
+taxa,ceuta,2021-06,8.16
+taxa,melilla,2021-06,2.7
+dies,andalucia,2021-06,137.31118363026988
+dies,aragon,2021-06,166.14549328787555
+dies,asturias,2021-06,85.27454276835294
+dies,baleares,2021-06,123.26757934038581
+dies,canarias,2021-06,126.11476780973854
+dies,cantabria,2021-06,125.42088579730563
+dies,castilla y leon,2021-06,129.1273078056754
+dies,castilla-la mancha,2021-06,189.35211008047176
+dies,cat,2021-06,152.40396985067014
+dies,valencia,2021-06,98.11428287841191
+dies,extremadura,2021-06,129.65873015873015
+dies,galicia,2021-06,70.37605417204088
+dies,madrid,2021-06,74.51297960915335
+dies,murcia,2021-06,81.89560012792982
+dies,navarra,2021-06,70.58312421580928
+dies,pais vasco,2021-06,61.88741139338749
+dies,rioja,2021-06,70.53414678564924
+dies,ceuta,2021-06,82.62745098039215
+dies,melilla,2021-06,37.21890547263681
+mes6,canarias,2021-06,19.29732390268737
+mes6,castilla y leon,2021-06,24.46405155550792
+mes6,castilla-la mancha,2021-06,36.60215922353953
+mes6,cat,2021-06,26.073876838287383
+mes6,valencia,2021-06,16.396205260545905
+mes6,madrid,2021-06,9.422308487789357
+cons_pacients,andalucia,2021-06,720606.0
+cons_pacients,aragon,2021-06,72603.0
+cons_pacients,asturias,2021-06,66710.0
+cons_pacients,baleares,2021-06,37519.0
+cons_pacients,canarias,2021-06,103313.0
+cons_pacients,cantabria,2021-06,34162.0
+cons_pacients,castilla y leon,2021-06,114377.0
+cons_pacients,castilla-la mancha,2021-06,33098.0
+cons_pacients,cat,2021-06,253164.0
+cons_pacients,valencia,2021-06,224294.0
+cons_pacients,extremadura,2021-06,37180.0
+cons_pacients,galicia,2021-06,150068.0
+cons_pacients,madrid,2021-06,249079.0
+cons_pacients,murcia,2021-06,52573.0
+cons_pacients,navarra,2021-06,47778.0
+cons_pacients,pais vasco,2021-06,24174.0
+cons_pacients,rioja,2021-06,10638.0
+cons_pacients,ceuta,2021-06,1880.0
+cons_pacients,melilla,2021-06,2266.0
+cons_taxa,andalucia,2021-06,88.27
+cons_taxa,aragon,2021-06,55.19
+cons_taxa,asturias,2021-06,66.75
+cons_taxa,baleares,2021-06,32.54
+cons_taxa,canarias,2021-06,50.13
+cons_taxa,cantabria,2021-06,60.39
+cons_taxa,castilla y leon,2021-06,49.79
+cons_taxa,castilla-la mancha,2021-06,17.08
+cons_taxa,cat,2021-06,34.07
+cons_taxa,valencia,2021-06,47.37
+cons_taxa,extremadura,2021-06,36.33
+cons_taxa,galicia,2021-06,57.32
+cons_taxa,madrid,2021-06,37.49
+cons_taxa,murcia,2021-06,35.35
+cons_taxa,navarra,2021-06,74.39
+cons_taxa,pais vasco,2021-06,10.85
+cons_taxa,rioja,2021-06,33.91
+cons_taxa,ceuta,2021-06,25.08
+cons_taxa,melilla,2021-06,30.61
+cons_dies,andalucia,2021-06,88.0
+cons_dies,aragon,2021-06,129.0
+cons_dies,asturias,2021-06,57.0
+cons_dies,baleares,2021-06,35.0
+cons_dies,canarias,2021-06,102.0
+cons_dies,cantabria,2021-06,61.0
+cons_dies,castilla y leon,2021-06,63.0
+cons_dies,castilla-la mancha,2021-06,40.0
+cons_dies,cat,2021-06,121.0
+cons_dies,valencia,2021-06,53.0
+cons_dies,extremadura,2021-06,79.0
+cons_dies,galicia,2021-06,43.0
+cons_dies,madrid,2021-06,35.0
+cons_dies,murcia,2021-06,60.0
+cons_dies,navarra,2021-06,93.0
+cons_dies,pais vasco,2021-06,24.0
+cons_dies,rioja,2021-06,34.0
+cons_dies,ceuta,2021-06,15.0
+cons_dies,melilla,2021-06,15.0
+pacients,esp,2021-06,661162.0
+dies,esp,2021-06,121.36560177384665
+taxa,esp,2021-06,14.445609006139671
+cons_pacients,esp,2021-06,2235482.0
+cons_dies,esp,2021-06,75.275200605507
+cons_taxa,esp,2021-06,48.847655902964355
+pacients,andalucia,2021-12,122959.0
+pacients,aragon,2021-12,25887.0
+pacients,asturias,2021-12,20115.0
+pacients,baleares,2021-12,14412.0
+pacients,canarias,2021-12,30702.0
+pacients,cantabria,2021-12,13453.0
+pacients,castilla y leon,2021-12,42107.0
+pacients,castilla-la mancha,2021-12,30956.0
+pacients,cat,2021-12,154799.0
+pacients,valencia,2021-12,50831.0
+pacients,extremadura,2021-12,24245.0
+pacients,galicia,2021-12,43194.0
+pacients,madrid,2021-12,71956.0
+pacients,murcia,2021-12,24892.0
+pacients,navarra,2021-12,6531.0
+pacients,pais vasco,2021-12,21707.0
+pacients,rioja,2021-12,6941.0
+pacients,ceuta,2021-12,865.0
+pacients,melilla,2021-12,188.0
+taxa,andalucia,2021-12,15.0
+taxa,aragon,2021-12,19.62
+taxa,asturias,2021-12,20.13
+taxa,baleares,2021-12,12.52
+taxa,canarias,2021-12,14.82
+taxa,cantabria,2021-12,23.75
+taxa,castilla y leon,2021-12,18.35
+taxa,castilla-la mancha,2021-12,15.9
+taxa,cat,2021-12,20.77
+taxa,valencia,2021-12,10.72
+taxa,extremadura,2021-12,23.71
+taxa,galicia,2021-12,16.48
+taxa,madrid,2021-12,10.75
+taxa,murcia,2021-12,16.64
+taxa,navarra,2021-12,10.11
+taxa,pais vasco,2021-12,9.74
+taxa,rioja,2021-12,22.12
+taxa,ceuta,2021-12,11.47
+taxa,melilla,2021-12,2.54
+dies,andalucia,2021-12,127.9049276588131
+dies,aragon,2021-12,183.26812685904122
+dies,asturias,2021-12,95.00487198608003
+dies,baleares,2021-12,132.02567305023592
+dies,canarias,2021-12,144.40244935183375
+dies,cantabria,2021-12,146.12629153348695
+dies,castilla y leon,2021-12,143.40416082836583
+dies,castilla-la mancha,2021-12,113.39145884481199
+dies,cat,2021-12,156.27286997978024
+dies,valencia,2021-12,100.73156144872223
+dies,extremadura,2021-12,144.97710868220253
+dies,galicia,2021-12,77.09110061582628
+dies,madrid,2021-12,73.45625104230363
+dies,murcia,2021-12,93.90113289410252
+dies,navarra,2021-12,82.85898024804777
+dies,pais vasco,2021-12,71.05260975722118
+dies,rioja,2021-12,95.27632905921337
+dies,ceuta,2021-12,126.36763005780347
+dies,melilla,2021-12,40.430851063829785
+mes6,baleares,2021-12,23.30002844851513
+mes6,canarias,2021-12,25.554504918246366
+mes6,cat,2021-12,30.612985484402355
+mes6,valencia,2021-12,15.855804725462809
+mes6,extremadura,2021-12,27.415920808414107
+mes6,madrid,2021-12,9.314109177830897
+mes6,ceuta,2021-12,23.23616184971098
+cons_pacients,andalucia,2021-12,873047.0
+cons_pacients,aragon,2021-12,100386.0
+cons_pacients,asturias,2021-12,89397.0
+cons_pacients,baleares,2021-12,44317.0
+cons_pacients,canarias,2021-12,116561.0
+cons_pacients,cantabria,2021-12,46072.0
+cons_pacients,castilla y leon,2021-12,149354.0
+cons_pacients,castilla-la mancha,2021-12,47095.0
+cons_pacients,cat,2021-12,274949.0
+cons_pacients,valencia,2021-12,291342.0
+cons_pacients,extremadura,2021-12,43958.0
+cons_pacients,galicia,2021-12,193622.0
+cons_pacients,madrid,2021-12,357426.0
+cons_pacients,murcia,2021-12,70563.0
+cons_pacients,navarra,2021-12,59528.0
+cons_pacients,pais vasco,2021-12,32703.0
+cons_pacients,rioja,2021-12,13372.0
+cons_pacients,ceuta,2021-12,2630.0
+cons_pacients,melilla,2021-12,2828.0
+cons_taxa,andalucia,2021-12,106.49
+cons_taxa,aragon,2021-12,76.07
+cons_taxa,asturias,2021-12,89.54
+cons_taxa,baleares,2021-12,38.48
+cons_taxa,canarias,2021-12,56.33
+cons_taxa,cantabria,2021-12,81.28
+cons_taxa,castilla y leon,2021-12,65.06
+cons_taxa,castilla-la mancha,2021-12,24.21
+cons_taxa,cat,2021-12,36.88
+cons_taxa,valencia,2021-12,61.42
+cons_taxa,extremadura,2021-12,42.97
+cons_taxa,galicia,2021-12,73.91
+cons_taxa,madrid,2021-12,53.34
+cons_taxa,murcia,2021-12,47.13
+cons_taxa,navarra,2021-12,92.11
+cons_taxa,pais vasco,2021-12,14.66
+cons_taxa,rioja,2021-12,42.62
+cons_taxa,ceuta,2021-12,35.14
+cons_taxa,melilla,2021-12,38.39
+cons_dies,andalucia,2021-12,105.0
+cons_dies,aragon,2021-12,160.0
+cons_dies,asturias,2021-12,79.0
+cons_dies,baleares,2021-12,51.0
+cons_dies,canarias,2021-12,118.0
+cons_dies,cantabria,2021-12,70.0
+cons_dies,castilla y leon,2021-12,77.0
+cons_dies,castilla-la mancha,2021-12,69.0
+cons_dies,cat,2021-12,93.0
+cons_dies,valencia,2021-12,95.0
+cons_dies,extremadura,2021-12,64.0
+cons_dies,galicia,2021-12,56.0
+cons_dies,madrid,2021-12,56.0
+cons_dies,murcia,2021-12,77.0
+cons_dies,navarra,2021-12,109.0
+cons_dies,pais vasco,2021-12,34.0
+cons_dies,rioja,2021-12,59.0
+cons_dies,ceuta,2021-12,31.0
+cons_dies,melilla,2021-12,19.0
+pacients,esp,2021-12,706740.0
+dies,esp,2021-12,122.92155248040298
+taxa,esp,2021-12,15.393241618333658
+cons_pacients,esp,2021-12,2809150.0
+cons_dies,esp,2021-12,88.87422814730435
+cons_taxa,esp,2021-12,61.169695500826016
+pacients,andalucia,2022-06,136613.0
+pacients,aragon,2022-06,25340.0
+pacients,asturias,2022-06,22292.0
+pacients,baleares,2022-06,14381.0
+pacients,canarias,2022-06,32918.0
+pacients,cantabria,2022-06,13606.0
+pacients,castilla y leon,2022-06,39242.0
+pacients,castilla-la mancha,2022-06,32193.0
+pacients,cat,2022-06,165552.0
+pacients,valencia,2022-06,54260.0
+pacients,extremadura,2022-06,21880.0
+pacients,galicia,2022-06,46553.0
+pacients,madrid,2022-06,71997.0
+pacients,murcia,2022-06,27635.0
+pacients,navarra,2022-06,6641.0
+pacients,pais vasco,2022-06,22277.0
+pacients,rioja,2022-06,7901.0
+pacients,ceuta,2022-06,845.0
+pacients,melilla,2022-06,392.0
+taxa,andalucia,2022-06,16.65
+taxa,aragon,2022-06,19.15
+taxa,asturias,2022-06,22.37
+taxa,baleares,2022-06,12.36
+taxa,canarias,2022-06,15.81
+taxa,cantabria,2022-06,23.96
+taxa,castilla y leon,2022-06,17.07
+taxa,castilla-la mancha,2022-06,16.49
+taxa,cat,2022-06,22.11
+taxa,valencia,2022-06,11.28
+taxa,extremadura,2022-06,21.4
+taxa,galicia,2022-06,17.75
+taxa,madrid,2022-06,10.66
+taxa,murcia,2022-06,18.259999999999998
+taxa,navarra,2022-06,10.27
+taxa,pais vasco,2022-06,9.98
+taxa,rioja,2022-06,25.1
+taxa,ceuta,2022-06,11.42
+taxa,melilla,2022-06,5.36
+dies,andalucia,2022-06,110.14615739351306
+dies,aragon,2022-06,166.17849250197315
+dies,asturias,2022-06,86.24573838148214
+dies,baleares,2022-06,119.4238926361171
+dies,canarias,2022-06,143.61662312412662
+dies,cantabria,2022-06,132.6129648684404
+dies,castilla y leon,2022-06,128.5453850466337
+dies,castilla-la mancha,2022-06,111.59245798776132
+dies,cat,2022-06,150.79544795592926
+dies,valencia,2022-06,87.22806855879101
+dies,extremadura,2022-06,138.82472577696527
+dies,galicia,2022-06,75.12394475114385
+dies,madrid,2022-06,64.36555689820409
+dies,murcia,2022-06,91.11145286774018
+dies,navarra,2022-06,72.23430206294233
+dies,pais vasco,2022-06,64.2459038470171
+dies,rioja,2022-06,91.81040374636122
+dies,melilla,2022-06,38.98724489795919
+mes6,baleares,2022-06,20.041440789931162
+mes6,canarias,2022-06,24.78325627316362
+mes6,castilla-la mancha,2022-06,28.30564936476874
+mes6,cat,2022-06,27.644320938436262
+mes6,extremadura,2022-06,24.550255027422303
+mes6,madrid,2022-06,5.369395669263997
+cons_pacients,andalucia,2022-06,906618.0
+cons_pacients,aragon,2022-06,57085.0
+cons_pacients,asturias,2022-06,94842.0
+cons_pacients,baleares,2022-06,47910.0
+cons_pacients,canarias,2022-06,113515.0
+cons_pacients,cantabria,2022-06,51919.0
+cons_pacients,castilla y leon,2022-06,145485.0
+cons_pacients,castilla-la mancha,2022-06,37997.0
+cons_pacients,cat,2022-06,294666.0
+cons_pacients,valencia,2022-06,330368.0
+cons_pacients,extremadura,2022-06,41690.0
+cons_pacients,galicia,2022-06,198323.0
+cons_pacients,madrid,2022-06,402685.0
+cons_pacients,murcia,2022-06,70053.0
+cons_pacients,navarra,2022-06,53910.0
+cons_pacients,pais vasco,2022-06,39034.0
+cons_pacients,rioja,2022-06,14837.0
+cons_pacients,ceuta,2022-06,3038.0
+cons_pacients,melilla,2022-06,3171.0
+cons_taxa,andalucia,2022-06,110.45
+cons_taxa,aragon,2022-06,43.12
+cons_taxa,asturias,2022-06,95.08
+cons_taxa,baleares,2022-06,41.17
+cons_taxa,canarias,2022-06,54.5
+cons_taxa,cantabria,2022-06,91.43
+cons_taxa,castilla y leon,2022-06,63.31
+cons_taxa,castilla-la mancha,2022-06,19.46
+cons_taxa,cat,2022-06,39.36
+cons_taxa,valencia,2022-06,68.76
+cons_taxa,extremadura,2022-06,40.79
+cons_taxa,galicia,2022-06,75.67
+cons_taxa,madrid,2022-06,59.59
+cons_taxa,murcia,2022-06,46.3
+cons_taxa,navarra,2022-06,83.38
+cons_taxa,pais vasco,2022-06,17.48
+cons_taxa,rioja,2022-06,47.14
+cons_taxa,ceuta,2022-06,41.06
+cons_taxa,melilla,2022-06,43.32
+cons_dies,andalucia,2022-06,107.0
+cons_dies,aragon,2022-06,95.0
+cons_dies,asturias,2022-06,70.0
+cons_dies,baleares,2022-06,50.0
+cons_dies,canarias,2022-06,101.0
+cons_dies,cantabria,2022-06,67.0
+cons_dies,castilla y leon,2022-06,65.0
+cons_dies,castilla-la mancha,2022-06,62.0
+cons_dies,cat,2022-06,82.0
+cons_dies,valencia,2022-06,69.0
+cons_dies,extremadura,2022-06,64.0
+cons_dies,galicia,2022-06,55.0
+cons_dies,madrid,2022-06,51.0
+cons_dies,murcia,2022-06,78.0
+cons_dies,navarra,2022-06,87.0
+cons_dies,pais vasco,2022-06,29.0
+cons_dies,rioja,2022-06,52.0
+cons_dies,ceuta,2022-06,32.0
+cons_dies,melilla,2022-06,22.0
+pacients,esp,2022-06,742518.0
+dies,esp,2022-06,113.39627976210541
+taxa,esp,2022-06,16.092539191738823
+cons_pacients,esp,2022-06,2907146.0
+cons_dies,esp,2022-06,79.63728825452867
+cons_taxa,esp,2022-06,63.00578356275818
+pacients,andalucia,2022-12,171935.0
+pacients,aragon,2022-12,25138.0
+pacients,asturias,2022-12,22956.0
+pacients,baleares,2022-12,13757.0
+pacients,canarias,2022-12,34556.0
+pacients,cantabria,2022-12,15314.0
+pacients,castilla y leon,2022-12,33967.0
+pacients,castilla-la mancha,2022-12,33275.0
+pacients,cat,2022-12,173494.0
+pacients,valencia,2022-12,56780.0
+pacients,extremadura,2022-12,21786.0
+pacients,galicia,2022-12,46161.0
+pacients,madrid,2022-12,72626.0
+pacients,murcia,2022-12,30383.0
+pacients,navarra,2022-12,8206.0
+pacients,pais vasco,2022-12,23029.0
+pacients,rioja,2022-12,8738.0
+pacients,ceuta,2022-12,1020.0
+pacients,melilla,2022-12,400.0
+taxa,andalucia,2022-12,20.830000000000002
+taxa,aragon,2022-12,18.9
+taxa,asturias,2022-12,23.08
+taxa,baleares,2022-12,11.7
+taxa,canarias,2022-12,16.509999999999998
+taxa,cantabria,2022-12,26.91
+taxa,castilla y leon,2022-12,14.76
+taxa,castilla-la mancha,2022-12,16.95
+taxa,cat,2022-12,22.91
+taxa,valencia,2022-12,11.68
+taxa,extremadura,2022-12,21.33
+taxa,galicia,2022-12,17.61
+taxa,madrid,2022-12,10.7
+taxa,murcia,2022-12,19.93
+taxa,navarra,2022-12,12.6
+taxa,pais vasco,2022-12,10.31
+taxa,rioja,2022-12,27.69
+taxa,ceuta,2022-12,13.770000000000001
+taxa,melilla,2022-12,5.4799999999999995
+dies,andalucia,2022-12,134.31166429173817
+dies,aragon,2022-12,127.6580475773729
+dies,asturias,2022-12,94.02835859905908
+dies,baleares,2022-12,122.14109180780693
+dies,canarias,2022-12,156.73677508970945
+dies,cantabria,2022-12,153.79032258064515
+dies,castilla y leon,2022-12,123.51853269349662
+dies,castilla-la mancha,2022-12,105.48528925619834
+dies,cat,2022-12,154.30831037384579
+dies,valencia,2022-12,88.58263473053893
+dies,extremadura,2022-12,155.70765629303222
+dies,galicia,2022-12,74.58770390589459
+dies,madrid,2022-12,63.50550766942968
+dies,murcia,2022-12,100.42227561465293
+dies,navarra,2022-12,85.04484523519376
+dies,pais vasco,2022-12,73.17347692040471
+dies,rioja,2022-12,111.46120393682764
+dies,melilla,2022-12,38.84
+mes6,aragon,2022-12,25.606028323653433
+mes6,canarias,2022-12,28.49354091908786
+mes6,cat,2022-12,31.572721073927628
+mes6,valencia,2022-12,13.490102853117296
+mes6,extremadura,2022-12,32.02012989993573
+mes6,galicia,2022-12,6.679412924330062
+cons_pacients,andalucia,2022-12,841731.0
+cons_pacients,aragon,2022-12,98304.0
+cons_pacients,asturias,2022-12,97682.0
+cons_pacients,baleares,2022-12,73470.0
+cons_pacients,canarias,2022-12,144676.0
+cons_pacients,cantabria,2022-12,61702.0
+cons_pacients,castilla y leon,2022-12,193044.0
+cons_pacients,castilla-la mancha,2022-12,62935.0
+cons_pacients,cat,2022-12,471422.0
+cons_pacients,valencia,2022-12,394575.0
+cons_pacients,extremadura,2022-12,83317.0
+cons_pacients,galicia,2022-12,210660.0
+cons_pacients,madrid,2022-12,671080.0
+cons_pacients,murcia,2022-12,114713.0
+cons_pacients,navarra,2022-12,57657.0
+cons_pacients,pais vasco,2022-12,69532.0
+cons_pacients,rioja,2022-12,13881.0
+cons_pacients,ceuta,2022-12,2797.0
+cons_pacients,melilla,2022-12,3462.0
+cons_taxa,andalucia,2022-12,102.06
+cons_taxa,aragon,2022-12,73.92
+cons_taxa,asturias,2022-12,98.2
+cons_taxa,baleares,2022-12,62.48
+cons_taxa,canarias,2022-12,69.19
+cons_taxa,cantabria,2022-12,108.44
+cons_taxa,castilla y leon,2022-12,83.98
+cons_taxa,castilla-la mancha,2022-12,32.09
+cons_taxa,cat,2022-12,62.26
+cons_taxa,valencia,2022-12,81.21
+cons_taxa,extremadura,2022-12,81.62
+cons_taxa,galicia,2022-12,80.37
+cons_taxa,madrid,2022-12,98.69
+cons_taxa,murcia,2022-12,75.28
+cons_taxa,navarra,2022-12,88.54
+cons_taxa,pais vasco,2022-12,31.08
+cons_taxa,rioja,2022-12,44.0
+cons_taxa,ceuta,2022-12,37.78
+cons_taxa,melilla,2022-12,47.38
+cons_dies,andalucia,2022-12,121.0
+cons_dies,aragon,2022-12,92.0
+cons_dies,asturias,2022-12,79.0
+cons_dies,baleares,2022-12,73.0
+cons_dies,canarias,2022-12,123.0
+cons_dies,cantabria,2022-12,80.0
+cons_dies,castilla y leon,2022-12,87.0
+cons_dies,castilla-la mancha,2022-12,60.0
+cons_dies,cat,2022-12,103.0
+cons_dies,valencia,2022-12,74.0
+cons_dies,extremadura,2022-12,81.0
+cons_dies,galicia,2022-12,63.0
+cons_dies,madrid,2022-12,51.0
+cons_dies,murcia,2022-12,95.0
+cons_dies,navarra,2022-12,110.0
+cons_dies,pais vasco,2022-12,44.0
+cons_dies,rioja,2022-12,46.0
+cons_dies,ceuta,2022-12,61.0
+cons_dies,melilla,2022-12,29.0
+pacients,esp,2022-12,793521.0
+dies,esp,2022-12,120.23960222132212
+taxa,esp,2022-12,17.09527263022875
+cons_pacients,esp,2022-12,3666640.0
+cons_dies,esp,2022-12,87.4056765867388
+cons_taxa,esp,2022-12,78.99703911291665
+pacients,andalucia,2023-06,192561.0
+pacients,aragon,2023-06,22822.0
+pacients,asturias,2023-06,24176.0
+pacients,baleares,2023-06,13861.0
+pacients,canarias,2023-06,36395.0
+pacients,cantabria,2023-06,16067.0
+pacients,castilla y leon,2023-06,34169.0
+pacients,castilla-la mancha,2023-06,33926.0
+pacients,cat,2023-06,172027.0
+pacients,valencia,2023-06,62258.0
+pacients,extremadura,2023-06,23847.0
+pacients,galicia,2023-06,47046.0
+pacients,madrid,2023-06,64628.0
+pacients,murcia,2023-06,33062.0
+pacients,navarra,2023-06,8240.0
+pacients,pais vasco,2023-06,24333.0
+pacients,rioja,2023-06,8831.0
+pacients,ceuta,2023-06,1089.0
+pacients,melilla,2023-06,626.0
+taxa,andalucia,2023-06,23.25
+taxa,aragon,2023-06,17.080000000000002
+taxa,asturias,2023-06,24.27
+taxa,baleares,2023-06,11.64
+taxa,canarias,2023-06,17.3
+taxa,cantabria,2023-06,28.16
+taxa,castilla y leon,2023-06,14.84
+taxa,castilla-la mancha,2023-06,17.25
+taxa,cat,2023-06,22.439999999999998
+taxa,valencia,2023-06,12.65
+taxa,extremadura,2023-06,23.39
+taxa,galicia,2023-06,17.93
+taxa,madrid,2023-06,9.42
+taxa,murcia,2023-06,21.53
+taxa,navarra,2023-06,12.64
+taxa,pais vasco,2023-06,10.879999999999999
+taxa,rioja,2023-06,27.81
+taxa,ceuta,2023-06,14.63
+taxa,melilla,2023-06,8.59
+dies,andalucia,2023-06,139.30659894786587
+dies,aragon,2023-06,126.15064411532731
+dies,asturias,2023-06,84.24363004632694
+dies,baleares,2023-06,120.96399971142053
+dies,canarias,2023-06,152.9315840087924
+dies,cantabria,2023-06,141.68233024211116
+dies,castilla y leon,2023-06,102.85325880183792
+dies,castilla-la mancha,2023-06,108.08857513411543
+dies,cat,2023-06,130.91009550826323
+dies,valencia,2023-06,79.59206848919014
+dies,extremadura,2023-06,146.8187193357655
+dies,galicia,2023-06,65.63420907197211
+dies,madrid,2023-06,44.69960388686018
+dies,murcia,2023-06,88.23489202105135
+dies,navarra,2023-06,74.44429611650486
+dies,pais vasco,2023-06,68.43726626392143
+dies,rioja,2023-06,100.49280942135658
+dies,ceuta,2023-06,116.20936639118457
+dies,melilla,2023-06,85.60862619808307
+mes6,andalucia,2023-06,24.951295745244362
+mes6,aragon,2023-06,18.332782402944527
+mes6,cat,2023-06,23.721647183290997
+mes6,valencia,2023-06,9.76651594975746
+mes6,galicia,2023-06,3.356566126769544
+cons_pacients,andalucia,2023-06,841731.0
+cons_pacients,aragon,2023-06,98304.0
+cons_pacients,asturias,2023-06,97682.0
+cons_pacients,baleares,2023-06,73470.0
+cons_pacients,canarias,2023-06,144676.0
+cons_pacients,cantabria,2023-06,61702.0
+cons_pacients,castilla y leon,2023-06,193044.0
+cons_pacients,castilla-la mancha,2023-06,62935.0
+cons_pacients,cat,2023-06,471422.0
+cons_pacients,valencia,2023-06,394575.0
+cons_pacients,extremadura,2023-06,83317.0
+cons_pacients,galicia,2023-06,210660.0
+cons_pacients,madrid,2023-06,671080.0
+cons_pacients,murcia,2023-06,114713.0
+cons_pacients,navarra,2023-06,57657.0
+cons_pacients,pais vasco,2023-06,69532.0
+cons_pacients,rioja,2023-06,13881.0
+cons_pacients,ceuta,2023-06,2797.0
+cons_pacients,melilla,2023-06,3462.0
+cons_taxa,andalucia,2023-06,101.57
+cons_taxa,aragon,2023-06,73.58
+cons_taxa,asturias,2023-06,97.97
+cons_taxa,baleares,2023-06,61.64
+cons_taxa,canarias,2023-06,68.79
+cons_taxa,cantabria,2023-06,108.13
+cons_taxa,castilla y leon,2023-06,83.86
+cons_taxa,castilla-la mancha,2023-06,31.99
+cons_taxa,cat,2023-06,61.49
+cons_taxa,valencia,2023-06,80.27
+cons_taxa,extremadura,2023-06,81.68
+cons_taxa,galicia,2023-06,80.28
+cons_taxa,madrid,2023-06,97.87
+cons_taxa,murcia,2023-06,74.74
+cons_taxa,navarra,2023-06,88.39
+cons_taxa,pais vasco,2023-06,31.08
+cons_taxa,rioja,2023-06,43.72
+cons_taxa,ceuta,2023-06,37.59
+cons_taxa,melilla,2023-06,47.51
+cons_dies,andalucia,2023-06,121.0
+cons_dies,aragon,2023-06,92.0
+cons_dies,asturias,2023-06,79.0
+cons_dies,baleares,2023-06,73.0
+cons_dies,canarias,2023-06,123.0
+cons_dies,cantabria,2023-06,80.0
+cons_dies,castilla y leon,2023-06,87.0
+cons_dies,castilla-la mancha,2023-06,60.0
+cons_dies,cat,2023-06,103.0
+cons_dies,valencia,2023-06,74.0
+cons_dies,extremadura,2023-06,81.0
+cons_dies,galicia,2023-06,63.0
+cons_dies,madrid,2023-06,51.0
+cons_dies,murcia,2023-06,95.0
+cons_dies,navarra,2023-06,110.0
+cons_dies,pais vasco,2023-06,44.0
+cons_dies,rioja,2023-06,46.0
+cons_dies,ceuta,2023-06,61.0
+cons_dies,melilla,2023-06,29.0
+pacients,esp,2023-06,819964.0
+dies,esp,2023-06,111.7827611943939
+taxa,esp,2023-06,17.54702471487038
+cons_pacients,esp,2023-06,3666640.0
+cons_dies,esp,2023-06,87.4056765867388
+cons_taxa,esp,2023-06,78.46841293599957
+pacients,andalucia,2023-12,205005.0
+pacients,aragon,2023-12,30077.0
+pacients,asturias,2023-12,24783.0
+pacients,baleares,2023-12,14584.0
+pacients,canarias,2023-12,33751.0
+pacients,cantabria,2023-12,18505.0
+pacients,castilla y leon,2023-12,31856.0
+pacients,castilla-la mancha,2023-12,33175.0
+pacients,cat,2023-12,183394.0
+pacients,valencia,2023-12,53384.0
+pacients,extremadura,2023-12,29294.0
+pacients,galicia,2023-12,45027.0
+pacients,madrid,2023-12,71693.0
+pacients,murcia,2023-12,34726.0
+pacients,navarra,2023-12,8536.0
+pacients,pais vasco,2023-12,21415.0
+pacients,rioja,2023-12,8505.0
+pacients,ceuta,2023-12,1012.0
+pacients,melilla,2023-12,813.0
+taxa,andalucia,2023-12,24.68
+taxa,aragon,2023-12,22.43
+taxa,asturias,2023-12,24.8
+taxa,baleares,2023-12,12.11
+taxa,canarias,2023-12,15.94
+taxa,cantabria,2023-12,32.36
+taxa,castilla y leon,2023-12,13.81
+taxa,castilla-la mancha,2023-12,16.830000000000002
+taxa,cat,2023-12,23.84
+taxa,valencia,2023-12,10.76
+taxa,extremadura,2023-12,28.759999999999998
+taxa,galicia,2023-12,17.32
+taxa,madrid,2023-12,10.360000000000001
+taxa,murcia,2023-12,22.52
+taxa,navarra,2023-12,12.98
+taxa,pais vasco,2023-12,9.54
+taxa,rioja,2023-12,26.64
+taxa,ceuta,2023-12,13.58
+taxa,melilla,2023-12,11.3
+dies,andalucia,2023-12,173.6526328626131
+dies,aragon,2023-12,146.5004155999601
+dies,asturias,2023-12,97.84166565791067
+dies,baleares,2023-12,124.7868211738892
+dies,canarias,2023-12,146.64993629818375
+dies,cantabria,2023-12,172.93709808159957
+dies,castilla y leon,2023-12,116.49726896032145
+dies,castilla-la mancha,2023-12,102.25033911077618
+dies,cat,2023-12,138.32383829351014
+dies,valencia,2023-12,88.3611756331485
+dies,extremadura,2023-12,181.07008261077354
+dies,galicia,2023-12,67.51364736713528
+dies,madrid,2023-12,50.625946745149456
+dies,murcia,2023-12,106.03124460058746
+dies,navarra,2023-12,94.0999297094658
+dies,pais vasco,2023-12,62.90282512257763
+dies,rioja,2023-12,106.417519106408
+dies,ceuta,2023-12,124.32608695652173
+dies,melilla,2023-12,97.29274292742927
+mes6,andalucia,2023-12,37.948466134972314
+mes6,aragon,2023-12,27.707138344914718
+mes6,cat,2023-12,29.859792032454717
+mes6,valencia,2023-12,15.187350142364753
+mes6,extremadura,2023-12,35.33091759404656
+mes6,melilla,2023-12,13.645879458794589
+cons_pacients,andalucia,2023-12,873266.0
+cons_pacients,aragon,2023-12,102342.0
+cons_pacients,asturias,2023-12,111880.0
+cons_pacients,baleares,2023-12,82062.0
+cons_pacients,canarias,2023-12,147952.0
+cons_pacients,cantabria,2023-12,38711.0
+cons_pacients,castilla y leon,2023-12,192492.0
+cons_pacients,castilla-la mancha,2023-12,52420.0
+cons_pacients,cat,2023-12,452496.0
+cons_pacients,valencia,2023-12,441605.0
+cons_pacients,extremadura,2023-12,98142.0
+cons_pacients,galicia,2023-12,212281.0
+cons_pacients,madrid,2023-12,728851.0
+cons_pacients,murcia,2023-12,120903.0
+cons_pacients,navarra,2023-12,66120.0
+cons_pacients,pais vasco,2023-12,78843.0
+cons_pacients,rioja,2023-12,15089.0
+cons_pacients,ceuta,2023-12,2751.0
+cons_pacients,melilla,2023-12,3836.0
+cons_taxa,andalucia,2023-12,105.13
+cons_taxa,aragon,2023-12,76.29
+cons_taxa,asturias,2023-12,112.0
+cons_taxa,baleares,2023-12,68.19
+cons_taxa,canarias,2023-12,69.84
+cons_taxa,cantabria,2023-12,67.67
+cons_taxa,castilla y leon,2023-12,83.45
+cons_taxa,castilla-la mancha,2023-12,26.61
+cons_taxa,cat,2023-12,58.85
+cons_taxa,valencia,2023-12,88.95
+cons_taxa,extremadura,2023-12,96.41
+cons_taxa,galicia,2023-12,81.69
+cons_taxa,madrid,2023-12,105.4
+cons_taxa,murcia,2023-12,78.43
+cons_taxa,navarra,2023-12,100.6
+cons_taxa,pais vasco,2023-12,35.14
+cons_taxa,rioja,2023-12,47.25
+cons_taxa,ceuta,2023-12,36.93
+cons_taxa,melilla,2023-12,53.27
+cons_dies,andalucia,2023-12,143.0
+cons_dies,aragon,2023-12,106.0
+cons_dies,asturias,2023-12,100.0
+cons_dies,baleares,2023-12,91.0
+cons_dies,canarias,2023-12,149.0
+cons_dies,cantabria,2023-12,90.0
+cons_dies,castilla y leon,2023-12,90.0
+cons_dies,castilla-la mancha,2023-12,60.0
+cons_dies,cat,2023-12,97.0
+cons_dies,valencia,2023-12,93.0
+cons_dies,extremadura,2023-12,106.0
+cons_dies,galicia,2023-12,73.0
+cons_dies,madrid,2023-12,67.0
+cons_dies,murcia,2023-12,110.0
+cons_dies,navarra,2023-12,114.0
+cons_dies,pais vasco,2023-12,61.0
+cons_dies,rioja,2023-12,54.0
+cons_dies,ceuta,2023-12,58.0
+cons_dies,melilla,2023-12,29.0
+pacients,esp,2023-12,849535.0
+dies,esp,2023-12,127.72237989017522
+taxa,esp,2023-12,18.10571824151034
+cons_pacients,esp,2023-12,3822042.0
+cons_dies,esp,2023-12,101.20381984290073
+cons_taxa,esp,2023-12,81.47413750399508
+pacients,andalucia,2024-06,203979.0
+pacients,aragon,2024-06,28121.0
+pacients,asturias,2024-06,23428.0
+pacients,baleares,2024-06,12623.0
+pacients,canarias,2024-06,34125.0
+pacients,cantabria,2024-06,16776.0
+pacients,castilla y leon,2024-06,30038.0
+pacients,castilla-la mancha,2024-06,36591.0
+pacients,cat,2024-06,189472.0
+pacients,valencia,2024-06,54731.0
+pacients,extremadura,2024-06,24280.0
+pacients,galicia,2024-06,50264.0
+pacients,madrid,2024-06,70286.0
+pacients,murcia,2024-06,34247.0
+pacients,navarra,2024-06,8581.0
+pacients,pais vasco,2024-06,22655.0
+pacients,rioja,2024-06,6292.0
+pacients,ceuta,2024-06,918.0
+pacients,melilla,2024-06,933.0
+taxa,andalucia,2024-06,24.39
+taxa,aragon,2024-06,20.84
+taxa,asturias,2024-06,23.37
+taxa,baleares,2024-06,10.379999999999999
+taxa,canarias,2024-06,15.93
+taxa,cantabria,2024-06,29.2
+taxa,castilla y leon,2024-06,12.97
+taxa,castilla-la mancha,2024-06,18.5
+taxa,cat,2024-06,24.17
+taxa,valencia,2024-06,10.9
+taxa,extremadura,2024-06,23.84
+taxa,galicia,2024-06,19.29
+taxa,madrid,2024-06,10.07
+taxa,murcia,2024-06,22.03
+taxa,navarra,2024-06,13.0
+taxa,pais vasco,2024-06,10.19
+taxa,rioja,2024-06,19.580000000000002
+taxa,ceuta,2024-06,12.21
+taxa,melilla,2024-06,13.09
+dies,andalucia,2024-06,169.3211507066904
+dies,aragon,2024-06,139.4128587176843
+dies,asturias,2024-06,82.68405326959194
+dies,baleares,2024-06,101.60033272597639
+dies,canarias,2024-06,127.47536996336996
+dies,cantabria,2024-06,139.07469003338102
+dies,castilla y leon,2024-06,100.28374059524602
+dies,castilla-la mancha,2024-06,117.59637615807166
+dies,cat,2024-06,136.611198488431
+dies,valencia,2024-06,79.5217335696406
+dies,extremadura,2024-06,163.74588138385502
+dies,galicia,2024-06,71.13443020849913
+dies,madrid,2024-06,47.132842955922946
+dies,murcia,2024-06,92.13674190440038
+dies,navarra,2024-06,78.07831255098473
+dies,pais vasco,2024-06,60.53506952107703
+dies,rioja,2024-06,63.85632549268913
+dies,melilla,2024-06,117.61307609860664
+mes6,andalucia,2024-06,31.636679952348036
+mes6,baleares,2024-06,13.630729620533947
+mes6,cat,2024-06,26.63754966433035
+mes6,valencia,2024-06,11.284315652920649
+mes6,extremadura,2024-06,28.992289950576602
+cons_pacients,andalucia,2024-06,848787.0
+cons_pacients,aragon,2024-06,107971.0
+cons_pacients,asturias,2024-06,110156.0
+cons_pacients,baleares,2024-06,82860.0
+cons_pacients,canarias,2024-06,139391.0
+cons_pacients,cantabria,2024-06,34871.0
+cons_pacients,castilla y leon,2024-06,174221.0
+cons_pacients,castilla-la mancha,2024-06,57056.0
+cons_pacients,cat,2024-06,537839.0
+cons_pacients,valencia,2024-06,459481.0
+cons_pacients,extremadura,2024-06,99640.0
+cons_pacients,galicia,2024-06,220033.0
+cons_pacients,madrid,2024-06,828698.0
+cons_pacients,murcia,2024-06,111567.0
+cons_pacients,navarra,2024-06,62337.0
+cons_pacients,pais vasco,2024-06,67314.0
+cons_pacients,rioja,2024-06,15567.0
+cons_pacients,ceuta,2024-06,3244.0
+cons_pacients,melilla,2024-06,3029.0
+cons_taxa,andalucia,2024-06,101.53
+cons_taxa,aragon,2024-06,79.98
+cons_taxa,asturias,2024-06,109.98
+cons_taxa,baleares,2024-06,68.04
+cons_taxa,canarias,2024-06,65.18
+cons_taxa,cantabria,2024-06,60.71
+cons_taxa,castilla y leon,2024-06,75.32
+cons_taxa,castilla-la mancha,2024-06,28.86
+cons_taxa,cat,2024-06,68.62
+cons_taxa,valencia,2024-06,91.53
+cons_taxa,extremadura,2024-06,97.86
+cons_taxa,galicia,2024-06,84.42
+cons_taxa,madrid,2024-06,118.59
+cons_taxa,murcia,2024-06,71.78
+cons_taxa,navarra,2024-06,94.26
+cons_taxa,pais vasco,2024-06,30.26
+cons_taxa,rioja,2024-06,48.45
+cons_taxa,ceuta,2024-06,43.14
+cons_taxa,melilla,2024-06,42.51
+cons_dies,andalucia,2024-06,135.0
+cons_dies,aragon,2024-06,110.0
+cons_dies,asturias,2024-06,93.0
+cons_dies,baleares,2024-06,80.0
+cons_dies,canarias,2024-06,147.0
+cons_dies,cantabria,2024-06,81.0
+cons_dies,castilla y leon,2024-06,80.0
+cons_dies,castilla-la mancha,2024-06,61.0
+cons_dies,cat,2024-06,98.0
+cons_dies,valencia,2024-06,81.0
+cons_dies,extremadura,2024-06,103.0
+cons_dies,galicia,2024-06,72.0
+cons_dies,madrid,2024-06,60.0
+cons_dies,murcia,2024-06,86.0
+cons_dies,navarra,2024-06,126.0
+cons_dies,pais vasco,2024-06,49.0
+cons_dies,rioja,2024-06,58.0
+cons_dies,ceuta,2024-06,62.0
+cons_dies,melilla,2024-06,25.0
+pacients,esp,2024-06,848340.0
+dies,esp,2024-06,120.9376013367602
+taxa,esp,2024-06,17.930884773011574
+cons_pacients,esp,2024-06,3964062.0
+cons_dies,esp,2024-06,93.78011620403515
+cons_taxa,esp,2024-06,83.78782578829292
+pacients,andalucia,2024-12,194159.0
+pacients,aragon,2024-12,28256.0
+pacients,asturias,2024-12,22131.0
+pacients,baleares,2024-12,14095.0
+pacients,canarias,2024-12,32948.0
+pacients,cantabria,2024-12,16925.0
+pacients,castilla y leon,2024-12,27525.0
+pacients,castilla-la mancha,2024-12,34694.0
+pacients,cat,2024-12,196911.0
+pacients,valencia,2024-12,56247.0
+pacients,extremadura,2024-12,24467.0
+pacients,galicia,2024-12,48335.0
+pacients,madrid,2024-12,73436.0
+pacients,murcia,2024-12,35156.0
+pacients,navarra,2024-12,10535.0
+pacients,pais vasco,2024-12,22609.0
+pacients,rioja,2024-12,6442.0
+pacients,ceuta,2024-12,784.0
+pacients,melilla,2024-12,928.0
+taxa,andalucia,2024-12,23.11
+taxa,aragon,2024-12,20.84
+taxa,asturias,2024-12,22.05
+taxa,baleares,2024-12,11.469999999999999
+taxa,canarias,2024-12,15.3
+taxa,cantabria,2024-12,29.37
+taxa,castilla y leon,2024-12,11.84
+taxa,castilla-la mancha,2024-12,17.48
+taxa,cat,2024-12,25.1
+taxa,valencia,2024-12,11.1
+taxa,extremadura,2024-12,24.04
+taxa,galicia,2024-12,18.52
+taxa,madrid,2024-12,10.41
+taxa,murcia,2024-12,22.45
+taxa,navarra,2024-12,15.82
+taxa,pais vasco,2024-12,10.17
+taxa,rioja,2024-12,19.91
+taxa,ceuta,2024-12,10.36
+taxa,melilla,2024-12,13.12
+dies,andalucia,2024-12,175.7840584263413
+dies,aragon,2024-12,144.38830690826728
+dies,asturias,2024-12,90.07966201256157
+dies,baleares,2024-12,98.45668676835757
+dies,canarias,2024-12,122.15390919023916
+dies,cantabria,2024-12,150.67184638109305
+dies,castilla y leon,2024-12,94.72061762034514
+dies,castilla-la mancha,2024-12,113.16795411310314
+dies,cat,2024-12,144.54138163942085
+dies,valencia,2024-12,93.61871744270806
+dies,extremadura,2024-12,177.61871091674502
+dies,galicia,2024-12,67.07522499224164
+dies,madrid,2024-12,48.03122446756359
+dies,murcia,2024-12,107.2592729548299
+dies,navarra,2024-12,93.63559563360228
+dies,pais vasco,2024-12,59.07921624131983
+dies,rioja,2024-12,64.08103073579633
+dies,ceuta,2024-12,82.69642857142857
+dies,melilla,2024-12,137.22844827586206
+mes6,andalucia,2024-12,33.38212681359092
+mes6,baleares,2024-12,14.643604114934373
+mes6,cat,2024-12,32.608255100019804
+mes6,extremadura,2024-12,33.11630604487677
+mes6,galicia,2024-12,3.91393607116996
+mes6,navarra,2024-12,14.153228286663504
+cons_pacients,andalucia,2024-12,866248.0
+cons_pacients,aragon,2024-12,109113.0
+cons_pacients,asturias,2024-12,109307.0
+cons_pacients,baleares,2024-12,79106.0
+cons_pacients,canarias,2024-12,158534.0
+cons_pacients,cantabria,2024-12,39011.0
+cons_pacients,castilla y leon,2024-12,174767.0
+cons_pacients,castilla-la mancha,2024-12,51499.0
+cons_pacients,cat,2024-12,518751.0
+cons_pacients,valencia,2024-12,423681.0
+cons_pacients,extremadura,2024-12,100116.0
+cons_pacients,galicia,2024-12,196267.0
+cons_pacients,madrid,2024-12,855951.0
+cons_pacients,murcia,2024-12,121138.0
+cons_pacients,navarra,2024-12,61635.0
+cons_pacients,pais vasco,2024-12,67189.0
+cons_pacients,rioja,2024-12,17136.0
+cons_pacients,ceuta,2024-12,5923.0
+cons_pacients,melilla,2024-12,1851.0
+cons_taxa,andalucia,2024-12,103.1
+cons_taxa,aragon,2024-12,80.56
+cons_taxa,asturias,2024-12,108.86
+cons_taxa,baleares,2024-12,64.35
+cons_taxa,canarias,2024-12,73.59
+cons_taxa,cantabria,2024-12,67.7
+cons_taxa,castilla y leon,2024-12,75.27
+cons_taxa,castilla-la mancha,2024-12,25.94
+cons_taxa,cat,2024-12,66.12
+cons_taxa,valencia,2024-12,83.5
+cons_taxa,extremadura,2024-12,98.32
+cons_taxa,galicia,2024-12,75.14
+cons_taxa,madrid,2024-12,121.37
+cons_taxa,murcia,2024-12,77.4
+cons_taxa,navarra,2024-12,92.63
+cons_taxa,pais vasco,2024-12,30.2
+cons_taxa,rioja,2024-12,53.01
+cons_taxa,ceuta,2024-12,78.21
+cons_taxa,melilla,2024-12,26.18
+cons_dies,andalucia,2024-12,150.0
+cons_dies,aragon,2024-12,128.0
+cons_dies,asturias,2024-12,97.0
+cons_dies,baleares,2024-12,84.0
+cons_dies,canarias,2024-12,157.0
+cons_dies,cantabria,2024-12,77.0
+cons_dies,castilla y leon,2024-12,89.0
+cons_dies,castilla-la mancha,2024-12,60.0
+cons_dies,cat,2024-12,110.0
+cons_dies,valencia,2024-12,93.0
+cons_dies,extremadura,2024-12,125.0
+cons_dies,galicia,2024-12,61.0
+cons_dies,madrid,2024-12,72.0
+cons_dies,murcia,2024-12,97.0
+cons_dies,navarra,2024-12,154.0
+cons_dies,pais vasco,2024-12,43.0
+cons_dies,rioja,2024-12,79.0
+cons_dies,ceuta,2024-12,83.0
+cons_dies,melilla,2024-12,23.0
+pacients,esp,2024-12,846583.0
+dies,esp,2024-12,125.49284122171127
+taxa,esp,2024-12,17.80462006599958
+cons_pacients,esp,2024-12,3957223.0
+cons_dies,esp,2024-12,105.1971713497066
+cons_taxa,esp,2024-12,83.21385502083339
+pacients,andalucia,2025-06,191034.0
+pacients,aragon,2025-06,26039.0
+pacients,asturias,2025-06,20957.0
+pacients,baleares,2025-06,15160.0
+pacients,canarias,2025-06,31879.0
+pacients,cantabria,2025-06,14652.0
+pacients,castilla y leon,2025-06,25107.0
+pacients,castilla-la mancha,2025-06,35900.0
+pacients,cat,2025-06,202114.0
+pacients,valencia,2025-06,50704.0
+pacients,extremadura,2025-06,21208.0
+pacients,galicia,2025-06,49223.0
+pacients,madrid,2025-06,70971.0
+pacients,murcia,2025-06,34315.0
+pacients,navarra,2025-06,9818.0
+pacients,pais vasco,2025-06,24251.0
+pacients,rioja,2025-06,7391.0
+pacients,ceuta,2025-06,1127.0
+pacients,melilla,2025-06,878.0
+taxa,andalucia,2025-06,22.58
+taxa,aragon,2025-06,19.04
+taxa,asturias,2025-06,20.8
+taxa,baleares,2025-06,12.2
+taxa,canarias,2025-06,14.61
+taxa,cantabria,2025-06,25.32
+taxa,castilla y leon,2025-06,10.76
+taxa,castilla-la mancha,2025-06,17.98
+taxa,cat,2025-06,25.39
+taxa,valencia,2025-06,9.85
+taxa,extremadura,2025-06,20.83
+taxa,galicia,2025-06,18.75
+taxa,madrid,2025-06,9.96
+taxa,murcia,2025-06,21.74
+taxa,navarra,2025-06,14.65
+taxa,pais vasco,2025-06,10.87
+taxa,rioja,2025-06,22.64
+taxa,ceuta,2025-06,14.78
+taxa,melilla,2025-06,12.44
+dies,andalucia,2025-06,160.0
+dies,aragon,2025-06,131.0
+dies,asturias,2025-06,79.0
+dies,baleares,2025-06,105.0
+dies,canarias,2025-06,109.0
+dies,cantabria,2025-06,128.0
+dies,castilla y leon,2025-06,80.0
+dies,castilla-la mancha,2025-06,116.0
+dies,cat,2025-06,148.0
+dies,valencia,2025-06,81.0
+dies,extremadura,2025-06,134.0
+dies,galicia,2025-06,69.0
+dies,madrid,2025-06,49.0
+dies,murcia,2025-06,97.0
+dies,navarra,2025-06,82.0
+dies,pais vasco,2025-06,61.0
+dies,rioja,2025-06,64.0
+dies,ceuta,2025-06,86.0
+dies,melilla,2025-06,89.0
+mes6,andalucia,2025-06,26.92
+mes6,aragon,2025-06,20.98
+mes6,asturias,2025-06,6.05
+mes6,baleares,2025-06,16.07
+mes6,canarias,2025-06,17.23
+mes6,cantabria,2025-06,21.31
+mes6,castilla y leon,2025-06,10.75
+mes6,castilla-la mancha,2025-06,31.46
+mes6,cat,2025-06,30.29
+mes6,valencia,2025-06,12.4
+mes6,extremadura,2025-06,21.29
+mes6,galicia,2025-06,4.24
+mes6,madrid,2025-06,0.46
+mes6,murcia,2025-06,13.13
+mes6,navarra,2025-06,9.76
+mes6,pais vasco,2025-06,0.81
+mes6,rioja,2025-06,1.98
+mes6,ceuta,2025-06,6.74
+mes6,melilla,2025-06,9.68
+cons_pacients,andalucia,2025-06,852289.0
+cons_pacients,aragon,2025-06,120052.0
+cons_pacients,asturias,2025-06,105584.0
+cons_pacients,baleares,2025-06,75165.0
+cons_pacients,canarias,2025-06,150975.0
+cons_pacients,cantabria,2025-06,37646.0
+cons_pacients,castilla y leon,2025-06,174860.0
+cons_pacients,castilla-la mancha,2025-06,58700.0
+cons_pacients,cat,2025-06,546114.0
+cons_pacients,valencia,2025-06,439519.0
+cons_pacients,extremadura,2025-06,90374.0
+cons_pacients,galicia,2025-06,193336.0
+cons_pacients,madrid,2025-06,799441.0
+cons_pacients,murcia,2025-06,115511.0
+cons_pacients,navarra,2025-06,61218.0
+cons_pacients,pais vasco,2025-06,69601.0
+cons_pacients,rioja,2025-06,10070.0
+cons_pacients,ceuta,2025-06,4294.0
+cons_pacients,melilla,2025-06,1114.0
+cons_taxa,andalucia,2025-06,100.75
+cons_taxa,aragon,2025-06,87.77
+cons_taxa,asturias,2025-06,104.81
+cons_taxa,baleares,2025-06,60.5
+cons_taxa,canarias,2025-06,69.21
+cons_taxa,cantabria,2025-06,65.07
+cons_taxa,castilla y leon,2025-06,74.95
+cons_taxa,castilla-la mancha,2025-06,29.4
+cons_taxa,cat,2025-06,68.6
+cons_taxa,valencia,2025-06,85.39
+cons_taxa,extremadura,2025-06,88.76
+cons_taxa,galicia,2025-06,73.66
+cons_taxa,madrid,2025-06,112.14
+cons_taxa,murcia,2025-06,73.18
+cons_taxa,navarra,2025-06,91.34
+cons_taxa,pais vasco,2025-06,31.21
+cons_taxa,rioja,2025-06,30.85
+cons_taxa,ceuta,2025-06,56.33
+cons_taxa,melilla,2025-06,15.79
+cons_dies,andalucia,2025-06,127.0
+cons_dies,aragon,2025-06,138.0
+cons_dies,asturias,2025-06,89.0
+cons_dies,baleares,2025-06,60.0
+cons_dies,canarias,2025-06,150.0
+cons_dies,cantabria,2025-06,61.0
+cons_dies,castilla y leon,2025-06,88.0
+cons_dies,castilla-la mancha,2025-06,61.0
+cons_dies,cat,2025-06,112.0
+cons_dies,valencia,2025-06,85.0
+cons_dies,extremadura,2025-06,110.0
+cons_dies,galicia,2025-06,57.0
+cons_dies,madrid,2025-06,63.0
+cons_dies,murcia,2025-06,83.0
+cons_dies,navarra,2025-06,142.0
+cons_dies,pais vasco,2025-06,43.0
+cons_dies,rioja,2025-06,85.0
+cons_dies,ceuta,2025-06,65.0
+cons_dies,melilla,2025-06,9.0
+pacients,esp,2025-06,832728.0
+dies,esp,2025-06,118.57886728919887
+mes6,esp,2025-06,19.64693560202131
+taxa,esp,2025-06,17.34899157194264
+cons_pacients,esp,2025-06,3905863.0
+cons_dies,esp,2025-06,95.98238519886642
+cons_taxa,esp,2025-06,81.37478501679026
+pacients,andalucia,2025-12,199950.0
+pacients,aragon,2025-12,25783.0
+pacients,asturias,2025-12,22402.0
+pacients,baleares,2025-12,17075.0
+pacients,canarias,2025-12,32131.0
+pacients,cantabria,2025-12,14490.0
+pacients,castilla y leon,2025-12,24786.0
+pacients,castilla-la mancha,2025-12,36491.0
+pacients,cat,2025-12,197768.0
+pacients,valencia,2025-12,51600.0
+pacients,extremadura,2025-12,22404.0
+pacients,galicia,2025-12,49554.0
+pacients,madrid,2025-12,80525.0
+pacients,murcia,2025-12,34197.0
+pacients,navarra,2025-12,10861.0
+pacients,pais vasco,2025-12,24069.0
+pacients,rioja,2025-12,7822.0
+pacients,ceuta,2025-12,931.0
+pacients,melilla,2025-12,901.0
+taxa,andalucia,2025-12,23.51
+taxa,aragon,2025-12,18.71
+taxa,asturias,2025-12,22.12
+taxa,baleares,2025-12,13.62
+taxa,canarias,2025-12,14.59
+taxa,cantabria,2025-12,24.92
+taxa,castilla y leon,2025-12,10.57
+taxa,castilla-la mancha,2025-12,18.17
+taxa,cat,2025-12,24.84
+taxa,valencia,2025-12,9.91
+taxa,extremadura,2025-12,21.96
+taxa,galicia,2025-12,18.82
+taxa,madrid,2025-12,11.23
+taxa,murcia,2025-12,21.52
+taxa,navarra,2025-12,16.08
+taxa,pais vasco,2025-12,10.81
+taxa,rioja,2025-12,23.8
+taxa,ceuta,2025-12,12.12
+taxa,melilla,2025-12,12.73
+dies,andalucia,2025-12,173.0
+dies,aragon,2025-12,132.0
+dies,asturias,2025-12,91.0
+dies,baleares,2025-12,105.0
+dies,canarias,2025-12,106.0
+dies,cantabria,2025-12,137.0
+dies,castilla y leon,2025-12,87.0
+dies,castilla-la mancha,2025-12,117.0
+dies,cat,2025-12,142.0
+dies,valencia,2025-12,88.0
+dies,extremadura,2025-12,135.0
+dies,galicia,2025-12,73.0
+dies,madrid,2025-12,50.0
+dies,murcia,2025-12,103.0
+dies,navarra,2025-12,96.0
+dies,pais vasco,2025-12,64.0
+dies,rioja,2025-12,78.0
+dies,ceuta,2025-12,94.0
+dies,melilla,2025-12,82.0
+mes6,andalucia,2025-12,32.16
+mes6,aragon,2025-12,21.69
+mes6,asturias,2025-12,10.43
+mes6,baleares,2025-12,22.44
+mes6,canarias,2025-12,17.35
+mes6,cantabria,2025-12,26.22
+mes6,castilla y leon,2025-12,13.8
+mes6,castilla-la mancha,2025-12,16.49
+mes6,cat,2025-12,31.97
+mes6,valencia,2025-12,16.1
+mes6,extremadura,2025-12,23.11
+mes6,galicia,2025-12,5.67
+mes6,madrid,2025-12,0.82
+mes6,murcia,2025-12,19.34
+mes6,navarra,2025-12,16.73
+mes6,pais vasco,2025-12,2.26
+mes6,rioja,2025-12,6.44
+mes6,ceuta,2025-12,15.15
+mes6,melilla,2025-12,8.21
+cons_pacients,andalucia,2025-12,852889.0
+cons_pacients,aragon,2025-12,124482.0
+cons_pacients,asturias,2025-12,116483.0
+cons_pacients,baleares,2025-12,90670.0
+cons_pacients,canarias,2025-12,143744.0
+cons_pacients,cantabria,2025-12,37331.0
+cons_pacients,castilla y leon,2025-12,185112.0
+cons_pacients,castilla-la mancha,2025-12,52788.0
+cons_pacients,cat,2025-12,509602.0
+cons_pacients,valencia,2025-12,434023.0
+cons_pacients,extremadura,2025-12,92290.0
+cons_pacients,galicia,2025-12,205248.0
+cons_pacients,madrid,2025-12,965548.0
+cons_pacients,murcia,2025-12,112064.0
+cons_pacients,navarra,2025-12,61166.0
+cons_pacients,pais vasco,2025-12,75612.0
+cons_pacients,rioja,2025-12,8481.0
+cons_pacients,ceuta,2025-12,4383.0
+cons_pacients,melilla,2025-12,938.0
+cons_taxa,andalucia,2025-12,100.27
+cons_taxa,aragon,2025-12,90.33
+cons_taxa,asturias,2025-12,115.03
+cons_taxa,baleares,2025-12,72.3
+cons_taxa,canarias,2025-12,65.25
+cons_taxa,cantabria,2025-12,64.2
+cons_taxa,castilla y leon,2025-12,78.93
+cons_taxa,castilla-la mancha,2025-12,26.29
+cons_taxa,cat,2025-12,64.0
+cons_taxa,valencia,2025-12,83.35
+cons_taxa,extremadura,2025-12,90.46
+cons_taxa,galicia,2025-12,77.94
+cons_taxa,madrid,2025-12,134.69
+cons_taxa,murcia,2025-12,70.53
+cons_taxa,navarra,2025-12,90.58
+cons_taxa,pais vasco,2025-12,33.96
+cons_taxa,rioja,2025-12,25.81
+cons_taxa,ceuta,2025-12,57.04
+cons_taxa,melilla,2025-12,13.26
+cons_dies,andalucia,2025-12,136.0
+cons_dies,aragon,2025-12,138.0
+cons_dies,asturias,2025-12,103.0
+cons_dies,baleares,2025-12,71.0
+cons_dies,canarias,2025-12,162.0
+cons_dies,cantabria,2025-12,61.0
+cons_dies,castilla y leon,2025-12,102.0
+cons_dies,castilla-la mancha,2025-12,64.0
+cons_dies,cat,2025-12,120.0
+cons_dies,valencia,2025-12,95.0
+cons_dies,extremadura,2025-12,112.0
+cons_dies,galicia,2025-12,63.0
+cons_dies,madrid,2025-12,68.0
+cons_dies,murcia,2025-12,89.0
+cons_dies,navarra,2025-12,152.0
+cons_dies,pais vasco,2025-12,49.0
+cons_dies,rioja,2025-12,32.0
+cons_dies,ceuta,2025-12,72.0
+cons_dies,melilla,2025-12,16.0
+pacients,esp,2025-12,853740.0
+dies,esp,2025-12,121.59670508585752
+mes6,esp,2025-12,21.640232670368025
+taxa,esp,2025-12,17.69557520142061
+cons_pacients,esp,2025-12,4072854.0
+cons_dies,esp,2025-12,101.72645496253978
+cons_taxa,esp,2025-12,84.41628714788514
+pacients,andalucia,2026-06,196601.0
+pacients,aragon,2026-06,27474.0
+pacients,asturias,2026-06,23395.0
+pacients,baleares,2026-06,17245.0
+pacients,canarias,2026-06,34382.0
+pacients,cantabria,2026-06,15313.0
+pacients,castilla y leon,2026-06,33034.0
+pacients,castilla-la mancha,2026-06,39168.0
+pacients,cat,2026-06,208214.0
+pacients,valencia,2026-06,54153.0
+pacients,extremadura,2026-06,22017.0
+pacients,galicia,2026-06,57680.0
+pacients,madrid,2026-06,84046.0
+pacients,murcia,2026-06,34167.0
+pacients,navarra,2026-06,9818.0
+pacients,pais vasco,2026-06,30197.0
+pacients,rioja,2026-06,8571.0
+pacients,ceuta,2026-06,979.0
+pacients,melilla,2026-06,805.0
+taxa,andalucia,2026-06,22.99
+taxa,aragon,2026-06,19.8
+taxa,asturias,2026-06,23.0
+taxa,baleares,2026-06,13.61
+taxa,canarias,2026-06,15.49
+taxa,cantabria,2026-06,26.23
+taxa,castilla y leon,2026-06,14.01
+taxa,castilla-la mancha,2026-06,19.51
+taxa,cat,2026-06,25.82
+taxa,valencia,2026-06,10.28
+taxa,extremadura,2026-06,21.52
+taxa,galicia,2026-06,22.0
+taxa,madrid,2026-06,11.65
+taxa,murcia,2026-06,21.33
+taxa,navarra,2026-06,14.45
+taxa,pais vasco,2026-06,13.45
+taxa,rioja,2026-06,25.83
+taxa,ceuta,2026-06,12.81
+taxa,melilla,2026-06,11.4
+dies,andalucia,2026-06,176.0
+dies,aragon,2026-06,147.0
+dies,asturias,2026-06,86.0
+dies,baleares,2026-06,106.0
+dies,canarias,2026-06,107.0
+dies,cantabria,2026-06,137.0
+dies,castilla y leon,2026-06,101.0
+dies,castilla-la mancha,2026-06,115.0
+dies,cat,2026-06,147.0
+dies,valencia,2026-06,88.0
+dies,extremadura,2026-06,128.0
+dies,galicia,2026-06,89.0
+dies,madrid,2026-06,49.0
+dies,murcia,2026-06,95.0
+dies,navarra,2026-06,98.0
+dies,pais vasco,2026-06,85.0
+dies,rioja,2026-06,86.0
+dies,ceuta,2026-06,102.0
+dies,melilla,2026-06,92.0
+mes6,andalucia,2026-06,30.7
+mes6,aragon,2026-06,28.4
+mes6,asturias,2026-06,8.7
+mes6,baleares,2026-06,17.4
+mes6,canarias,2026-06,17.6
+mes6,cantabria,2026-06,25.2
+mes6,castilla y leon,2026-06,16.1
+mes6,castilla-la mancha,2026-06,16.2
+mes6,cat,2026-06,30.6
+mes6,valencia,2026-06,14.9
+mes6,extremadura,2026-06,21.1
+mes6,galicia,2026-06,10.6
+mes6,madrid,2026-06,1.2
+mes6,murcia,2026-06,13.4
+mes6,navarra,2026-06,16.5
+mes6,pais vasco,2026-06,7.3
+mes6,rioja,2026-06,8.6
+mes6,ceuta,2026-06,16.0
+mes6,melilla,2026-06,14.7
+cons_pacients,andalucia,2026-06,904922.0
+cons_pacients,aragon,2026-06,148260.0
+cons_pacients,asturias,2026-06,120827.0
+cons_pacients,baleares,2026-06,95501.0
+cons_pacients,canarias,2026-06,158358.0
+cons_pacients,cantabria,2026-06,38074.0
+cons_pacients,castilla y leon,2026-06,205431.0
+cons_pacients,castilla-la mancha,2026-06,55104.0
+cons_pacients,cat,2026-06,522673.0
+cons_pacients,valencia,2026-06,447671.0
+cons_pacients,extremadura,2026-06,85158.0
+cons_pacients,galicia,2026-06,230614.0
+cons_pacients,madrid,2026-06,996955.0
+cons_pacients,murcia,2026-06,106270.0
+cons_pacients,navarra,2026-06,63402.0
+cons_pacients,pais vasco,2026-06,96177.0
+cons_pacients,rioja,2026-06,7450.0
+cons_pacients,ceuta,2026-06,4848.0
+cons_pacients,melilla,2026-06,1572.0
+cons_taxa,andalucia,2026-06,105.83
+cons_taxa,aragon,2026-06,106.86
+cons_taxa,asturias,2026-06,118.79
+cons_taxa,baleares,2026-06,75.38
+cons_taxa,canarias,2026-06,71.34
+cons_taxa,cantabria,2026-06,65.22
+cons_taxa,castilla y leon,2026-06,87.15
+cons_taxa,castilla-la mancha,2026-06,27.44
+cons_taxa,cat,2026-06,64.81
+cons_taxa,valencia,2026-06,84.94
+cons_taxa,extremadura,2026-06,83.25
+cons_taxa,galicia,2026-06,87.96
+cons_taxa,madrid,2026-06,138.14
+cons_taxa,murcia,2026-06,66.35
+cons_taxa,navarra,2026-06,93.31
+cons_taxa,pais vasco,2026-06,42.85
+cons_taxa,rioja,2026-06,22.46
+cons_taxa,ceuta,2026-06,63.45
+cons_taxa,melilla,2026-06,22.25
+cons_dies,andalucia,2026-06,130.0
+cons_dies,aragon,2026-06,165.0
+cons_dies,asturias,2026-06,105.0
+cons_dies,baleares,2026-06,66.0
+cons_dies,canarias,2026-06,144.0
+cons_dies,cantabria,2026-06,54.0
+cons_dies,castilla y leon,2026-06,104.0
+cons_dies,castilla-la mancha,2026-06,66.0
+cons_dies,cat,2026-06,120.0
+cons_dies,valencia,2026-06,87.0
+cons_dies,extremadura,2026-06,93.0
+cons_dies,galicia,2026-06,70.0
+cons_dies,madrid,2026-06,60.0
+cons_dies,murcia,2026-06,70.0
+cons_dies,navarra,2026-06,126.0
+cons_dies,pais vasco,2026-06,54.0
+cons_dies,rioja,2026-06,26.0
+cons_dies,ceuta,2026-06,83.0
+cons_dies,melilla,2026-06,17.0
+pacients,esp,2026-06,897259.0
+dies,esp,2026-06,123.96261614539392
+mes6,esp,2026-06,20.923080849565178
+taxa,esp,2026-06,18.466448869494144
+cons_pacients,esp,2026-06,4289267.0
+cons_dies,esp,2026-06,97.39331358947811
+cons_taxa,esp,2026-06,88.2703693239172
