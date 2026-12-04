@@ -45,7 +45,7 @@ def _busca(sal) -> dict[str, list[int]]:
 
 
 def _llegeix(ident: int) -> pd.DataFrame:
-    r = get(CSV.format(id=ident), timeout=900)
+    r = _get_ine(CSV.format(id=ident), timeout=900)
     df = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig")
     df.columns = [c.strip() for c in df.columns]
     mun = next(c for c in df.columns if c.startswith("Municipios"))
@@ -115,10 +115,85 @@ def _idescat(sal, mun: pd.DataFrame) -> str:
     return "\n".join(lineas)
 
 
+_CA_INE: str | None = None
+
+
+def _ca_ine() -> str | bool:
+    """www.ine.es no envía el certificado intermedio y la verificación TLS falla. Se descarga el intermedio
+    de la URL «CA Issuers» (AIA) del propio certificado y se añade a los de certifi: se sigue verificando."""
+    global _CA_INE
+    if _CA_INE:
+        return _CA_INE
+    import pathlib, ssl, subprocess, tempfile, certifi, re
+    pem = ssl.get_server_certificate(("www.ine.es", 443))
+    txt = subprocess.run(["openssl", "x509", "-noout", "-text"], input=pem, capture_output=True, text=True).stdout
+    url = re.search(r"CA Issuers - URI:(\S+)", txt).group(1)
+    der = get(url, timeout=60).content
+    inter = subprocess.run(["openssl", "x509", "-inform", "DER" if not der.startswith(b"-----") else "PEM"], input=der, capture_output=True).stdout.decode()
+    f = pathlib.Path(tempfile.gettempdir()) / "ca_ine.pem"
+    f.write_text(pathlib.Path(certifi.where()).read_text() + "\n" + inter)
+    _CA_INE = str(f)
+    return _CA_INE
+
+
+def _get_ine(url: str, **kw):
+    try:
+        return get(url, **kw)
+    except Exception:  # noqa: BLE001
+        return get(url, verify=_ca_ine(), **kw)
+
+
+CENS_NAC = "Población por sexo y país de nacionalidad (principales países)"
+
+
+def _cens_seccio(sal) -> str:
+    """Censo anual de población (INE, operación 463): población por país de nacionalidad (principales países y resto
+    de cada continente) por municipio y sección censal. Una tabla por provincia; se localiza por el primer valor
+    territorial. Se guarda en largo: codi (5 cifras municipio, 10 sección), nac, any, valor."""
+    from .ambito import AMBITO as AMB
+    taules = get(f"{API}/TABLAS_OPERACION/463", timeout=120).json()
+    ids = {}
+    for t in taules:
+        if t["Nombre"].strip() != CENS_NAC:
+            continue
+        try:
+            g = get(f"{API}/GRUPOS_TABLA/{t['Id']}", pausa=0.1).json()
+            v = get(f"{API}/VALORES_GRUPOSTABLA/{t['Id']}/{g[0]['Id']}", pausa=0.1).json()
+        except Exception:  # noqa: BLE001
+            continue
+        prov = next((x["Codigo"] for x in v if x.get("FK_Variable") == 115), None)
+        if prov in AMB:
+            ids[prov] = t["Id"]
+        if len(ids) == len(AMB):
+            break
+    files = []
+    for prov, ident in ids.items():
+        d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": 6, "tv": "18:451"}, timeout=900).json()
+        for sr in d:
+            md = {m.get("T3_Variable"): m for m in sr.get("MetaData") or []}
+            terr = next((m for k, m in md.items() if k in ("Secciones", "Municipios", "Provincias")), None)
+            nac = (md.get("Nacionalidad") or md.get("País de nacionalidad") or {}).get("Nombre")
+            if not terr or not nac:
+                continue
+            for x in sr.get("Data") or []:
+                if x.get("Valor") is not None:
+                    files.append((terr["Codigo"], nac, int(x["Anyo"]), x["Valor"]))
+    df = pd.DataFrame(files, columns=["codi", "nac", "any", "valor"])
+    if df.empty:
+        raise ValueError(f"cens per secció: sense dades (taules {ids})")
+    df.to_csv(sal / "cens_seccio.csv.gz", index=False)
+    return (f"cens anual per secció ({ids}): {len(df)} files, anys {df['any'].min()}-{df['any'].max()}, "
+            f"{df[df['codi'].str.len() == 10]['codi'].nunique()} seccions, {df[df['codi'].str.len() == 5]['codi'].nunique()} municipis")
+
+
 def ejecutar() -> str:
     from .territorio import municipios
     sal = carpeta("nacionalitat")
     lineas = []
+    try:
+        lineas.append(_cens_seccio(sal))
+    except Exception as e:  # noqa: BLE001
+        lineas.append(f"cens per secció: ERROR {type(e).__name__}: {str(e)[:300]}")
     try:
         m = municipios()
         col = next(c for c in m.columns if c in ("codi_idescat", "codi", "codi6", "codi_municipi"))
