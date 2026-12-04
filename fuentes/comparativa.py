@@ -150,14 +150,14 @@ SAN = "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones
 CCAA_SISLE = ["ANDALUC", "ARAG", "ASTURIAS", "BALEARES", "CANARIAS", "CANTABRIA", "CASTILLA Y LE", "CASTILLA-LA MANCHA",
               "CASTILLA LA MANCHA", "CATALU", "VALENCIANA", "EXTREMADURA", "GALICIA", "MADRID", "MURCIA", "NAVARRA",
               "PA[IÍ]S VASCO", "RIOJA", "CEUTA", "MELILLA"]
-FILA = re.compile(r"^([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\. -]*?)\s+((?:[\d\.,]+|-)(?:\s+(?:[\d\.,]+|-))*)\s*$")
+FILA = re.compile(r"^([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\.,' -]*?)\s+((?:[\d\.,]+|-+)(?:\s+(?:[\d\.,]+|-+))*)\s*$")
 NOM_CCAA = re.compile("|".join(CCAA_SISLE))
 MESOS_SISLE = {"ene": 1, "jun": 6, "junio": 6, "dic": 12, "diciembre": 12}
 
 
 def _num(x: str) -> float | None:
     x = x.strip()
-    if x in ("-", ""):
+    if x == "" or set(x) == {"-"}:
         return None
     if re.fullmatch(r"\d{1,3}(\.\d{3})+", x):  # 208.214
         return float(x.replace(".", ""))
@@ -177,45 +177,91 @@ def _zona_sisle(nom: str) -> str:
     return n
 
 
+def _sisle_blocs(text_pagines: list[str]) -> dict:
+    """Bloques de filas por comunidad de cada lista: {"q": [bloque, ...], "c": [...]}, bloque = {zona: [valores]}.
+    Un bloque se cierra cuando una comunidad se repite o cuando, con la tabla ya completa, aparece otra línea."""
+    blocs, llista, act, cap = {"q": [], "c": []}, None, None, []
+    for txt in text_pagines:
+        for l in (txt or "").splitlines():
+            u = l.strip()
+            if not u:
+                continue
+            up = u.upper()
+            if "ESPERA DE CONSULTAS" in up or "CONSULTAS EXTERNAS" in up:
+                if llista != "c":
+                    llista, act = "c", None
+            elif "ESPERA QUIR" in up:
+                if llista != "q":
+                    llista, act = "q", None
+            m = FILA.match(u)
+            if not (m and llista and NOM_CCAA.search(m.group(1))):
+                if act is not None and len(act) >= 17:
+                    act = None
+                if act is None:
+                    cap.append(u)
+                continue
+            z = _zona_sisle(m.group(1))
+            if act is None or z in act:
+                act = {"_cap": " ".join(cap[-12:])}
+                cap = []
+                blocs[llista].append(act)
+            act[z] = [_num(x) for x in m.group(2).split()]
+    return blocs
+
+
 def _sisle_pdf(contingut: bytes) -> dict:
-    """{(serie, zona): valor} de un PDF «Datos por comunidad autónoma» (último número de cada fila = TOTAL)."""
+    """{(serie, zona): valor} de un PDF «Datos por comunidad autónoma».
+
+    Quirúrgica: bloques 1-4 = pacientes, tasa, días y % de más de 6 meses por especialidad. Consultas: bloques 1-3 =
+    pacientes, tasa y días. La columna TOTAL va al final (informes recientes), al principio (consultas antiguas) o no
+    existe (quirúrgica antigua): se detecta con la suma de los pacientes y, si falta, se calcula (tasa = suma; días y %
+    = media ponderada por los pacientes de cada especialidad)."""
     import pypdf
     r = pypdf.PdfReader(io.BytesIO(contingut))
-    out, llista, cap, vistos = {}, None, None, set()
-    for pg in r.pages:
-        for l in (pg.extract_text() or "").splitlines():
-            u = l.strip()
-            up = u.upper()
-            if "ESPERA QUIR" in up and ("SITUACI" in up or "LISTA" in up):
-                llista = "q"
-            elif "ESPERA DE CONSULTAS" in up or "CONSULTAS EXTERNAS" in up:
-                llista = "c"
-            if "procesos seleccionados" in u.lower() or "PROCESOS" in up and "LISTA" in up:
-                cap = None
-                continue
-            if re.match(r"^N[úu]mero de pacientes", u):
-                cap = "pacients"
-            elif re.match(r"^Tasas? (de pacientes )?(en espera )?por 1\.?000", u):
-                cap = "taxa"
-            elif re.match(r"^Tiempos? medios? de espera", u):
-                cap = "dies"
-            elif re.match(r"^Porcentaje de pacientes", u):
-                cap = "mes6" if llista == "q" else None
-            m = FILA.match(u)
-            if not m or not cap or not llista or not NOM_CCAA.search(m.group(1)):
-                continue
-            vals = m.group(2).split()
-            v = _num(vals[-1])
-            k = ("" if llista == "q" else "cons_") + cap
-            z = _zona_sisle(m.group(1))
-            if v is not None and (k, z) not in vistos:
-                vistos.add((k, z))
-                out[(k, z)] = v
+    return _sisle_valors(_sisle_blocs([pg.extract_text() or "" for pg in r.pages]))
+
+
+def _sisle_valors(blocs: dict) -> dict:
+    out = {}
+    for llista, caps in (("q", ["pacients", "taxa", "dies", "mes6"]), ("c", ["pacients", "taxa", "dies"])):
+        bs = [b for b in blocs[llista] if len(b) >= 16][: len(caps)]
+        if not bs:
+            continue
+        pac = {z: v for z, v in bs[0].items() if z != "_cap"}
+        cap0 = bs[0]["_cap"]
+        if re.search(r"(Aut[oó]noma|^)\s*TOTAL\b", cap0):
+            pos = "ini"
+        elif re.search(r"\bTOTAL\b", cap0):
+            pos = "fi"
+        else:
+            pos = None
+        pre = "" if llista == "q" else "cons_"
+        for cap, b in zip(caps, bs):
+            for z, v in b.items():
+                if z == "_cap":
+                    continue
+                if pos == "fi":
+                    val = v[-1]
+                elif pos == "ini":
+                    val = v[0]
+                else:
+                    pz = pac.get(z)
+                    if cap == "pacients":
+                        val = sum(x or 0 for x in v)
+                    elif cap == "taxa":
+                        val = sum(x or 0 for x in v)
+                    elif pz and len(pz) == len(v) and sum(x or 0 for x in pz):
+                        val = sum((a or 0) * (x or 0) for a, x in zip(pz, v)) / sum(a or 0 for a, x in zip(pz, v) if x is not None)
+                    else:
+                        val = None
+                if val is not None:
+                    out[(pre + cap, z)] = val
     return out
 
 
 def _sisle_esp(d: dict) -> dict:
-    """Añade el total de España calculado con todas las comunidades."""
+    """Añade el total de España calculado con todas las comunidades (días y %: media ponderada por pacientes con las
+    comunidades que tienen el dato, si suman al menos el 95 % de los pacientes)."""
     for pre in ("", "cons_"):
         zs = [z for (k, z) in d if k == pre + "pacients" and z != "esp"]
         pac = {z: d[(pre + "pacients", z)] for z in zs}
@@ -223,16 +269,15 @@ def _sisle_esp(d: dict) -> dict:
             continue
         tot = sum(pac.values())
         d[(pre + "pacients", "esp")] = tot
-        dd = {z: d.get((pre + "dies", z)) for z in zs}
-        if all(dd[z] is not None for z in zs):
-            d[(pre + "dies", "esp")] = sum(pac[z] * dd[z] for z in zs) / tot
-        tx = {z: d.get((pre + "taxa", z)) for z in zs}
-        if all(tx[z] for z in zs):
-            d[(pre + "taxa", "esp")] = tot / sum(pac[z] / tx[z] for z in zs)
-        if pre == "":
-            m6 = {z: d.get(("mes6", z)) for z in zs}
-            if all(m6[z] is not None for z in zs):
-                d[("mes6", "esp")] = sum(pac[z] * m6[z] for z in zs) / tot
+        for k in ("dies", "mes6") if pre == "" else ("dies",):
+            ok = [z for z in zs if d.get((pre + k, z)) is not None]
+            pes = sum(pac[z] for z in ok)
+            if pes >= 0.95 * tot:
+                d[(pre + k, "esp")] = sum(pac[z] * d[(pre + k, z)] for z in ok) / pes
+        ok = [z for z in zs if d.get((pre + "taxa", z))]
+        pes = sum(pac[z] for z in ok)
+        if pes >= 0.95 * tot:
+            d[(pre + "taxa", "esp")] = pes / sum(pac[z] / d[(pre + "taxa", z)] for z in ok)
     return d
 
 

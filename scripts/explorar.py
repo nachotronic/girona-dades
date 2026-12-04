@@ -381,17 +381,6 @@ def prova_comparativa() -> None:
             w = csv.writer(f); w.writerow(["serie", "zona", "trimestre", "valor"]); w.writerows(b)
     except Exception as e:  # noqa: BLE001
         (d / "bde_error.txt").write_text(repr(e))
-    import io as _io, pypdf, re as _re
-    (d / "txt").mkdir(exist_ok=True)
-    for per in ("dic2024", "dic2023", "jun2022", "dic2020", "jun2019", "dic2018"):
-        try:
-            u = comparativa.SAN + f"docs/Datos_ccaa_{per}.pdf"
-            if per in ("jun2019", "dic2018"):
-                u = comparativa.SAN + f"docs/Datos_CCAA_{per}.pdf"
-            r = pypdf.PdfReader(_io.BytesIO(requests.get(u, headers=UA, timeout=120).content))
-            (d / "txt" / f"{per}.txt").write_text("\n\n=== PAGE ===\n".join((pg.extract_text() or "") for pg in r.pages[:8]))
-        except Exception as e:  # noqa: BLE001
-            (d / "txt" / f"{per}.err").write_text(repr(e))
     s, err = comparativa._sisle()
     with open(d / "sisle.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["serie", "zona", "periodo", "valor"]); w.writerows(s)

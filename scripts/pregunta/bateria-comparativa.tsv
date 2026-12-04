@@ -1,0 +1,18 @@
+# Dades noves (Com va Espanya): Catalunya davant d'Espanya (INE ECV, EAES, ETCL, ICM, ECP; Banc d'Espanya; SISLE)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+cuánta gente está en riesgo de pobreza o exclusión	graf:cv_arope|pobresa		graf|prov
+taxa AROPE a Catalunya	graf:cv_arope		graf
+desigualdad en Cataluña	graf:cv_gini		graf
+índex de Gini de Catalunya	graf:cv_gini		graf
+cuánta gente no puede pagar un gasto imprevisto	graf:cv_carencia		graf
+retrasos en el pago del alquiler	graf:cv_carencia		graf
+quanta gent no arriba a final de mes	graf:cv_finmes		graf
+cuesta llegar a fin de mes	graf:cv_finmes		graf
+salario medio en Cataluña	graf:cv_salari|graf:at_salari		graf
+cuánto cuesta un trabajador a la empresa	graf:cv_cost		graf
+cost laboral	graf:cv_cost		graf
+ventas del comercio minorista	graf:cv_comerc		graf
+cuánto debe la Generalitat	graf:cv_deute		graf
+deute de la Generalitat	graf:cv_deute		graf
+lista de espera por comunidades	graf:cv_espera		graf
+cuánto crece la población de la provincia	graf:cv_pob		graf
