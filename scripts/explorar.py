@@ -155,6 +155,18 @@ for n in (14931, 15240, 15905, 15881):
 CANDIDATAS_E["idescat_taules"] = "https://api.idescat.cat/taules/v2?lang=ca"
 CANDIDATAS_E["idescat_paae_sinistralitat"] = "https://idescat.cat/paae/2024/040308"
 
+
+# Cómo va España (2026-12-04): deuda de las CCAA (Banco de España, capítulo 13) y listas de espera SISLE (Sanidad)
+CANDIDATAS_E = {}
+BE = "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/"
+for n in range(1301, 1321):
+    CANDIDATAS_E[f"be{n}"] = f"{BE}be{n}.csv"
+CANDIDATAS_E["bde_cap13"] = "https://www.bde.es/webbe/es/estadisticas/otras-clasificaciones/publicaciones/boletin-estadistico/capitulo-13.html"
+CANDIDATAS_E["sisle_web"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm"
+CANDIDATAS_E["sisle_web2"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_jun26.pdf"
+CANDIDATAS_E["sisle_web3"] = "https://www.sanidad.gob.es/areas/sistemaInformacionSNS/listasEspera/home.htm"
+
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
