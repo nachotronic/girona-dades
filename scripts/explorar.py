@@ -109,6 +109,19 @@ CANDIDATAS_E["boe_subastas"] = "https://subastas.boe.es/subastas_ava.php?campo%5
 CANDIDATAS_E["oecd_tl3"] = "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_ECO@DF_GDP,/A.TL3.ES512...?format=csvfile"
 
 
+# Segunda ronda (2026-12-04): inversión del Estado, SERPAVI, hospitales, pensiones, accidentes
+CANDIDATAS_E = {}
+IG = "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/"
+for a in (2021, 2022, 2023, 2024, 2025):
+    CANDIDATAS_E[f"igae_{a}"] = IG + f"Paginas/isdistribucioninversion{a}.aspx"
+CANDIDATAS_E["igae_xlsx_2022s1"] = IG + "Documents/DISTRIBUCI%c3%93N%20TERRITORIAL%20DE%20LA%20INVERSI%c3%93N%20PRIMER%20SEMESTRE%202022%20%28EXCEL%29.xlsx"
+CANDIDATAS_E["serpavi_cat"] = "https://datos.gob.es/apidata/catalog/dataset/e05233601-referencia-del-precio-del-alquiler-de-vivienda.json"
+CANDIDATAS_E["cnh_home"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/home.htm"
+CANDIDATAS_E["ss_est24"] = "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24"
+CANDIDATAS_E["mites_http"] = "http://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/EAT/welcome.htm"
+CANDIDATAS_E["socrata_accidents"] = "https://api.us.socrata.com/api/catalog/v1?domains=analisi.transparenciacatalunya.cat&q=accidents%20de%20treball&limit=20"
+CANDIDATAS_E["bde_be0428_full"] = "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0428.csv"
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
