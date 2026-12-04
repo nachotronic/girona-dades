@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-04 11:56 UTC
+Última ejecución: 2026-12-04 12:07 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -68,15 +68,21 @@
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
 | imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-04 09:38 | 2026-12-04 09:38 | mensual |
 | eurostat — Eurostat: PIB, valor afegit, ocupació, turisme i població de les regions europees (NUTS 3) | ok | 2026-12-04 11:56 | 2026-12-04 11:56 | anual |
+| banca — Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor) | ok | 2026-12-04 12:06 | 2026-12-04 12:06 | trimestral/mensual |
+| pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-04 12:07 | 2026-12-04 12:07 | mensual |
 
 ## Detalle de la última ejecución
 
-### eurostat: ok (20 s)
+### banca: ok (16 s)
 
 ```
-nama_10r_3gdp: 94326 filas, 1346 regiones, 2000–2024
-nama_10r_3gva: 1518 filas, 6 regiones, 2000–2024
-nama_10r_3empers: 1518 filas, 6 regiones, 2000–2024
-tour_occ_nin3: 17055 filas, 1312 regiones, 2020–2025
-demo_r_gind3: 201056 filas, 1619 regiones, 2000–2026
+BdE 4.28: 70765 filas, 219 provincias, 1970-12–2026-06
+Euríbor: 395 meses, 1994-01–2026-11, último 3.3139048 %
+```
+
+### pensions: ok (3 s)
+
+```
+EDPR 2026-11: 954 filas, 53 provincias
+TRPR 2026-11: 2438 filas, 53 provincias
 ```

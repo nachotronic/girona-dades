@@ -41,6 +41,13 @@
   "durada": 118,
   "resum": "IRPF provincial: años 2009-2024\nsalarios: años 2009-2025\npensiones: años 2009-2025\nIRPF municipal: 96 municipios de Girona, años 2013-2024 (72 filas de España sin código)"
  },
+ "banca": {
+  "estat": "ok",
+  "intent": "2026-12-04T12:06:45Z",
+  "ok": "2026-12-04T12:06:45Z",
+  "durada": 16,
+  "resum": "BdE 4.28: 70765 filas, 219 provincias, 1970-12–2026-06\nEuríbor: 395 meses, 1994-01–2026-11, último 3.3139048 %"
+ },
  "cadastre": {
   "estat": "ok",
   "intent": "2026-11-30T16:42:33Z",
@@ -306,6 +313,13 @@
   "ok": "2026-11-30T15:32:25Z",
   "durada": 8,
   "resum": "esperanza 30687: 6 series de 465; ej.: Girona. Mortalidad. Esperanza de vida. Ambos sexos. 0 años. Dato base. ; Girona. Mortalidad. Esperanza de vida. Hombres. 0 años. Dato base. ; Girona. Mortalidad. Esperanza de vida. Mujeres. 0 años. Dato base. ; Torrent. Mortalidad. Esperanza de vida. Ambos sexos. 0 años. Dato base. \nesperanza 77117: 3 series de 156; ej.: Mortalidad. Girona. Ambos sexos.; Mortalidad. Girona. Varones.; Mortalidad. Girona. Mujeres.\nDIRCE: 14 tablas; por municipio: \nop 22: 65 tablas, 1 de Girona: 2870 Girona: Población por municipios y sexo. \ntabla 2870: 221 municipios, años 1996-2025"
+ },
+ "pensions": {
+  "estat": "ok",
+  "intent": "2026-12-04T12:07:02Z",
+  "ok": "2026-12-04T12:07:02Z",
+  "durada": 3,
+  "resum": "EDPR 2026-11: 954 filas, 53 provincias\nTRPR 2026-11: 2438 filas, 53 provincias"
  },
  "policia": {
   "estat": "error",
