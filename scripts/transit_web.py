@@ -77,7 +77,9 @@ def _sct(municipios, pobs, zon):
     ine_de = {normaliza(m["nom"]): m["ine"] for m in municipios}
     # Municipios que han cambiado de nombre: el SCT usa el antiguo
     ine_de.update({normaliza(n): i for n, i in (("Brunyola", "17028"), ("Calonge", "17034"), ("Castell-Platja d'Aro", "17048"),
-                                                 ("Masarac", "17100"), ("Palamós", "17118"))})
+                                                 ("Masarac", "17100"), ("Palamós", "17118"),
+                                                 ("Bigues i Riells", "08023"), ("Santa Maria de Corcó", "08254"), ("Passanant", "43101"),
+                                                 ("Sant Carles de la Ràpita", "43136"), ("Bisbal de Falset, la", "43027"))})
     # Algunos nombres del SCT van en otra forma (artículo delante o detrás): normaliza los ordena igual
     d["ine"] = d["nommun"].map(lambda n: ine_de.get(normaliza(n)))
     sense = sorted(d.loc[d["ine"].isna(), "nommun"].dropna().unique())

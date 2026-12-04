@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
+from .ambito import AMBITO
 from .comun import PROC, carpeta, get
 
 PVGIS = "https://re.jrc.ec.europa.eu/api/v5_3"
@@ -190,7 +191,7 @@ def _meteocat(d) -> str:
     cand = var[var[nom].str.contains(r"(?i)irradiaci|radiaci|insolaci", na=False)]
     if not len(cand):
         return "meteocat: ERROR sin variable de irradiación en 4fb2-n3yi"
-    est = _soql("yqwd-vj5e", **{"$where": "codi_provincia='17'"})
+    est = _soql("yqwd-vj5e", **{"$where": "codi_provincia in (" + ",".join(f"'{q}'" for p in AMBITO for q in sorted({p, p.lstrip("0")})) + ")"})
     codis = ",".join(f"'{c}'" for c in est["codi_estacio"])
     vars_ = ",".join(f"'{c}'" for c in cand[cod])
     df = _soql("7bvh-jvq2", **{"$select": "codi_estacio,codi_variable,date_extract_y(data_lectura) as any,date_extract_m(data_lectura) as mes,sum(valor) as suma,count(valor) as n",

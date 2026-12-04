@@ -216,6 +216,13 @@
   "durada": 66,
   "resum": "iniciats i acabats 1990-2025 (Girona 2025: 2834 iniciats, 2454 acabats); HPO 2002-2025; cèdules 1919-2026, Girona 2026: 12089; 91533 punts 2021-2026 a 536 seccions; IHB 2018-2025: 161 municipis; Girona 2025: 439 pisos; àrees de política d'habitatge: 221 municipis, 47 en zona tensionada; mapa urbanístic 2012-2025; sectors: 1616 a Girona, 113334 habitatges previstos, 88265 pendents; població de Catalunya 1996-2021; MUC per secció: 9943 polígons, columna «CODI_CLAS_MUC», classes ['SNC', 'SND', 'SNU', 'SUC', 'SUD'], 536 seccions; columnes ['id', 'ID', 'CODI_CLAS_MUC', 'DESC_CLAS_MUC', 'CODI_CLAS_AJUNT', 'DESC_CLAS_AJUNT', 'CODI_INE']"
  },
+ "hospitals": {
+  "estat": "avís",
+  "intent": "2026-12-04T12:30:30Z",
+  "ok": null,
+  "durada": 9,
+  "resum": "ERROR CNH 2005: RuntimeError: zip sin Excel: ['CNH 2005.txt']\nERROR CNH 2013: RuntimeError: zip sin Excel: ['CNH2013_BD.mdb']\nERROR CNH 2014: RuntimeError: zip sin Excel: ['CNH2014.mdb']\nERROR CNH 2015: RuntimeError: zip sin Excel: ['CNH2015.mdb']\nERROR CNH 2016: RuntimeError: zip sin Excel: ['CNH2016.mdb']\nERROR CNH 2017: RuntimeError: zip sin Excel: ['CNH_2017.mdb']\nERROR CNH 2018: RuntimeError: zip sin Excel: ['CNH_2018.mdb']\nERROR CNH 2019: RuntimeError: zip sin Excel: ['CNH_2019.mdb']\nCNH 2020: 837 hospitales, 157249 camas; Girona 2927\nCNH 2021: 831 hospitales, 158648 camas; Girona 2927\nCNH 2022: 832 hospitales, 158567 camas; Girona 2941\nCNH 2023: 845 hospitales, 159049 camas; Girona 2941\nCNH 2024: 840 hospitales, 159587 camas; Girona 2944\nCNH 2025: 848 hospitales, 159679 camas; Girona 2944"
+ },
  "imv": {
   "estat": "ok",
   "intent": "2026-12-04T09:38:45Z",
@@ -294,11 +301,11 @@
   "resum": "incia): 5 hojas, 363 filas\n34010130 (provincia): 5 hojas, 364 filas\n34010140 (provincia): 5 hojas, 363 filas\n34010150 (provincia): 5 hojas, 366 filas\n34010160 (provincia): 5 hojas, 365 filas\n34010170 (provincia): 5 hojas, 364 filas\n34010180 (provincia): 5 hojas, 363 filas\n34010190 (provincia): 5 hojas, 364 filas\n340101a0 (provincia): 86 hojas, 6038 filas\n340101d0 (provincia): 78 hojas, 5612 filas\n340101f0 (provincia): 78 hojas, 4762 filas\n340101h0 (provincia): 78 hojas, 4763 filas\n340101l0 (provincia): 64 hojas, 1024 filas\n34020110 (provincia): 6 hojas, 436 filas\n34020150 (provincia): 6 hojas, 437 filas\n34020160 (provincia): 6 hojas, 437 filas\n34020170 (provincia): 6 hojas, 439 filas\n34020180 (provincia): 30 hojas, 2165 filas\n36100500 (provincia): 1 hojas, 71 filas\n36101000 (provincia): 1 hojas, 72 filas\n36101500 (provincia): 1 hojas, 72 filas\n36200500 (provincia): 1 hojas, 72 filas\n36201000 (provincia): 1 hojas, 73 filas\n36201500 (provincia): 1 hojas, 73 filas\n36300500 (provincia): 1 hojas, 72 filas\n36301000 (provincia): 1 hojas, 73 filas\n36301500 (provincia): 1 hojas, 73 filas\n36400500 (provincia): 1 hojas, 70 filas\n35101000 (provincia): 8 hojas, 581 filas\n35101500 (provincia): 4 hojas, 290 filas\n35102000 (provincia): 4 hojas, 287 filas\n35102500 (provincia): 6 hojas, 439 filas\n35103000 (provincia): 5 hojas, 366 filas\n32100500 (provincia): 1 hojas, 72 filas\n32101000 (provincia): 1 hojas, 71 filas\n32200500 (provincia): 1 hojas, 70 filas\n32201000 (provincia): 1 hojas, 70 filas"
  },
  "nacionalitat": {
-  "estat": "ok",
-  "intent": "2026-11-30T15:23:12Z",
+  "estat": "avís",
+  "intent": "2026-12-04T12:31:23Z",
   "ok": "2026-11-30T15:23:12Z",
-  "durada": 19,
-  "resum": "idescat 6000: 13200 filas, 16 municipios, columnas ['YEAR', 'MUN', 'COUNTRY_G', 'SEX', 'CONCEPT', 'valor']\nidescat 16352: 35055 filas, 26 municipios, columnas ['YEAR', 'MUN', 'AGE', 'NATION', 'SEX', 'CONCEPT', 'valor']\ntablas Girona: {'nacionalitats': 33790, 'edat_nacionalitat': 33789}"
+  "durada": 49,
+  "resum": "taules per secció (INEbase cens anual): 0\nidescat 6000: 3290 filas, 7 municipios, columnas ['YEAR', 'MUN', 'COUNTRY_G', 'SEX', 'CONCEPT', 'valor']\nidescat 16352: 35055 filas, 26 municipios, columnas ['YEAR', 'MUN', 'AGE', 'NATION', 'SEX', 'CONCEPT', 'valor']\ntablas Girona: {'nacionalitats': [33790], 'edat_nacionalitat': [33789]}\n\nFicheros restaurados (habrían perdido más de la mitad):\ndata/processed/nacionalitat/idescat_paisos.csv.gz: 50 KB -> 16 KB, restaurat"
  },
  "notariado": {
   "estat": "ok",
@@ -362,6 +369,13 @@
   "ok": "2026-11-30T14:56:46Z",
   "durada": 316,
   "resum": "39 ABS en la provincia (de 379)\nmortalidad [2021, 2022, 2023, 2024, 2025]: 39 ABS; RME Girona 104.7\natención primaria 2022-12: 21 indicadores, 39 ABS\nreceptes: 1128 files (fins 2025-10), 175 grups ATC\ninfeccions: setmanes fins 2026-11-16, 39 ABS\ncentres sanitaris: 202 ({'cap': 133, 'continuada': 24, 'mental': 16, 'sociosanitari': 12, 'hospital': 11, 'drogues': 6})"
+ },
+ "sinistralitat": {
+  "estat": "ok",
+  "intent": "2026-12-04T12:30:39Z",
+  "ok": "2026-12-04T12:30:39Z",
+  "durada": 3,
+  "resum": "Idescat AEC 15317 provincies: 0 años (…)\nIdescat AEC 15318 comarques: 0 años (…)\nIdescat AEC 16000 incidencia: 0 años (…)"
  },
  "social": {
   "estat": "ok",

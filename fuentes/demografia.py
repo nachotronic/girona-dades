@@ -28,6 +28,7 @@ import re
 
 import pandas as pd
 
+from .ambito import AMBITO, nombres_provincia
 from .comun import carpeta, get
 
 INE = "https://servicios.ine.es/wstempus/js/ES"
@@ -60,7 +61,9 @@ PROVINCIAS = ("Araba", "Álava", "Albacete", "Alicante", "Alacant", "Almería", 
               "Santa Cruz de Tenerife", "Cantabria", "Segovia", "Sevilla", "Soria", "Tarragona", "Teruel", "Toledo", "Valencia",
               "València", "Valladolid", "Bizkaia", "Vizcaya", "Zamora", "Zaragoza", "Ceuta", "Melilla", "Total Nacional", "Total nacional",
               "Cataluña")
-GIRONA = ("Girona", "Gerona", "Total Nacional", "Total nacional", "Cataluña")
+# Tablas solo del ámbito (provincias de AMBITO), con Cataluña y España
+GIRONA = (*nombres_provincia(), "Total Nacional", "Total nacional", "Cataluña")
+UNA = AMBITO == ["17"]
 
 
 def _toca(nom: str, zonas) -> bool:
@@ -140,7 +143,8 @@ def _salut(sal) -> list[str]:
         d = soql("3cre-fa8v", **{"$select": "data, codi_regio, sum(casos) as casos", "$group": "data, codi_regio"})
         d["casos"] = pd.to_numeric(d["casos"], errors="coerce").fillna(0)
         d["data"] = d["data"].str[:10]
-        gi = d[d["codi_regio"].astype(str).str.lstrip("0") == "64"].groupby("data")["casos"].sum()
+        # Región sanitaria de Girona (64); con toda Cataluña, todas
+        gi = (d[d["codi_regio"].astype(str).str.lstrip("0") == "64"] if UNA else d).groupby("data")["casos"].sum()
         ca = d.groupby("data")["casos"].sum()
         dia = pd.concat([gi.rename("gi"), ca.rename("cat")], axis=1).fillna(0).reset_index().melt(id_vars="data", var_name="zona", value_name="casos")
         dia["casos"] = dia["casos"].astype(int)
@@ -159,7 +163,7 @@ def _salut(sal) -> list[str]:
         lineas.append(f"CatSalut por ABS: ERROR {type(e).__name__}: {str(e)[:200]}")
     try:
         d = soql("3cre-fa8v", **{"$select": "date_trunc_ym(data) as mes, sexe, grup_edat, sum(casos) as casos",
-                                 "$where": "codi_regio='64'", "$group": "mes, sexe, grup_edat"})
+                                 **({"$where": "codi_regio='64'"} if UNA else {}), "$group": "mes, sexe, grup_edat"})
         d["mes"] = d["mes"].str[:7]
         d["casos"] = pd.to_numeric(d["casos"], errors="coerce").fillna(0).astype(int)
         d.sort_values(["mes", "sexe", "grup_edat"]).to_csv(sal / "defuncions_edat.csv", index=False)
@@ -217,7 +221,7 @@ def _noms(sal) -> list[str]:
         if str(a) in out["prov"] and a < anys[-1] - 1:
             continue
         try:
-            out["prov"][str(a)], _ = _cerca("prov:17", a)
+            out["prov"][str(a)], _ = _cerca("prov:17", a) if UNA else _cerca(None, a, 200)
             nous += 1
         except Exception as e:  # noqa: BLE001
             lineas.append(f"noms Girona {a}: ERROR {str(e)[:120]}")
@@ -233,12 +237,13 @@ def _noms(sal) -> list[str]:
         except Exception:  # noqa: BLE001
             continue
         nom = (f0.get("ono:geo") or {}).get("content")
-        if nom not in COMARQUES_GI:
+        if UNA and nom not in COMARQUES_GI or not nom:
             continue
         out["com"].setdefault(nom, {})
         for a in anys[-3:]:
             try:
-                out["com"][nom][str(a)], _ = _cerca(geo, a)
+                # Con toda Cataluña solo hacen falta los primeros nombres de cada comarca
+                out["com"][nom][str(a)], _ = _cerca(geo, a) if UNA else _cerca(geo, a, 2)
             except Exception as e:  # noqa: BLE001
                 lineas.append(f"noms {nom} {a}: ERROR {str(e)[:120]}")
     f.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

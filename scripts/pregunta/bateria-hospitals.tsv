@@ -1,0 +1,12 @@
+# Dades noves: Catàleg Nacional d'Hospitals (Ministeri de Sanitat)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+cuántas camas de hospital hay	graf:hosp_llits		graf
+quants llits d'hospital hi ha per habitant	graf:hosp_llits		graf
+hospitales públicos y privados	graf:hosp_dep		graf
+quant pesa la sanitat privada	graf:hosp_dep		graf
+cuántas resonancias magnéticas hay	graf:hosp_equip		graf
+aparells de radioteràpia	graf:hosp_equip		graf
+cuál es el hospital más grande	graf:hosp_llista		graf
+quants hospitals hi ha a la província	graf:hosp_llista|graf:hosp_llits|sanitaris		graf|prov
+evolución de las camas de hospital	graf:hosp_evol|graf:hosp_llits		graf
+puestos de diálisis	graf:hosp_equip		graf

@@ -197,6 +197,10 @@ def secciones():
     _, extra, _ = _seg(atlas_extra, ({}, {}, {}))
     for cusec, x in extra.items():
         res.setdefault(cusec, {}).update(x)
+    _, cs, _, _ = _seg(cens_nacionalitat, ({}, {}, {}, None))
+    for cusec, x in cs.items():
+        if cusec in res:  # només les seccions vigents (les del mapa)
+            res[cusec].update(x)
     return res
 
 
@@ -1964,6 +1968,58 @@ INE_ISO = {"Alemania": "DE", "Bulgaria": "BG", "Francia": "FR", "Italia": "IT", 
            "Reino Unido": "GB", "Rusia": "RU", "Ucrania": "UA", "Argelia": "DZ", "Marruecos": "MA", "Nigeria": "NG", "Senegal": "SN",
            "Argentina": "AR", "Bolivia": "BO", "Brasil": "BR", "Chile": "CL", "Colombia": "CO", "Cuba": "CU", "Ecuador": "EC",
            "Paraguay": "PY", "Perú": "PE", "República Dominicana": "DO", "Uruguay": "UY", "Venezuela": "VE", "China": "CN", "Pakistán": "PK"}
+# Grans grups de nacionalitat del padró (l'INE en dóna el total encara que no detalli el país)
+INE_GRUPS = {"País de la UE27_2020 sin España": "UE", "País de Europa menos UE27_2020": "EUR", "De Africa": "AF", "De América": "AM", "De Asia": "AS"}
+GRUPS_NOM = {"EU": ["Europa", "Europa"], "UE": ["Unió Europea", "Unión Europea"], "EUR": ["Resta d'Europa", "Resto de Europa"], "AF": ["Àfrica", "África"],
+             "AM": ["Amèrica", "América"], "AS": ["Àsia", "Asia"]}
+
+
+CENS_ISO = {"Francia": "FR", "Reino Unido": "GB", "Rumanía": "RO", "Ucrania": "UA", "Marruecos": "MA", "Cuba": "CU",
+            "República Dominicana": "DO", "Argentina": "AR", "Bolivia": "BO", "Colombia": "CO", "Ecuador": "EC", "Perú": "PE",
+            "Venezuela": "VE", "China": "CN"}
+CENS_GRUP = {"FR": "EU", "GB": "EU", "RO": "EU", "UA": "EU", "Otros países de Europa": "EU", "MA": "AF", "Otros países de África": "AF",
+             "CU": "AM", "DO": "AM", "AR": "AM", "BO": "AM", "CO": "AM", "EC": "AM", "PE": "AM", "VE": "AM", "Otros países de América": "AM",
+             "CN": "AS", "Otros países de Asia": "AS"}
+_CENS_NAC = {}
+
+
+def cens_nacionalitat():
+    """Censo anual del INE (último 1 de enero) por país de nacionalidad: principales países y continentes, por municipio
+    y por sección censal. Devuelve (mun {ine: {nac_XX: %, nac_n: {XX: n}}}, sec {cusec: {nac_XX: %}}, refs, any)."""
+    if _CENS_NAC:
+        return _CENS_NAC["r"]
+    f = P / "nacionalitat" / "cens_seccio.csv.gz"
+    if not f.exists():
+        return {}, {}, {}, None
+    d = pd.read_csv(f, dtype={"codi": str})
+    ult = int(d["any"].max())
+    d = d[d["any"] == ult].copy()
+    d["c"] = d["nac"].map(CENS_ISO).fillna(d["nac"])
+    d["g"] = d["c"].map(CENS_GRUP)
+    tot = d[d["nac"] == "Total"].set_index("codi")["valor"]
+    paisos = d[d["nac"].isin(CENS_ISO)][["codi", "c", "valor"]]
+    grups = d[d["g"].notna()].groupby(["codi", "g"], as_index=False)["valor"].sum().rename(columns={"g": "c"})
+    ext = (tot - d[d["nac"] == "Española"].set_index("codi")["valor"]).rename("valor").reset_index().assign(c="EXT")
+    llarg = pd.concat([paisos, grups, ext[["codi", "c", "valor"]]])
+    mun, sec = {}, {}
+    for codi, g in llarg.groupby("codi"):
+        t_ = tot.get(codi)
+        if not t_ or t_ != t_:
+            continue
+        x = {f"nac_{c}": round(100 * v / t_, 2) for c, v in zip(g["c"], g["valor"]) if c != "EXT" and v == v}
+        if len(codi) == 5:
+            x["nac_n"] = {c: int(v) for c, v in zip(g["c"], g["valor"]) if v == v and v > 0 and c != "EXT"}
+            ex = g[g["c"] == "EXT"]["valor"]
+            if len(ex):
+                x["nac_ex_c"] = int(ex.iloc[0])
+            mun[codi] = x
+        elif len(codi) == 10:
+            sec[codi] = x
+    prov = llarg[llarg["codi"].str.len() == 5].groupby("c")["valor"].sum()
+    ptot = tot[tot.index.str.len() == 5].sum()
+    refs = {f"nac_{c}": {"gi": round(100 * v / ptot, 2)} for c, v in prov.items() if c != "EXT"}
+    _CENS_NAC["r"] = (mun, sec, refs, ult)
+    return _CENS_NAC["r"]
 
 
 def nacionalitat_indicadores(pob):
@@ -1998,17 +2054,37 @@ def nacionalitat_indicadores(pob):
     anys["nac"] = ult_ine
     prov_ine = pais.groupby("c")["valor"].sum().sort_values(ascending=False)
     ordre = sorted(tops, key=lambda c: (-tops[c], -prov_ine.get(c, 0)))
-    # Pes de les principals nacionalitats sobre la població (padró 2022)
+    # Pes de cada nacionalitat i de cada gran grup (continent) sobre la població (padró): totes les que detalla l'INE.
+    # nac_n: residents de cada nacionalitat (per a les respostes del cercador: «quants xinesos hi ha a Olot»)
     tot_pob = n[n[col] == "Total"].set_index("ine")["valor"]
-    principals = list(prov_ine.head(6).index)
-    for ine, g in pais[pais["c"].isin(principals)].groupby("ine"):
+    principals = list(prov_ine.index)
+    grups = n[n[col].isin(INE_GRUPS)].copy()
+    grups["c"] = grups[col].map(INE_GRUPS)
+    pais0 = n[n[col].isin(INE_ISO)].assign(c=lambda d: d[col].map(INE_ISO))  # amb els zeros: 0 % és una dada
+    totes = pd.concat([pais0[["ine", "c", "valor"]], grups[["ine", "c", "valor"]]])
+    for ine, g in totes.groupby("ine"):
         p_ = tot_pob.get(ine)
+        x = res.setdefault(ine, {})
+        x["nac_n"] = {c: int(v) for c, v in zip(g["c"], g["valor"]) if v == v and v > 0}
         if p_:
             for c, v in zip(g["c"], g["valor"]):
-                res.setdefault(ine, {})[f"nac_{c}"] = round(100 * v / p_, 2)
-    for c in principals:
-        refs[f"nac_{c}"] = {"gi": round(100 * prov_ine[c] / tot_pob.sum(), 2)}
+                if v == v:
+                    x[f"nac_{c}"] = round(100 * v / p_, 2)
+    prov_tot = totes.groupby("c")["valor"].sum()
+    for c in prov_tot.index:
+        refs[f"nac_{c}"] = {"gi": round(100 * prov_tot[c] / tot_pob.sum(), 2)}
         anys[f"nac_{c}"] = ult_ine
+    # Censo anual (más reciente, también por sección): sustituye al padrón en los países y continentes que detalla
+    cm, _, cref, cany = cens_nacionalitat()
+    if cany:
+        for ine, x in cm.items():
+            y = res.setdefault(ine, {})
+            nn = {**{k: v for k, v in (y.get("nac_n") or {}).items() if f"nac_{k}" not in x}, **x.get("nac_n", {})}
+            y.update({k: v for k, v in x.items() if k != "nac_n"})
+            y["nac_n"] = nn
+        for k, v in cref.items():
+            refs[k] = v
+            anys[k] = cany
     # Infants estrangers (0-15) — aproximació a l'alumnat estranger
     fe = d / "edat_nacionalitat.csv.gz"
     if fe.exists():
@@ -2037,6 +2113,8 @@ def nacionalitat_indicadores(pob):
             g = g[g["valor"] > 0].sort_values("valor", ascending=False)
             blk = {"any": int(ult), "ex": int(t_.iloc[0]), "font": "idescat", "p": [[c, int(v)] for c, v in zip(g["COUNTRY_G"].head(10), g["valor"].head(10))]}
             if m[:1].isdigit():
+                # Tots els països amb 5 residents o més (el cercador respon «indis a Olot», «hondurenys a Salt»…)
+                blk["tot"] = {c: int(v) for c, v in zip(g["COUNTRY_G"], g["valor"]) if v >= 5}
                 nac[m[:5]] = blk
             elif m in ("P17", "P170000", "CAT") or m.startswith("P17"):
                 prov["gi" if m.startswith("P17") else "cat"] = blk
@@ -2052,12 +2130,13 @@ def nacionalitat_indicadores(pob):
                                            **({"cat": round(100 * float(cat_all.get(c, 0)) / catx, 1)} if catx else {})}
                                           for c, v in zip(gi_all["COUNTRY_G"], gi_all["valor"])]}
             prov.pop("cat", None)
-    usats = set(ordre) | set(principals) | {c for x in nac.values() for c, _ in x["p"]} | {g["c"][5:] for g in prov.get("nac_prov", {}).get("grups", [])}
+    usats = set(ordre) | set(principals) | set(INE_ISO.values()) | {c for x in nac.values() for c, _ in x["p"]} | {c for x in nac.values() for c in x.get("tot", {})} | {g["c"][5:] for g in prov.get("nac_prov", {}).get("grups", [])}
     noms_es = {k: v for k, v in INE_ISO.items()}
     inv = {v: k for k, v in noms_es.items()}
     paisos = {c: (lab.get(c) if isinstance(lab.get(c), list) else [lab.get(c, inv.get(c, c)), inv.get(c, lab.get(c, c))]) for c in usats}
     neteja = lambda x: re.sub(r",\s*(el|la|els|les|l')$", "", str(x)).strip()  # noqa: E731
     paisos = {c: [neteja(v[0]), neteja(v[1])] for c, v in paisos.items()}
+    paisos.update(GRUPS_NOM)
     return res, nac, paisos, ordre, refs, anys, prov
 
 
@@ -2907,7 +2986,7 @@ def comerc():
                 x_mun.setdefault(x["ine"], {})["com_buits"] = round(x["localb"] / x["total"] * 100, 1)
                 fitxa.setdefault(x["ine"], {})["buits"] = {"any": 2022, "buits": int(x["localb"]), "total": int(x["total"]),
                                                            "actius": int(x["actius"] or 0), "comercials": int(x["actius_comercials"] or 0)}
-        mg = mc[mc["ine"].str.startswith("17")]
+        mg = mc[en_ambito(mc["ine"])]
         refs_x["com_buits"] = {"cat": round(mc["localb"].sum() / mc["total"].sum() * 100, 1),
                                "gi": round(mg["localb"].sum() / mg["total"].sum() * 100, 1)}
     # Grandes establecimientos con licencia comercial favorable
@@ -2920,7 +2999,7 @@ def comerc():
         for x in ll.to_dict("records"):
             g = re.match(r"POINT \(([-\d.]+) ([-\d.]+)\)", str(x.get("georefer_ncia", "")))
             sup = pd.to_numeric(x.get("sup_venda_m2"), errors="coerce")
-            ine = str(x.get("codi_municipi", ""))[:5]
+            ine = str(x.get("codi_municipi", "")).zfill(6)[:5]
             data = str(x.get("data_resoluci_ferma") or x.get("data_entrada_dgc") or "")[:4]
             e = {"nom": str(x.get("sol_licitant", "")).strip(), "f": x.get("format_de_l_establiment"), "s": None if pd.isna(sup) else int(round(sup)), "a": data}
             fitxa.setdefault(ine, {}).setdefault("grans", []).append(e)
@@ -3530,6 +3609,15 @@ def main():
     print("banca:", bkw["resum"])
     psw = _seg(pensions_web.construir, {"prov": {}, "resum": "sin datos"})
     print("pensions:", psw["resum"])
+    import comparativa_web
+    cvw = _seg(comparativa_web.construir, {"prov": {}, "resum": "sin datos"})
+    print("comparativa:", cvw["resum"])
+    import sinistralitat_web
+    snw = _seg(sinistralitat_web.construir, {"prov": {}, "resum": "sin datos"})
+    print("sinistralitat:", snw["resum"])
+    import hospitals_web
+    hpw = _seg(hospitals_web.construir, {"salut": {}, "resum": "sin datos"})
+    print("hospitals:", hpw["resum"])
     # Eurostat: la provincia frente a las regiones europeas (sección Europa)
     import eurostat_web
     euw = _seg(eurostat_web.construir, {"prov": {}, "x": {}, "noms": {}, "resum": "sin datos"})
@@ -3563,7 +3651,7 @@ def main():
         refs.setdefault("lloguer", {})["gi"] = prov_alq[max(prov_alq)]
     datos = {
         "generado": dt.date.today().isoformat(),
-        "arees": zones, "ref": refs, "prov": {**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"], **bkw["prov"], **psw["prov"]}, "salut": salut_series(), "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
+        "arees": zones, "ref": refs, "prov": {**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"], **bkw["prov"], **psw["prov"], **snw["prov"], **cvw["prov"]}, "salut": {**salut_series(), **hpw["salut"]}, "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
         "anys": {**anys_extra, **hw["anys"], **({"trib": any_trib} if any_trib else {}), **({"trib_coef": max(y for x in trib.values() for y in x.get("ibi_coef", {}))} if any(x.get("ibi_coef") for x in trib.values()) else {}), **({"veh": any_veh} if any_veh else {}), **({"sol": any_sol} if any_sol else {}), **({"irpf": aw["any"]} if aw["any"] else {}), **({"com": any_com} if any_com else {}), **({"cad": any_cad} if any_cad else {}), **anys_cd, **({"cad_vm2": cad_districtes()[3], "cad_ibi": max(refs_cad.get("ibi_rec") or {0: 0}) or None} if any_cad else {})},
         "acc_ref": trw["refs"], "cul_ref": cuw["refs"], "xm_ref": xmw["refs"], "xm": xmw["prov"], "amb_ref": maw["refs"], "en_ref": enw["refs"], "dp_ref": dpw["refs"], "dp": {"prov": dpw["prov"], "x": dpw["xifres"]}, "soc_ref": sow["refs"], "soc": {"prov": sow["prov"], "x": sow["xifres"]}, "eu": {"prov": euw["prov"], "x": euw["x"], "noms": euw["noms"]} if euw["prov"] else None, "mc_ref": mcw["refs"], "mort": {"prov": mcw["prov"], "x": mcw["xifres"]} if mcw["prov"] else None, "en": {"prov": enw["prov"], "x": enw["xifres"]}, "ins": {"prov": iw["prov"], "x": iw["xifres"]} if iw["mun"] else None, "ic": {"ref": inw["refs"], "x": inw["xifres"]} if inw["refs"] else None, "aig": {"prov": agw["prov"], "x": agw["xifres"], "ref": agw["refs"], **({"esc_avanc": 1} if agw["anys"].get("esc_avanc") else {})} if agw["mun"] else None, "inu": {"prov": nw["prov"], "x": nw["xifres"]} if nw["mun"] else None, "bany": {"prov": bw["prov"], "x": bw["xifres"]} if bw["pb"] else None, "ri": {"prov": riw["prov"], "x": riw["xifres"]} if riw["mun"] else None, "gb": {"prov": gbw["prov"], "x": gbw["xifres"], "noms": gbw["noms"]} if gbw["mun"] else None, "sor": {"prov": srw["prov"], "x": srw["xifres"], "ref": srw["refs"]} if srw["mun"] else None, "ua": {"z": uaw["zones"], "n": uaw["n"]} if uaw["mun"] else None, "amb": {"prov": maw["prov"], **({"emb": maw["emb"]} if maw.get("emb") else {}), **({"zqa": maw["zqa_info"]} if maw.get("zqa_info") else {})}, "trib_ref": refs_trib, "veh_ref": refs_veh, "ats_ref": refs_ats, "sol_ref": refs_sol, "irpf_ref": aw["refs"], "cad_ref": refs_cad, "hb_ref": hw["refs"], "cad_u_ref": usos_cad_ref, "cad_t_ref": {k[1:]: v for k, v in tit_cad.items() if k.startswith("_")}, "com_ref": refs_com, "sol_mes": mes_sol, "tur": tw["prov"], "tur_ref": tw["refs"], "mob": {"ref": mw["ref"], "s": mw["seccio"], "min_n": mobilitat_web.MIN_N} if mw["any"] else None,
         "provincia": {

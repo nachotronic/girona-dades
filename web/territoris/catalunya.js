@@ -9,7 +9,7 @@ window.TERR = {
   // Secciones de Girona en xifres que todavía no tienen datos de toda Cataluña
   // Indicadores con datos solo en parte de Catalunya: se muestran, con el resto en gris
   parcial: [{ prefix: "xt_", nota: { ca: "Només hi ha aquestes dades per a les comarques de Girona (Xifra, Diputació de Girona) i de Tarragona (Mercuri, Diputació de Tarragona); la resta de Catalunya surt en gris. Mercuri publica la població activa (i, per tant, la taxa d'atur) fins al 4t trimestre del 2022.", es: "Solo hay estos datos para las comarcas de Girona (Xifra, Diputació de Girona) y de Tarragona (Mercuri, Diputació de Tarragona); el resto de Cataluña sale en gris. Mercuri publica la población activa (y, por tanto, la tasa de paro) hasta el 4.º trimestre de 2022." } }],
-  amaga: [".sec-xifres", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-dem", "#s-urb", "#s-not", "#proposa"],
+  amaga: [".sec-xifres", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-urb", "#s-not", "#proposa"],
   rotuls_mobil: ["Barcelona", "Girona", "Lleida", "Tarragona", "Tortosa", "Vic", "Manresa"],
   t: {
     ca: {
@@ -38,6 +38,7 @@ window.TERR = {
       aar_info: (r, k) => `Àrea regional ${r}${k ? ` · ${k} municipis` : ""}`,
       reb_k: (k) => `${k} municipis en aquesta regió`,
       pr_assumpte: "Proposta de dada · Catalunya en xifres",
+      lead_dem: "Naixements i defuncions de cada mes i de cada setmana, fills per dona, edat de les mares, causes de mort i els noms que es posen als nadons. Catalunya davant Espanya i la resta de províncies.",
     },
     es: {
       marca: "Catalunya en xifres",
@@ -65,6 +66,7 @@ window.TERR = {
       aar_info: (r, k) => `Área regional ${r}${k ? ` · ${k} municipios` : ""}`,
       reb_k: (k) => `${k} municipios en esta región`,
       pr_assumpte: "Propuesta de dato · Catalunya en xifres",
+      lead_dem: "Nacimientos y defunciones de cada mes y de cada semana, hijos por mujer, edad de las madres, causas de muerte y los nombres que se ponen a los bebés. Cataluña frente a España y el resto de provincias.",
     },
   },
   // Buscador «Pregunta a les dades»: textos que a Girona parlen de la província

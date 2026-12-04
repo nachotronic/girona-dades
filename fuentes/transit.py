@@ -25,6 +25,7 @@ import urllib.parse
 
 import pandas as pd
 
+from .ambito import AMBITO, PROVINCIAS, en_ambito
 from .comun import carpeta, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -45,7 +46,7 @@ def soql(ident: str, **params) -> pd.DataFrame:
 
 
 def sct(sal) -> list[str]:
-    d = soql("rmgc-ncpb", **{"$where": "nomdem = 'Girona'"})
+    d = soql("rmgc-ncpb", **{"$where": f"nomdem in ({', '.join(repr(PROVINCIAS[p]['nom']) for p in AMBITO)})"})
     falten = [c for c in COLS_SCT if c not in d.columns]
     d = d[[c for c in COLS_SCT if c in d.columns]]
     d.to_csv(sal / "sct_accidents.csv.gz", index=False)
@@ -124,10 +125,10 @@ def dgt(sal) -> list[str]:
         num = [c for c in d.columns if c not in ("any", "ine", "municipi", "provincia", "ccaa")]
         for c in num:
             d[c] = pd.to_numeric(d[c], errors="coerce").fillna(0)
-        gi = d[d["ine"].str[:2] == "17"]
+        gi = d[en_ambito(d["ine"])]
         vell = pd.concat([vell[vell["any"].astype(int) != a], gi], ignore_index=True)
         t = []
-        for ambit, sel in (("gi", d["ine"].str[:2] == "17"), ("cat", d["ine"].str[:2].isin(CAT)), ("esp", d["ine"].str[:2] != "")):
+        for ambit, sel in (("gi", en_ambito(d["ine"])), ("cat", d["ine"].str[:2].isin(CAT)), ("esp", d["ine"].str[:2] != "")):
             t.append({"any": a, "ambit": ambit, **d.loc[sel, num].sum().to_dict()})
         agr = pd.concat([agr[agr["any"].astype(int) != a], pd.DataFrame(t)], ignore_index=True)
         tg = t[0]
@@ -143,7 +144,8 @@ def mossos(sal) -> list[str]:
     d = soql("iaq4-5fyp", **{"$select": "any, mes, regi_policial_rp, sum(nombre_intervencions) as n",
                              "$group": "any, mes, regi_policial_rp"})
     d["n"] = pd.to_numeric(d["n"], errors="coerce").fillna(0)
-    d["ambit"] = d["regi_policial_rp"].str.contains("GIRONA", case=False).map({True: "gi", False: "resta"})
+    # Regions policials de l'àmbit: amb tot Catalunya, totes («gi» = «cat»)
+    d["ambit"] = (d["regi_policial_rp"].str.contains("GIRONA", case=False) | (len(AMBITO) > 1)).map({True: "gi", False: "resta"})
     m = d.groupby(["any", "mes", "ambit"])["n"].sum().unstack(fill_value=0).reset_index()
     m["cat"] = m.get("gi", 0) + m.get("resta", 0)
     m["any"], m["mes"] = m["any"].astype(int), m["mes"].astype(int)

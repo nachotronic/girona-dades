@@ -369,6 +369,11 @@ def _interior(municipios, pp, refs, anys):
         z = zref.get(g["codi"])
         if z and not (z == "esp" and g["nivell"] == "ccaa"):
             refs.setdefault("int_" + g["k"], {})[z] = taxa(g["valor"], pb.get(z), 1000, 1 if g["k"] in ("total", "conv") else 2)
+    from fuentes.ambito import AMBITO
+    if len(AMBITO) > 1:  # Àmbit de diverses províncies (Catalunya): la referència «gi» és Catalunya
+        for k in INT_TIP:
+            if "cat" in refs.get("int_" + k, {}):
+                refs["int_" + k]["gi"] = refs["int_" + k]["cat"]
     for k in INT_TIP:
         anys["int_" + k] = a
     grups = [{"g": nom.get(c, c), "gi": v["int_total"]} for c, v in x.items() if "int_total" in v]

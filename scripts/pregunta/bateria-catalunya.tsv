@@ -12,7 +12,7 @@ Renta en la Seu d'Urgell	renda	Seu d'Urgell, la	mun
 Población de Sort	pob	Sort	mun
 Renta en Vielha	renda	Vielha e Mijaran	mun
 Alquiler en Barcelona	lloguer	Barcelona	mun
-Población de Madrid	pob	-	fora
+Población de Madrid	pob		fora
 Renta en Sitges	renda	Sitges	mun
 Delitos en Terrassa	fets|int_total	Terrassa	area
 ¿Qué municipio tiene más paro?	atur|cj_atur|taxa_atur		rank
@@ -43,3 +43,17 @@ actuaciones de bomberos en Lleida	bombers	Lleida	mun
 Red Natura 2000 en Tremp	amb_n2000_pct	Tremp	mun
 municipios con más riesgo de inundación	inu_p100		rank
 precio del agua en Reus	aig_fact|aig_preu|aig_llar	Reus	mun
+Viviendas iniciadas en Reus	iniciats	Reus	mun
+Cédulas de habitabilidad en Sabadell	hb_ced	Sabadell	mun
+Pisos vacíos de bancos en Badalona	hb_ihb	Badalona	mun
+Zona tensionada en Lleida	hb_zmrt|tensio	Lleida	area
+Subida del alquiler según el INE en Terrassa	ic_ipva_var|ic_ipva_15	Terrassa	mun
+Mezquitas en Vic	cul_ct_isl	Vic	mun
+Centros de culto en Manresa	cul_ct_h|cul_ct_n	Manresa	mun
+Comercios en Igualada	com_est_h|com_n	Igualada	mun
+Locales vacíos en Mataró	com_buits	Mataró	mun
+Nombres de los bebés	graf:noms		graf
+Defunciones semana a semana	graf:dm_setm		graf
+Turistas extranjeros en Salou	tur_mov_rec|tur_mov_rec_h	Salou	mun
+Pisos turísticos en Cadaqués	tur_vte_pct|tur_hut_viv|tur_vte_pl_h|hut	Cadaqués	mun
+Accidentes de tráfico en Sabadell	acc_s_n|acc_s_mfg_h|acc_s_mfg_h5	Sabadell	mun
