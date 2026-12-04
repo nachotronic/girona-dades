@@ -45,7 +45,7 @@ def _busca(sal) -> dict[str, list[int]]:
 
 
 def _llegeix(ident: int) -> pd.DataFrame:
-    r = get(CSV.format(id=ident), timeout=900)
+    r = _get_ine(CSV.format(id=ident), timeout=900)
     df = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig")
     df.columns = [c.strip() for c in df.columns]
     mun = next(c for c in df.columns if c.startswith("Municipios"))
@@ -120,6 +120,34 @@ CENS_ANUAL = 11555  # Censo anual de población 2021- (INEbase)
 INEBASE_ALT = ["https://www.ine.es/dynt3/inebase/es/index.htm?padre=11555&capsel=11115", "https://www.ine.es/dynt3/inebase/index.htm?padre=10607&capsel=11128", "https://www.ine.es/dynt3/inebase/index.htm?padre=11555&capsel=11532"]
 
 
+_CA_INE: str | None = None
+
+
+def _ca_ine() -> str | bool:
+    """www.ine.es no envía el certificado intermedio y la verificación TLS falla. Se descarga el intermedio
+    de la URL «CA Issuers» (AIA) del propio certificado y se añade a los de certifi: se sigue verificando."""
+    global _CA_INE
+    if _CA_INE:
+        return _CA_INE
+    import pathlib, ssl, subprocess, tempfile, certifi, re
+    pem = ssl.get_server_certificate(("www.ine.es", 443))
+    txt = subprocess.run(["openssl", "x509", "-noout", "-text"], input=pem, capture_output=True, text=True).stdout
+    url = re.search(r"CA Issuers - URI:(\S+)", txt).group(1)
+    der = get(url, timeout=60).content
+    inter = subprocess.run(["openssl", "x509", "-inform", "DER" if not der.startswith(b"-----") else "PEM"], input=der, capture_output=True).stdout.decode()
+    f = pathlib.Path(tempfile.gettempdir()) / "ca_ine.pem"
+    f.write_text(pathlib.Path(certifi.where()).read_text() + "\n" + inter)
+    _CA_INE = str(f)
+    return _CA_INE
+
+
+def _get_ine(url: str, **kw):
+    try:
+        return get(url, **kw)
+    except Exception:  # noqa: BLE001
+        return get(url, verify=_ca_ine(), **kw)
+
+
 def _taules_seccio(sal) -> list[dict]:
     """Recorre el árbol INEbase del censo anual y apunta las tablas por sección censal (nacionalidad / país de nacimiento).
     Las tablas por sección son PC-Axis (jaxi, tpx) y no están en la API Tempus."""
@@ -128,7 +156,7 @@ def _taules_seccio(sal) -> list[dict]:
     vistos, cua, trobades, traça = set(), [(CENS_ANUAL, 0, "")], [], []
     for k, u in enumerate(INEBASE_ALT):
         try:
-            (sal / f"inebase_{k}.html").write_text(get(u).text, encoding="utf-8")
+            (sal / f"inebase_{k}.html").write_text(_get_ine(u).text, encoding="utf-8")
         except Exception as e:  # noqa: BLE001
             (sal / f"inebase_{k}.html").write_text(f"ERROR {e}", encoding="utf-8")
     while cua and len(vistos) < 250:
@@ -137,7 +165,7 @@ def _taules_seccio(sal) -> list[dict]:
             continue
         vistos.add(padre)
         try:
-            html = get(INEBASE.format(padre), pausa=0.3).text
+            html = _get_ine(INEBASE.format(padre), pausa=0.3).text
         except Exception:  # noqa: BLE001
             continue
         enllaços = BeautifulSoup(html, "html.parser").find_all("a", href=True)

@@ -1964,6 +1964,10 @@ INE_ISO = {"Alemania": "DE", "Bulgaria": "BG", "Francia": "FR", "Italia": "IT", 
            "Reino Unido": "GB", "Rusia": "RU", "Ucrania": "UA", "Argelia": "DZ", "Marruecos": "MA", "Nigeria": "NG", "Senegal": "SN",
            "Argentina": "AR", "Bolivia": "BO", "Brasil": "BR", "Chile": "CL", "Colombia": "CO", "Cuba": "CU", "Ecuador": "EC",
            "Paraguay": "PY", "Perú": "PE", "República Dominicana": "DO", "Uruguay": "UY", "Venezuela": "VE", "China": "CN", "Pakistán": "PK"}
+# Grans grups de nacionalitat del padró (l'INE en dóna el total encara que no detalli el país)
+INE_GRUPS = {"País de la UE27_2020 sin España": "UE", "País de Europa menos UE27_2020": "EUR", "De Africa": "AF", "De América": "AM", "De Asia": "AS"}
+GRUPS_NOM = {"UE": ["Unió Europea", "Unión Europea"], "EUR": ["Resta d'Europa", "Resto de Europa"], "AF": ["Àfrica", "África"],
+             "AM": ["Amèrica", "América"], "AS": ["Àsia", "Asia"]}
 
 
 def nacionalitat_indicadores(pob):
@@ -1998,16 +2002,25 @@ def nacionalitat_indicadores(pob):
     anys["nac"] = ult_ine
     prov_ine = pais.groupby("c")["valor"].sum().sort_values(ascending=False)
     ordre = sorted(tops, key=lambda c: (-tops[c], -prov_ine.get(c, 0)))
-    # Pes de les principals nacionalitats sobre la població (padró 2022)
+    # Pes de cada nacionalitat i de cada gran grup (continent) sobre la població (padró): totes les que detalla l'INE.
+    # nac_n: residents de cada nacionalitat (per a les respostes del cercador: «quants xinesos hi ha a Olot»)
     tot_pob = n[n[col] == "Total"].set_index("ine")["valor"]
-    principals = list(prov_ine.head(6).index)
-    for ine, g in pais[pais["c"].isin(principals)].groupby("ine"):
+    principals = list(prov_ine.index)
+    grups = n[n[col].isin(INE_GRUPS)].copy()
+    grups["c"] = grups[col].map(INE_GRUPS)
+    pais0 = n[n[col].isin(INE_ISO)].assign(c=lambda d: d[col].map(INE_ISO))  # amb els zeros: 0 % és una dada
+    totes = pd.concat([pais0[["ine", "c", "valor"]], grups[["ine", "c", "valor"]]])
+    for ine, g in totes.groupby("ine"):
         p_ = tot_pob.get(ine)
+        x = res.setdefault(ine, {})
+        x["nac_n"] = {c: int(v) for c, v in zip(g["c"], g["valor"]) if v == v and v > 0}
         if p_:
             for c, v in zip(g["c"], g["valor"]):
-                res.setdefault(ine, {})[f"nac_{c}"] = round(100 * v / p_, 2)
-    for c in principals:
-        refs[f"nac_{c}"] = {"gi": round(100 * prov_ine[c] / tot_pob.sum(), 2)}
+                if v == v:
+                    x[f"nac_{c}"] = round(100 * v / p_, 2)
+    prov_tot = totes.groupby("c")["valor"].sum()
+    for c in prov_tot.index:
+        refs[f"nac_{c}"] = {"gi": round(100 * prov_tot[c] / tot_pob.sum(), 2)}
         anys[f"nac_{c}"] = ult_ine
     # Infants estrangers (0-15) — aproximació a l'alumnat estranger
     fe = d / "edat_nacionalitat.csv.gz"
@@ -2037,6 +2050,8 @@ def nacionalitat_indicadores(pob):
             g = g[g["valor"] > 0].sort_values("valor", ascending=False)
             blk = {"any": int(ult), "ex": int(t_.iloc[0]), "font": "idescat", "p": [[c, int(v)] for c, v in zip(g["COUNTRY_G"].head(10), g["valor"].head(10))]}
             if m[:1].isdigit():
+                # Tots els països amb 5 residents o més (el cercador respon «indis a Olot», «hondurenys a Salt»…)
+                blk["tot"] = {c: int(v) for c, v in zip(g["COUNTRY_G"], g["valor"]) if v >= 5}
                 nac[m[:5]] = blk
             elif m in ("P17", "P170000", "CAT") or m.startswith("P17"):
                 prov["gi" if m.startswith("P17") else "cat"] = blk
@@ -2052,12 +2067,13 @@ def nacionalitat_indicadores(pob):
                                            **({"cat": round(100 * float(cat_all.get(c, 0)) / catx, 1)} if catx else {})}
                                           for c, v in zip(gi_all["COUNTRY_G"], gi_all["valor"])]}
             prov.pop("cat", None)
-    usats = set(ordre) | set(principals) | {c for x in nac.values() for c, _ in x["p"]} | {g["c"][5:] for g in prov.get("nac_prov", {}).get("grups", [])}
+    usats = set(ordre) | set(principals) | set(INE_ISO.values()) | {c for x in nac.values() for c, _ in x["p"]} | {c for x in nac.values() for c in x.get("tot", {})} | {g["c"][5:] for g in prov.get("nac_prov", {}).get("grups", [])}
     noms_es = {k: v for k, v in INE_ISO.items()}
     inv = {v: k for k, v in noms_es.items()}
     paisos = {c: (lab.get(c) if isinstance(lab.get(c), list) else [lab.get(c, inv.get(c, c)), inv.get(c, lab.get(c, c))]) for c in usats}
     neteja = lambda x: re.sub(r",\s*(el|la|els|les|l')$", "", str(x)).strip()  # noqa: E731
     paisos = {c: [neteja(v[0]), neteja(v[1])] for c, v in paisos.items()}
+    paisos.update(GRUPS_NOM)
     return res, nac, paisos, ordre, refs, anys, prov
 
 

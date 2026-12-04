@@ -1,0 +1,24 @@
+# Nacionalitats: gentilicis i països (ca/es), continents i països que l'INE no detalla (Idescat)
+xinesos a olot	nac_CN	Olot	mun
+inmigrants a olot	estrangers	Olot	mun
+immigrants a Olot	estrangers	Olot	mun
+cuántos chinos hay en Olot	nac_CN	Olot	mun
+quants xinesos hi ha a Olot	nac_CN	Olot	mun
+marroquíes en Salt	nac_MA	Salt	mun
+romanesos a Figueres	nac_RO	Figueres	mun
+ucranianos en Girona	nac_UA	Girona	mun
+africanos en Salt	nac_AF	Salt	mun
+latinoamericanos en Girona	nac_AM	Girona	mun
+asiàtics a Olot	nac_AS	Olot	mun
+donde hay más chinos	nac_CN		rank
+municipios con más marroquíes	nac_MA		rank
+senegalesos a Banyoles	nac_SN	Banyoles	mun
+franceses en Puigcerdà	nac_FR	Puigcerdà	mun
+alemanes en Calonge	nac_DE	Calonge i Sant Antoni	mun
+extranjeros en Lloret	estrangers	Lloret de Mar	mun
+pakistaníes en Salt	nac_PK	Salt	mun
+hondureños en Salt	-	Salt	
+indis a Olot	-	Olot	resum
+hondureños en Salt	-	Salt	resum
+gambians a Banyoles	-	Banyoles	resum
+nacionalidad más común en Olot	nac_top|nac_top_pct	Olot	mun
