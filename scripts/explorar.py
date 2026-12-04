@@ -163,8 +163,12 @@ for n in range(1301, 1321):
     CANDIDATAS_E[f"be{n}"] = f"{BE}be{n}.csv"
 CANDIDATAS_E["bde_cap13"] = "https://www.bde.es/webbe/es/estadisticas/otras-clasificaciones/publicaciones/boletin-estadistico/capitulo-13.html"
 CANDIDATAS_E["sisle_web"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm"
-CANDIDATAS_E["sisle_web2"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_jun26.pdf"
-CANDIDATAS_E["sisle_web3"] = "https://www.sanidad.gob.es/areas/sistemaInformacionSNS/listasEspera/home.htm"
+CANDIDATAS_E = {}
+SAN = "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/"
+CANDIDATAS_E["sisle_ccaa_pdf"] = SAN + "docs/Datos_ccaa_jun2026_.pdf"
+CANDIDATAS_E["sisle_inf_ccaa"] = SAN + "listaEsperaInfCCAA.htm"
+CANDIDATAS_E["sisle_ant_ccaa"] = SAN + "ListaEsperaInfAntCCAA.htm"
+CANDIDATAS_E["sisle_listas"] = "https://listas.msssi.es"
 
 
 def explora_territoriales(filas: list) -> None:
@@ -382,7 +386,7 @@ def main() -> None:
                 filas.append(f"| {clave} | {r.status_code} | zip | {len(r.content)} | {url} |")
                 continue
             r = requests.get(url, headers=UA, timeout=120, stream=True)
-            contenido = r.raw.read(LIMITE * 20 if clave.startswith(("ine_", "idescat_", "socrata_", "aena_", "dgt_", "ss_", "cnh_")) else LIMITE, decode_content=True)
+            contenido = r.raw.read(LIMITE * 20 if clave.startswith(("ine_", "idescat_", "socrata_", "aena_", "dgt_", "ss_", "cnh_", "sisle_")) else LIMITE, decode_content=True)
             tipo = r.headers.get("content-type", "")
             (MUESTRAS / f"{clave}.{extension(tipo)}").write_bytes(contenido)
             filas.append(f"| {clave} | {r.status_code} | {tipo.split(';')[0]} | {r.headers.get('content-length', len(contenido))} | {r.url} |")
