@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-03 14:55 UTC
+Última ejecución: 2026-12-04 09:00 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -66,14 +66,22 @@
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
+| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | error | — | 2026-12-04 09:00 | mensual |
 
 ## Detalle de la última ejecución
 
-### gbif: ok (354 s)
+### imv: error (11 s)
 
 ```
-municipios: 221, 150171 registros precisos (≤1000 m), 0 con la lista de especies cortada
-secciones: 536, 108166 registros precisos (≤100 m)
-ámbito: 1026980 registros, 1000 especies; precisos 150118
-nombres: 383 especies, 214 con nombre en catalán, 279 en castellano
+Traceback (most recent call last):
+  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 189, in main
+    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/imv.py", line 53, in ejecutar
+    f.write_bytes(get(u, timeout=300).content)
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/comun.py", line 26, in get
+    r.raise_for_status()
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://www.seg-social.es/wps/wcm/connect/wss/5a76fd42-381a-4057-9229-8c05b8296614/202401_IMV+COMPLETO+Dosier+CA+y+provincia.xlsx
+
 ```
