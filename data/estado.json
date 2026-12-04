@@ -281,9 +281,9 @@
  },
  "nacionalitat": {
   "estat": "avís",
-  "intent": "2026-12-04T12:13:12Z",
+  "intent": "2026-12-04T12:28:35Z",
   "ok": "2026-11-30T15:23:12Z",
-  "durada": 21,
+  "durada": 39,
   "resum": "taules per secció (INEbase cens anual): 0\nidescat 6000: 3290 filas, 7 municipios, columnas ['YEAR', 'MUN', 'COUNTRY_G', 'SEX', 'CONCEPT', 'valor']\nidescat 16352: 35055 filas, 26 municipios, columnas ['YEAR', 'MUN', 'AGE', 'NATION', 'SEX', 'CONCEPT', 'valor']\ntablas Girona: {'nacionalitats': [33790], 'edat_nacionalitat': [33789]}\n\nFicheros restaurados (habrían perdido más de la mitad):\ndata/processed/nacionalitat/idescat_paisos.csv.gz: 50 KB -> 16 KB, restaurat"
  },
  "notariado": {

@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-04 12:13 UTC
+Última ejecución: 2026-12-04 12:29 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@
 | provincia — INE, sèries de la província | ok | 2026-12-03 10:55 | 2026-12-03 10:55 | mensual |
 | emex — Idescat, El municipi en xifres | ok | 2026-11-30 15:21 | 2026-11-30 15:21 | anual |
 | educacio — Departament d'Educació i INE, cens 2021 | ok | 2026-11-30 15:22 | 2026-11-30 15:22 | anual |
-| nacionalitat — INE i Idescat, població per nacionalitat | avís | 2026-11-30 15:23 | 2026-12-04 12:13 | anual |
+| nacionalitat — INE i Idescat, població per nacionalitat | avís | 2026-11-30 15:23 | 2026-12-04 12:28 | anual |
 | universitaris — Idescat, mobilitat universitària | ok | 2026-11-30 15:23 | 2026-11-30 15:23 | anual |
 | conjuntura — SEPE, atur i contractes | ok | 2026-12-03 10:49 | 2026-12-03 10:49 | mensual |
 | emergencies — Bombers, Agents Rurals i incendis forestals | ok | 2026-12-03 11:51 | 2026-12-03 11:51 | mensual (Bombers) / anual |
@@ -70,7 +70,7 @@
 
 ## Detalle de la última ejecución
 
-### nacionalitat: avís (21 s)
+### nacionalitat: avís (39 s)
 
 ```
 taules per secció (INEbase cens anual): 0
