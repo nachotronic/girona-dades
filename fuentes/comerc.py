@@ -25,6 +25,7 @@ import pandas as pd
 
 import time
 
+from .ambito import es_del_ambito, socrata_prefijos
 from .comun import PROC, carpeta, get, normaliza
 
 API = "https://censcomerc.empresa.gencat.cat/api/"
@@ -93,7 +94,7 @@ def ejecutar() -> str:
         r = get(SOC + "jyyn-3aye.geojson", params={"$limit": 50000}, timeout=300)
         gj = r.json()
         feats = [f for f in gj.get("features", [])
-                 if str(f["properties"].get("municipi", ""))[:2] == "17" or str(f["properties"].get("mundissec", ""))[:2] == "17"]
+                 if any(es_del_ambito(str(f["properties"].get(c) or "").zfill(n)) for c in ("municipi", "mundissec") for n in (5, 6))]
         (sal / "iatc_districtes.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False))
         ciutats = sorted({f["properties"].get("nom_municipi") for f in feats})
         res.append(f"IATC: {len(gj.get('features', []))} zones a Catalunya, {len(feats)} a Girona ({', '.join(map(str, ciutats))})")
@@ -102,7 +103,7 @@ def ejecutar() -> str:
 
     # 4. Llicències comercials (grans establiments)
     try:
-        ll = _csv("8dtv-rvgy", {"$where": "starts_with(codi_municipi,'17')"})
+        ll = _csv("8dtv-rvgy", {"$where": socrata_prefijos("codi_municipi")})
         ll = ll.drop(columns=[c for c in ll.columns if c.startswith(":@") or c.startswith("nif")], errors="ignore")
         ll.to_csv(sal / "llicencies.csv", index=False)
         res.append(f"Llicències comercials: {len(ll)} a Girona")

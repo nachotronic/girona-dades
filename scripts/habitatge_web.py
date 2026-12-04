@@ -13,11 +13,15 @@ from __future__ import annotations
 import math
 import pathlib
 
+import sys
+
 import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 P = RAIZ / "data" / "processed"
 D = P / "habitatge"
+sys.path.insert(0, str(RAIZ))
+from fuentes.ambito import es_del_ambito  # noqa: E402
 ANY_HPO = 10  # años para el peso de la vivienda protegida entre las acabadas
 SEC_ANYS = 5  # años completos de cédulas para las secciones
 
@@ -232,13 +236,13 @@ def construir(pob_mun: dict) -> dict:
         s = pd.read_csv(fs, dtype={"ine": str})
         s = s[s["tip_desenv"].isin(["Residencial", "Mixt"])]
         g = s.groupby("ine")[["num_habitg", "hab_vacant"]].sum()
-        tot = {"gi": g[g.index.str.startswith("17")].sum(), "cat": g.sum()}
+        tot = {"gi": g[[es_del_ambito(i) for i in g.index]].sum(), "cat": g.sum()}
         for ine, x in list(g.iterrows()) + list(tot.items()):
             v = _prox(viv.get(ine, {}), 2025)
             o = {"plan": r(x["num_habitg"]), "pend": r(x["hab_vacant"]), "pend_viv": _q(x["hab_vacant"], v, 100, 1)}
             if ine in ("gi", "cat"):
                 refs.setdefault("plan", {})[ine] = o
-            elif ine.startswith("17"):
+            elif es_del_ambito(ine):
                 out["fix"].setdefault(ine, {}).update(o)
         for ine in pob_mun:
             if ine not in g.index and _prox(viv.get(ine, {}), 2025):

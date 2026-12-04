@@ -17,6 +17,7 @@ import time
 
 import pandas as pd
 
+from .ambito import AMBITO, en_ambito, es_del_ambito
 from .comun import carpeta, get, post
 from .xifra import _formulario, _html, _tablas
 
@@ -140,7 +141,8 @@ ZONES_INE = ("Girona", "Gerona", "Cataluña", "Catalunya", "Total Nacional", "Na
 def _puntos_girona() -> re.Pattern:
     from .territorio import municipios
     noms = [re.escape(n) for n in municipios()["nom"].tolist() if len(n) > 3]
-    return re.compile(r"\b17\d{3}-|Costa Brava|Pirineus|Platja d'Aro|Castell-Platja|^(?:" + "|".join(noms) + r")\.", re.I)
+    codis = "|".join(AMBITO)
+    return re.compile(r"\b(?:" + codis + r")\d{3}-|Costa Brava|Pirineus|Platja d'Aro|Castell-Platja|^(?:" + "|".join(noms) + r")\.", re.I)
 
 
 def _taula_ine(ident: str, pat: re.Pattern, nult: int = 400) -> list[dict]:
@@ -191,7 +193,7 @@ def _valors_municipis(taula: str) -> list[dict]:
             vals = get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gm['Id']}").json()
             if not isinstance(vals, list):
                 _ERR_INE[taula] = "VALORES_GRUPOSTABLA " + str(vals)[:150]
-            res = [v for v in vals if re.match(r"^17\d{3}$", str(v.get("Codigo", "")))]
+            res = [v for v in vals if re.match(r"^\d{5}$", str(v.get("Codigo", ""))) and es_del_ambito(str(v.get("Codigo")))]
             _VALS[taula] = res
             return res
         except Exception:  # noqa: BLE001
@@ -286,7 +288,7 @@ def socrata() -> list[str]:
         try:
             d = pd.read_csv(io.BytesIO(get(f"{SOC}/{ident}.csv?$limit=50000").content), dtype=str)
             if "ide_municipi" in d.columns:
-                d = d[d["ide_municipi"].str.startswith("17")]
+                d = d[en_ambito(d["ide_municipi"].astype(str).str.zfill(6))]
             d.to_csv(sal / fitxer, index=False)
             lin.append(f"{ident} → {fitxer}: {len(d)} files")
         except Exception as e:  # noqa: BLE001
@@ -301,7 +303,8 @@ def ejecutar() -> str:
     lineas += l
     if t:
         (sal / "ine_turisme.json").write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8")
-    x, l = xifra()
+    # Xifra és de la Diputació de Girona: fora de Girona no hi ha res a baixar
+    x, l = xifra() if AMBITO == ["17"] else (pd.DataFrame(), ["Xifra: només Girona"])
     lineas += l
     if len(x):
         x.to_csv(sal / "xifra_oferta.csv", index=False)

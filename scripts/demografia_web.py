@@ -15,9 +15,18 @@ import pathlib
 import re
 import unicodedata
 
+import sys
+
 import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+from fuentes.ambito import AMBITO  # noqa: E402
+
+# Zona del territorio de la web: la provincia (Girona) o «amb», la suma de las provincias del ámbito
+Z = AMBITO[0] if len(AMBITO) == 1 else "amb"
+# Tablas de tasas (no se pueden sumar): con varias provincias se usa la serie de Cataluña
+TAXES = {"1470", "1478", "1581", "1482", "1484", "1487", "1485"}
 DIR = RAIZ / "data" / "processed" / "demografia"
 GEO_PROV = RAIZ / "data" / "processed" / "exportacions" / "provincies.geojson"
 
@@ -80,10 +89,23 @@ class Ine:
             z = zona(s["nom"])
             if z and z not in out:
                 out[z] = [p for p in s["d"] if p[2] is not None]
+        if Z == "amb":
+            if t in TAXES:
+                if out.get("cat"):
+                    out[Z] = out["cat"]
+            elif all(out.get(p) for p in AMBITO):
+                out[Z] = _suma([out[p] for p in AMBITO])
         return out
 
     def anual(self, t, filtre=None):
         return {z: {p[0]: p[2] for p in pts} for z, pts in self.series(t, filtre).items()}
+
+
+def _suma(llistes):
+    """Suma punto a punto series [[año, periodo, valor, (fecha)]] de varias provincias (solo los periodos de todas)."""
+    claus = [{(p[0], p[1]): p for p in l} for l in llistes]
+    comuns = set(claus[0]).intersection(*claus[1:])
+    return [[*claus[0][k][:2], sum(c[k][2] for c in claus), *claus[0][k][3:]] for k in sorted(comuns)]
 
 
 def _mensual(ine):
@@ -135,6 +157,13 @@ def _causes(ine):
         if not m or not z:
             continue
         out.setdefault(z, {}).setdefault(m.group(3), {})[m.group(1)] = {p[0]: p[2] for p in s["d"] if p[2] is not None}
+    if Z == "amb" and all(p in out for p in AMBITO):
+        amb = {}
+        for sexe, caps in out[AMBITO[0]].items():
+            for c, ser in caps.items():
+                ss = [out[p].get(sexe, {}).get(c, {}) for p in AMBITO]
+                amb.setdefault(sexe, {})[c] = {y: sum(x[y] for x in ss) for y in ser if all(y in x for x in ss)}
+        out[Z] = amb
     return out
 
 
@@ -144,7 +173,8 @@ def _grups_edat(ine, t, pref):
     for s in ine.d.get(t, {}).get("series", []):
         n = s["nom"]
         z = zona(n)
-        if z not in ("17", "esp") or f"{pref}. Total." not in n:
+        z = Z if z in AMBITO else z
+        if z not in (Z, "esp") or f"{pref}. Total." not in n:
             continue
         m = re.search(r"(Menos de 15|De (\d+) a (\d+)|(\d+) y más|(\d+) años y más)", n)
         if not m:
@@ -269,12 +299,12 @@ def construir(salida: pathlib.Path) -> dict:
     mens = _mensual(ine)
     nai, dfn = mens["naix"], mens["def"]
     # 1. Nacimientos y defunciones por año en la provincia (1941-)
-    an, ad = _anys(nai.get("17", {})), _anys(dfn.get("17", {}))
+    an, ad = _anys(nai.get(Z, {})), _anys(dfn.get(Z, {}))
     if an:
         G["dm_nd"] = {"tipus": "linia", "u": "n", "dec": 0, "zero": False, "noms": "dm_nd",
                       "series": {"gi": sorted([[a, str(a), v] for a, v in an.items()]), "esp": sorted([[a, str(a), v] for a, v in ad.items()])}}
     # 2. Últimos meses (provisional)
-    mg_n, mg_d = nai.get("17", {}), dfn.get("17", {})
+    mg_n, mg_d = nai.get(Z, {}), dfn.get(Z, {})
     ini = max(min(mg_n or [(2020, 1)]), (dt.date.today().year - 6, 1))
     G["dm_mes"] = {"tipus": "linia", "u": "n", "dec": 0, "zero": False, "noms": "dm_nd",
                    "series": {"gi": [[_mes_x(*k), f"{k[0]}-{k[1]:02d}", v] for k, v in sorted(mg_n.items()) if k >= ini],
@@ -282,9 +312,9 @@ def construir(salida: pathlib.Path) -> dict:
     u_n, u_d = _ult12(mg_n), _ult12(mg_d)
     X["naix12"], X["def12"] = u_n, u_d
     # Definitivo / provisional: último año del MNP
-    X["defin"] = max((p[0] for p in ine.series("6524").get("17", [])), default=None)
+    X["defin"] = max((p[0] for p in ine.series("6524").get(Z, [])), default=None)
     # 3. Defunciones semanales (EDeS): este año, el anterior y la media 2016-2019
-    wk = ine.series("35168").get("17", [])
+    wk = ine.series("35168").get(Z, [])
     if wk:
         per = {}
         for a, _, v, f in wk:
@@ -313,37 +343,37 @@ def construir(salida: pathlib.Path) -> dict:
     vals = {k: idb(t, f) for k, (t, f, _) in ind.items()}
     for k, gid in (("fecunditat", "dm_fec"), ("edat_mare", "dm_mare_edat"), ("mort_inf", "dm_inf")):
         v = vals[k]
-        if v.get("17"):
+        if v.get(Z):
             G[gid] = {"tipus": "linia", "u": "n", "dec": ind[k][2], "zero": k == "mort_inf",
-                      "series": {z: sorted([[a, str(a), x] for a, x in v[c].items()]) for z, c in (("gi", "17"), ("esp", "esp")) if v.get(c)}}
+                      "series": {z: sorted([[a, str(a), x] for a, x in v[c].items()]) for z, c in (("gi", Z), ("esp", "esp")) if v.get(c)}}
     for k in ("fecunditat", "edat_mare"):
-        v = vals[k].get("17") or {}
+        v = vals[k].get(Z) or {}
         if v:
             a = max(v)
             X[k] = {"any": a, "gi": v[a], "esp": (vals[k].get("esp") or {}).get(a)}
     # 5. Edad de la madre: Girona, último año y 25 años antes
     em = _grups_edat(ine, "6510", "Nacimiento")
-    if em.get("17"):
-        anys = sorted(em["17"])
+    if em.get(Z):
+        anys = sorted(em[Z])
         a1, a0 = anys[-1], anys[0]
         talls = [(0, 19, "menys20"), (20, 24, "20_24"), (25, 29, "25_29"), (30, 34, "30_34"), (35, 39, "35_39"), (40, 99, "40mes")]
-        g1, g0 = _agrupa(em["17"][a1], talls), _agrupa(em["17"][a0], talls)
+        g1, g0 = _agrupa(em[Z][a1], talls), _agrupa(em[Z][a0], talls)
         t1, t0 = sum(g1.values()) or 1, sum(g0.values()) or 1
         G["dm_mares"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "cat"], "noms": "dm_anys", "anys": [a1, a0], "any": a1,
                          "grups": [{"g": e, "c": "edm:" + e, "gi": _r(100 * g1[e] / t1), "cat": _r(100 * g0[e] / t0)} for _, _, e in talls]}
     # 6. Defunciones por edad: Girona, último año y 25 años antes
     ed = _grups_edat(ine, "6549", "Defunción")
-    if ed.get("17"):
-        anys = sorted(ed["17"])
+    if ed.get(Z):
+        anys = sorted(ed[Z])
         a1, a0 = anys[-1], anys[0]
         talls = [(0, 14, "0_14"), (15, 44, "15_44"), (45, 64, "45_64"), (65, 74, "65_74"), (75, 84, "75_84"), (85, 94, "85_94"), (95, 200, "95mes")]
-        g1, g0 = _agrupa(ed["17"][a1], talls), _agrupa(ed["17"][a0], talls)
+        g1, g0 = _agrupa(ed[Z][a1], talls), _agrupa(ed[Z][a0], talls)
         t1, t0 = sum(g1.values()) or 1, sum(g0.values()) or 1
         G["dm_def_edat"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "cat"], "noms": "dm_anys", "anys": [a1, a0], "any": a1,
                             "grups": [{"g": e, "c": "edd:" + e, "gi": _r(100 * g1[e] / t1), "cat": _r(100 * g0[e] / t0)} for _, _, e in talls]}
     # 7. Causas de muerte
     ca = _causes(ine)
-    gi = ca.get("17", {})
+    gi = ca.get(Z, {})
     if gi.get("Total", {}).get("I-XXII"):
         tg = gi["Total"]["I-XXII"]
         a = max(tg)
@@ -384,29 +414,29 @@ def construir(salida: pathlib.Path) -> dict:
                 pob.setdefault(z, {})[y] = n / (r / 1000)
     for k, (t, f, dec) in ind.items():
         v = vals[k]
-        anys = sorted({y for z, s in v.items() if z not in ("esp", "cat") for y in s})
+        anys = sorted({y for z, s in v.items() if z not in ("esp", "cat", "amb") for y in s})
         if not anys:
             continue
         y = anys[-1]
-        M[k] = {"any": y, "dec": dec, "v": {z: s.get(y) for z, s in v.items() if z not in ("esp", "cat") and s.get(y) is not None},
+        M[k] = {"any": y, "dec": dec, "v": {z: s.get(y) for z, s in v.items() if z not in ("esp", "cat", "amb") and s.get(y) is not None},
                 "esp": (v.get("esp") or {}).get(y)}
     for k, src in (("naix_var", nai), ("def_var", dfn)):
         vv, per = {}, None
         for z, s in src.items():
             u = _ult12(s)
-            if u and u["ant"] and z not in ("esp", "cat"):
+            if u and u["ant"] and z not in ("esp", "cat", "amb"):
                 vv[z] = _r(100 * (u["n"] / u["ant"] - 1), 1)
                 per = per or (u["de"], u["a"])
         ue = _ult12(src.get("esp", {}))
         if vv:
             M[k] = {"any": per[1] if per else None, "de": per[0] if per else None, "dec": 1, "v": vv, "esp": _r(100 * (ue["n"] / ue["ant"] - 1), 1) if ue and ue["ant"] else None}
     caus = {}
-    anyc = max((max(cz.get("Total", {}).get("I-XXII", {0: 0})) for z, cz in ca.items() if z not in ("esp", "cat")), default=None)
+    anyc = max((max(cz.get("Total", {}).get("I-XXII", {0: 0})) for z, cz in ca.items() if z not in ("esp", "cat", "amb")), default=None)
     if anyc:
         for c in CAPS:
             pc, tx = {}, {}
             for z, cz in ca.items():
-                if z in ("cat",):
+                if z in ("cat", "amb"):
                     continue
                 n = cz.get("Total", {}).get(c, {}).get(anyc)
                 t = cz.get("Total", {}).get("I-XXII", {}).get(anyc)

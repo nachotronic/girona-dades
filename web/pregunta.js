@@ -441,6 +441,9 @@
             // Aproximat: només si la finestra no és vocabulari de les dades
             const nua = fin.filter((w) => !ART.has(w));
             if (nua.length === 1 && (VOCAB.has(nua[0]) || STOP.has(nua[0]) || XERRA.has(nua[0]))) return;
+            // …ni si, tret dels articles, només hi ha vocabulari («los bebés» ≠ Begues)
+            const plenes = fin.filter((w) => !STOP.has(w) && !ART.has(w));
+            if (plenes.length && plenes.every((w) => VOCAB.has(w) || XERRA.has(w))) return;
             const max = e.k.length >= 9 ? 2 : 1;
             const d = lev(k, e.k, max);
             if (d > max) return;
@@ -496,7 +499,8 @@
   // DIC.GRAFICS hi afegeix frases en tots dos idiomes, per «secció/id», per id o per secció (llavors van al primer gràfic).
   let GRAF = [], GRAF_K = "", IDFG = {};
   function grafics() {
-    const figs = [...document.querySelectorAll("section.sec[id] figure[data-id]")];
+    // Fora els gràfics de les seccions amagades (Catalunya en xifres amaga les que no tenen dades: TERR.amaga)
+    const figs = [...document.querySelectorAll("section.sec[id] figure[data-id]")].filter((f) => !f.closest("section.sec[id]").hidden);
     const k = LANG + figs.length;
     if (GRAF_K === k) return GRAF;
     const G = DIC.GRAFICS || {}, primer = {};
@@ -549,6 +553,8 @@
   // ---------------------------------------------------------------- Anàlisi de la pregunta
   function analitza(raw, forcat) {
     const tk = toks(String(raw).replace(/,/g, " y "));
+    // Primer els gràfics: les seves paraules entren al vocabulari i no es confonen amb municipis («bebés» ≠ Begues)
+    grafics();
     const { res, usat } = entitats(raw, tk);
     const txt = " " + tk.join(" ") + " ";
     const has = (...w) => w.some((x) => tk.includes(x));

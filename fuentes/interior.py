@@ -14,6 +14,7 @@ import re
 
 import pandas as pd
 
+from .ambito import en_ambito
 from .comun import carpeta, get, normaliza
 
 MIR = "https://estadisticasdecriminalidad.ses.mir.es"
@@ -64,7 +65,7 @@ def ejecutar() -> str:
                 continue
             z = d["zona"].astype(str).str.strip()
             if nivell == "mun":
-                d = d[z.str.match(r"^17\d{3}\s")]
+                d = d[z.str.match(r"^\d{5}\s") & en_ambito(z.str[:5])]
                 d["codi"] = d["zona"].str[:5]
                 d["zona"] = d["zona"].str[6:].str.strip()
             elif nivell == "prov":
