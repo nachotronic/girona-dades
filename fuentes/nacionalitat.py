@@ -115,10 +115,46 @@ def _idescat(sal, mun: pd.DataFrame) -> str:
     return "\n".join(lineas)
 
 
+INEBASE = "https://www.ine.es/dynt3/inebase/index.htm?padre={}"
+CENS_ANUAL = 11555  # Censo anual de población 2021- (INEbase)
+
+
+def _taules_seccio(sal) -> list[dict]:
+    """Recorre el árbol INEbase del censo anual y apunta las tablas por sección censal (nacionalidad / país de nacimiento).
+    Las tablas por sección son PC-Axis (jaxi, tpx) y no están en la API Tempus."""
+    import re
+    from bs4 import BeautifulSoup
+    vistos, cua, trobades = set(), [(CENS_ANUAL, 0, "")], []
+    while cua and len(vistos) < 250:
+        padre, nivell, cami = cua.pop(0)
+        if padre in vistos:
+            continue
+        vistos.add(padre)
+        try:
+            html = get(INEBASE.format(padre), pausa=0.3).text
+        except Exception:  # noqa: BLE001
+            continue
+        for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+            h, txt = a["href"], " ".join(a.get_text(" ").split())
+            m = re.search(r"padre=(\d+)", h)
+            if m and nivell < 4 and int(m.group(1)) not in vistos:
+                cua.append((int(m.group(1)), nivell + 1, f"{cami} / {txt}"[-300:]))
+            t = re.search(r"[?&](tpx|t)=(\d+)", h)
+            if t and re.search(r"secci", f"{cami} {txt}", re.I):
+                trobades.append({"padre": padre, "cami": cami, "text": txt, "href": h, "tipus": t.group(1), "id": int(t.group(2))})
+    (sal / "taules_seccio.json").write_text(json.dumps(trobades, ensure_ascii=False, indent=1), encoding="utf-8")
+    return trobades
+
+
 def ejecutar() -> str:
     from .territorio import municipios
     sal = carpeta("nacionalitat")
     lineas = []
+    try:
+        ts = _taules_seccio(sal)
+        lineas.append(f"taules per secció (INEbase cens anual): {len(ts)}")
+    except Exception as e:  # noqa: BLE001
+        lineas.append(f"taules per secció: ERROR {type(e).__name__}: {str(e)[:300]}")
     try:
         m = municipios()
         col = next(c for c in m.columns if c in ("codi_idescat", "codi", "codi6", "codi_municipi"))
