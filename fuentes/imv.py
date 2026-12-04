@@ -37,7 +37,7 @@ def _excels() -> dict[str, str]:
             nom = urllib.parse.unquote_plus(u.split("?")[0].rsplit("/", 1)[-1])
             m = re.match(r"(20\d{4})", nom)
             if m and nom.lower().endswith(".xlsx") and "provincia" in nom.lower():
-                out.setdefault(m.group(1), urllib.parse.urljoin(BASE, u.split("?")[0]))
+                out.setdefault(m.group(1), urllib.parse.urljoin(BASE, u))  # la consulta (?MOD=AJPERES…) hace falta
     return out
 
 
