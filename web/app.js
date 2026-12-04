@@ -703,6 +703,7 @@ function pintaTot() {
   const dg = new Date(D.generado).toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
   document.querySelectorAll(".data-gen").forEach((e) => { e.textContent = dg; });
   pintaFonts();
+  if (window.pintaTotesFonts) window.pintaTotesFonts();
   if (seleccionat) obreFitxa(seleccionat, false);
   if (window.mapaIdioma) window.mapaIdioma();
 }
