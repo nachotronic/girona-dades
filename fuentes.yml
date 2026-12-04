@@ -439,3 +439,29 @@ eleccions:
     estado: comprobada
     licencia: CC BY 4.0 (República, CC BY-NC-SA 4.0)
     nota: Solo se usan las convocatorias que no publica la Generalitat (antes de 2010) y las nuevas mientras la Generalitat no las tenga. Votos agrupados por familias políticas.
+
+europa:
+  - id: eurostat
+    nombre: Cuentas regionales, empleo, turismo y demografía por regiones NUTS 3
+    organismo: Eurostat
+    url: https://ec.europa.eu/eurostat/web/regions/database
+    conjuntos: [nama_10r_3gdp, nama_10r_3gva, nama_10r_3empers, tour_occ_nin3, demo_r_gind3]
+    nivel: [provincia]
+    frecuencia: anual
+    estado: comprobada
+    nota: Girona = ES512. La OCDE (TL3) repite las mismas cifras y su API bloquea el runner; no se usa.
+  - id: banca
+    nombre: Créditos y depósitos por provincia (cuadro 4.28) y Euríbor
+    organismo: Banco de España y Banco Central Europeo
+    url: https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0428.csv
+    nivel: [provincia]
+    frecuencia: trimestral/mensual
+    estado: comprobada
+  - id: pensions
+    nombre: Pensiones contributivas en vigor por provincia, clase, sexo y tramo de importe
+    organismo: Seguridad Social
+    url: https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24
+    nivel: [provincia]
+    frecuencia: mensual
+    estado: comprobada
+    nota: Solo se publica el último mes; se acumula mes a mes desde 2026-11.

@@ -76,6 +76,62 @@ for k in ("TABLAS_OPERACION/ECP", "TABLAS_OPERACION/22", "DATOS_TABLA/2852?nult=
     CANDIDATAS_E["ine_" + re.sub(r"\W", "_", k)] = "https://servicios.ine.es/wstempus/js/ES/" + k
 STF = "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/"
 
+
+# Fuentes oficiales de datosclaros.es que faltan (2026-12-04)
+CANDIDATAS_E = {}
+EST = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+for k, q in {"nama_10r_3gdp": "geo=ES512&geo=ES51&geo=ES&geo=EU27_2020",
+             "nama_10r_3gva": "geo=ES512", "nama_10r_3empers": "geo=ES512",
+             "demo_r_pjanaggr3": "geo=ES512&sex=T", "demo_r_gind3": "geo=ES512",
+             "demo_r_mwk3_t": "geo=ES512", "nama_10r_2hhinc": "geo=ES51",
+             "tour_occ_nin3": "geo=ES512", "nama_10r_3gdp_all": "unit=PPS_EU27_2020_HAB&time=2022"}.items():
+    CANDIDATAS_E["eurostat_" + k] = EST + k.replace("_all", "") + "?" + q
+BDE = "https://www.bde.es/webbe/es/estadisticas/"
+CANDIDATAS_E["bde_cap4"] = BDE + "otras-clasificaciones/publicaciones/boletin-estadistico/capitulo-4.html"
+for t in ("be0428", "be0429", "be0430", "be0455", "be0449b"):
+    CANDIDATAS_E["bde_" + t] = BDE + f"compartido/datos/csv/{t}.csv"
+CANDIDATAS_E["ecb_euribor"] = "https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA?format=csvdata"
+CANDIDATAS_E["igae_inversion"] = "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/isdistribucioninversion.aspx"
+CANDIDATAS_E["datosgob_inversion"] = "https://datos.gob.es/apidata/catalog/dataset/e05250001-distribucion-territorial-de-la-inversion-del-estado-y-sus-organismos.json"
+CANDIDATAS_E["mites_eat"] = "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/EAT/welcome.htm"
+CANDIDATAS_E["mites_anuario24"] = "https://www.mites.gob.es/es/estadisticas/anuarios/2024/index.htm"
+CANDIDATAS_E["mites_series"] = "https://expinterweb.mites.gob.es/series/"
+CANDIDATAS_E["segsocial_pensiones"] = "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23"
+CANDIDATAS_E["opi_residentes"] = "https://www.inclusion.gob.es/web/opi/estadisticas/catalogo/residentes"
+CANDIDATAS_E["sanidad_hospitales"] = "https://www.sanidad.gob.es/ciudadanos/prestaciones/centrosServiciosSNS/hospitales/home.htm"
+CANDIDATAS_E["ree_cat"] = ("https://apidatos.ree.es/es/datos/generacion/estructura-generacion?start_date=2024-01-01T00:00"
+                           "&end_date=2024-12-31T23:59&time_trunc=year&geo_trunc=electric_system&geo_limit=ccaa&geo_ids=9")
+CANDIDATAS_E["kohesio_nuts"] = "https://kohesio.ec.europa.eu/en/data/nuts/latest"
+CANDIDATAS_E["kohesio_api"] = "https://kohesio.ec.europa.eu/api/facet/eu/search/project?language=es&country=Q2&limit=5"
+CANDIDATAS_E["serpavi"] = "https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi"
+CANDIDATAS_E["placsp_datos"] = "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx"
+CANDIDATAS_E["boe_subastas"] = "https://subastas.boe.es/subastas_ava.php?campo%5B4%5D=SUBASTA.PROVINCIA&dato%5B4%5D=17&accion=Buscar"
+CANDIDATAS_E["oecd_tl3"] = "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_ECO@DF_GDP,/A.TL3.ES512...?format=csvfile"
+
+
+# Segunda ronda (2026-12-04): inversión del Estado, SERPAVI, hospitales, pensiones, accidentes
+CANDIDATAS_E = {}
+IG = "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/"
+for a in (2021, 2022, 2023, 2024, 2025):
+    CANDIDATAS_E[f"igae_{a}"] = IG + f"Paginas/isdistribucioninversion{a}.aspx"
+CANDIDATAS_E["igae_xlsx_2022s1"] = IG + "Documents/DISTRIBUCI%c3%93N%20TERRITORIAL%20DE%20LA%20INVERSI%c3%93N%20PRIMER%20SEMESTRE%202022%20%28EXCEL%29.xlsx"
+CANDIDATAS_E["serpavi_cat"] = "https://datos.gob.es/apidata/catalog/dataset/e05233601-referencia-del-precio-del-alquiler-de-vivienda.json"
+CANDIDATAS_E["cnh_home"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/home.htm"
+CANDIDATAS_E["ss_est24"] = "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24"
+CANDIDATAS_E["mites_http"] = "http://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/EAT/welcome.htm"
+CANDIDATAS_E["socrata_accidents"] = "https://api.us.socrata.com/api/catalog/v1?domains=analisi.transparenciacatalunya.cat&q=accidents%20de%20treball&limit=20"
+CANDIDATAS_E["bde_be0428_full"] = "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0428.csv"
+
+# Tercera ronda: pensiones por provincia (Seguridad Social) y Catálogo Nacional de Hospitales
+CANDIDATAS_E = {}
+SSW = "https://www.seg-social.es/wps/wcm/connect/wss/"
+for k, u in {"ss_edpr": "88c183bb-80a1-420a-add2-093c06cc65a5/EDPR202611.xlsx", "ss_trpr": "7c80b6ff-9a04-439b-af3a-8ae5858456d3/TRPR202611.xlsx",
+             "ss_s": "85c56f05-1d11-4a4b-974f-14c4e5386427/S202611.xlsx", "ss_reg": "d6861a1d-a8ae-4791-b054-59a84eb6d250/REG202611.xlsx"}.items():
+    CANDIDATAS_E[k + ".zip"] = None
+    CANDIDATAS_E.pop(k + ".zip")
+    CANDIDATAS_E[k] = SSW + u + "?MOD=AJPERES"
+CANDIDATAS_E["cnh_xlsx"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/docs/CNH_2025.xlsx"
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
@@ -291,7 +347,7 @@ def main() -> None:
                 filas.append(f"| {clave} | {r.status_code} | zip | {len(r.content)} | {url} |")
                 continue
             r = requests.get(url, headers=UA, timeout=120, stream=True)
-            contenido = r.raw.read(LIMITE * 20 if clave.startswith(("ine_", "idescat_", "socrata_", "aena_", "dgt_")) else LIMITE, decode_content=True)
+            contenido = r.raw.read(LIMITE * 20 if clave.startswith(("ine_", "idescat_", "socrata_", "aena_", "dgt_", "ss_", "cnh_")) else LIMITE, decode_content=True)
             tipo = r.headers.get("content-type", "")
             (MUESTRAS / f"{clave}.{extension(tipo)}").write_bytes(contenido)
             filas.append(f"| {clave} | {r.status_code} | {tipo.split(';')[0]} | {r.headers.get('content-length', len(contenido))} | {r.url} |")

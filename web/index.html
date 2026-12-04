@@ -54,6 +54,7 @@
       <a href="#s-dp" data-t="nav_dp">Diners</a>
       <a href="#s-soc" data-t="nav_soc">Social</a>
       <a href="#s-urb" data-t="nav_urb">Ciutats</a>
+      <a href="#s-eu" data-t="nav_eu">Europa</a>
       <a href="#s-not" data-t="nav_not">Notaries</a>
       <a href="#s-mun" data-t="nav_mun">Municipis</a>
       <a href="#s-totes-fonts" data-t="nav_fonts">Fonts</a>
@@ -343,9 +344,19 @@
     <div class="urb-comp" id="urb-comp"></div>
   </section>
 
+  <section id="s-eu" class="amplada sec" aria-labelledby="h-eu">
+    <header class="sec-cap">
+      <p class="sobre"><span class="num">15</span> <span data-t="nav_eu">Europa</span></p>
+      <h2 id="h-eu" data-t="h_eu">La província davant les regions d'Europa</h2>
+      <p class="lead" data-t="lead_eu">Eurostat compara amb el mateix mètode les més de 1.100 regions de la Unió Europea: riquesa per habitant ajustada pel cost de la vida, de què viu cada regió, quant produeix cada treballador, quants turistes rep i per què hi creix la població.</p>
+    </header>
+    <div class="xifres eu-xifres" id="eu-xifres"></div>
+    <div class="pg-graella" id="eu-grafics"></div>
+  </section>
+
   <section id="s-not" class="amplada sec" aria-labelledby="h-not">
     <header class="sec-cap">
-      <p class="sobre"><span class="num">15</span> <span data-t="nav_not">Notaries</span></p>
+      <p class="sobre"><span class="num">16</span> <span data-t="nav_not">Notaries</span></p>
       <h2 id="h-not" data-t="h_not">Herències, testaments i hipoteques</h2>
       <p class="lead" data-t="lead_not">Quantes herències, testaments, donacions, poders, hipoteques i societats noves passen per les notaries de la província, i com queda Girona davant les altres províncies.</p>
     </header>
@@ -366,7 +377,7 @@
 
   <section id="s-mun" class="amplada sec" aria-labelledby="h-mun">
     <header class="sec-cap">
-      <p class="sobre"><span class="num">16</span> <span data-t="nav_mun">Municipis</span></p>
+      <p class="sobre"><span class="num">17</span> <span data-t="nav_mun">Municipis</span></p>
       <h2 id="h-mun" data-t="h_mun">Municipi a municipi</h2>
       <p class="lead" data-t="ajuda_taula">Ordena per qualsevol columna i obre la fitxa de cada municipi.</p>
     </header>
@@ -509,6 +520,9 @@
       <li data-font="culte"><a href="https://analisi.transparenciacatalunya.cat/d/fmpi-m3ni">Generalitat, Direcció General d'Afers Religiosos, i OpenStreetMap</a><span data-t="f_culte">centres de culte actius per municipi i confessió, des del 2020; edificis religiosos cartografiats per secció censal</span></li>
       <li data-font="notariado"><a href="https://www.notariado.org/liferay/web/cien/estadisticas-al-completo">Consell General del Notariat, Centre d'Informació Estadística</a><span data-t="f_notariado">herències, testaments, donacions, poders, hipoteques, cancel·lacions i societats noves per província, mensuals i trimestrals, des del 2007</span></li>
       <li data-font="urbans"><a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176957&amp;menu=ultiDatos&amp;idp=1254735976608">INE, Indicadors urbans (Urban Audit)</a><span data-t="f_urbans">indicadors anuals dels municipis de més de 20.000 habitants, l'àrea urbana funcional i la conurbació de Girona, des del 2010</span></li>
+      <li data-font="banca"><a href="https://www.bde.es/webbe/es/estadisticas/otras-clasificaciones/publicaciones/boletin-estadistico/capitulo-4.html">Banco de España i Banc Central Europeu</a><span data-t="f_banca">crèdits i dipòsits per província, trimestre a trimestre, i Euríbor</span></li>
+      <li data-font="pensions"><a href="https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24">Seguridad Social, pensions contributives</a><span data-t="f_pensions">pensions en vigor per província, classe, sexe i import</span></li>
+      <li data-font="eurostat"><a href="https://ec.europa.eu/eurostat/web/regions/database">Eurostat, regions NUTS 3</a><span data-t="f_eurostat">PIB per habitant, valor afegit i ocupació per branca, nits turístiques i creixement de la població de totes les regions de la UE</span></li>
       <li data-font="emq"><a href="https://www.atmgirona.cat/mobilitat/emq/">ATM Àrea de Girona, Enquesta de Mobilitat Quotidiana 2024-2025</a><span data-t="f_emq">desplaçaments, mitjà de transport, motiu, horari, origen i destinació, vehicles i teletreball per municipi i comarca</span></li>
     </ul>
     <ul class="peu-legal">
@@ -560,6 +574,8 @@
 <script src="urbans.js"></script>
 <script src="diners.js"></script>
 <script src="social.js"></script>
+<script src="europa.js"></script>
+<script src="banca.js"></script>
 <script src="mortalitat.js"></script>
 <script src="treball.js"></script>
   <script src="municipal.js"></script>
