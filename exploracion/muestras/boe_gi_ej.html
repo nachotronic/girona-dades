@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Portal de Subastas Electr&#xF3;nicas</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="Keywords" content="Subastas">
+    <meta name="Description" content="Portal de Subastas de la Agencia Estatal Bolet&#xED;n Oficial del Estado">
+    <!--[if lt IE 10]>
+    <link rel="stylesheet" type="text/css" href="/estilos/subastas_ie9.css" />
+    <![endif]-->
+    <!--[if lt IE 9]>
+    <link rel="stylesheet" type="text/css" href="/estilos/subastas_ie8.css" />
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="/estilos/portalSubastas.css" title="comun" type="text/css"/>
+    <link rel="stylesheet" href="/estilos/buscar.css" title="comun" type="text/css"/>
+  </head>
+  <body>
+    <!-- Cabecera -->
+    <div id="cabecera">
+      <!-- Accesibilidad -->
+      <ul class="fuera">
+        <li><a accesskey="c" href="#contenido">Ir a contenido</a></li>
+      </ul>
+      <!-- Comienza la franja blanca con logos y enlaces a la derecha -->
+      <div id="logoInicio">
+        <span class="pc tablet" id="logoPresidenciaMovil">
+          <a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia">
+            <img src="/imagenes/logoMPRmovil.png" alt="Ministerio de la Presidencia">
+          </a>
+        </span>
+        <span id="logoPresidencia">
+          <a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia">
+            <img src="/imagenes/logoMPR.png" srcset="/imagenes/logoMPR.svg" alt="Ministerio de la Presidencia">
+          </a>
+        </span>
+        <span class="movil">
+          <a href="/" title="Ir a la p&#xE1;gina de inicio">
+            <img alt="Portal de Subastas" src="/imagenes/portal_subastas_270.png" srcset="/imagenes/portal_subastas_270.svg" />
+          </a>
+        </span>
+      </div><!-- Fin de logoInicio -->
+      <h1>
+        <a href="/" title="Ir a la p&#xE1;gina de inicio">
+          Portal de Subastas
+        </a>
+      </h1>
+      <p class="fuera">Portal de Subastas de la Agencia Estatal Bolet&#xED;n Oficial del Estado</p>
+      <span id="logoBOE">
+        <a href="https://www.boe.es" title="Ir a la p&#xE1;gina de la Agencia Estatal Bolet&#xED;n Oficial del Estado">
+          <img src="/imagenes/logo_boe.png"  alt="Agencia Estatal Bolet&#xED;n Oficial del Estado">
+        </a>
+      </span>
+    </div> <!-- #cabecera -->
+    <!-- Cuerpo -->
+    <div id="cuerpo">
+      <div id="top" class="banda-menu">
+        <div id="menu_principal" class="menu-wrapper">
+          <ul>
+            <li class="inicio pc tablet">
+              <a href="https://subastas.boe.es/index.php"><span>Inicio</span></a>
+            </li>
+            <li class="buscar">
+              <a href="https://subastas.boe.es/subastas_ava.php">
+                <span class="pc tablet">Buscar</span>
+                <span class="movil"><img alt="Buscar" src="/imagenes/logoBuscar_blanco.png" srcset="/imagenes/logoBuscar_blanco.svg"></span>
+              </a>
+            </li>
+            <li class="ayuda">
+              <a href="https://subastas.boe.es/ayuda.php">
+                <span class="pc tablet">Ayuda</span>
+                <span class="movil"><img alt="Ayuda" src="/imagenes/ayuda.png" srcset="/imagenes/ayuda.svg"></span>
+              </a>
+            </li>
+            <li  class="botonAcceso ico_acceso">
+              <a href="https://subastas.boe.es/acceso.php">
+                <span class="tablet pc">
+                  Iniciar sesi&#xF3;n<span class="luz">Pulse para acceder o registrarse como usuario en el Portal de Subastas</span>
+                </span>
+                <span class="movil"><img alt="Iniciar sesi&#xF3;n" src="/imagenes/logoAcceso.png" srcset="/imagenes/logoAcceso.svg"></span>
+              </a>
+            </li> 
+          </ul>
+        </div><!-- #menu_principal -->
+      </div><!-- .banda-menu -->
+      <p class="disclaimer">
+        <span id="fechaOficial">%49398000, %4 45 %de la tarde 45 %2026</span>
+        <span id="horaOficial">%13:%12:%0</span>
+        <span id="usoHorario" title="Hora Central Europea / Central European Time">CET</span>
+      </p>
+      <script>
+         var hoy = new Date(2026,12-1,4,13,43,18); 
+         function reloj(){
+            var hora = hoy.getHours(); 
+            var minutos = hoy.getMinutes(); 
+            var segundos = hoy.getSeconds(); 
+            if (hora<=9) hora = "0" + hora; 
+            if (minutos<=9) minutos = "0" + minutos; 
+            if (segundos<=9) segundos = "0" + segundos; 
+            var horaFinal = hora + ":" + minutos + ":" + segundos; 
+            var dia = new Array('Domingo','Lunes','Martes','Mi&#xe9;rcoles','Jueves','Viernes','S&#xe1;bado'); 
+            var mes = new Array('Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'); 
+            var anio = hoy.getFullYear(); 
+            var fecha = dia[hoy.getDay()] + ', ' + hoy.getDate() + ' de '  + mes[hoy.getMonth()] + ' de ' + anio ; 
+
+            document.getElementById('fechaOficial').innerHTML = fecha;
+            document.getElementById('horaOficial').innerHTML = horaFinal;
+
+            hoy.setSeconds(hoy.getSeconds() +1);
+            setTimeout('reloj()',1000);
+         } 
+         reloj();
+      </script>
+      <div id="contenedor">
+        <div id="contenido">
+          <h2>Subastas. Búsqueda avanzada</h2>
+          <div>
+            <ul class="navlist">
+              <li class="label"><a href="./subastas_ava.php?accion=&amp;id_busqueda=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0," >B&#xFA;squeda</a></li>
+              <li class="label"><a href="./subastas_ava.php?accion=Mas&amp;id_busqueda=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0," class="current">Resultados</a></li>
+              <li class="label"><a href="./subastas_ava.php?accion=Fav&amp;id_busqueda=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0," class="guardar">Guardar<span class="pc tablet"> b&#xFA;squeda</span><img src="/imagenes/logoMiBOE_azul.png" srcset="/imagenes/logoMiBOE_azul.svg" alt="Sesi&#xF3;n activa"/></a></li>
+            </ul>
+          </div>
+          <div class="paginar">
+            <p>Resultados 1 a 25 de 25</p>
+          </div>
+          <div class="paginar2">
+            <ul/>
+          </div>
+          <div class="listadoResult">
+            <ul>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2026-26R0886001250</h3>
+                <h4>U.R. SUBASTAS CATALUÑA - BARCELONA (AEAT)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>SOLAR          . MN LLAGOSTERA S/N. 17240 - LLAGOSTERA (GIRONA) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R0886001250&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2026-26R0886001250"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R0886001250&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2026-26R0886001250">Más... (Referencia SUB-AT-2026-26R0886001250)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-264691 (3 lotes)</h3>
+                <h4>Sec. Civil e Inst. TI La Bisbal d'Empordà. Plz.n 4 - BISBAL </h4>
+                <p>Expediente: 0273/24</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: SEGUN  CERTIFICADO REGISTRAL  FINCA 27316 PDF ADJUNTO  Plaça d'aparcament per a
+          cotxe i traster número SET Lote 2: SEGUN  CERTIFICADO REGISTRAL  FINCA 27317 PDF ADJUNTO Plaça d'aparcament per a
+          cotxe i traster número VUIT Lote 3: SEGUN  CERTIFICADO REGISTRAL  FINCA 27319  PDF ADJUNTO  Plaça d'aparcament per a
+          cotxe i traster número DEU </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264691&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-264691"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264691&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-264691">Más... (Referencia SUB-JA-2026-264691)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268736</h3>
+                <h4>Sección Civil e Instrucción TI Blanes. Plz.n 6 - BLANES </h4>
+                <p>Expediente: 0708/24</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>URBANA: FINCA ESPECIAL. ELEMENTO NUMERO CIENTO
+          DIECISIETE.- VIVIENDA en la planta CUARTA, puerta SEGUNDA, escalera A; del edificio sito en Lloret, en calle Pere Codina i Mont, sin número, calle Montevideo y Avenida Villa de Blanes, lugar de Fanals, parcela ciento ocho, denominado El Port-Dos. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268736&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268736"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268736&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268736">Más... (Referencia SUB-JA-2026-268736)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268771</h3>
+                <h4>Sección Civil e Instruc TI Figueres. Plz.n 3 - FIGUERES </h4>
+                <p>Expediente: 0101/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>URBANA: NUMERO DOCE. Vivienda puerta segunda en la planta
+          primera, tipo A del Bloque II del grupo de viviendas sito en el término municipal de Sant Pere Pescador, hoy Plaça de les Flors,
+          sin número, hoy número uno, escalera dos. De superficie setenta y
+          seis metros, doce decímetros cuadrados. Compuesta de entrada,
+          comedor-estar, tres dormitorios, paso, baño y cocina con terraza
+          lavadero. Linda: frente, Este, parte con terreno común, parte con
+          caja de escalera y parte con la vivienda de la misma planta,
+          puerta segunda del bloque III; derecha, entrando, Norte, parte con
+          terreno común; izquierda, Sur, parte con caja de escalera y parte
+          vivienda de la misma planta y bloque , puerta primera; y fondo,
+          Oeste, terreno común. Cuota: Le corresponde una cuota de
+          participación en los elementos comunes de su bloque de doce
+          enteros, cincuenta centésimas por ciento y en relación a la
+          totalidad del grupo de una enteros, setenta y cinco centésimas por
+          ciento. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268771&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268771"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268771&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268771">Más... (Referencia SUB-JA-2026-268771)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269152 (21 lotes)</h3>
+                <h4>Sección Civil TI Girona. Plz.n 4 - GIRONA </h4>
+                <p>Expediente: 0916/19</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: Local en planta baja, edificio sito en Salt, Calle Ramón y Cajal 6 Lote 2: Plaza de aparcamiento nº1, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 3: Plaza de aparcamiento nº2, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 4: Plaza de aparcamiento nº3, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 5: Plaza de aparcamiento nº4, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 6: Plaza de aparcamiento nº5, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 7: Plaza de aparcamiento nº6, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 8: Plaza de aparcamiento nº7, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 9: Plaza de aparcamiento nº8, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6. Lote 10: Plaza de aparcamiento nº9, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6 Lote 11: Plaza de aparcamiento nº10, planta baja del edificio sito en Salt, Calle Ramón y Cajal 6 Lote 12: Vivenda sita en la planta primera, letra A, edificio sito en Salt, Calle Ramón y Cajal 6. Lote 13: Vivienda sita en la planta primera, letra B Lote 14: Vivenda sita en la planta segunda, letra A, edificio sito en Salt, Calle Ramón y Cajal 6. Lote 15: Vivenda sita en la planta segunda, letra B, edificio sito en Salt, Calle Ramón y Cajal 6. Lote 16: Vivenda sita en la planta tercera, letra A, edificio sito en Salt, Calle Ramón y Cajal 6. Lote 17: Vivenda sita en la planta tercera, letra B, edificio sito en Salt, Calle Ramón y Cajal 6. Lote 18: Vivenda sita en la planta cuarta, letra A, edificio sito en Salt, Calle Ramón y Cajal 6. Lote 19: Vivenda sita en la planta cuarta, letra B, edificio sito en Salt, Calle Ramón y Cajal 6. Lote 20: Vivenda letra A, tipo ¿duplex¿ desarrollada en planta y en la superior, edificio sito en Salt,
+          Calle Ramón y Cajal 6. Lote 21: Vivenda letra B, tipo ¿duplex¿ desarrollada en planta y en la superior, edificio sito en Salt,
+          Calle Ramón y Cajal 6. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269152&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269152"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269152&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269152">Más... (Referencia SUB-JA-2026-269152)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-267943</h3>
+                <h4>Sección Civil TI Girona. Plz.n 4 - GIRONA </h4>
+                <p>Expediente: 0427/20</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 17/12/2026 a las 18:00:00]</p>
+                <p>Urbana. Número veintidós. Cuarto tercera. Vivienda situada en el
+          cuarto piso del inmueble sito en la calle Padre Coll, número quince, de Girona. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267943&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-267943"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267943&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-267943">Más... (Referencia SUB-JA-2026-267943)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268934</h3>
+                <h4>Sección Civil e Instrucción TI Ripoll. Plz.n 1 - RIPOLL </h4>
+                <p>Expediente: 0055/24</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 17/12/2026 a las 18:00:00]</p>
+                <p>Según edicto. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268934&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268934"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268934&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268934">Más... (Referencia SUB-JA-2026-268934)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269028 (2 lotes)</h3>
+                <h4>Sección Civil e Instrucción TI Blanes. Plz.n 2 - BLANES </h4>
+                <p>Expediente: 0522/19</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 16/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: DATOS REGISTRALES: Inscrita en el Registro de la Propiedad de
+          Blanes, al Tomo 3.438, libro 880 de Blanes folio 1, finca 40106, inscripción 3ª ampliada y
+          modificada por la 4ª, novada por la 5ª y la 6ª. Lote 2: Inscrita en el Registro de la Propiedad de Blanes, tomo 3.438, libro
+          880 de Blanes, folio 9, Finca 40108, inscripción 3ª ampliada y modificada por la 4ª, novada por la
+          5ª y la 6ª. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269028&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269028"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269028&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269028">Más... (Referencia SUB-JA-2026-269028)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2026-25R0886001002</h3>
+                <h4>U.R. SUBASTAS CATALUÑA - BARCELONA (AEAT)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>100% PLENO DOMINIO. VIVIENDA. CL/ DOFINS, 22. 17310 - LLORET DE MAR (GIRONA) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2026-25R0886001002&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2026-25R0886001002"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2026-25R0886001002&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2026-25R0886001002">Más... (Referencia SUB-AT-2026-25R0886001002)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-267734 (17 lotes)</h3>
+                <h4>Sección Civil e Instrucción TI Olot. Plz.n 1 - OLOT </h4>
+                <p>Expediente: 0048/18</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: Finca registral nº 30.982/1, inscrita al tomo 1871, libro 828, folio 147, inscripción
+          2ª, del Registro de la Propiedad de Olot. Lote 2: Finca registral nº 30.982/8, inscrita al tomo 1871, libro 828, folio 150, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 3: Finca registral nº 30.982/9, inscrita al tomo 1871, libro 828, folio 150, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 4: Finca registral nº 30.982/10, inscrita al tomo 1871, libro 828, folio 156, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 5: Finca registral nº 30.982/11, inscrita al tomo 1871, libro 828, folio 159, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 6: Finca registral nº 30.982/12, inscrita al tomo 1871, libro 828, folio 162, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 7: Finca registral nº 30.982/13, inscrita al tomo 1871, libro 828, folio 165, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 8: Finca registral nº 30.982/14, inscrita al tomo 1871, libro 828, folio 168, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 9: Finca registral nº 30.982/15, inscrita al tomo 1871, libro 828, folio 171, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 10: Finca registral nº 30.982/16, inscrita al tomo 1871, libro 828, folio 174, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 11: Finca registral nº 30.982/17, inscrita al tomo 1871, libro 828, folio 177, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 12: Finca registral nº 30.982/18, inscrita al tomo 1871, libro 828, folio 180, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 13: Finca registral nº 30.982/19, inscrita al tomo 1871, libro 828, folio 183, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 14: Finca registral nº 30.982/20, inscrita al tomo 1871, libro 828, folio 186, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 15: Finca registral nº 30.982/27, inscrita al tomo 1871, libro 828, folio 189, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 16: Finca registral nº 30.982/29, inscrita al tomo 1871, libro 828, folio 192, inscripción
+          1ª, del Registro de la Propiedad de Olot. Lote 17: Finca registral nº 30.982/30, inscrita al tomo 1871, libro 828, folio 195, inscripción
+          1ª, del Registro de la Propiedad de Olot. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267734&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-267734"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267734&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-267734">Más... (Referencia SUB-JA-2026-267734)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269042</h3>
+                <h4>Sec. Civil e Inst. TI Sant Feliu Guíxols. Plz.n 1 - SANT FELIU DE GUIXOLS </h4>
+                <p>Expediente: 0205/23</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>LOTE UNICO: DOS FINCAS: 6295 y 6296 de Calonge i Sant Antoni </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269042&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269042"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269042&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269042">Más... (Referencia SUB-JA-2026-269042)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268903</h3>
+                <h4>Sección Civil e Instrucción TI Puigcerdà. Plz.n 1 - PUIGCERDA </h4>
+                <p>Expediente: 0093/25</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 10/12/2026 a las 18:00:00]</p>
+                <p>LOTE ÚNICO </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268903&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268903"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268903&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268903">Más... (Referencia SUB-JA-2026-268903)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268980 (19 lotes)</h3>
+                <h4>Sección Civil e Instruc TI Figueres. Plz.n 4 - FIGUERES </h4>
+                <p>Expediente: 0147/18</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 10/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: Finca 31388 Lote 2: Finca 31389 Lote 3: Finca 31390 Lote 4: Finca 31391 Lote 5: Finca 31392 Lote 6: Finca 31393 Lote 7: Finca 31394 Lote 8: Finca 31395 Lote 9: Finca 31396 Lote 10: Finca 31397 Lote 11: Finca 31398 Lote 12: Finca 31399 Lote 13: Finca 31400 Lote 14: Finca 31401 Lote 15: Finca 31402 Lote 16: Finca 31403 Lote 17: Finca 31404 Lote 18: Finca 31405 Lote 19: Finca 31406 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268980&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268980"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268980&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268980">Más... (Referencia SUB-JA-2026-268980)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-267652</h3>
+                <h4>Sección Civil e Instrucción TI Olot. Plz.n 1 - OLOT </h4>
+                <p>Expediente: 0433/20</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 09/12/2026 a las 18:00:00]</p>
+                <p>DESCRIPCIÓN Y DATOS REGISTRALES: URBANA. NUMERO TRES. Planta primera
+          alzada,destinada a vivienda, del inmueble en esta ciudad, confluencia de las calles
+          Rocamora y Federico Soler Pitarra. Tiene una superficie construida de ciento veintiún
+          metros cuadrados, distribuida en recibidor, comedor, estar, cocina, aseo y cuatro
+          dormitorios, más una terraza de uso exclusivo de éste departamento, de treinta y ocho metros cuadrados.Linda: frente, Oeste, caja de escalera y vuelo de resto de solar no
+          edificado destinado a jardín, y, él mediante, con la calle Federico Soler Pitarra; derecha
+          entrando, Sur, caja de escalera y finca de Andrés Casado; izquierda, Norte, caja de
+          escalera y vuelo de resto de solar no edificado, destinado a jardín y, él mediante, con la
+          calle Rocamora; y fondo, Este, finca de la señora Rosita. Le correspone una cuota de
+          participación en relación al valor total del inmueble de cincuenta enteros por cien (50%).
+          Inscrita en el Registro de la Propiedad de Olot, al tomo 1210, libro 448, folio 195,
+          finca </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267652&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-267652"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267652&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-267652">Más... (Referencia SUB-JA-2026-267652)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269050</h3>
+                <h4>Sec. Civil e Inst. TI Sant Feliu Guíxols. Plz.n 1 - SANT FELIU DE GUIXOLS </h4>
+                <p>Expediente: 0048/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 09/12/2026 a las 18:00:00]</p>
+                <p>DESCRIPCIÓN: establecimiento mercantil de farmacia bien nº 20050001841 sito en Av Castell D´Aro nº 14 de Castell Platja D´Aro inscrita en el Registro de Bienes Mueblesde GIRONA.
+           </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269050&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269050"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269050&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269050">Más... (Referencia SUB-JA-2026-269050)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2025-256160</h3>
+                <h4>Sección Civil e Instruc TI Figueres. Plz.n 2 - FIGUERES </h4>
+                <p>Expediente: 0413/11</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>FINCA 706 DEL REGISTRO DE LA PROPIEDAD DE L'ESCALA </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2025-256160&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2025-256160"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2025-256160&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2025-256160">Más... (Referencia SUB-JA-2025-256160)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-263479</h3>
+                <h4>Sección Civil e Instrucción TI Blanes. Plz.n 6 - BLANES </h4>
+                <p>Expediente: 1063/23</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Finca registral n.º 13396, inscrita en el Registro de la Propiedad de Lloret de Mar n.º 1, en el tomo 3294, libro 252, folio 178Urbana: Unidad Registral Número Veintiseis- Apartamento en planta Quinta, Puerta Segunda, del Edificio Aloe Sur, del conjunto residencial Fanals Park, en Lloret de Mar, paraje Fanals, Calle Buenos Aires, sin numerar todavía.  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-263479&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-263479"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-263479&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-263479">Más... (Referencia SUB-JA-2026-263479)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-264614</h3>
+                <h4>Sección Civil TI Girona. Plz.n 4 - GIRONA </h4>
+                <p>Expediente: 0991/15</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>VIVIENDA EN C/ MAJOR 355 DE SALT </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264614&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-264614"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264614&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-264614">Más... (Referencia SUB-JA-2026-264614)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268536</h3>
+                <h4>Sección Civil e Instruc TI Figueres. Plz.n 8 - FIGUERES </h4>
+                <p>Expediente: 0169/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>DESCRIPCIÓN: URBANA.- ENTIDAD NUMERO DOS.- VIVIENDA adosada señalada
+          con la letra B, construida sobre la parcela señalada de número veinticinco en el plano
+          parcelario, que forma parte del plan parcial de ordenación "Els Cellers", sita en término
+          municipal de PONT DE MOLINS. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268536&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268536"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268536&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268536">Más... (Referencia SUB-JA-2026-268536)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268627</h3>
+                <h4>Sección Civil TI Girona. Plz.n 4 - GIRONA </h4>
+                <p>Expediente: 1289/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Vivienda piso tercero puerta primera del edificio denominado  Torre A con frente  a la calle Pujada de la Creu de Palau n.º 8 de Girona. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268627&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268627"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268627&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268627">Más... (Referencia SUB-JA-2026-268627)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-RC-2026-00291</h3>
+                <h4>XALOC - Xarxa Local de Municipis de la Diputació de Girona - GIRONA (Diputación de Girona)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Lote 1 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00291&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-RC-2026-00291"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00291&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-RC-2026-00291">Más... (Referencia SUB-RC-2026-00291)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-RC-2026-00293</h3>
+                <h4>XALOC - Xarxa Local de Municipis de la Diputació de Girona - GIRONA (Diputación de Girona)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Lote 1 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00293&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-RC-2026-00293"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00293&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-RC-2026-00293">Más... (Referencia SUB-RC-2026-00293)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-RC-2026-00294</h3>
+                <h4>XALOC - Xarxa Local de Municipis de la Diputació de Girona - GIRONA (Diputación de Girona)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Lote 1 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00294&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-RC-2026-00294"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00294&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-RC-2026-00294">Más... (Referencia SUB-RC-2026-00294)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-RC-2026-00295</h3>
+                <h4>XALOC - Xarxa Local de Municipis de la Diputació de Girona - GIRONA (Diputación de Girona)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Lote 1 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00295&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-RC-2026-00295"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00295&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-RC-2026-00295">Más... (Referencia SUB-RC-2026-00295)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-RC-2026-00296</h3>
+                <h4>XALOC - Xarxa Local de Municipis de la Diputació de Girona - GIRONA (Diputación de Girona)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Lote 1 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00296&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-RC-2026-00296"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-RC-2026-00296&amp;idBus=V3A2UXl1dUF4N0xxMkdDdU1WdWE4ZDZ0Ymxqek1ZSHl3cWo5MlpDK29jalhCQWpIOGV1UzdKN2Nxc1FzdWFHOGVMUVRJWUZWYWlzZzBJYzBLN3RsYlV4emVJOFhHRWRmZkNDV2U2UVNoWU05ME9lTEltRFhtazEvN0tlTEN6Z0Vhbmp6aGFCSTIrOG9HencyaTlZN0RBbjBFcVpNL2M1Ym5oUkI4cFk1TUQrN3A3S29tUUJnMVNCclF2WmpSMHRRd1lpTHlaQ2gzc1hjQzUxc29uTTV4T1crWkRSanZQTlRXMXFBaUFkT1BqVUxkRTRoWWpCTFNEMmVVQ3pPczhvZkNQb0hNdXJyY1c1TENXb2tSUXhGMmFRWWdkYTF1UEhyMTZzeW1vZEVvN1RMbXFEU3A0T1loSG5KU3VjVkFUS1hJNTVBcUhVck13b3hNM0s4SkEvUGdnPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-RC-2026-00296">Más... (Referencia SUB-RC-2026-00296)</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="paginar">
+            <p class="linkSubir">
+              <a href="#top">subir</a>
+            </p>
+          </div>
+          <div class="paginar2">
+            <ul/>
+          </div>
+        </div> <!-- /contenido -->
+      </div> <!-- /contenedor -->
+    </div> <!-- #cuerpo -->
+    <div id="pie">
+      <div id="menuPie">
+        <div class="franjaMenu">
+          <ul>
+            <li><a href="https://subastas.boe.es/textoPolitica.php" target="_blank" title="Abre nueva ventana">Acerca del Portal</a></li>
+          </ul>
+        </div> <!-- .franjaMenu -->
+      </div> <!-- #menuPie -->
+      <div class="franja-pie">
+        <p>Agencia Estatal Bolet&#xED;n Oficial del Estado</p>
+        <p><abbr title="Avenida">Avda.</abbr> de Manoteras, 54 - 28050 Madrid</p>
+      </div>
+    </div> <!-- #pie -->
+    <script src="/lib/js/desplegable.js"></script>
+  </body>
+</html>
