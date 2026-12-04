@@ -113,6 +113,23 @@
       com_sense: "Pocos bebés para publicarlo", cerca: "Busca un nombre", cerca_ph: "Escribe un nombre: Júlia, Jan, Pau…", nadons: "bebés",
     },
   };
+  // Catalunya en xifres: l'àmbit són les quatre províncies. Els textos escrits per a la província es reescriuen
+  // (terrText de provincia.js) i el mapa d'Espanya ressalta les províncies catalanes.
+  const PROVS = window.TERR ? ["08", "17", "25", "43"] : ["17"];
+  if (window.TERR) {
+    const terr = (t) => (window.terrText ? window.terrText(t) : t).replace(/(de la |la )?província de Girona/g, "Catalunya").replace(/(de la |la )?provincia de Girona/g, "Cataluña");
+    const reescriu = (v) => (typeof v === "function" ? (...a) => terr(v(...a)) : Array.isArray(v) ? v.map(reescriu) : typeof v === "string" ? terr(v) : v);
+    ["ca", "es"].forEach((l) => Object.keys(TX[l]).forEach((k) => { if (!/_noms$/.test(k)) TX[l][k] = reescriu(TX[l][k]); }));
+    Object.assign(TX.ca, {
+      m_tit: "Les províncies catalanes i les altres", font_dm_salut: "Font: CatSalut, registre de defuncions del Registre central d'assegurats",
+      h_m: (r, n, v, e) => `De ${n} províncies, de més a menys: ${r}${e ? `. Espanya, ${e}` : ""}.`,
+    });
+    Object.assign(TX.es, {
+      m_tit: "Las provincias catalanas y las demás", font_dm_salut: "Fuente: CatSalut, registro de defunciones del Registre central d'assegurats",
+      h_m: (r, n, v, e) => `De ${n} provincias, de más a menos: ${r}${e ? `. España, ${e}` : ""}.`,
+    });
+    TX.ca.h_n_cat = TX.es.h_n_cat = () => "";
+  }
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   const L = () => (LANG === "ca" ? 0 : 1);
   const MESOS = { ca: ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"], es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] };
@@ -254,7 +271,7 @@
       mapa.addSource("g", { type: "geojson", data: geo, promoteId: opts.clau });
       mapa.addLayer({ id: "f", type: "fill", source: "g", paint: { "fill-color": ["coalesce", ["feature-state", "col"], css("--sense") || "#e7e3da"] } });
       mapa.addLayer({ id: "l", type: "line", source: "g", paint: { "line-color": css("--paper") || "#fffefb", "line-width": 0.8 } });
-      if (opts.ressalta) mapa.addLayer({ id: "s", type: "line", source: "g", filter: ["==", ["get", opts.clau], opts.ressalta], paint: { "line-color": css("--accent") || "#e3001b", "line-width": 2 } });
+      if (opts.ressalta) mapa.addLayer({ id: "s", type: "line", source: "g", filter: ["in", ["get", opts.clau], ["literal", [].concat(opts.ressalta)]], paint: { "line-color": css("--accent") || "#e3001b", "line-width": 2 } });
       o.llest = true;
       if (o.pendent) { o.pendent(); o.pendent = null; }
       mapa.on("mousemove", "f", (e) => { const f = e.features[0]; const h = opts.tip(f.properties[opts.clau], f.properties); if (h) mostraTip(h, e.originalEvent.clientX, e.originalEvent.clientY); else amagaTip(); });
@@ -300,18 +317,20 @@
       t = [-0.6, -0.3, -0.08, 0.08, 0.3, 0.6].map((k) => r(k * mx)); rampa = DIVERG;
     }
     const col = {}; Object.entries(v).forEach(([c, x]) => { col[c] = colorDe(x, t, rampa); });
-    if (!mapes.esp) mapes.esp = creaMapa("dem-esp", X.geo_prov, { clau: "c", bounds: [[-13, 34.2], [4.4, 43.9]], ressalta: "17", tip: (c) => { const o = valorsProv(); return `<b>${nomProv(c)}</b><br>${fmtInd(o.v[c], o.dec)}`; } });
+    if (!mapes.esp) mapes.esp = creaMapa("dem-esp", X.geo_prov, { clau: "c", bounds: [[-13, 34.2], [4.4, 43.9]], ressalta: PROVS, tip: (c) => { const o = valorsProv(); return `<b>${nomProv(c)}</b><br>${fmtInd(o.v[c], o.dec)}`; } });
     if (mapes.esp) pinta(mapes.esp, col, "c");
     llegenda(document.getElementById("dem-esp-lleg"), t, rampa, (x) => fmtInd(x, dec));
     const ord = Object.entries(v).filter(([, x]) => x != null).sort((a, b) => b[1] - a[1]);
-    const r = ord.findIndex((x) => x[0] === "17") + 1, n = ord.length;
+    const r = ord.findIndex((x) => x[0] === PROVS[0]) + 1, n = ord.length;
+    const pos = (c) => ord.findIndex((x) => x[0] === c) + 1;
     const lab = est.ind === "causes" ? [`${CAUSES[est.causa][L()]}`, tx(est.mesura === "pct" ? "c_pct" : "c_taxa")] : tx("i_" + est.ind);
     document.getElementById("dem-esp-tit").textContent = tx("m_tit");
     document.getElementById("dem-esp-u").textContent = `${lab[0]}: ${lab[1].charAt(0).toLowerCase() + lab[1].slice(1)} · ${tx("any_m", any)}`;
-    document.getElementById("dem-esp-h").innerHTML = r ? tx("h_m", r, n, fmtInd(v["17"], dec), esp != null ? fmtInd(esp, dec) : null) : "";
+    const hR = window.TERR ? PROVS.filter(pos).sort((a, b) => pos(a) - pos(b)).map((c) => `${nomProv(c)} <b>${pos(c)}a</b> (${fmtInd(v[c], dec)})`).join(", ") : r;
+    document.getElementById("dem-esp-h").innerHTML = r ? tx("h_m", hR, n, fmtInd(v[PROVS[0]], dec), esp != null ? fmtInd(esp, dec) : null) : "";
     const rq = ord.slice(0, 10);
-    if (r > 10) rq.push(ord[r - 1]);
-    document.getElementById("dem-esp-rq").innerHTML = barres(rq.map(([c, x], k) => [`${k < 10 ? k + 1 : r}. ${c === "17" ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, x, "", c === "17" ? "ex-gi" : "pg-bg-esp"]), (x) => fmtInd(x, dec));
+    PROVS.forEach((c) => { const k = pos(c); if (k > 10) rq.push(ord[k - 1]); });
+    document.getElementById("dem-esp-rq").innerHTML = barres(rq.map(([c, x], k) => [`${k < 10 ? k + 1 : pos(c)}. ${PROVS.includes(c) ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, x, "", PROVS.includes(c) ? "ex-gi" : "pg-bg-esp"]), (x) => fmtInd(x, dec));
     document.getElementById("dem-esp-font").textContent = tx("font_m");
   }
   function controlsEsp() {
