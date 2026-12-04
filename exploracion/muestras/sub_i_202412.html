@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Portal de Subastas Electr&#xF3;nicas</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="Keywords" content="Subastas">
+    <meta name="Description" content="Portal de Subastas de la Agencia Estatal Bolet&#xED;n Oficial del Estado">
+    <!--[if lt IE 10]>
+    <link rel="stylesheet" type="text/css" href="/estilos/subastas_ie9.css" />
+    <![endif]-->
+    <!--[if lt IE 9]>
+    <link rel="stylesheet" type="text/css" href="/estilos/subastas_ie8.css" />
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="/estilos/portalSubastas.css" title="comun" type="text/css"/>
+    <link rel="stylesheet" href="/estilos/buscar.css" title="comun" type="text/css"/>
+  </head>
+  <body>
+    <!-- Cabecera -->
+    <div id="cabecera">
+      <!-- Accesibilidad -->
+      <ul class="fuera">
+        <li><a accesskey="c" href="#contenido">Ir a contenido</a></li>
+      </ul>
+      <!-- Comienza la franja blanca con logos y enlaces a la derecha -->
+      <div id="logoInicio">
+        <span class="pc tablet" id="logoPresidenciaMovil">
+          <a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia">
+            <img src="/imagenes/logoMPRmovil.png" alt="Ministerio de la Presidencia">
+          </a>
+        </span>
+        <span id="logoPresidencia">
+          <a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia">
+            <img src="/imagenes/logoMPR.png" srcset="/imagenes/logoMPR.svg" alt="Ministerio de la Presidencia">
+          </a>
+        </span>
+        <span class="movil">
+          <a href="/" title="Ir a la p&#xE1;gina de inicio">
+            <img alt="Portal de Subastas" src="/imagenes/portal_subastas_270.png" srcset="/imagenes/portal_subastas_270.svg" />
+          </a>
+        </span>
+      </div><!-- Fin de logoInicio -->
+      <h1>
+        <a href="/" title="Ir a la p&#xE1;gina de inicio">
+          Portal de Subastas
+        </a>
+      </h1>
+      <p class="fuera">Portal de Subastas de la Agencia Estatal Bolet&#xED;n Oficial del Estado</p>
+      <span id="logoBOE">
+        <a href="https://www.boe.es" title="Ir a la p&#xE1;gina de la Agencia Estatal Bolet&#xED;n Oficial del Estado">
+          <img src="/imagenes/logo_boe.png"  alt="Agencia Estatal Bolet&#xED;n Oficial del Estado">
+        </a>
+      </span>
+    </div> <!-- #cabecera -->
+    <!-- Cuerpo -->
+    <div id="cuerpo">
+      <div id="top" class="banda-menu">
+        <div id="menu_principal" class="menu-wrapper">
+          <ul>
+            <li class="inicio pc tablet">
+              <a href="https://subastas.boe.es/index.php"><span>Inicio</span></a>
+            </li>
+            <li class="buscar">
+              <a href="https://subastas.boe.es/subastas_ava.php">
+                <span class="pc tablet">Buscar</span>
+                <span class="movil"><img alt="Buscar" src="/imagenes/logoBuscar_blanco.png" srcset="/imagenes/logoBuscar_blanco.svg"></span>
+              </a>
+            </li>
+            <li class="ayuda">
+              <a href="https://subastas.boe.es/ayuda.php">
+                <span class="pc tablet">Ayuda</span>
+                <span class="movil"><img alt="Ayuda" src="/imagenes/ayuda.png" srcset="/imagenes/ayuda.svg"></span>
+              </a>
+            </li>
+            <li  class="botonAcceso ico_acceso">
+              <a href="https://subastas.boe.es/acceso.php">
+                <span class="tablet pc">
+                  Iniciar sesi&#xF3;n<span class="luz">Pulse para acceder o registrarse como usuario en el Portal de Subastas</span>
+                </span>
+                <span class="movil"><img alt="Iniciar sesi&#xF3;n" src="/imagenes/logoAcceso.png" srcset="/imagenes/logoAcceso.svg"></span>
+              </a>
+            </li> 
+          </ul>
+        </div><!-- #menu_principal -->
+      </div><!-- .banda-menu -->
+      <p class="disclaimer">
+        <span id="fechaOficial">%67653000, %4 45 %de la tarde 45 %2026</span>
+        <span id="horaOficial">%18:%12:%0</span>
+        <span id="usoHorario" title="Hora Central Europea / Central European Time">CET</span>
+      </p>
+      <script>
+         var hoy = new Date(2026,12-1,4,18,47,33); 
+         function reloj(){
+            var hora = hoy.getHours(); 
+            var minutos = hoy.getMinutes(); 
+            var segundos = hoy.getSeconds(); 
+            if (hora<=9) hora = "0" + hora; 
+            if (minutos<=9) minutos = "0" + minutos; 
+            if (segundos<=9) segundos = "0" + segundos; 
+            var horaFinal = hora + ":" + minutos + ":" + segundos; 
+            var dia = new Array('Domingo','Lunes','Martes','Mi&#xe9;rcoles','Jueves','Viernes','S&#xe1;bado'); 
+            var mes = new Array('Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'); 
+            var anio = hoy.getFullYear(); 
+            var fecha = dia[hoy.getDay()] + ', ' + hoy.getDate() + ' de '  + mes[hoy.getMonth()] + ' de ' + anio ; 
+
+            document.getElementById('fechaOficial').innerHTML = fecha;
+            document.getElementById('horaOficial').innerHTML = horaFinal;
+
+            hoy.setSeconds(hoy.getSeconds() +1);
+            setTimeout('reloj()',1000);
+         } 
+         reloj();
+      </script>
+      <div id="contenedor">
+        <div id="contenido">
+          <h2>Subastas. Búsqueda avanzada</h2>
+          <div>
+            <ul class="navlist">
+              <li class="label"><a href="./subastas_ava.php?accion=&amp;id_busqueda=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0," >B&#xFA;squeda</a></li>
+              <li class="label"><a href="./subastas_ava.php?accion=Mas&amp;id_busqueda=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0," class="current">Resultados</a></li>
+              <li class="label"><a href="./subastas_ava.php?accion=Fav&amp;id_busqueda=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0," class="guardar">Guardar<span class="pc tablet"> b&#xFA;squeda</span><img src="/imagenes/logoMiBOE_azul.png" srcset="/imagenes/logoMiBOE_azul.svg" alt="Sesi&#xF3;n activa"/></a></li>
+            </ul>
+          </div>
+          <div class="paginar">
+            <p>Resultados 1 a 39 de 39</p>
+          </div>
+          <div class="paginar2">
+            <ul/>
+          </div>
+          <div class="listadoResult">
+            <ul>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-239229 (2 lotes)</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 4 - BISBAL </h4>
+                <p>Expediente: 0305/23</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 30/12/2024 a las 21:38:46]</p>
+                <p>Subasta con varios lotes. Lote 1: LOTE PRIMERO: FINCA 6.635 DE PALS Lote 2: LOTE SEGUNDO: FINCA 6.602 DE PALS </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239229&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-239229"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239229&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-239229">Más... (Referencia SUB-JA-2024-239229)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-228632</h3>
+                <h4>JUZGADO MERCANTIL 1 - GIRONA </h4>
+                <p>Expediente: 0537/21</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 27/12/2024 a las 01:38:58]</p>
+                <p>Finca Urbana registral nº 32.679 inscrita en el Registro de la propiedad nº1 de Roses en el tomo 2991, libro 589, folio 175.  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-228632&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-228632"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-228632&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-228632">Más... (Referencia SUB-JA-2024-228632)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-239232</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 1 - BLANES </h4>
+                <p>Expediente: 4135/18</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 26/12/2024 a las 19:01:45]</p>
+                <p>URBANA: FINCA ESPECIAL. DEPARTAMENTO NÚMERO VEINTISIETE. VIVIENDA unifamiliar, en planta baja, puerta cuarta, del edificio sito en término municipal de Lloret de Mar, con frente, a la calle Marfull, números dos y cuatro, hoy con acceso por la Avenida Sa Boadella, número 6. Compuesta por varias habitaciones y servicios, más una terraza en su linde Norte de veinticuatro metros sesenta y cinco decímetros cuadrados. De superficie útil total sesenta y seis metros setenta y cinco decímetros cuadrados.
+          INSCRIPCIÓN: Se halla inscrita la finca al tomo 3450, libro 347 de Lloret de Mar, folio 151, finca 22.842, inscripción 1ª en el Registro de la Propiedad número UNO de Lloret de Mar. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239232&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-239232"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239232&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-239232">Más... (Referencia SUB-JA-2024-239232)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-237843</h3>
+                <h4>JUZGADO 1 INSTANCIA 7 - BARCELONA </h4>
+                <p>Expediente: 7173/17</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 24/12/2024 a las 01:17:54]</p>
+                <p>FINCA 10243. Inscrita al folio 51, del tomo 2665, libro 310 de
+          Sant Feliu de Guixols.- URBANA.- NUMERO TRES.- Vivienda puerta tercera,
+          escalera B, de la planta baja, del inmueble denominado "Bloque B", sito en el
+          paraje Port Salvi, del término municipal de San Feliu de Guixols; tiene una superficie edificada de ochenta y seis metros, diez decímetros cuadrados, y está
+          compuesto de recibidor,cocina, comedor-estar, cuarto de aseo, cuarto de baño,
+          distribuidor y cuatro dormitorios. Linda al Norte, parte con pasillo y escalera
+          común, y en parte con terraza jardín a ella anexa; al Este, con patio a ella anexa y
+          mediante el con camino; y al Oeste, con calle Garví, mediante terraza jardín a ella
+          anexa. Tiene como anexa inseperable y sita en su linde Oeste, la terraza jardín de
+          superficie setenta y dos metros cuadrados, y lindante al Norte, con terraza jardín
+          anexa a la vivienda número cuatro; al Sur, con la terraza jardín anexa a la vivienda
+          número dos; al Este, con la vivienda a que está anexa; y al Oeste, con calle Garví.
+          Asimismo tiene como anexo el patio sito en el linde Este, de superficie unos
+          cuarenta y cinco metros cuadrados, y lindante al Norte, con pasadizo común; al
+          Sur, con patio anexo a la vivienda número dos; al Este, con camino; y al Oeste,
+          con la vivienda a que está anexo. Cuota de participación: once, ochocientos
+          noventa y uno por ciento.- REFERENCIA CATASTRAL:
+          2646501/EG0224N/0030/FS&gt;&gt; </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-237843&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-237843"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-237843&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-237843">Más... (Referencia SUB-JA-2024-237843)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-239547</h3>
+                <h4>JUZGADO SOCIAL 1 - GIRONA </h4>
+                <p>Expediente: 0056/22</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 23/12/2024 a las 23:20:43]</p>
+                <p>Edificio destinado a vivienda unifamiliar aislada, en construcción. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239547&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-239547"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239547&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-239547">Más... (Referencia SUB-JA-2024-239547)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2024-24R2886001622</h3>
+                <h4>U.R. SUBASTAS MADRID - MADRID (AEAT)</h4>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 23/12/2024 a las 18:54:15]</p>
+                <p>100% PLENO DOMINIO DE PLAZA DE GARAJE. AV CATALUNYA 50(B) Es:1 Pl:-1 Pt:05 17300 BLANES (GIRONA). </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R2886001622&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2024-24R2886001622"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R2886001622&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2024-24R2886001622">Más... (Referencia SUB-AT-2024-24R2886001622)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2021-178203</h3>
+                <h4>JUZGADO 1ª INST E INSTRUCC. 3 - FIGUERES </h4>
+                <p>Expediente: 0192/17</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 23/12/2024 a las 18:00:00]</p>
+                <p>FINCA REGISTRAL Nº 1476, INSCRITA EN EL REGISTRO DE LA PROPIEDAD DE FIGUERES, TOMO 3514, LIBRO 636, FOLIO 209 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2021-178203&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2021-178203"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2021-178203&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2021-178203">Más... (Referencia SUB-JA-2021-178203)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2023-215197</h3>
+                <h4>JUZGADO 1ª INST E INSTRUCC. 4 - SANTA COLOMA DE FARNERS </h4>
+                <p>Expediente: 0723/15</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 23/12/2024 a las 18:00:00]</p>
+                <p>SEGUN PDF </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2023-215197&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2023-215197"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2023-215197&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2023-215197">Más... (Referencia SUB-JA-2023-215197)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238363</h3>
+                <h4>JUZGADO SOCIAL 1 - FIGUERES </h4>
+                <p>Expediente: 0132/21</p>
+                <p>Estado: Cancelada</p>
+                <p>Consta Inscrita en el Registro de la Propiedad de Roses 2,
+          en el Tomo 2.977, Libro 111 de Cadaques, Folio 11, Código Idufir 17020000060750,
+          Finca Registral número 6.186. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238363&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238363"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238363&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238363">Más... (Referencia SUB-JA-2024-238363)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-239004 (2 lotes)</h3>
+                <h4>JUZGADO 1 INSTANCIA 4 - GIRONA </h4>
+                <p>Expediente: 0585/20</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 18/12/2024 a las 18:15:14]</p>
+                <p>Subasta con varios lotes. Lote 1: Urbana. Número quince. Vivienda escalera número cuatro, puerta tercera en el entresuelo de la calle Teixidores, de Salt, Girona. Tiene una superficie de sesenta y seis metros, cincuenta y dos decímetros cuadrados. Lote 2: Urbana. Treinta y seis. Local número 3 para aparcamiento en la planta baja del edificio sito en Salt, travesia de santa Eugenia, 2 y 4, de superficie diecinueve metros cincuenta y cinco decimetros cuadrados. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239004&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-239004"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-239004&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-239004">Más... (Referencia SUB-JA-2024-239004)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-234384</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 2 - BLANES </h4>
+                <p>Expediente: 7766/18</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 17/12/2024 a las 01:50:09]</p>
+                <p>Finca Registral núm 20.840 inscrita en el Registre de la
+          Propiedad de Blanes. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-234384&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-234384"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-234384&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-234384">Más... (Referencia SUB-JA-2024-234384)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238867</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 2 - SANT FELIU DE GUIXOLS </h4>
+                <p>Expediente: 0085/21</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 20:20:14]</p>
+                <p>Vivienda ático en la C/Libertat 11, esc. 1 de Sant Antoni de Calonge </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238867&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238867"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238867&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238867">Más... (Referencia SUB-JA-2024-238867)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2024-24R0886001549</h3>
+                <h4>U.R. SUBASTAS CATALUÑA - BARCELONA (AEAT)</h4>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 19:43:49]</p>
+                <p>100% PLENO DOMINIO GARAJE. CL/ GIRONA, 11 02 00 04. 17732 - SANT LLORENS DE LA MUGA (GIRONA) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001549&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2024-24R0886001549"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001549&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2024-24R0886001549">Más... (Referencia SUB-AT-2024-24R0886001549)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2024-24R0886001547</h3>
+                <h4>U.R. SUBASTAS CATALUÑA - BARCELONA (AEAT)</h4>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:18:06]</p>
+                <p>100% PLENO DOMINIO GARAJE. CL/ GIRONA, 11 02 00 01. 17732 - SANT LLORENS DE LA MUGA (GIRONA) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001547&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2024-24R0886001547"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001547&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2024-24R0886001547">Más... (Referencia SUB-AT-2024-24R0886001547)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2024-24R0886001548</h3>
+                <h4>U.R. SUBASTAS CATALUÑA - BARCELONA (AEAT)</h4>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:00:00]</p>
+                <p>100% PLENO DOMINIO GARAJE. CL/ GIRONA, 11 02 00 03. 17732 - SANT LLORENS DE LA MUGA (GIRONA) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001548&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2024-24R0886001548"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001548&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2024-24R0886001548">Más... (Referencia SUB-AT-2024-24R0886001548)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2024-24R0886001550</h3>
+                <h4>U.R. SUBASTAS CATALUÑA - BARCELONA (AEAT)</h4>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:00:00]</p>
+                <p>100% PLENO DOMINIO GARAJE. CL/ GIRONA, 11 02 00 05. 17732 - SANT LLORENS DE LA MUGA (GIRONA) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001550&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2024-24R0886001550"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2024-24R0886001550&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2024-24R0886001550">Más... (Referencia SUB-AT-2024-24R0886001550)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2020-152056</h3>
+                <h4>JUZGADO 1ª INST E INSTRUCC. 6 - FIGUERES </h4>
+                <p>Expediente: 0159/18</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:00:00]</p>
+                <p>FINCA URBANA CASA PLANTA BAJA CON TERRENO ADJUNTO </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2020-152056&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2020-152056"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2020-152056&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2020-152056">Más... (Referencia SUB-JA-2020-152056)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-232672</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 3 - SANTA COLOMA DE FARNERS </h4>
+                <p>Expediente: 0123/21</p>
+                <p>Estado: Cancelada</p>
+                <p>Finca registral nº 1334 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-232672&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-232672"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-232672&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-232672">Más... (Referencia SUB-JA-2024-232672)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-234690</h3>
+                <h4>JUZGADO 1 INSTANCIA 5 - GIRONA </h4>
+                <p>Expediente: 0272/23</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:00:00]</p>
+                <p>VIVIENDA ADOSADA  GRUPO VILARROJA </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-234690&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-234690"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-234690&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-234690">Más... (Referencia SUB-JA-2024-234690)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-234811 (3 lotes)</h3>
+                <h4>JUZGADO 1 INSTANCIA 5 - GIRONA </h4>
+                <p>Expediente: 0642/17</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: FINCA 2776 PARCELA TERRENO LA CREUETA -QUART- Lote 2: PARCELA DE TERRENO  ZR4- SUPERFICIE 959,24 M2 Lote 3: PARCELA DE TERRENO -ZR5- LA CREUETA 1.875,94 m2 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-234811&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-234811"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-234811&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-234811">Más... (Referencia SUB-JA-2024-234811)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238609</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 2 - SANT FELIU DE GUIXOLS </h4>
+                <p>Expediente: 0056/19</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:00:00]</p>
+                <p>PLAZA DE PARKING SITUACIÓN:Calle Vall de Ribes,s/n bloque I, de la manzana B, en término de Castillo-
+          Playa de Aro, con acceso por la calle Vall de ribas </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238609&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238609"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238609&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238609">Más... (Referencia SUB-JA-2024-238609)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238644</h3>
+                <h4>JUZGADO SOCIAL 3 - GIRONA </h4>
+                <p>Expediente: 0349/14</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 16/12/2024 a las 18:00:00]</p>
+                <p>Finca inscrita en el Registro de la Propiedad de Olot, en el
+          Tomo 1295, Libro 42 de Montagut, Folio 12, Código IDUFIR 17004000060743 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238644&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238644"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238644&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238644">Más... (Referencia SUB-JA-2024-238644)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JC-2024-232256</h3>
+                <h4>JUZGADO MERCANTIL 1 - GIRONA </h4>
+                <p>Expediente: 0287/22</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 15/12/2024 a las 18:55:55]</p>
+                <p>Finca nº 4293 inscrita en el Registro de la Propiedad de Sant
+          Feliu de Guíxols, Tomo 3359, Libro 153, Folio 200 e Inscripción 7ª. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JC-2024-232256&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JC-2024-232256"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JC-2024-232256&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JC-2024-232256">Más... (Referencia SUB-JC-2024-232256)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238625 (2 lotes)</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 2 - SANT FELIU DE GUIXOLS </h4>
+                <p>Expediente: 0046/12</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 12/12/2024 a las 19:04:51]</p>
+                <p>Subasta con varios lotes. Lote 1: Terreno clasificado como urbano sin edificar Lote 2: URBANA.= Parcela de terreno señalada con el número ciento noventa y
+          tres de la Urbanización "Vall Repós", del término municipal de Santa Cristina
+          d'Aro, de superficie aproximada dos mil treinta metros sesenta decímetros
+          cuadrados. Linda: al Norte, parte con la parcela número doscientos ocho y parte
+          con la número doscientos nueve; al Sur, con calle; al Este, con la parcela
+          número ciento noventa y dos y al Oeste, con la parcela número ciento noventa y </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238625&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238625"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238625&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238625">Más... (Referencia SUB-JA-2024-238625)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238355</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 2 - SANT FELIU DE GUIXOLS </h4>
+                <p>Expediente: 0080/22</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 12/12/2024 a las 18:12:09]</p>
+                <p>LOTE UNICO FINCA 12773 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238355&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238355"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238355&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238355">Más... (Referencia SUB-JA-2024-238355)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238693</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 1 - BLANES </h4>
+                <p>Expediente: 0768/20</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 11/12/2024 a las 18:40:53]</p>
+                <p>URBANA.- FINCA ESPECIAL. ENTIDAD NUMERO CUARENTA Y
+          DOS EN LA PRIMERA PLANTA ALTA. PISO PRIMERO PUERTA OCTAVA ESCALERA B, destinado a vivienda del inmueble denominado “Residencial Belice”, sito en Lloret de
+          Mar, construido sobre la parcela número ciento veintisiete de Fanals-Oest, HOY CALLE PASSAPERA nº 1 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238693&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238693"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238693&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238693">Más... (Referencia SUB-JA-2024-238693)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-237663</h3>
+                <h4>AUDIENCIA PROV. SECC. 4 - GIRONA </h4>
+                <p>Expediente: 0064/20</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 10/12/2024 a las 15:44:59]</p>
+                <p>Urbana: Terreno solar en Girona, territorio Montilivi, en su parte montañosa, hoy calle Ullastret número 12, de extensión superficial ciento cuarenta y cuatro metros, veinticuatro decímetros cuadrados, en el que existe construido un edificio de bajos y un piso. La planta baja, destinada a almacén, ocupa un superficie de ciento treinta y siete metros cincuenta decímetros cuadrados. Y en el piso destinado a vivienda unifamiliar, de ciento veinte metros cincuenta decímetros cuadrados, y se compone de recibidor, paso, distribuidor, comedor-estar, cocina, trastero, baño, cuatro dormitorios, WC y terreza. El resto del solar no edificado se destina a patio o jardín.. 
+          
+           </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-237663&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-237663"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-237663&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-237663">Más... (Referencia SUB-JA-2024-237663)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-236456 (3 lotes)</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 1 - BLANES </h4>
+                <p>Expediente: 0163/21</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 09/12/2024 a las 18:57:18]</p>
+                <p>Subasta con varios lotes. Lote 1: Finca Registral 17009, insrita en el Regsitro de la Propiedad de blanes, al Tomo 2316, Libro 440, Folio 5. URBANA. NUMERO UNO.- LOCAL en planta BAJA, destinado a GARAJE, de la casa sita en Blanes, Avenida Joan Carles I, 124. Ocupa una superficie útil de cincuenta metros cincuenta y ocho decímetros cuadrados Lote 2: FINCA REGISTRAL 37538 inscrita en el Registro de la Propiedad de BLANES, al tomo 3206, libro 795, folio 149 URBANA. FINCA ESPECIAL. ELEMENTO NÚMERO UNO. - LOCAL EN PLANTA SOTANO, PLANTA BAJA Y PLANTA ALTILLO, del edificio sito en Blanes, Avenida Joan Carlos I, número ciento treinta y dos, destinado a cualquier actividad lícita, compuesto de una sola nave diáfana en cada uno de sus niveles, hallándose además en la planta altillo un cuarto de baño. En conjunto tiene una superficie útil de doscientos dieciséis metros noventa decímetros cuadrados. Las tres plantas se comunican entre sí mediante escalera interior..  Lote 3: FINCA REGISTRAL 37452 inscrita en el Registro de la Propiedad de BLANES, al tomo 3206, libro 795, folio 163.URBANA. FINCA ESPECIAL. ELEMENTO NÚMERO CINCO. -
+          VIVIENDA, EN PLANTAS CUARTA y BAJO CUBIERTA, TIPO DUPLEX, del edificio sito en Blanes, Avenida Joan Carlos I, número ciento treinta y dos. Se compone de varias
+          dependencias y servicios. Tiene una superficie útil de setenta y dos metros sesenta decímetros cuadrados en la planta cuarta, y veintidós metros veinte decímetres cuadrados en la planta bajo cubierta.Tiene además una terraza de dos metros noventa decímetros cuadrados en la planta cuarta, y otra terraza de quince metros cuadrados en la planta bajo-cubierta. • </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-236456&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-236456"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-236456&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-236456">Más... (Referencia SUB-JA-2024-236456)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-237170</h3>
+                <h4>JUZGADO MERCANTIL 1 - GIRONA </h4>
+                <p>Expediente: 0885/22</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 09/12/2024 a las 18:00:00]</p>
+                <p>Finca Registral n.º 37.859 Inscrita en el registro de la Propiedad de Girona nº 2. Tomo 3762/ Libro 1089/ Folio 33/ Inscripción nº 3/ Fecha 12/06/2007 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-237170&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-237170"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-237170&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-237170">Más... (Referencia SUB-JA-2024-237170)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JC-2024-237271</h3>
+                <h4>JUZGADO MERCANTIL 1 - GIRONA </h4>
+                <p>Expediente: 0773/22</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 09/12/2024 a las 18:00:00]</p>
+                <p>EL 50 % DE LA FINCA URBANA: Parcel·la assenyalada amb el número vuitanta-nou del plànol de parcel·lació aprovat per realitzar respecte de la finca d'origen, en el paratge Moli de Vent, de Sant Feliu de Guíxols </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JC-2024-237271&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JC-2024-237271"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JC-2024-237271&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JC-2024-237271">Más... (Referencia SUB-JC-2024-237271)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238109 (2 lotes)</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 1 - CIUTADELLA DE MENORCA </h4>
+                <p>Expediente: 0032/23</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 06/12/2024 a las 03:55:03]</p>
+                <p>Subasta con varios lotes. Lote 1: A1.3.- Número de finca registral: 7822 Lote 2: A.3.- Número de finca registral: 26776 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238109&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238109"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238109&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238109">Más... (Referencia SUB-JA-2024-238109)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-236025</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 4 - FIGUERES </h4>
+                <p>Expediente: 0642/14</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 02/12/2024 a las 23:14:44]</p>
+                <p>Finca Urbana </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-236025&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-236025"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-236025&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-236025">Más... (Referencia SUB-JA-2024-236025)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-229746</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 5 - BLANES </h4>
+                <p>Expediente: 0022/19</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 02/12/2024 a las 21:18:26]</p>
+                <p>URBANA: FINCA ESPECIAL. ELEMENTO NUMERO CIENTO CINCUENTA.- Vivienda en la planta segunda, puerta B, del Bloque ocho, del edificio sito en Lloret de Mar,  Sector de Santa Clotilde, perteneciente al conjunto urbanístico ubicado entre la calle Marfu11 y Avenida de Sa Boadella, con una superficie de cincuenta y cinco metros cuadrados, aproximadamente. Se compone de comedor—estar, cocina, baño, dos habitaciones y una terraza descubierta. LINDA: al frente, por donde tiene su acceso, pasillo de distribución y caja de escalera y ascensor; a la derecha, entrando, vivienda puerta C de la misma planta y vuelo sobre terreno propio del conjunto, mediante terraza descubierta; a la izquierda, vivienda puerta A de la  misma planta, y, al fondo, pared del edificio y terraza descubierta de la vivienda puerta A de la misma planta. La terraza que hay en la planta cubierta es elemento común, pero su uso exclusivo Io tiene como anexo esta vivienda. 
+           
+          CUOTA EN EL BLOQUE: cuatro enteros veinte centésimas por ciento. CUOTA GENERAL EN EL CONJUNTO: cincuenta centésimas por ciento 
+           </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-229746&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-229746"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-229746&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-229746">Más... (Referencia SUB-JA-2024-229746)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-235562</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 2 - SANTA COLOMA DE FARNERS </h4>
+                <p>Expediente: 0436/19</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 02/12/2024 a las 19:00:10]</p>
+                <p>Local comercial sito en la planta baja del edificio, bloque C, sito en Riudellots de la Selva (Girona), Av. Paissos Catalans nº 36-42 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-235562&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-235562"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-235562&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-235562">Más... (Referencia SUB-JA-2024-235562)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JV-2024-237674</h3>
+                <h4>AUDIENCIA PROV. SECC. 4 - GIRONA </h4>
+                <p>Expediente: 0008/22</p>
+                <p>Estado: Pendiente de finalización y devolución de depósitos con reserva - [Fecha de conclusión: 02/12/2024 a las 18:00:36]</p>
+                <p>Finca Urbana. Casa de planta baja, un piso y un patio contiguo, con una vivienda unifamiliar, sita en FIGUERES, en el Barrio del Buen Pastor, calle Ramón y Cajal, número hoy veintisiete. Tiene una superficie en junto, en realidad, de cien metros cuadrados, de los que la planta baja de la casa, destinada a almacén, ocupa sesenta y siete metros, cincuenta decímetros cuadrados, y el piso tiene una superficie de sesenta y cinco metros, veinte decímetros cuadrados.  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JV-2024-237674&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JV-2024-237674"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JV-2024-237674&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JV-2024-237674">Más... (Referencia SUB-JV-2024-237674)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-229111</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 3 - SANTA COLOMA DE FARNERS </h4>
+                <p>Expediente: 0453/14</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 02/12/2024 a las 18:00:00]</p>
+                <p>Finca registral nº 4965 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-229111&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-229111"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-229111&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-229111">Más... (Referencia SUB-JA-2024-229111)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-235962</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 4 - BLANES </h4>
+                <p>Expediente: 4712/18</p>
+                <p>Estado: Cancelada</p>
+                <p>Inscrita en el Registro de la Propiedad de Blanes, tomo 2477,
+          libro 517 de Blanes, folio 57, finca 16938. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-235962&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-235962"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-235962&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-235962">Más... (Referencia SUB-JA-2024-235962)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-236436</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 7 - FIGUERES </h4>
+                <p>Expediente: 0126/19</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 02/12/2024 a las 18:00:00]</p>
+                <p>FINCAS Nº 32424, 32425, 32426, 32427, 32428, 32429, 32430, 32431 y 32432 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-236436&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-236436"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-236436&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-236436">Más... (Referencia SUB-JA-2024-236436)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-238196</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 3 - BLANES </h4>
+                <p>Expediente: 6711/18</p>
+                <p>Estado: Finalizada y depósitos con reserva devueltos - [Fecha de conclusión: 02/12/2024 a las 18:00:00]</p>
+                <p>CASA UNIFAMILIAR AISLADA, situada en la parcela número veintiocho de la Urbanización "Can Fermina" en término municipal de Lloret de Mar, la edifficación está compuesta por una planta baja y una planta piso destinadas a vivienda </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238196&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-238196"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-238196&amp;idBus=RmVLNDJHd0hvU2hlL2RMdGJFaG5RaWFLUldSd0FuRFdsbXNRN0FKVHRDSUNxWkNyTlR6UG5Nc3pNeTBuc1RSMWtTTWtuSERqcTdMcXBERkdGMDFXZHJIaU9XUzBxNHA5NitYSlpwU01KY0ZXT1ZOc2cxcFNsek1rb3hFckVsVC93Q1AyNy95d2JKUk9SVFRlMXpvVHUzQ1FGWVVEeVBsYnQ3ajBUTGlxMFliZ3VtMUVpY2JWdEVtWXdYcTloZFU5Qmo3a1hsMmt0eW5tZWhQOVA1QWZ0WHBWbVJZNnR1ZlYxalJBbXpxRUtwNTZjcEJ1MEpHd2ZSc2NMVHg1VjRuV1JUU0ExNG05d0Z0THVrVTdCQzdkQXFWbkpKZEd3dTM2TDlrc21RcGFibXRQcktmNnVmZjE0ZUNLbjVOUk50Rk9pS2dOTmhIUkpyMHhKaHRRWjUrS2xRPT0,--500" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-238196">Más... (Referencia SUB-JA-2024-238196)</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="paginar">
+            <p class="linkSubir">
+              <a href="#top">subir</a>
+            </p>
+          </div>
+          <div class="paginar2">
+            <ul/>
+          </div>
+        </div> <!-- /contenido -->
+      </div> <!-- /contenedor -->
+    </div> <!-- #cuerpo -->
+    <div id="pie">
+      <div id="menuPie">
+        <div class="franjaMenu">
+          <ul>
+            <li><a href="https://subastas.boe.es/textoPolitica.php" target="_blank" title="Abre nueva ventana">Acerca del Portal</a></li>
+          </ul>
+        </div> <!-- .franjaMenu -->
+      </div> <!-- #menuPie -->
+      <div class="franja-pie">
+        <p>Agencia Estatal Bolet&#xED;n Oficial del Estado</p>
+        <p><abbr title="Avenida">Avda.</abbr> de Manoteras, 54 - 28050 Madrid</p>
+      </div>
+    </div> <!-- #pie -->
+    <script src="/lib/js/desplegable.js"></script>
+  </body>
+</html>
