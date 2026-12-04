@@ -245,6 +245,18 @@
     "tiene tienen hay paga pagan pagar cuesta costa valor valores valors nivel nivell indice index porcentaje percentatge tasa taxa medio precio preu cantidad quantitat mismo mateix anterior actuales ahi alli pasado passat passada pasada reciente recent " +
     "hablame parla parlame explicame explica cuentame explica dime digues sobre acerca quisiera necesito necessito busco cerco situacion situacio esta estat va van anar ir vienen venen gente gent personas persones cosa coses tal").split(" "));
   const SEP = new Set(["y", "i", "e", "and", "ademas", "tambe", "tambien", "mas", "plus"]);
+  // Preguntes de broma o que no es poden mesurar (DIC.BROMA): mai s'inventa res, només es diu que no es mesura i es mostra una dada real
+  const BROMA = (DIC.BROMA || []).map((b) => ({ ...b, ws: new Set(b.w.split(" ").filter(Boolean)) }));
+  const BROMA_W = new Set(BROMA.flatMap((b) => [...b.ws]));
+  const BROMA_GEN = {
+    es: ["Ninguna estadística oficial mide eso{lloc}. Lo que sí está medido:", "La palabra «{w}» no aparece en el padrón. Lo hemos comprobado. Lo que sí hay:",
+      "Ni el INE ni Idescat publican nada parecido a «{w}», y aquí no nos lo inventamos. Lo que sí hay:", "Eso no lo recoge ninguna fuente oficial{lloc}. Esto, sí:"],
+    ca: ["Cap estadística oficial no mesura això{lloc}. El que sí que està mesurat:", "La paraula «{w}» no surt al padró. Ho hem comprovat. El que sí que hi ha:",
+      "Ni l'INE ni l'Idescat publiquen res semblant a «{w}», i aquí no ens ho inventem. El que sí que hi ha:", "Això no ho recull cap font oficial{lloc}. Això altre, sí:"],
+  };
+  // Idioma de la pregunta (per a la frase de broma): paraules que només són d'un dels dos
+  const MARCA_CA = new Set("hi quants quantes quin quina quins quines els amb pels aquest aquesta aquests tenen molts moltes gent poble pobles som sou mes hi ha cap quan qui".split(" "));
+  const MARCA_ES = new Set("hay cuantos cuantas cual cuales los las con para pueblo pueblos gente muchos muchas mas somos quien quienes cuando donde estan esta y".split(" "));
 
   // ---------------------------------------------------------------- Fonts (com scripts/referencia/genera.py)
   const F = {
@@ -623,9 +635,12 @@
     tk.forEach((w, k) => {
       if (usat[k]) return;
       if (SEP.has(w) && !(nomesMes && (w === "mas" || w === "plus")) && segs[segs.length - 1].length) { segs.push([]); return; }
+      if (BROMA_W.has(w)) return;
       if (!STOP.has(w) && !/^[\d.]+$/.test(w) && !XERRA.has(w)) { qs.push({ w, s: stem(w), k }); segs[segs.length - 1].push({ w, s: stem(w), k }); }
     });
-    const qall = tk.filter((w, k) => !usat[k]).map(stem);
+    const qall = tk.filter((w, k) => !usat[k] && !BROMA_W.has(w)).map(stem);
+    let broma = null;
+    tk.forEach((w, k) => { if (!broma && !usat[k] && BROMA_W.has(w)) { const b = BROMA.find((x) => x.ws.has(w)); const orig = String(raw).split(/[^\p{L}·'’-]+/u).find((x) => norm(x) === w); broma = { b, w, orig: orig || w }; } });
     // Tema: paraules de tema sense cap indicador més concret
     let tema = null;
     let temaF = null;
@@ -690,7 +705,7 @@
     const alt = cands.filter((c) => !inds.includes(c.x.i)).slice(0, 4).map((c) => c.x.i);
     const dubte = !forcat && cands.length > 1 && ind && inds.length === 1 && cands[1].sc >= cands[0].sc * 0.85;
     const ignora = qs.filter(({ w }) => w.length >= 4 && !VOCAB.has(w) && !ADJ.some((a) => a.w.has(w)) && !/^(evoluc|cambi|canvi|pujat|subid|crecid|cresc|bajad|baixat|caid|caigut|compar|seccio|seccion|debajo|encima|sota|superior|inferior|supera|llega|arriba|habitant|vecin|veins|person|barri|censal|mitjan|medi|promed|respect|frente|davant|tant|tanto|tanta)/.test(w)).map((o) => o.w);
-    return { grafs, tk, muns, coms, fora, prov, nuclis, parcials, dir, ranqParaula, nTop, any, evol, ultAnys, compte, font, perque, seccio, resum, tema, elec, elTipus: elTipus ? elTipus[0] : null, blocs, ind, inds, conds, alt, dubte, minPob, maxPob, qs, ignora, cands };
+    return { broma, grafs, tk, muns, coms, fora, prov, nuclis, parcials, dir, ranqParaula, nTop, any, evol, ultAnys, compte, font, perque, seccio, resum, tema, elec, elTipus: elTipus ? elTipus[0] : null, blocs, ind, inds, conds, alt, dubte, minPob, maxPob, qs, ignora, cands };
   }
 
   // ---------------------------------------------------------------- Dades d'un indicador
@@ -1199,6 +1214,46 @@
       (q.alt.length ? chips(q.alt.slice(0, 3), tx("altres"), m ? m.ine : null) : "");
   }
 
+  function idiomaQ(tk, bw) {
+    let ca = 0, es = 0;
+    tk.forEach((w, k) => { if (MARCA_CA.has(w)) ca++; if (MARCA_ES.has(w)) es++; if (w === "a" && k < tk.length - 1) ca += 0.5; if (w === "en") es += 0.5; });
+    // La paraula de broma també diu l'idioma: «idiotes», «bruixes», «ximple» / «idiotas», «brujas», «tonto»
+    if (bw) { if (/(tes|xes|ques|ges|des|ts|cs|ls|ns|rs|x|ny|ixa)$|^(ximple|ruc|llest|lleig|lletj|maco|maca|bonic|trist|mandr|cregut|xulo|avorrit|divertit|rondinaire|queixic|gasiu|garrep|pixapi|solter|lligar)/.test(bw)) ca += 1.5; if (/(as|os|o)$|^(tonto|feo|fea|guap|perez|holgaz|ligar|solter[oa]|aburrid|divertid|grun|queji|tacan)/.test(bw)) es += 1.5; }
+    return ca > es ? "ca" : es > ca ? "es" : LANG;
+  }
+  // «a Olot», «al Port de la Selva», «a l'Escala» / «en Olot»
+  const llocDe = (L, nom) => {
+    if (L === "es") return " en " + nom;
+    const m = /^(El|Els|La|Les|L') ?(.*)$/.exec(nom);
+    if (!m) return " a " + nom;
+    return { El: " al ", Els: " als ", La: " a la ", Les: " a les ", "L'": " a l'" }[m[1]] + m[2];
+  };
+  let girBroma = 0;
+  function triaBroma(q) {
+    const b = q.broma.b, m = q.muns[0] || null;
+    const ok = (id) => { const x = BYID[id] && BYID[id].i; if (!x || x.especial || zonaDe(x)) return null; return (m ? num(valFn(x)(m)) : valors(x).length) ? x : null; };
+    const ids = b.ids.filter((id) => ok(id));
+    return { m, i: ids.length ? ok(ids[0]) : null, propia: ids[0] === b.ids[0], altres: ids.slice(1).map((id) => BYID[id].i) };
+  }
+  function respBroma(q, raw) {
+    const L = idiomaQ(q.tk, q.broma.w);
+    const { m, i, propia, altres } = triaBroma(q);
+    const nomL = m ? nomMun(m) : !q.muns.length && q.fora.length ? q.fora[0] : null;
+    // Gira entre les frases; la primera vegada, la pròpia del tema (si n'hi ha)
+    const propies = i && propia ? q.broma.b[L] || [] : [], frases = [...propies, ...BROMA_GEN[L]];
+    let h = 0; for (const c of norm(raw)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    let f = frases[((propies.length ? 0 : h) + girBroma++) % frases.length].replace(/\{w\}/g, esc(q.broma.orig.toLowerCase())).replace(/\{lloc\}/g, nomL ? esc(llocDe(L, nomL)) : "");
+    if (!i || (!m && q.fora.length && !q.prov)) f = f.replace(/^((?:[^.]|\.(?=\S))*\.).*$/, "$1");
+    let html = `<p class="pq-frase pq-broma">${f}</p>`;
+    if (!m && q.fora.length && !q.prov) return html + `<p class="pq-sub">${esc(tx("fora", q.fora[0]))}</p>`;
+    if (!i) return html + noEntenc("").replace(/^<p class="pq-frase">.*?<\/p>/, "");
+    // Només la dada: sense posició, sense «per sota de…» i sense «els que més / els que menys». Al costat d'una broma seria assenyalar algú.
+    html += (m ? respMun(q, i, m) : respProvincia(q, i) || "").replace(/<p class="pq-pos">[\s\S]*?<\/p>/, "").replace(/<p class="pq-vs">[\s\S]*?<\/p>/, "")
+      .replace(/<div class="pq-dalt-baix">[\s\S]*?<\/ol><\/div><div>[\s\S]*?<\/ol><\/div><\/div>/, "");
+    if (altres.length) html += chips(altres, tx("altres"), m ? m.ine : null);
+    return html;
+  }
+
   function noEntenc(extra) {
     return `<p class="pq-frase">${tx("no_entenc")}</p>${extra || ""}<p class="pq-sub">${tx("no_entenc_2")}</p><div class="pq-alt">${tx("exemples").slice(0, 6).map((e) => `<button type="button" class="pq-xip" data-q="${esc(e)}">${esc(e)}</button>`).join("")}</div>`;
   }
@@ -1207,6 +1262,7 @@
   function planifica(q, forcat) {
     const i = q.ind, ninds = q.inds.length;
     const g0 = !forcat && q.grafs.length ? q.grafs[0] : null;
+    if (q.broma && !forcat && !i && !q.elec && !q.tema && !q.conds.length && !(g0 && g0.sc >= 8)) return { tipus: "broma" };
     if (!q.muns.length && q.fora.length && !q.prov && !(g0 && g0.cur && g0.sc >= 12)) return { tipus: "fora" };
     if (i && i.id === "alcalde" && q.muns.length) return { tipus: "alcalde" };
     if (q.elec && !forcat) return { tipus: "elec" };
@@ -1258,7 +1314,8 @@
     const bonic = (n) => n.replace(/\b([lsd]) (?=[aeiouh])/g, "$1'").split(" ").map((w, k) => { const a = /^([lsd]')(.+)$/.exec(w); if (a) return (k ? a[1] : a[1].toUpperCase()) + capM(a[2]); return k && /^(de|del|la|les|el|els|i)$/.test(w) ? w : capM(w); }).join(" ");
     const nuclis = q.nuclis.filter(([n, m]) => !norm(nomMun(m)).startsWith(norm(n))).map(([n, m]) => `<p class="pq-avis">${tx("nucli", esc(bonic(n)), esc(nomMun(m)))}</p>`).join("");
     try {
-      if (tipus === "fora") html = `<p class="pq-frase">${esc(tx("fora", q.fora[0]))}</p>` + noEntenc("").replace(/^<p class="pq-frase">.*?<\/p>/, "");
+      if (tipus === "broma") html = respBroma(q, raw);
+      else if (tipus === "fora") html = `<p class="pq-frase">${esc(tx("fora", q.fora[0]))}</p>` + noEntenc("").replace(/^<p class="pq-frase">.*?<\/p>/, "");
       else if (tipus === "elec") { pinta(`<p class="pq-sub">${tx("el_carregant")}</p>`); html = await respEleccions(q); }
       else if (tipus === "font") html = respFont(q, i);
       else if (tipus === "graf") html = respGrafic(q, q.grafs);
@@ -1451,6 +1508,7 @@
       let inds = q.inds.map((i) => i.id);
       if (p.tipus === "elec") inds = q.blocs.length ? q.blocs.map((b) => "el_" + b.toLowerCase().replace("ç", "c").replace("í", "i")) : / (participacion|participacio|abstencion|abstencio) /.test(" " + q.tk.join(" ") + " ") ? ["el_part"] : ["el_guany"];
       if (p.tipus === "graf") inds = ["graf:" + q.grafs[0].g.id];
+      if (p.tipus === "broma") { const b = triaBroma(q); inds = b.i ? [b.i.id] : []; }
       return { tipus: p.tipus, inds, muns: q.muns.map((m) => m.nom) };
     },
     suggeriments: (s) => (prepara() ? suggeriments(s).s : []),
