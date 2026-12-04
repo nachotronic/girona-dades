@@ -1,0 +1,10 @@
+# Dades noves: accidents de treball (Departament d'Empresa i Treball, Idescat)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+cuántos accidentes de trabajo hay	graf:sin_sect		graf
+accidents laborals a la província	graf:sin_sect		graf
+cuántos muertos en el trabajo	graf:sin_sect		graf
+sinistralitat laboral	graf:sin_sect|graf:sin_com		graf
+qué comarca tiene más accidentes laborales	graf:sin_com		graf
+accidents de treball per comarca	graf:sin_com		graf
+accidentes en la construcción	graf:sin_sect		graf
+accidentes de tráfico	acc_s_n|graf:acc_greus|graf:acc_morts|graf:acc_urb|graf:acc_usuaris|graf:acc_mossos		prov|graf|ind

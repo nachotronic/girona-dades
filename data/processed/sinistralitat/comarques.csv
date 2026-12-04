@@ -1,0 +1,881 @@
+any,tipus,comarca,sector,n
+2025,greus,Alt Camp,agri,1.0
+2025,greus,Alt Camp,cons,0.0
+2025,greus,Alt Camp,ind,1.0
+2025,greus,Alt Camp,serv,3.0
+2025,greus,Alt Camp,total,5.0
+2025,greus,Alt Empordà,agri,2.0
+2025,greus,Alt Empordà,cons,3.0
+2025,greus,Alt Empordà,ind,1.0
+2025,greus,Alt Empordà,serv,10.0
+2025,greus,Alt Empordà,total,16.0
+2025,greus,Alt Penedès,agri,0.0
+2025,greus,Alt Penedès,cons,4.0
+2025,greus,Alt Penedès,ind,2.0
+2025,greus,Alt Penedès,serv,4.0
+2025,greus,Alt Penedès,total,10.0
+2025,greus,Alt Urgell,agri,2.0
+2025,greus,Alt Urgell,cons,1.0
+2025,greus,Alt Urgell,ind,0.0
+2025,greus,Alt Urgell,serv,0.0
+2025,greus,Alt Urgell,total,3.0
+2025,greus,Alta Ribagorça,agri,0.0
+2025,greus,Alta Ribagorça,cons,1.0
+2025,greus,Alta Ribagorça,ind,0.0
+2025,greus,Alta Ribagorça,serv,0.0
+2025,greus,Alta Ribagorça,total,1.0
+2025,greus,Anoia,agri,0.0
+2025,greus,Anoia,cons,2.0
+2025,greus,Anoia,ind,2.0
+2025,greus,Anoia,serv,5.0
+2025,greus,Anoia,total,9.0
+2025,greus,Aran,agri,0.0
+2025,greus,Aran,cons,0.0
+2025,greus,Aran,ind,0.0
+2025,greus,Aran,serv,1.0
+2025,greus,Aran,total,1.0
+2025,greus,Bages,agri,1.0
+2025,greus,Bages,cons,7.0
+2025,greus,Bages,ind,2.0
+2025,greus,Bages,serv,3.0
+2025,greus,Bages,total,13.0
+2025,greus,Baix Camp,agri,3.0
+2025,greus,Baix Camp,cons,5.0
+2025,greus,Baix Camp,ind,2.0
+2025,greus,Baix Camp,serv,8.0
+2025,greus,Baix Camp,total,18.0
+2025,greus,Baix Ebre,agri,1.0
+2025,greus,Baix Ebre,cons,0.0
+2025,greus,Baix Ebre,ind,0.0
+2025,greus,Baix Ebre,serv,1.0
+2025,greus,Baix Ebre,total,2.0
+2025,greus,Baix Empordà,agri,2.0
+2025,greus,Baix Empordà,cons,5.0
+2025,greus,Baix Empordà,ind,4.0
+2025,greus,Baix Empordà,serv,3.0
+2025,greus,Baix Empordà,total,14.0
+2025,greus,Baix Llobregat,agri,1.0
+2025,greus,Baix Llobregat,cons,13.0
+2025,greus,Baix Llobregat,ind,11.0
+2025,greus,Baix Llobregat,serv,27.0
+2025,greus,Baix Llobregat,total,52.0
+2025,greus,Baix Penedès,agri,0.0
+2025,greus,Baix Penedès,cons,2.0
+2025,greus,Baix Penedès,ind,2.0
+2025,greus,Baix Penedès,serv,1.0
+2025,greus,Baix Penedès,total,5.0
+2025,greus,Barcelonès,agri,0.0
+2025,greus,Barcelonès,cons,32.0
+2025,greus,Barcelonès,ind,16.0
+2025,greus,Barcelonès,serv,111.0
+2025,greus,Barcelonès,total,159.0
+2025,greus,Berguedà,agri,0.0
+2025,greus,Berguedà,cons,2.0
+2025,greus,Berguedà,ind,1.0
+2025,greus,Berguedà,serv,1.0
+2025,greus,Berguedà,total,4.0
+2025,greus,Catalunya,agri,31.0
+2025,greus,Catalunya,cons,137.0
+2025,greus,Catalunya,ind,100.0
+2025,greus,Catalunya,serv,293.0
+2025,greus,Catalunya,total,561.0
+2025,greus,Cerdanya,agri,0.0
+2025,greus,Cerdanya,cons,0.0
+2025,greus,Cerdanya,ind,0.0
+2025,greus,Cerdanya,serv,0.0
+2025,greus,Cerdanya,total,0.0
+2025,greus,Conca de Barberà,agri,0.0
+2025,greus,Conca de Barberà,cons,1.0
+2025,greus,Conca de Barberà,ind,4.0
+2025,greus,Conca de Barberà,serv,1.0
+2025,greus,Conca de Barberà,total,6.0
+2025,greus,Garraf,agri,1.0
+2025,greus,Garraf,cons,2.0
+2025,greus,Garraf,ind,0.0
+2025,greus,Garraf,serv,4.0
+2025,greus,Garraf,total,7.0
+2025,greus,Garrigues,agri,0.0
+2025,greus,Garrigues,cons,0.0
+2025,greus,Garrigues,ind,0.0
+2025,greus,Garrigues,serv,0.0
+2025,greus,Garrigues,total,0.0
+2025,greus,Garrotxa,agri,1.0
+2025,greus,Garrotxa,cons,3.0
+2025,greus,Garrotxa,ind,3.0
+2025,greus,Garrotxa,serv,2.0
+2025,greus,Garrotxa,total,9.0
+2025,greus,Gironès,agri,1.0
+2025,greus,Gironès,cons,7.0
+2025,greus,Gironès,ind,2.0
+2025,greus,Gironès,serv,12.0
+2025,greus,Gironès,total,22.0
+2025,greus,Lluçanès,agri,1.0
+2025,greus,Lluçanès,cons,0.0
+2025,greus,Lluçanès,ind,0.0
+2025,greus,Lluçanès,serv,0.0
+2025,greus,Lluçanès,total,1.0
+2025,greus,Maresme,agri,2.0
+2025,greus,Maresme,cons,5.0
+2025,greus,Maresme,ind,3.0
+2025,greus,Maresme,serv,12.0
+2025,greus,Maresme,total,22.0
+2025,greus,Moianès,agri,0.0
+2025,greus,Moianès,cons,1.0
+2025,greus,Moianès,ind,0.0
+2025,greus,Moianès,serv,0.0
+2025,greus,Moianès,total,1.0
+2025,greus,Montsià,agri,0.0
+2025,greus,Montsià,cons,2.0
+2025,greus,Montsià,ind,2.0
+2025,greus,Montsià,serv,0.0
+2025,greus,Montsià,total,4.0
+2025,greus,Noguera,agri,0.0
+2025,greus,Noguera,cons,1.0
+2025,greus,Noguera,ind,1.0
+2025,greus,Noguera,serv,1.0
+2025,greus,Noguera,total,3.0
+2025,greus,Osona,agri,1.0
+2025,greus,Osona,cons,1.0
+2025,greus,Osona,ind,4.0
+2025,greus,Osona,serv,5.0
+2025,greus,Osona,total,11.0
+2025,greus,Pallars Jussà,agri,0.0
+2025,greus,Pallars Jussà,cons,0.0
+2025,greus,Pallars Jussà,ind,0.0
+2025,greus,Pallars Jussà,serv,0.0
+2025,greus,Pallars Jussà,total,0.0
+2025,greus,Pallars Sobirà,agri,0.0
+2025,greus,Pallars Sobirà,cons,0.0
+2025,greus,Pallars Sobirà,ind,0.0
+2025,greus,Pallars Sobirà,serv,1.0
+2025,greus,Pallars Sobirà,total,1.0
+2025,greus,Pla d'Urgell,agri,1.0
+2025,greus,Pla d'Urgell,cons,2.0
+2025,greus,Pla d'Urgell,ind,3.0
+2025,greus,Pla d'Urgell,serv,2.0
+2025,greus,Pla d'Urgell,total,8.0
+2025,greus,Pla de l'Estany,agri,0.0
+2025,greus,Pla de l'Estany,cons,0.0
+2025,greus,Pla de l'Estany,ind,0.0
+2025,greus,Pla de l'Estany,serv,3.0
+2025,greus,Pla de l'Estany,total,3.0
+2025,greus,Priorat,agri,0.0
+2025,greus,Priorat,cons,0.0
+2025,greus,Priorat,ind,0.0
+2025,greus,Priorat,serv,0.0
+2025,greus,Priorat,total,0.0
+2025,greus,Ribera d'Ebre,agri,0.0
+2025,greus,Ribera d'Ebre,cons,0.0
+2025,greus,Ribera d'Ebre,ind,1.0
+2025,greus,Ribera d'Ebre,serv,1.0
+2025,greus,Ribera d'Ebre,total,2.0
+2025,greus,Ripollès,agri,1.0
+2025,greus,Ripollès,cons,0.0
+2025,greus,Ripollès,ind,0.0
+2025,greus,Ripollès,serv,0.0
+2025,greus,Ripollès,total,1.0
+2025,greus,Segarra,agri,1.0
+2025,greus,Segarra,cons,0.0
+2025,greus,Segarra,ind,1.0
+2025,greus,Segarra,serv,0.0
+2025,greus,Segarra,total,2.0
+2025,greus,Segrià,agri,4.0
+2025,greus,Segrià,cons,8.0
+2025,greus,Segrià,ind,2.0
+2025,greus,Segrià,serv,12.0
+2025,greus,Segrià,total,26.0
+2025,greus,Selva,agri,2.0
+2025,greus,Selva,cons,2.0
+2025,greus,Selva,ind,5.0
+2025,greus,Selva,serv,5.0
+2025,greus,Selva,total,14.0
+2025,greus,Solsonès,agri,1.0
+2025,greus,Solsonès,cons,2.0
+2025,greus,Solsonès,ind,0.0
+2025,greus,Solsonès,serv,0.0
+2025,greus,Solsonès,total,3.0
+2025,greus,Tarragonès,agri,0.0
+2025,greus,Tarragonès,cons,4.0
+2025,greus,Tarragonès,ind,4.0
+2025,greus,Tarragonès,serv,17.0
+2025,greus,Tarragonès,total,25.0
+2025,greus,Terra Alta,agri,0.0
+2025,greus,Terra Alta,cons,0.0
+2025,greus,Terra Alta,ind,0.0
+2025,greus,Terra Alta,serv,0.0
+2025,greus,Terra Alta,total,0.0
+2025,greus,Urgell,agri,0.0
+2025,greus,Urgell,cons,0.0
+2025,greus,Urgell,ind,1.0
+2025,greus,Urgell,serv,1.0
+2025,greus,Urgell,total,2.0
+2025,greus,Vallès Occidental,agri,0.0
+2025,greus,Vallès Occidental,cons,10.0
+2025,greus,Vallès Occidental,ind,13.0
+2025,greus,Vallès Occidental,serv,25.0
+2025,greus,Vallès Occidental,total,48.0
+2025,greus,Vallès Oriental,agri,1.0
+2025,greus,Vallès Oriental,cons,9.0
+2025,greus,Vallès Oriental,ind,7.0
+2025,greus,Vallès Oriental,serv,11.0
+2025,greus,Vallès Oriental,total,28.0
+2025,lleus,Alt Camp,agri,15.0
+2025,lleus,Alt Camp,cons,77.0
+2025,lleus,Alt Camp,ind,279.0
+2025,lleus,Alt Camp,serv,447.0
+2025,lleus,Alt Camp,total,818.0
+2025,lleus,Alt Empordà,agri,66.0
+2025,lleus,Alt Empordà,cons,241.0
+2025,lleus,Alt Empordà,ind,292.0
+2025,lleus,Alt Empordà,serv,906.0
+2025,lleus,Alt Empordà,total,1505.0
+2025,lleus,Alt Penedès,agri,70.0
+2025,lleus,Alt Penedès,cons,129.0
+2025,lleus,Alt Penedès,ind,517.0
+2025,lleus,Alt Penedès,serv,689.0
+2025,lleus,Alt Penedès,total,1405.0
+2025,lleus,Alt Urgell,agri,19.0
+2025,lleus,Alt Urgell,cons,47.0
+2025,lleus,Alt Urgell,ind,45.0
+2025,lleus,Alt Urgell,serv,80.0
+2025,lleus,Alt Urgell,total,191.0
+2025,lleus,Alta Ribagorça,agri,2.0
+2025,lleus,Alta Ribagorça,cons,9.0
+2025,lleus,Alta Ribagorça,ind,1.0
+2025,lleus,Alta Ribagorça,serv,39.0
+2025,lleus,Alta Ribagorça,total,51.0
+2025,lleus,Anoia,agri,16.0
+2025,lleus,Anoia,cons,157.0
+2025,lleus,Anoia,ind,469.0
+2025,lleus,Anoia,serv,688.0
+2025,lleus,Anoia,total,1330.0
+2025,lleus,Aran,agri,2.0
+2025,lleus,Aran,cons,25.0
+2025,lleus,Aran,ind,7.0
+2025,lleus,Aran,serv,97.0
+2025,lleus,Aran,total,131.0
+2025,lleus,Bages,agri,55.0
+2025,lleus,Bages,cons,243.0
+2025,lleus,Bages,ind,1083.0
+2025,lleus,Bages,serv,1286.0
+2025,lleus,Bages,total,2667.0
+2025,lleus,Baix Camp,agri,62.0
+2025,lleus,Baix Camp,cons,317.0
+2025,lleus,Baix Camp,ind,329.0
+2025,lleus,Baix Camp,serv,1306.0
+2025,lleus,Baix Camp,total,2014.0
+2025,lleus,Baix Ebre,agri,130.0
+2025,lleus,Baix Ebre,cons,157.0
+2025,lleus,Baix Ebre,ind,162.0
+2025,lleus,Baix Ebre,serv,459.0
+2025,lleus,Baix Ebre,total,908.0
+2025,lleus,Baix Empordà,agri,59.0
+2025,lleus,Baix Empordà,cons,399.0
+2025,lleus,Baix Empordà,ind,243.0
+2025,lleus,Baix Empordà,serv,909.0
+2025,lleus,Baix Empordà,total,1610.0
+2025,lleus,Baix Llobregat,agri,32.0
+2025,lleus,Baix Llobregat,cons,1380.0
+2025,lleus,Baix Llobregat,ind,2285.0
+2025,lleus,Baix Llobregat,serv,6599.0
+2025,lleus,Baix Llobregat,total,10296.0
+2025,lleus,Baix Penedès,agri,4.0
+2025,lleus,Baix Penedès,cons,170.0
+2025,lleus,Baix Penedès,ind,165.0
+2025,lleus,Baix Penedès,serv,623.0
+2025,lleus,Baix Penedès,total,962.0
+2025,lleus,Barcelonès,agri,25.0
+2025,lleus,Barcelonès,cons,2804.0
+2025,lleus,Barcelonès,ind,2041.0
+2025,lleus,Barcelonès,serv,21070.0
+2025,lleus,Barcelonès,total,25940.0
+2025,lleus,Berguedà,agri,33.0
+2025,lleus,Berguedà,cons,77.0
+2025,lleus,Berguedà,ind,155.0
+2025,lleus,Berguedà,serv,227.0
+2025,lleus,Berguedà,total,492.0
+2025,lleus,Catalunya,agri,1880.0
+2025,lleus,Catalunya,cons,11913.0
+2025,lleus,Catalunya,ind,20445.0
+2025,lleus,Catalunya,serv,60246.0
+2025,lleus,Catalunya,total,94484.0
+2025,lleus,Cerdanya,agri,11.0
+2025,lleus,Cerdanya,cons,44.0
+2025,lleus,Cerdanya,ind,21.0
+2025,lleus,Cerdanya,serv,131.0
+2025,lleus,Cerdanya,total,207.0
+2025,lleus,Conca de Barberà,agri,8.0
+2025,lleus,Conca de Barberà,cons,37.0
+2025,lleus,Conca de Barberà,ind,160.0
+2025,lleus,Conca de Barberà,serv,98.0
+2025,lleus,Conca de Barberà,total,303.0
+2025,lleus,Garraf,agri,14.0
+2025,lleus,Garraf,cons,164.0
+2025,lleus,Garraf,ind,164.0
+2025,lleus,Garraf,serv,714.0
+2025,lleus,Garraf,total,1056.0
+2025,lleus,Garrigues,agri,40.0
+2025,lleus,Garrigues,cons,27.0
+2025,lleus,Garrigues,ind,129.0
+2025,lleus,Garrigues,serv,78.0
+2025,lleus,Garrigues,total,274.0
+2025,lleus,Garrotxa,agri,16.0
+2025,lleus,Garrotxa,cons,97.0
+2025,lleus,Garrotxa,ind,582.0
+2025,lleus,Garrotxa,serv,337.0
+2025,lleus,Garrotxa,total,1032.0
+2025,lleus,Gironès,agri,52.0
+2025,lleus,Gironès,cons,410.0
+2025,lleus,Gironès,ind,616.0
+2025,lleus,Gironès,serv,2130.0
+2025,lleus,Gironès,total,3208.0
+2025,lleus,Lluçanès,agri,8.0
+2025,lleus,Lluçanès,cons,14.0
+2025,lleus,Lluçanès,ind,42.0
+2025,lleus,Lluçanès,serv,20.0
+2025,lleus,Lluçanès,total,84.0
+2025,lleus,Maresme,agri,64.0
+2025,lleus,Maresme,cons,503.0
+2025,lleus,Maresme,ind,638.0
+2025,lleus,Maresme,serv,2300.0
+2025,lleus,Maresme,total,3505.0
+2025,lleus,Moianès,agri,6.0
+2025,lleus,Moianès,cons,14.0
+2025,lleus,Moianès,ind,72.0
+2025,lleus,Moianès,serv,61.0
+2025,lleus,Moianès,total,153.0
+2025,lleus,Montsià,agri,70.0
+2025,lleus,Montsià,cons,78.0
+2025,lleus,Montsià,ind,220.0
+2025,lleus,Montsià,serv,329.0
+2025,lleus,Montsià,total,697.0
+2025,lleus,Noguera,agri,89.0
+2025,lleus,Noguera,cons,81.0
+2025,lleus,Noguera,ind,117.0
+2025,lleus,Noguera,serv,199.0
+2025,lleus,Noguera,total,486.0
+2025,lleus,Osona,agri,76.0
+2025,lleus,Osona,cons,287.0
+2025,lleus,Osona,ind,1029.0
+2025,lleus,Osona,serv,1266.0
+2025,lleus,Osona,total,2658.0
+2025,lleus,Pallars Jussà,agri,23.0
+2025,lleus,Pallars Jussà,cons,28.0
+2025,lleus,Pallars Jussà,ind,9.0
+2025,lleus,Pallars Jussà,serv,60.0
+2025,lleus,Pallars Jussà,total,120.0
+2025,lleus,Pallars Sobirà,agri,6.0
+2025,lleus,Pallars Sobirà,cons,8.0
+2025,lleus,Pallars Sobirà,ind,4.0
+2025,lleus,Pallars Sobirà,serv,31.0
+2025,lleus,Pallars Sobirà,total,49.0
+2025,lleus,Pla d'Urgell,agri,62.0
+2025,lleus,Pla d'Urgell,cons,70.0
+2025,lleus,Pla d'Urgell,ind,284.0
+2025,lleus,Pla d'Urgell,serv,301.0
+2025,lleus,Pla d'Urgell,total,717.0
+2025,lleus,Pla de l'Estany,agri,15.0
+2025,lleus,Pla de l'Estany,cons,75.0
+2025,lleus,Pla de l'Estany,ind,206.0
+2025,lleus,Pla de l'Estany,serv,225.0
+2025,lleus,Pla de l'Estany,total,521.0
+2025,lleus,Priorat,agri,23.0
+2025,lleus,Priorat,cons,6.0
+2025,lleus,Priorat,ind,22.0
+2025,lleus,Priorat,serv,34.0
+2025,lleus,Priorat,total,85.0
+2025,lleus,Ribera d'Ebre,agri,27.0
+2025,lleus,Ribera d'Ebre,cons,20.0
+2025,lleus,Ribera d'Ebre,ind,18.0
+2025,lleus,Ribera d'Ebre,serv,51.0
+2025,lleus,Ribera d'Ebre,total,116.0
+2025,lleus,Ripollès,agri,5.0
+2025,lleus,Ripollès,cons,35.0
+2025,lleus,Ripollès,ind,171.0
+2025,lleus,Ripollès,serv,121.0
+2025,lleus,Ripollès,total,332.0
+2025,lleus,Segarra,agri,31.0
+2025,lleus,Segarra,cons,30.0
+2025,lleus,Segarra,ind,290.0
+2025,lleus,Segarra,serv,114.0
+2025,lleus,Segarra,total,465.0
+2025,lleus,Segrià,agri,384.0
+2025,lleus,Segrià,cons,585.0
+2025,lleus,Segrià,ind,513.0
+2025,lleus,Segrià,serv,2281.0
+2025,lleus,Segrià,total,3763.0
+2025,lleus,Selva,agri,77.0
+2025,lleus,Selva,cons,306.0
+2025,lleus,Selva,ind,1067.0
+2025,lleus,Selva,serv,1249.0
+2025,lleus,Selva,total,2699.0
+2025,lleus,Solsonès,agri,16.0
+2025,lleus,Solsonès,cons,23.0
+2025,lleus,Solsonès,ind,34.0
+2025,lleus,Solsonès,serv,67.0
+2025,lleus,Solsonès,total,140.0
+2025,lleus,Tarragonès,agri,32.0
+2025,lleus,Tarragonès,cons,449.0
+2025,lleus,Tarragonès,ind,474.0
+2025,lleus,Tarragonès,serv,2949.0
+2025,lleus,Tarragonès,total,3904.0
+2025,lleus,Terra Alta,agri,16.0
+2025,lleus,Terra Alta,cons,12.0
+2025,lleus,Terra Alta,ind,32.0
+2025,lleus,Terra Alta,serv,33.0
+2025,lleus,Terra Alta,total,93.0
+2025,lleus,Urgell,agri,57.0
+2025,lleus,Urgell,cons,49.0
+2025,lleus,Urgell,ind,234.0
+2025,lleus,Urgell,serv,276.0
+2025,lleus,Urgell,total,616.0
+2025,lleus,Vallès Occidental,agri,32.0
+2025,lleus,Vallès Occidental,cons,1622.0
+2025,lleus,Vallès Occidental,ind,3354.0
+2025,lleus,Vallès Occidental,serv,6426.0
+2025,lleus,Vallès Occidental,total,11434.0
+2025,lleus,Vallès Oriental,agri,30.0
+2025,lleus,Vallès Oriental,cons,607.0
+2025,lleus,Vallès Oriental,ind,1870.0
+2025,lleus,Vallès Oriental,serv,2940.0
+2025,lleus,Vallès Oriental,total,5447.0
+2025,mortals,Alt Camp,agri,0.0
+2025,mortals,Alt Camp,cons,0.0
+2025,mortals,Alt Camp,ind,0.0
+2025,mortals,Alt Camp,serv,0.0
+2025,mortals,Alt Camp,total,0.0
+2025,mortals,Alt Empordà,agri,0.0
+2025,mortals,Alt Empordà,cons,1.0
+2025,mortals,Alt Empordà,ind,0.0
+2025,mortals,Alt Empordà,serv,1.0
+2025,mortals,Alt Empordà,total,2.0
+2025,mortals,Alt Penedès,agri,0.0
+2025,mortals,Alt Penedès,cons,0.0
+2025,mortals,Alt Penedès,ind,0.0
+2025,mortals,Alt Penedès,serv,0.0
+2025,mortals,Alt Penedès,total,0.0
+2025,mortals,Alt Urgell,agri,0.0
+2025,mortals,Alt Urgell,cons,1.0
+2025,mortals,Alt Urgell,ind,0.0
+2025,mortals,Alt Urgell,serv,1.0
+2025,mortals,Alt Urgell,total,2.0
+2025,mortals,Alta Ribagorça,agri,0.0
+2025,mortals,Alta Ribagorça,cons,0.0
+2025,mortals,Alta Ribagorça,ind,0.0
+2025,mortals,Alta Ribagorça,serv,0.0
+2025,mortals,Alta Ribagorça,total,0.0
+2025,mortals,Anoia,agri,0.0
+2025,mortals,Anoia,cons,0.0
+2025,mortals,Anoia,ind,0.0
+2025,mortals,Anoia,serv,1.0
+2025,mortals,Anoia,total,1.0
+2025,mortals,Aran,agri,0.0
+2025,mortals,Aran,cons,0.0
+2025,mortals,Aran,ind,0.0
+2025,mortals,Aran,serv,0.0
+2025,mortals,Aran,total,0.0
+2025,mortals,Bages,agri,0.0
+2025,mortals,Bages,cons,1.0
+2025,mortals,Bages,ind,1.0
+2025,mortals,Bages,serv,1.0
+2025,mortals,Bages,total,3.0
+2025,mortals,Baix Camp,agri,0.0
+2025,mortals,Baix Camp,cons,2.0
+2025,mortals,Baix Camp,ind,0.0
+2025,mortals,Baix Camp,serv,1.0
+2025,mortals,Baix Camp,total,3.0
+2025,mortals,Baix Ebre,agri,0.0
+2025,mortals,Baix Ebre,cons,0.0
+2025,mortals,Baix Ebre,ind,0.0
+2025,mortals,Baix Ebre,serv,1.0
+2025,mortals,Baix Ebre,total,1.0
+2025,mortals,Baix Empordà,agri,0.0
+2025,mortals,Baix Empordà,cons,0.0
+2025,mortals,Baix Empordà,ind,0.0
+2025,mortals,Baix Empordà,serv,1.0
+2025,mortals,Baix Empordà,total,1.0
+2025,mortals,Baix Llobregat,agri,0.0
+2025,mortals,Baix Llobregat,cons,1.0
+2025,mortals,Baix Llobregat,ind,0.0
+2025,mortals,Baix Llobregat,serv,3.0
+2025,mortals,Baix Llobregat,total,4.0
+2025,mortals,Baix Penedès,agri,0.0
+2025,mortals,Baix Penedès,cons,1.0
+2025,mortals,Baix Penedès,ind,1.0
+2025,mortals,Baix Penedès,serv,1.0
+2025,mortals,Baix Penedès,total,3.0
+2025,mortals,Barcelonès,agri,0.0
+2025,mortals,Barcelonès,cons,4.0
+2025,mortals,Barcelonès,ind,2.0
+2025,mortals,Barcelonès,serv,16.0
+2025,mortals,Barcelonès,total,22.0
+2025,mortals,Berguedà,agri,0.0
+2025,mortals,Berguedà,cons,0.0
+2025,mortals,Berguedà,ind,0.0
+2025,mortals,Berguedà,serv,1.0
+2025,mortals,Berguedà,total,1.0
+2025,mortals,Catalunya,agri,2.0
+2025,mortals,Catalunya,cons,24.0
+2025,mortals,Catalunya,ind,16.0
+2025,mortals,Catalunya,serv,43.0
+2025,mortals,Catalunya,total,85.0
+2025,mortals,Cerdanya,agri,0.0
+2025,mortals,Cerdanya,cons,0.0
+2025,mortals,Cerdanya,ind,0.0
+2025,mortals,Cerdanya,serv,0.0
+2025,mortals,Cerdanya,total,0.0
+2025,mortals,Conca de Barberà,agri,0.0
+2025,mortals,Conca de Barberà,cons,0.0
+2025,mortals,Conca de Barberà,ind,0.0
+2025,mortals,Conca de Barberà,serv,0.0
+2025,mortals,Conca de Barberà,total,0.0
+2025,mortals,Garraf,agri,0.0
+2025,mortals,Garraf,cons,0.0
+2025,mortals,Garraf,ind,1.0
+2025,mortals,Garraf,serv,0.0
+2025,mortals,Garraf,total,1.0
+2025,mortals,Garrigues,agri,0.0
+2025,mortals,Garrigues,cons,0.0
+2025,mortals,Garrigues,ind,0.0
+2025,mortals,Garrigues,serv,0.0
+2025,mortals,Garrigues,total,0.0
+2025,mortals,Garrotxa,agri,0.0
+2025,mortals,Garrotxa,cons,1.0
+2025,mortals,Garrotxa,ind,0.0
+2025,mortals,Garrotxa,serv,0.0
+2025,mortals,Garrotxa,total,1.0
+2025,mortals,Gironès,agri,0.0
+2025,mortals,Gironès,cons,1.0
+2025,mortals,Gironès,ind,1.0
+2025,mortals,Gironès,serv,1.0
+2025,mortals,Gironès,total,3.0
+2025,mortals,Lluçanès,agri,0.0
+2025,mortals,Lluçanès,cons,0.0
+2025,mortals,Lluçanès,ind,0.0
+2025,mortals,Lluçanès,serv,0.0
+2025,mortals,Lluçanès,total,0.0
+2025,mortals,Maresme,agri,0.0
+2025,mortals,Maresme,cons,1.0
+2025,mortals,Maresme,ind,0.0
+2025,mortals,Maresme,serv,1.0
+2025,mortals,Maresme,total,2.0
+2025,mortals,Moianès,agri,0.0
+2025,mortals,Moianès,cons,0.0
+2025,mortals,Moianès,ind,1.0
+2025,mortals,Moianès,serv,0.0
+2025,mortals,Moianès,total,1.0
+2025,mortals,Montsià,agri,0.0
+2025,mortals,Montsià,cons,0.0
+2025,mortals,Montsià,ind,0.0
+2025,mortals,Montsià,serv,0.0
+2025,mortals,Montsià,total,0.0
+2025,mortals,Noguera,agri,0.0
+2025,mortals,Noguera,cons,0.0
+2025,mortals,Noguera,ind,1.0
+2025,mortals,Noguera,serv,0.0
+2025,mortals,Noguera,total,1.0
+2025,mortals,Osona,agri,0.0
+2025,mortals,Osona,cons,1.0
+2025,mortals,Osona,ind,0.0
+2025,mortals,Osona,serv,0.0
+2025,mortals,Osona,total,1.0
+2025,mortals,Pallars Jussà,agri,0.0
+2025,mortals,Pallars Jussà,cons,0.0
+2025,mortals,Pallars Jussà,ind,0.0
+2025,mortals,Pallars Jussà,serv,0.0
+2025,mortals,Pallars Jussà,total,0.0
+2025,mortals,Pallars Sobirà,agri,0.0
+2025,mortals,Pallars Sobirà,cons,0.0
+2025,mortals,Pallars Sobirà,ind,0.0
+2025,mortals,Pallars Sobirà,serv,0.0
+2025,mortals,Pallars Sobirà,total,0.0
+2025,mortals,Pla d'Urgell,agri,0.0
+2025,mortals,Pla d'Urgell,cons,0.0
+2025,mortals,Pla d'Urgell,ind,0.0
+2025,mortals,Pla d'Urgell,serv,1.0
+2025,mortals,Pla d'Urgell,total,1.0
+2025,mortals,Pla de l'Estany,agri,0.0
+2025,mortals,Pla de l'Estany,cons,1.0
+2025,mortals,Pla de l'Estany,ind,0.0
+2025,mortals,Pla de l'Estany,serv,0.0
+2025,mortals,Pla de l'Estany,total,1.0
+2025,mortals,Priorat,agri,0.0
+2025,mortals,Priorat,cons,0.0
+2025,mortals,Priorat,ind,0.0
+2025,mortals,Priorat,serv,0.0
+2025,mortals,Priorat,total,0.0
+2025,mortals,Ribera d'Ebre,agri,0.0
+2025,mortals,Ribera d'Ebre,cons,0.0
+2025,mortals,Ribera d'Ebre,ind,0.0
+2025,mortals,Ribera d'Ebre,serv,0.0
+2025,mortals,Ribera d'Ebre,total,0.0
+2025,mortals,Ripollès,agri,0.0
+2025,mortals,Ripollès,cons,0.0
+2025,mortals,Ripollès,ind,0.0
+2025,mortals,Ripollès,serv,0.0
+2025,mortals,Ripollès,total,0.0
+2025,mortals,Segarra,agri,0.0
+2025,mortals,Segarra,cons,0.0
+2025,mortals,Segarra,ind,0.0
+2025,mortals,Segarra,serv,0.0
+2025,mortals,Segarra,total,0.0
+2025,mortals,Segrià,agri,0.0
+2025,mortals,Segrià,cons,3.0
+2025,mortals,Segrià,ind,1.0
+2025,mortals,Segrià,serv,2.0
+2025,mortals,Segrià,total,6.0
+2025,mortals,Selva,agri,1.0
+2025,mortals,Selva,cons,1.0
+2025,mortals,Selva,ind,0.0
+2025,mortals,Selva,serv,0.0
+2025,mortals,Selva,total,2.0
+2025,mortals,Solsonès,agri,0.0
+2025,mortals,Solsonès,cons,0.0
+2025,mortals,Solsonès,ind,0.0
+2025,mortals,Solsonès,serv,0.0
+2025,mortals,Solsonès,total,0.0
+2025,mortals,Tarragonès,agri,0.0
+2025,mortals,Tarragonès,cons,0.0
+2025,mortals,Tarragonès,ind,0.0
+2025,mortals,Tarragonès,serv,2.0
+2025,mortals,Tarragonès,total,2.0
+2025,mortals,Terra Alta,agri,0.0
+2025,mortals,Terra Alta,cons,0.0
+2025,mortals,Terra Alta,ind,0.0
+2025,mortals,Terra Alta,serv,0.0
+2025,mortals,Terra Alta,total,0.0
+2025,mortals,Urgell,agri,0.0
+2025,mortals,Urgell,cons,1.0
+2025,mortals,Urgell,ind,0.0
+2025,mortals,Urgell,serv,0.0
+2025,mortals,Urgell,total,1.0
+2025,mortals,Vallès Occidental,agri,0.0
+2025,mortals,Vallès Occidental,cons,2.0
+2025,mortals,Vallès Occidental,ind,4.0
+2025,mortals,Vallès Occidental,serv,5.0
+2025,mortals,Vallès Occidental,total,11.0
+2025,mortals,Vallès Oriental,agri,1.0
+2025,mortals,Vallès Oriental,cons,1.0
+2025,mortals,Vallès Oriental,ind,3.0
+2025,mortals,Vallès Oriental,serv,3.0
+2025,mortals,Vallès Oriental,total,8.0
+2025,total,Alt Camp,agri,16.0
+2025,total,Alt Camp,cons,77.0
+2025,total,Alt Camp,ind,280.0
+2025,total,Alt Camp,serv,450.0
+2025,total,Alt Camp,total,823.0
+2025,total,Alt Empordà,agri,68.0
+2025,total,Alt Empordà,cons,245.0
+2025,total,Alt Empordà,ind,293.0
+2025,total,Alt Empordà,serv,917.0
+2025,total,Alt Empordà,total,1523.0
+2025,total,Alt Penedès,agri,70.0
+2025,total,Alt Penedès,cons,133.0
+2025,total,Alt Penedès,ind,519.0
+2025,total,Alt Penedès,serv,693.0
+2025,total,Alt Penedès,total,1415.0
+2025,total,Alt Urgell,agri,21.0
+2025,total,Alt Urgell,cons,49.0
+2025,total,Alt Urgell,ind,45.0
+2025,total,Alt Urgell,serv,81.0
+2025,total,Alt Urgell,total,196.0
+2025,total,Alta Ribagorça,agri,2.0
+2025,total,Alta Ribagorça,cons,10.0
+2025,total,Alta Ribagorça,ind,1.0
+2025,total,Alta Ribagorça,serv,39.0
+2025,total,Alta Ribagorça,total,52.0
+2025,total,Anoia,agri,16.0
+2025,total,Anoia,cons,159.0
+2025,total,Anoia,ind,471.0
+2025,total,Anoia,serv,694.0
+2025,total,Anoia,total,1340.0
+2025,total,Aran,agri,2.0
+2025,total,Aran,cons,25.0
+2025,total,Aran,ind,7.0
+2025,total,Aran,serv,98.0
+2025,total,Aran,total,132.0
+2025,total,Bages,agri,56.0
+2025,total,Bages,cons,251.0
+2025,total,Bages,ind,1086.0
+2025,total,Bages,serv,1290.0
+2025,total,Bages,total,2683.0
+2025,total,Baix Camp,agri,65.0
+2025,total,Baix Camp,cons,324.0
+2025,total,Baix Camp,ind,331.0
+2025,total,Baix Camp,serv,1315.0
+2025,total,Baix Camp,total,2035.0
+2025,total,Baix Ebre,agri,131.0
+2025,total,Baix Ebre,cons,157.0
+2025,total,Baix Ebre,ind,162.0
+2025,total,Baix Ebre,serv,461.0
+2025,total,Baix Ebre,total,911.0
+2025,total,Baix Empordà,agri,61.0
+2025,total,Baix Empordà,cons,404.0
+2025,total,Baix Empordà,ind,247.0
+2025,total,Baix Empordà,serv,913.0
+2025,total,Baix Empordà,total,1625.0
+2025,total,Baix Llobregat,agri,33.0
+2025,total,Baix Llobregat,cons,1394.0
+2025,total,Baix Llobregat,ind,2296.0
+2025,total,Baix Llobregat,serv,6629.0
+2025,total,Baix Llobregat,total,10352.0
+2025,total,Baix Penedès,agri,4.0
+2025,total,Baix Penedès,cons,173.0
+2025,total,Baix Penedès,ind,168.0
+2025,total,Baix Penedès,serv,625.0
+2025,total,Baix Penedès,total,970.0
+2025,total,Barcelonès,agri,25.0
+2025,total,Barcelonès,cons,2840.0
+2025,total,Barcelonès,ind,2059.0
+2025,total,Barcelonès,serv,21197.0
+2025,total,Barcelonès,total,26121.0
+2025,total,Berguedà,agri,33.0
+2025,total,Berguedà,cons,79.0
+2025,total,Berguedà,ind,156.0
+2025,total,Berguedà,serv,229.0
+2025,total,Berguedà,total,497.0
+2025,total,Catalunya,agri,1913.0
+2025,total,Catalunya,cons,12074.0
+2025,total,Catalunya,ind,20561.0
+2025,total,Catalunya,serv,60582.0
+2025,total,Catalunya,total,95130.0
+2025,total,Cerdanya,agri,11.0
+2025,total,Cerdanya,cons,44.0
+2025,total,Cerdanya,ind,21.0
+2025,total,Cerdanya,serv,131.0
+2025,total,Cerdanya,total,207.0
+2025,total,Conca de Barberà,agri,8.0
+2025,total,Conca de Barberà,cons,38.0
+2025,total,Conca de Barberà,ind,164.0
+2025,total,Conca de Barberà,serv,99.0
+2025,total,Conca de Barberà,total,309.0
+2025,total,Garraf,agri,15.0
+2025,total,Garraf,cons,166.0
+2025,total,Garraf,ind,165.0
+2025,total,Garraf,serv,718.0
+2025,total,Garraf,total,1064.0
+2025,total,Garrigues,agri,40.0
+2025,total,Garrigues,cons,27.0
+2025,total,Garrigues,ind,129.0
+2025,total,Garrigues,serv,78.0
+2025,total,Garrigues,total,274.0
+2025,total,Garrotxa,agri,17.0
+2025,total,Garrotxa,cons,101.0
+2025,total,Garrotxa,ind,585.0
+2025,total,Garrotxa,serv,339.0
+2025,total,Garrotxa,total,1042.0
+2025,total,Gironès,agri,53.0
+2025,total,Gironès,cons,418.0
+2025,total,Gironès,ind,619.0
+2025,total,Gironès,serv,2143.0
+2025,total,Gironès,total,3233.0
+2025,total,Lluçanès,agri,9.0
+2025,total,Lluçanès,cons,14.0
+2025,total,Lluçanès,ind,42.0
+2025,total,Lluçanès,serv,20.0
+2025,total,Lluçanès,total,85.0
+2025,total,Maresme,agri,66.0
+2025,total,Maresme,cons,509.0
+2025,total,Maresme,ind,641.0
+2025,total,Maresme,serv,2313.0
+2025,total,Maresme,total,3529.0
+2025,total,Moianès,agri,6.0
+2025,total,Moianès,cons,15.0
+2025,total,Moianès,ind,73.0
+2025,total,Moianès,serv,61.0
+2025,total,Moianès,total,155.0
+2025,total,Montsià,agri,70.0
+2025,total,Montsià,cons,80.0
+2025,total,Montsià,ind,222.0
+2025,total,Montsià,serv,329.0
+2025,total,Montsià,total,701.0
+2025,total,Noguera,agri,89.0
+2025,total,Noguera,cons,82.0
+2025,total,Noguera,ind,119.0
+2025,total,Noguera,serv,200.0
+2025,total,Noguera,total,490.0
+2025,total,Osona,agri,77.0
+2025,total,Osona,cons,289.0
+2025,total,Osona,ind,1033.0
+2025,total,Osona,serv,1271.0
+2025,total,Osona,total,2670.0
+2025,total,Pallars Jussà,agri,23.0
+2025,total,Pallars Jussà,cons,28.0
+2025,total,Pallars Jussà,ind,9.0
+2025,total,Pallars Jussà,serv,60.0
+2025,total,Pallars Jussà,total,120.0
+2025,total,Pallars Sobirà,agri,6.0
+2025,total,Pallars Sobirà,cons,8.0
+2025,total,Pallars Sobirà,ind,4.0
+2025,total,Pallars Sobirà,serv,32.0
+2025,total,Pallars Sobirà,total,50.0
+2025,total,Pla d'Urgell,agri,63.0
+2025,total,Pla d'Urgell,cons,72.0
+2025,total,Pla d'Urgell,ind,287.0
+2025,total,Pla d'Urgell,serv,304.0
+2025,total,Pla d'Urgell,total,726.0
+2025,total,Pla de l'Estany,agri,15.0
+2025,total,Pla de l'Estany,cons,76.0
+2025,total,Pla de l'Estany,ind,206.0
+2025,total,Pla de l'Estany,serv,228.0
+2025,total,Pla de l'Estany,total,525.0
+2025,total,Priorat,agri,23.0
+2025,total,Priorat,cons,6.0
+2025,total,Priorat,ind,22.0
+2025,total,Priorat,serv,34.0
+2025,total,Priorat,total,85.0
+2025,total,Ribera d'Ebre,agri,27.0
+2025,total,Ribera d'Ebre,cons,20.0
+2025,total,Ribera d'Ebre,ind,19.0
+2025,total,Ribera d'Ebre,serv,52.0
+2025,total,Ribera d'Ebre,total,118.0
+2025,total,Ripollès,agri,6.0
+2025,total,Ripollès,cons,35.0
+2025,total,Ripollès,ind,171.0
+2025,total,Ripollès,serv,121.0
+2025,total,Ripollès,total,333.0
+2025,total,Segarra,agri,32.0
+2025,total,Segarra,cons,30.0
+2025,total,Segarra,ind,291.0
+2025,total,Segarra,serv,114.0
+2025,total,Segarra,total,467.0
+2025,total,Segrià,agri,388.0
+2025,total,Segrià,cons,596.0
+2025,total,Segrià,ind,516.0
+2025,total,Segrià,serv,2295.0
+2025,total,Segrià,total,3795.0
+2025,total,Selva,agri,80.0
+2025,total,Selva,cons,309.0
+2025,total,Selva,ind,1072.0
+2025,total,Selva,serv,1254.0
+2025,total,Selva,total,2715.0
+2025,total,Solsonès,agri,17.0
+2025,total,Solsonès,cons,25.0
+2025,total,Solsonès,ind,34.0
+2025,total,Solsonès,serv,67.0
+2025,total,Solsonès,total,143.0
+2025,total,Tarragonès,agri,32.0
+2025,total,Tarragonès,cons,453.0
+2025,total,Tarragonès,ind,478.0
+2025,total,Tarragonès,serv,2968.0
+2025,total,Tarragonès,total,3931.0
+2025,total,Terra Alta,agri,16.0
+2025,total,Terra Alta,cons,12.0
+2025,total,Terra Alta,ind,32.0
+2025,total,Terra Alta,serv,33.0
+2025,total,Terra Alta,total,93.0
+2025,total,Urgell,agri,57.0
+2025,total,Urgell,cons,50.0
+2025,total,Urgell,ind,235.0
+2025,total,Urgell,serv,277.0
+2025,total,Urgell,total,619.0
+2025,total,Vallès Occidental,agri,32.0
+2025,total,Vallès Occidental,cons,1634.0
+2025,total,Vallès Occidental,ind,3371.0
+2025,total,Vallès Occidental,serv,6456.0
+2025,total,Vallès Occidental,total,11493.0
+2025,total,Vallès Oriental,agri,32.0
+2025,total,Vallès Oriental,cons,617.0
+2025,total,Vallès Oriental,ind,1880.0
+2025,total,Vallès Oriental,serv,2954.0
+2025,total,Vallès Oriental,total,5483.0

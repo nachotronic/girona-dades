@@ -421,7 +421,8 @@
           else if (buidaIni) return;
           else if (k.length >= 5 && e.k.length >= 5 && k[0] === e.k[0]) {
             // Aproximat: només si la finestra no és vocabulari de les dades
-            if (n === 1 && (VOCAB.has(fin[0]) || STOP.has(fin[0]) || XERRA.has(fin[0]))) return;
+            const nua = fin.filter((w) => !ART.has(w));
+            if (nua.length === 1 && (VOCAB.has(nua[0]) || STOP.has(nua[0]) || XERRA.has(nua[0]))) return;
             const max = e.k.length >= 9 ? 2 : 1;
             const d = lev(k, e.k, max);
             if (d > max) return;
@@ -1136,6 +1137,8 @@
       const iSc = q.cands.length ? q.cands[0].sc : 0, nomesGi = !q.muns.length || (q.muns.length === 1 && q.muns[0].ine === "17079");
       if (!i && (!q.tema || g.fr) && (!q.muns.length || g.fr || g.sc >= 12)) return { tipus: "graf" };
       if (i && nomesGi && (!q.muns.length || g.cur) && ninds <= 1 && (!q.tema || g.fr) && g.sc > iSc * 1.15) return { tipus: "graf" };
+      // Una frase sencera d'un gràfic amb «y/i» («hospitales públicos y privados») no són dues dades del mapa
+      if (i && !q.muns.length && ninds > 1 && g.fr && g.sc >= 40 && g.sc > iSc * 1.15) return { tipus: "graf" };
     }
     // «Evolución de…» con un indicador sin serie (p. ej. el precio de hoy de la gasolina): mejor el gráfico histórico de la sección
     if (g && g.sc >= 8 && q.evol && i && !i.especial && !q.muns.length && serie(i).length <= 1) return { tipus: "graf" };

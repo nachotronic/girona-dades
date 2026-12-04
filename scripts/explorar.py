@@ -132,6 +132,29 @@ for k, u in {"ss_edpr": "88c183bb-80a1-420a-add2-093c06cc65a5/EDPR202611.xlsx", 
     CANDIDATAS_E[k] = SSW + u + "?MOD=AJPERES"
 CANDIDATAS_E["cnh_xlsx"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/docs/CNH_2025.xlsx"
 
+# Cuarta ronda: hospitales años anteriores y accidentes de trabajo
+CANDIDATAS_E = {}
+CNH = "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/"
+CANDIDATAS_E["cnh_anteriores"] = CNH + "aniosAnteriores.htm"
+for a in (2015, 2020, 2024):
+    CANDIDATAS_E[f"cnh_{a}"] = CNH + f"docs/CNH_{a}.xlsx"
+for k, u in {"eat_c_https": "https://www.mites.gob.es/estadisticas/eat/eat24/TABLAS%20ESTADISTICAS/ATR_2024_C.pdf",
+             "eat_c_http": "http://www.mites.gob.es/estadisticas/eat/eat24/TABLAS%20ESTADISTICAS/ATR_2024_C.pdf",
+             "eat_anuario_http": "http://www.mites.gob.es/ficheros/ministerio/estadisticas/anuarios/2024/ATR/ATR.pdf",
+             "eat_xlsx_http": "http://www.mites.gob.es/ficheros/ministerio/estadisticas/anuarios/2024/ATR/ATR.xlsx",
+             "socrata_sinistralitat": "https://analisi.transparenciacatalunya.cat/api/catalog/v1?q=accidents%20treball&limit=30",
+             "socrata_sinistralitat2": "https://analisi.transparenciacatalunya.cat/api/catalog/v1?q=sinistralitat&limit=30",
+             "gencat_sinistralitat": "https://treball.gencat.cat/ca/ambits/seguretat_salut_laboral/estadistiques/",
+             "idescat_sinistralitat": "https://www.idescat.cat/indicadors/?id=aec&n=15420"}.items():
+    CANDIDATAS_E[k] = u
+
+# Quinta ronda: accidentes de trabajo en el Anuario de Idescat
+CANDIDATAS_E = {}
+for n in (14931, 15240, 15905, 15881):
+    CANDIDATAS_E[f"idescat_aec_{n}"] = f"https://www.idescat.cat/indicadors/?id=aec&m=i&n={n}"
+CANDIDATAS_E["idescat_taules"] = "https://api.idescat.cat/taules/v2?lang=ca"
+CANDIDATAS_E["idescat_paae_sinistralitat"] = "https://idescat.cat/paae/2024/040308"
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
