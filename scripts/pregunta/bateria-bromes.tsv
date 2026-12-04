@@ -1,0 +1,18 @@
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+# Preguntes de broma o que no es poden mesurar (DIC.BROMA): frase + dada real, mai s'inventa res
+idiotes a olerdola	educ_sup		broma|fora
+idiotes a Olot	educ_sup	Olot	broma
+¿Cuántos idiotas hay en Figueres?	educ_sup	Figueres	broma
+el pueblo más bonito	ins_h		broma
+quin és el poble més maco	ins_h		broma
+¿Hay brujas en Girona?	buits	Girona	broma
+fantasmes a Salt	buits	Salt	broma
+gente feliz en Banyoles	mc_ev0|renda	Banyoles	broma
+los vagos de Lloret	cj_afil|q_afil	Lloret de Mar	broma
+pijos de Begur	renda	Begur	broma
+pixapins a Cadaqués	segones	Cadaqués	broma
+solteros en Palafrugell	unipersonals	Palafrugell	broma
+el pueblo más aburrido	cul_e_n_h|cul_ag_h		broma
+renta de Begur	renda	Begur	mun
+conducir borracho en Figueres	mo_alcohol	Figueres	area
+precios de la vivienda en Girona	preu_m2	Girona	mun
