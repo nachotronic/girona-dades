@@ -40,7 +40,7 @@ F_JSON = RAIZ / "data" / "estado.json"
 F_MD = RAIZ / "data" / "estado.md"
 DIES_CADUCAT = 15  # todas las fuentes se ejecutan cada semana: dos semanas sin éxito es un problema
 
-TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat"]
+TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa"]
 
 # Nombre de cada fuente (para estado.md, la issue y la web) y cada cuánto publica el organismo
 FONTS = {
@@ -102,6 +102,7 @@ FONTS = {
     "banca": ("Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor)", "trimestral/mensual"),
     "pensions": ("Seguridad Social: pensions contributives en vigor per província, classe, sexe i import", "mensual"),
     "sinistralitat": ("Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província", "anual"),
+    "comparativa": ("Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE)", "mensual/trimestral/semestral"),
     "hospitals": ("Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital", "anual"),
     "imv": ("Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província", "mensual"),
     "social": ("Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb)", "setmanal/anual"),
