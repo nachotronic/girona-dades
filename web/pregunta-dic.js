@@ -733,6 +733,13 @@ window.PREGUNTA_DIC = {
     // ---------------------------------------------------------------- Especials
     alcalde: "alcalde, alcaldesa, alcaldessa, quien gobierna, qui governa, partido que gobierna, partit que governa, batlle, batllessa, quien manda, qui mana, gobierno municipal, govern municipal, consistorio",
     comarca: "comarca, en que comarca, a quina comarca",
+    // INE (font ine_cens): indicadors del mapa
+    ic_ipva_var: "subida anual del alquiler, pujada anual del lloguer, ipva, indice del alquiler, index del lloguer, alquiler segun el ine, lloguer segons l ine, cuanto sube el alquiler cada ano, quant puja el lloguer cada any",
+    ic_ipva_15: "subida del alquiler desde 2015, pujada del lloguer des del 2015, alquiler mas caro que antes, encarecimiento del alquiler, encariment del lloguer",
+    ic_sp_temp: "contratos temporales, contractes temporals, temporales, temporals, trabajo temporal, feina temporal, temporalidad, temporalitat, precariedad, precarietat, eventuales, eventuals",
+    ic_sp_fix: "contrato fijo, contracte fix, trabajo fijo, feina fixa, asalariados fijos, assalariats fixos, contrato indefinido en el censo",
+    ic_sp_aut: "autonomos sin empleados, autonoms sense treballadors, autonomos sin asalariados, autonoms sense assalariats, trabajan por su cuenta, treballen pel seu compte, autoempleo, autoocupacio",
+    ic_sp_emp: "empresarios, empresaris, empleadores, ocupadors, dan trabajo, donen feina, patrones, patrons, jefes, caps, empresarios con empleados, empresaris amb treballadors",
   },
 
   // Formes alternatives dels municipis (castellà, abreviatures, nuclis). Separades per |
@@ -849,12 +856,6 @@ window.PREGUNTA_DIC = {
     "s-prov/div_evol": "divorcios, divorcis, divorciados, divorciats, separaciones, separacions, nulidades, nul litats, rupturas, ruptures, matrimonios rotos, se divorcian, es divorcien, cuantos divorcios, quants divorcis, tasa de divorcios, taxa de divorcis",
     "s-prov/nac_evol": "nacionalizaciones, nacionalitzacions, nacionalidad espanola, nacionalitat espanyola, nuevos espanoles, nous espanyols, obtienen la nacionalidad, obtenen la nacionalitat, pasaporte espanol, passaport espanyol, extranjeros que se nacionalizan, estrangers que es nacionalitzen, adquisiciones de nacionalidad, adquisicions de nacionalitat",
     "s-prov/cens_sitprof": "situacion profesional, situacio professional, como trabajan, com treballen, contratos temporales en la provincia, contractes temporals a la provincia, empresarios y autonomos, empresaris i autonoms",
-    ic_ipva_var: "subida anual del alquiler, pujada anual del lloguer, ipva, indice del alquiler, index del lloguer, alquiler segun el ine, lloguer segons l ine, cuanto sube el alquiler cada ano, quant puja el lloguer cada any",
-    ic_ipva_15: "subida del alquiler desde 2015, pujada del lloguer des del 2015, alquiler mas caro que antes, encarecimiento del alquiler, encariment del lloguer",
-    ic_sp_temp: "contratos temporales, contractes temporals, temporales, temporals, trabajo temporal, feina temporal, temporalidad, temporalitat, precariedad, precarietat, eventuales, eventuals",
-    ic_sp_fix: "contrato fijo, contracte fix, trabajo fijo, feina fixa, asalariados fijos, assalariats fixos, contrato indefinido en el censo",
-    ic_sp_aut: "autonomos sin empleados, autonoms sense treballadors, autonomos sin asalariados, autonoms sense assalariats, trabajan por su cuenta, treballen pel seu compte, autoempleo, autoocupacio",
-    ic_sp_emp: "empresarios, empresaris, empleadores, ocupadors, dan trabajo, donen feina, patrones, patrons, jefes, caps, empresarios con empleados, empresaris amb treballadors",
     "s-prov/cn_taxa": "immigrants que cometen, inmigrantes que cometen, estrangers que cometen, extranjeros que cometen, cometen delitos, cometen delictes, cometen mas delitos, cometen mes delictes, delinquen, delinqueixen, immigrants delictes, delictes immigrants, estrangers delictes, delictes estrangers, inmigrantes delitos, delitos inmigrantes, delitos de extranjeros, delictes d estrangers, inmigrantes que cometen delitos, immigrants que cometen delictes, inmigrantes delincuentes, immigrants delinquents, delincuencia de los inmigrantes, delinquencia dels immigrants, delincuencia extranjera, delinquencia estrangera, extranjeros condenados, estrangers condemnats, condenados extranjeros, condemnats estrangers, condenados segun nacionalidad, condemnats segons nacionalitat, delitos segun nacionalidad, delictes segons nacionalitat, delitos por nacionalidad, delictes per nacionalitat, cometen mas delitos los extranjeros, cometen mes delictes els estrangers, inmigracion y delincuencia, immigracio i delinquencia, inmigracion y criminalidad, immigracio i criminalitat, condenados espanoles y extranjeros, condemnats espanyols i estrangers, tasa de condenados, taxa de condemnats",
     "s-prov/cn_ratio": "cuantas veces mas condenados extranjeros, quantes vegades mes condemnats estrangers, evolucion de los condenados extranjeros, evolucio dels condemnats estrangers",
     "s-prov/cn_pes": "porcentaje de extranjeros condenados, percentatge d estrangers condemnats, cuantos condenados son extranjeros, quants condemnats son estrangers, extranjeros en las carceles, estrangers a les presons",

@@ -477,7 +477,8 @@
   // DIC.GRAFICS hi afegeix frases en tots dos idiomes, per «secció/id», per id o per secció (llavors van al primer gràfic).
   let GRAF = [], GRAF_K = "", IDFG = {};
   function grafics() {
-    const figs = [...document.querySelectorAll("section.sec[id] figure[data-id]")];
+    // Fora els gràfics de les seccions amagades (Catalunya en xifres amaga les que no tenen dades: TERR.amaga)
+    const figs = [...document.querySelectorAll("section.sec[id] figure[data-id]")].filter((f) => !f.closest("section.sec[id]").hidden);
     const k = LANG + figs.length;
     if (GRAF_K === k) return GRAF;
     const G = DIC.GRAFICS || {}, primer = {};
