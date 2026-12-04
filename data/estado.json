@@ -203,11 +203,11 @@
   "resum": "iniciats i acabats 1990-2025 (Girona 2025: 2834 iniciats, 2454 acabats); HPO 2002-2025; cèdules 1919-2026, Girona 2026: 12089; 91533 punts 2021-2026 a 536 seccions; IHB 2018-2025: 161 municipis; Girona 2025: 439 pisos; àrees de política d'habitatge: 221 municipis, 47 en zona tensionada; mapa urbanístic 2012-2025; sectors: 1616 a Girona, 113334 habitatges previstos, 88265 pendents; població de Catalunya 1996-2021; MUC per secció: 9943 polígons, columna «CODI_CLAS_MUC», classes ['SNC', 'SND', 'SNU', 'SUC', 'SUD'], 536 seccions; columnes ['id', 'ID', 'CODI_CLAS_MUC', 'DESC_CLAS_MUC', 'CODI_CLAS_AJUNT', 'DESC_CLAS_AJUNT', 'CODI_INE']"
  },
  "imv": {
-  "estat": "avís",
-  "intent": "2026-12-04T09:04:33Z",
-  "ok": null,
-  "durada": 15,
-  "resum": "IMV: 34 dosieres (202401–202610), nuevos ['202401', '202402', '202403', '202404', '202405', '202406', '202407', '202408', '202409', '202410', '202411', '202412', '202501', '202502', '202503', '202504', '202505', '202506', '202507', '202508', '202509', '202510', '202511', '202512', '202601', '202602', '202603', '202604', '202605', '202606', '202607', '202608', '202609', '202610']\nresumen: ERROR NotImplementedError: pendiente de ver el formato; hojas ['Índice', 'IMV. 1.1. Principales datos', 'IMV. 1.2. Hogares y cuantías', 'IMV. 1.3. Benef, cuant. y ratio', 'IMV. 1.4.Hogares y menores API', 'IMV. 1.5. Titulares sexo y nac ', 'IMV. 1.6. Titulares edad', 'IMV. 1.7. Beneficiarios', 'IMV. 1.8. Hogares composición', 'IMV. 1.9. Hogares nº miembros', 'IMV. 1.10. Tipo de hogar', 'IMV. 2.1. Ev. Prestaciones', 'IMV. 2.2. Ev. Beneficiarios', 'IMV. 2.3. Ev. Ratio', 'IMV. 2.4. Ev. Importe bruto', 'IMV. 2.5. Ev. Cuantía hogar', 'IMV. 2.6. Ev. Cuantía benef', 'IMV. 3.1. Altas prest sexo', 'IMV. 3.2. Altas composición UC', 'IMV. 3.3. Altas beneficiarios']"
+  "estat": "ok",
+  "intent": "2026-12-04T09:38:45Z",
+  "ok": "2026-12-04T09:38:45Z",
+  "durada": 4,
+  "resum": "IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total\nGirona 2026-10: 12,367 hogares, 42,654 personas\npoblación: 245 filas, 2002-01–2026-01"
  },
  "ine": {
   "estat": "ok",

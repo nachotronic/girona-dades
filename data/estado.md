@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-04 09:04 UTC
+Última ejecución: 2026-12-04 09:38 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -66,13 +66,14 @@
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
-| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | avís | — | 2026-12-04 09:04 | mensual |
+| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-04 09:38 | 2026-12-04 09:38 | mensual |
 
 ## Detalle de la última ejecución
 
-### imv: avís (15 s)
+### imv: ok (4 s)
 
 ```
-IMV: 34 dosieres (202401–202610), nuevos ['202401', '202402', '202403', '202404', '202405', '202406', '202407', '202408', '202409', '202410', '202411', '202412', '202501', '202502', '202503', '202504', '202505', '202506', '202507', '202508', '202509', '202510', '202511', '202512', '202601', '202602', '202603', '202604', '202605', '202606', '202607', '202608', '202609', '202610']
-resumen: ERROR NotImplementedError: pendiente de ver el formato; hojas ['Índice', 'IMV. 1.1. Principales datos', 'IMV. 1.2. Hogares y cuantías', 'IMV. 1.3. Benef, cuant. y ratio', 'IMV. 1.4.Hogares y menores API', 'IMV. 1.5. Titulares sexo y nac ', 'IMV. 1.6. Titulares edad', 'IMV. 1.7. Beneficiarios', 'IMV. 1.8. Hogares composición', 'IMV. 1.9. Hogares nº miembros', 'IMV. 1.10. Tipo de hogar', 'IMV. 2.1. Ev. Prestaciones', 'IMV. 2.2. Ev. Beneficiarios', 'IMV. 2.3. Ev. Ratio', 'IMV. 2.4. Ev. Importe bruto', 'IMV. 2.5. Ev. Cuantía hogar', 'IMV. 2.6. Ev. Cuantía benef', 'IMV. 3.1. Altas prest sexo', 'IMV. 3.2. Altas composición UC', 'IMV. 3.3. Altas beneficiarios']
+IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total
+Girona 2026-10: 12,367 hogares, 42,654 personas
+población: 245 filas, 2002-01–2026-01
 ```
