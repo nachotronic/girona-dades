@@ -41,7 +41,7 @@ morts per malalties del cor al Gironès	mc_circ		rank
 muertes por alzhéimer en el Baix Empordà	mc_dem		rank
 suicidios y accidentes en la Garrotxa	mc_ext+acc_s_n		multi
 años con más mortalidad que Cataluña en el Ripollès	mc_ime_sup		rank
-comarcas donde se muere más	mc_tme		rank
+comarcas donde se muere más	mc_tme|graf:mort_com_tme|graf:mort_ime_evol		rank|graf
 mortalidad por comarca	mc_tme		rank
 esperanza de vida por comarca	mc_ev0		rank
 delitos de odio en Girona	odi	Girona	mun
