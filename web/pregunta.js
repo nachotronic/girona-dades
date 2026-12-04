@@ -819,13 +819,14 @@
   // Nacionalitats: quantes persones són (padró de l'INE) i, per als estrangers, d'on són
   function notaNac(i, m) {
     const x = m.x || {}, nn = x.nac_n || {}, nm = esc(nomMun(m));
-    const ex = x.nac_ex || (m.nac && m.nac.ex);
     if (/^nac_[A-Z]+$/.test(i.id)) {
       const c = i.id.slice(4), n = nn[c], def = (window.mapaApi && window.mapaApi.nacs || {})[c];
       if (!num(n) || !def) return "";
-      const rec = m.nac && m.nac.font === "idescat" && m.nac.tot && m.nac.tot[c] != null ? " " + tx("nac_recent", fmt(m.nac.tot[c]), m.nac.any) : "";
+      const cens = window.mapaApi.nacCens && window.mapaApi.nacCens.has(c), ex = cens && x.nac_ex_c ? x.nac_ex_c : x.nac_ex || (m.nac && m.nac.ex);
+      const rec = !cens && m.nac && m.nac.font === "idescat" && m.nac.tot && m.nac.tot[c] != null ? " " + tx("nac_recent", fmt(m.nac.tot[c]), m.nac.any) : "";
       return `<p class="pq-nota">${tx("nac_nota", nm, fmt(n), def[LANG === "ca" ? 0 : 1], ex ? pct((100 * n) / ex, 1) : "—", ex ? fmt(ex) : "—")}${rec}</p>`;
     }
+    const ex = x.nac_ex || (m.nac && m.nac.ex);
     if (i.id === "nac_top_pct" && x.nac_top) return `<p class="pq-nota">${tx("nac_top_nota", nm, esc(nomPais(x.nac_top)), fmt(x.nac_top_n))}</p>`;
     if (i.id === "estrangers" && m.nac && m.nac.p && m.nac.p.length) {
       const l = m.nac.p.slice(0, 5).map(([c, n]) => `${esc(nomPais(c))} (${fmt(n)})`).join(", ");

@@ -945,6 +945,7 @@
   // Nacionalitats del padró de l'INE: grans grups (codi de més de dues lletres) i tots els països que detalla
   // [codi, nom ca, nom es, «nacionalitat …» ca, «nacionalidad …» es]
   const NACS = [
+    ["EU", "Europa", "Europa", "europea (no espanyola)", "europea (no española)"],
     ["UE", "Unió Europea", "Unión Europea", "d'un altre país de la UE", "de otro país de la UE"],
     ["EUR", "resta d'Europa", "resto de Europa", "europea de fora de la UE", "europea de fuera de la UE"],
     ["AF", "Àfrica", "África", "africana", "africana"],
@@ -966,6 +967,9 @@
     ["CL", "Xile", "Chile", "xilena", "chilena"], ["PY", "Paraguai", "Paraguay", "paraguaiana", "paraguaya"],
     ["UY", "Uruguai", "Uruguay", "uruguaiana", "uruguaya"],
   ];
+  // Països i continents del cens anual de l'INE (any més recent, també per secció censal); la resta, del padró
+  const NAC_CENS = new Set(["EU", "AF", "AM", "AS", "FR", "GB", "RO", "UA", "MA", "CU", "DO", "AR", "BO", "CO", "EC", "PE", "VE", "CN"]);
+  const NOTA_NAC_CENS = { ca: "INE, cens anual de població (1 de gener), per municipi i secció censal. Nacionalitat, no lloc de naixement: qui s'ha nacionalitzat espanyol compta com a espanyol. El cens només detalla aquests països; la resta entra en el total del seu continent.", es: "INE, censo anual de población (1 de enero), por municipio y sección censal. Nacionalidad, no lugar de nacimiento: quien se ha nacionalizado español cuenta como español. El censo solo detalla estos países; el resto entra en el total de su continente." };
   const NOTA_NAC = { ca: "INE, padró continu (l'últim any amb detall per municipi). Nacionalitat, no lloc de naixement: qui s'ha nacionalitzat espanyol compta com a espanyol. L'INE només detalla aquests països; la resta (Gàmbia, Hondures, l'Índia…) només entren en el total del seu continent.", es: "INE, padrón continuo (el último año con detalle por municipio). Nacionalidad, no lugar de nacimiento: quien se ha nacionalizado español cuenta como español. El INE solo detalla estos países; el resto (Gambia, Honduras, la India…) solo entra en el total de su continente." };
   const IND = [
     // Coyuntura
@@ -1085,7 +1089,7 @@
     { id: "nac_top", tema: "nac", cat: true, ca: ["Principal nacionalitat", "Primera nacionalitat estrangera de cada municipi"], es: ["Principal nacionalidad", "Primera nacionalidad extranjera de cada municipio"], a: "nac", maxCat: 5, v: (m) => (m.x && m.x.nac_top) || null, f: (v) => nomPais(v), c: (v) => nomPais(v), color: (v) => colorPais(v),
       infoCat: (m, v, k) => (m && m.x && v ? `<p class="rel">${t("nac_info", fmt(m.x.nac_top_n), pct(m.x.nac_top_pct, 0), fmt(m.x.nac_ex))}</p><p class="rel">${t("nac_k", k, nomPais(v))}</p>` : `<p class="rel">${t("sense_dades")}</p>`), nota: { ca: "INE, padró continu. Nacionalitat, no lloc de naixement. L'INE només detalla les principals nacionalitats: països com Hondures o Gàmbia queden agrupats. Només municipis amb 20 estrangers o més.", es: "INE, padrón continuo. Nacionalidad, no lugar de nacimiento. El INE solo detalla las principales nacionalidades: países como Honduras o Gambia quedan agrupados. Solo municipios con 20 extranjeros o más." }, notaCat: { ca: "Nombre de municipis on és la primera nacionalitat estrangera.", es: "Número de municipios donde es la primera nacionalidad extranjera." } },
     { id: "nac_top_pct", sumable: false, tema: "nac", ca: ["Pes de la primera nacionalitat", "Primera nacionalitat estrangera (% dels estrangers del municipi)"], es: ["Peso de la primera nacionalidad", "Primera nacionalidad extranjera (% de los extranjeros del municipio)"], a: "nac", v: X("nac_top_pct"), nota: { ca: "INE, padró continu. Nacionalitat, no lloc de naixement. L'INE només detalla les principals nacionalitats: països com Hondures o Gàmbia queden agrupats. Només municipis amb 20 estrangers o més.", es: "INE, padrón continuo. Nacionalidad, no lugar de nacimiento. El INE solo detalla las principales nacionalidades: países como Honduras o Gambia quedan agrupados. Solo municipios con 20 extranjeros o más." }, ...P0 },
-    ...NACS.map(([c, ca, es, gca, ges], k) => ({ id: "nac_" + c, sumable: false, tema: "nac", ca: [k < 5 ? `Estrangers: ${ca}` : `Nacionalitat: ${ca}`, `Residents amb nacionalitat ${gca} (% de la població)`], es: [k < 5 ? `Extranjeros: ${es}` : `Nacionalidad: ${es}`, `Residentes con nacionalidad ${ges} (% de la población)`], a: "nac_" + c, v: X("nac_" + c), nota: NOTA_NAC, f: (v) => pct(v, v > 0 && v < 1 ? 2 : 1), c: (v) => pct(v, v > 0 && v < 0.1 ? 2 : 1) })),
+    ...NACS.map(([c, ca, es, gca, ges], k) => ({ id: "nac_" + c, sumable: false, tema: "nac", ca: [k < 6 ? `Estrangers: ${ca}` : `Nacionalitat: ${ca}`, `Residents amb nacionalitat ${gca} (% de la població)`], es: [k < 6 ? `Extranjeros: ${es}` : `Nacionalidad: ${es}`, `Residentes con nacionalidad ${ges} (% de la población)`], a: "nac_" + c, v: X("nac_" + c), ...(NAC_CENS.has(c) ? { s: S("nac_" + c), nota: NOTA_NAC_CENS } : { nota: NOTA_NAC }), f: (v) => pct(v, v > 0 && v < 1 ? 2 : 1), c: (v) => pct(v, v > 0 && v < 0.1 ? 2 : 1) })),
     { id: "llar", tema: "pob", ca: ["Mida de la llar", "Persones per llar"], es: ["Tamaño del hogar", "Personas por hogar"], a: "llar", v: X("llar"), s: S("llar"), ...N2 },
     { id: "unipersonals", tema: "pob", ca: ["Viuen sols", "Llars unipersonals (%)"], es: ["Viven solos", "Hogares unipersonales (%)"], a: "unipersonals", v: X("unipersonals"), s: S("unipersonals"), ...P0 },
     { id: "estacional", tema: "pob", ca: ["Població estacional", "Població estacional respecte a la resident (%)"], es: ["Población estacional", "Población estacional respecto a la residente (%)"], v: (m) => (m.poblacion && m.poblacion_etca ? (m.poblacion_etca / m.poblacion) * 100 : null), nota: window.TERR ? { ca: "Idescat, població estacional (ETCA) del 2024, El municipi en xifres: residents més la població que hi passa temporades (turistes, segones residències, feina, estudis). Només municipis de més de 5.000 habitants o amb molta població estacional.", es: "Idescat, población estacional (ETCA) de 2024, El municipio en cifras: residentes más la población que pasa temporadas (turistas, segundas residencias, trabajo, estudios). Solo municipios de más de 5.000 habitantes o con mucha población estacional." } : undefined, ...P0 },
@@ -2322,7 +2326,7 @@
   // Para mapamobil.js
   window.mapaApi = {
     IND, TEMES, nomInd,
-    nacs: Object.fromEntries(NACS.map((n) => [n[0], [n[3], n[4]]])),
+    nacs: Object.fromEntries(NACS.map((n) => [n[0], [n[3], n[4]]])), nacCens: NAC_CENS,
     ok: (i) => NIVELLS.some((n) => disponible(i, n)) && !absent(i),
     llegenda: () => { if (ind) llegenda(); },
     get ind() { return ind; }, get nivell() { return nivell; }, get any() { return anySel; }, get fixat() { return fixat; }, get mapa() { return mapa; },

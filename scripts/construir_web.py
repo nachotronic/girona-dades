@@ -197,6 +197,10 @@ def secciones():
     _, extra, _ = _seg(atlas_extra, ({}, {}, {}))
     for cusec, x in extra.items():
         res.setdefault(cusec, {}).update(x)
+    _, cs, _, _ = _seg(cens_nacionalitat, ({}, {}, {}, None))
+    for cusec, x in cs.items():
+        if cusec in res:  # només les seccions vigents (les del mapa)
+            res[cusec].update(x)
     return res
 
 
@@ -1966,8 +1970,56 @@ INE_ISO = {"Alemania": "DE", "Bulgaria": "BG", "Francia": "FR", "Italia": "IT", 
            "Paraguay": "PY", "Perú": "PE", "República Dominicana": "DO", "Uruguay": "UY", "Venezuela": "VE", "China": "CN", "Pakistán": "PK"}
 # Grans grups de nacionalitat del padró (l'INE en dóna el total encara que no detalli el país)
 INE_GRUPS = {"País de la UE27_2020 sin España": "UE", "País de Europa menos UE27_2020": "EUR", "De Africa": "AF", "De América": "AM", "De Asia": "AS"}
-GRUPS_NOM = {"UE": ["Unió Europea", "Unión Europea"], "EUR": ["Resta d'Europa", "Resto de Europa"], "AF": ["Àfrica", "África"],
+GRUPS_NOM = {"EU": ["Europa", "Europa"], "UE": ["Unió Europea", "Unión Europea"], "EUR": ["Resta d'Europa", "Resto de Europa"], "AF": ["Àfrica", "África"],
              "AM": ["Amèrica", "América"], "AS": ["Àsia", "Asia"]}
+
+
+CENS_ISO = {"Francia": "FR", "Reino Unido": "GB", "Rumanía": "RO", "Ucrania": "UA", "Marruecos": "MA", "Cuba": "CU",
+            "República Dominicana": "DO", "Argentina": "AR", "Bolivia": "BO", "Colombia": "CO", "Ecuador": "EC", "Perú": "PE",
+            "Venezuela": "VE", "China": "CN"}
+CENS_GRUP = {"FR": "EU", "GB": "EU", "RO": "EU", "UA": "EU", "Otros países de Europa": "EU", "MA": "AF", "Otros países de África": "AF",
+             "CU": "AM", "DO": "AM", "AR": "AM", "BO": "AM", "CO": "AM", "EC": "AM", "PE": "AM", "VE": "AM", "Otros países de América": "AM",
+             "CN": "AS", "Otros países de Asia": "AS"}
+_CENS_NAC = {}
+
+
+def cens_nacionalitat():
+    """Censo anual del INE (último 1 de enero) por país de nacionalidad: principales países y continentes, por municipio
+    y por sección censal. Devuelve (mun {ine: {nac_XX: %, nac_n: {XX: n}}}, sec {cusec: {nac_XX: %}}, refs, any)."""
+    if _CENS_NAC:
+        return _CENS_NAC["r"]
+    f = P / "nacionalitat" / "cens_seccio.csv.gz"
+    if not f.exists():
+        return {}, {}, {}, None
+    d = pd.read_csv(f, dtype={"codi": str})
+    ult = int(d["any"].max())
+    d = d[d["any"] == ult].copy()
+    d["c"] = d["nac"].map(CENS_ISO).fillna(d["nac"])
+    d["g"] = d["c"].map(CENS_GRUP)
+    tot = d[d["nac"] == "Total"].set_index("codi")["valor"]
+    paisos = d[d["nac"].isin(CENS_ISO)][["codi", "c", "valor"]]
+    grups = d[d["g"].notna()].groupby(["codi", "g"], as_index=False)["valor"].sum().rename(columns={"g": "c"})
+    ext = (tot - d[d["nac"] == "Española"].set_index("codi")["valor"]).rename("valor").reset_index().assign(c="EXT")
+    llarg = pd.concat([paisos, grups, ext[["codi", "c", "valor"]]])
+    mun, sec = {}, {}
+    for codi, g in llarg.groupby("codi"):
+        t_ = tot.get(codi)
+        if not t_ or t_ != t_:
+            continue
+        x = {f"nac_{c}": round(100 * v / t_, 2) for c, v in zip(g["c"], g["valor"]) if c != "EXT" and v == v}
+        if len(codi) == 5:
+            x["nac_n"] = {c: int(v) for c, v in zip(g["c"], g["valor"]) if v == v and v > 0 and c != "EXT"}
+            ex = g[g["c"] == "EXT"]["valor"]
+            if len(ex):
+                x["nac_ex_c"] = int(ex.iloc[0])
+            mun[codi] = x
+        elif len(codi) == 10:
+            sec[codi] = x
+    prov = llarg[llarg["codi"].str.len() == 5].groupby("c")["valor"].sum()
+    ptot = tot[tot.index.str.len() == 5].sum()
+    refs = {f"nac_{c}": {"gi": round(100 * v / ptot, 2)} for c, v in prov.items() if c != "EXT"}
+    _CENS_NAC["r"] = (mun, sec, refs, ult)
+    return _CENS_NAC["r"]
 
 
 def nacionalitat_indicadores(pob):
@@ -2022,6 +2074,17 @@ def nacionalitat_indicadores(pob):
     for c in prov_tot.index:
         refs[f"nac_{c}"] = {"gi": round(100 * prov_tot[c] / tot_pob.sum(), 2)}
         anys[f"nac_{c}"] = ult_ine
+    # Censo anual (más reciente, también por sección): sustituye al padrón en los países y continentes que detalla
+    cm, _, cref, cany = cens_nacionalitat()
+    if cany:
+        for ine, x in cm.items():
+            y = res.setdefault(ine, {})
+            nn = {**{k: v for k, v in (y.get("nac_n") or {}).items() if f"nac_{k}" not in x}, **x.get("nac_n", {})}
+            y.update({k: v for k, v in x.items() if k != "nac_n"})
+            y["nac_n"] = nn
+        for k, v in cref.items():
+            refs[k] = v
+            anys[k] = cany
     # Infants estrangers (0-15) — aproximació a l'alumnat estranger
     fe = d / "edat_nacionalitat.csv.gz"
     if fe.exists():

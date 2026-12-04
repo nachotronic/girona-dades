@@ -115,11 +115,6 @@ def _idescat(sal, mun: pd.DataFrame) -> str:
     return "\n".join(lineas)
 
 
-INEBASE = "https://www.ine.es/dynt3/inebase/index.htm?padre={}"
-CENS_ANUAL = 11555  # Censo anual de población 2021- (INEbase)
-INEBASE_ALT = ["https://www.ine.es/dynt3/inebase/es/index.htm?padre=11555&capsel=11115", "https://www.ine.es/dynt3/inebase/index.htm?padre=10607&capsel=11128", "https://www.ine.es/dynt3/inebase/index.htm?padre=11555&capsel=11532"]
-
-
 _CA_INE: str | None = None
 
 
@@ -148,39 +143,47 @@ def _get_ine(url: str, **kw):
         return get(url, verify=_ca_ine(), **kw)
 
 
-def _taules_seccio(sal) -> list[dict]:
-    """Recorre el árbol INEbase del censo anual y apunta las tablas por sección censal (nacionalidad / país de nacimiento).
-    Las tablas por sección son PC-Axis (jaxi, tpx) y no están en la API Tempus."""
-    import re
-    from bs4 import BeautifulSoup
-    vistos, cua, trobades, traça = set(), [(CENS_ANUAL, 0, "")], [], []
-    for k, u in enumerate(INEBASE_ALT):
-        try:
-            (sal / f"inebase_{k}.html").write_text(_get_ine(u).text, encoding="utf-8")
-        except Exception as e:  # noqa: BLE001
-            (sal / f"inebase_{k}.html").write_text(f"ERROR {e}", encoding="utf-8")
-    while cua and len(vistos) < 250:
-        padre, nivell, cami = cua.pop(0)
-        if padre in vistos:
+CENS_NAC = "Población por sexo y país de nacionalidad (principales países)"
+
+
+def _cens_seccio(sal) -> str:
+    """Censo anual de población (INE, operación 463): población por país de nacionalidad (principales países y resto
+    de cada continente) por municipio y sección censal. Una tabla por provincia; se localiza por el primer valor
+    territorial. Se guarda en largo: codi (5 cifras municipio, 10 sección), nac, any, valor."""
+    from .ambito import AMBITO as AMB
+    taules = get(f"{API}/TABLAS_OPERACION/463", timeout=120).json()
+    ids = {}
+    for t in taules:
+        if t["Nombre"].strip() != CENS_NAC:
             continue
-        vistos.add(padre)
         try:
-            html = _get_ine(INEBASE.format(padre), pausa=0.3).text
+            g = get(f"{API}/GRUPOS_TABLA/{t['Id']}", pausa=0.1).json()
+            v = get(f"{API}/VALORES_GRUPOSTABLA/{t['Id']}/{g[0]['Id']}", pausa=0.1).json()
         except Exception:  # noqa: BLE001
             continue
-        enllaços = BeautifulSoup(html, "html.parser").find_all("a", href=True)
-        traça.append({"padre": padre, "cami": cami, "mida": len(html), "enllaços": [[a["href"][:200], " ".join(a.get_text(" ").split())[:120]] for a in enllaços if re.search(r"padre=|tpx=|[?&]t=|secci", a["href"] + a.get_text(), re.I)][:200]})
-        for a in enllaços:
-            h, txt = a["href"], " ".join(a.get_text(" ").split())
-            m = re.search(r"padre=(\d+)", h)
-            if m and nivell < 4 and int(m.group(1)) not in vistos:
-                cua.append((int(m.group(1)), nivell + 1, f"{cami} / {txt}"[-300:]))
-            t = re.search(r"[?&](tpx|t)=(\d+)", h)
-            if t and re.search(r"secci", f"{cami} {txt}", re.I):
-                trobades.append({"padre": padre, "cami": cami, "text": txt, "href": h, "tipus": t.group(1), "id": int(t.group(2))})
-    (sal / "taules_seccio.json").write_text(json.dumps(trobades, ensure_ascii=False, indent=1), encoding="utf-8")
-    (sal / "inebase_traça.json").write_text(json.dumps(traça, ensure_ascii=False, indent=1), encoding="utf-8")
-    return trobades
+        prov = next((x["Codigo"] for x in v if x.get("FK_Variable") == 115), None)
+        if prov in AMB:
+            ids[prov] = t["Id"]
+        if len(ids) == len(AMB):
+            break
+    files = []
+    for prov, ident in ids.items():
+        d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": 6, "tv": "18:451"}, timeout=900).json()
+        for sr in d:
+            md = {m.get("T3_Variable"): m for m in sr.get("MetaData") or []}
+            terr = next((m for k, m in md.items() if k in ("Secciones", "Municipios", "Provincias")), None)
+            nac = (md.get("Nacionalidad") or md.get("País de nacionalidad") or {}).get("Nombre")
+            if not terr or not nac:
+                continue
+            for x in sr.get("Data") or []:
+                if x.get("Valor") is not None:
+                    files.append((terr["Codigo"], nac, int(x["Anyo"]), x["Valor"]))
+    df = pd.DataFrame(files, columns=["codi", "nac", "any", "valor"])
+    if df.empty:
+        raise ValueError(f"cens per secció: sense dades (taules {ids})")
+    df.to_csv(sal / "cens_seccio.csv.gz", index=False)
+    return (f"cens anual per secció ({ids}): {len(df)} files, anys {df['any'].min()}-{df['any'].max()}, "
+            f"{df[df['codi'].str.len() == 10]['codi'].nunique()} seccions, {df[df['codi'].str.len() == 5]['codi'].nunique()} municipis")
 
 
 def ejecutar() -> str:
@@ -188,10 +191,9 @@ def ejecutar() -> str:
     sal = carpeta("nacionalitat")
     lineas = []
     try:
-        ts = _taules_seccio(sal)
-        lineas.append(f"taules per secció (INEbase cens anual): {len(ts)}")
+        lineas.append(_cens_seccio(sal))
     except Exception as e:  # noqa: BLE001
-        lineas.append(f"taules per secció: ERROR {type(e).__name__}: {str(e)[:300]}")
+        lineas.append(f"cens per secció: ERROR {type(e).__name__}: {str(e)[:300]}")
     try:
         m = municipios()
         col = next(c for c in m.columns if c in ("codi_idescat", "codi", "codi6", "codi_municipi"))
