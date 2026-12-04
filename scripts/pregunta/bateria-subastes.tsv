@@ -1,0 +1,8 @@
+# Dades noves: subhastes d'immobles del BOE
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+cuántas subastas de pisos hay	graf:sub_evol		graf
+subhastes judicials a la província	graf:sub_evol|graf:sub_origen		graf
+subastas del BOE	graf:sub_evol		graf
+quién subasta los pisos	graf:sub_origen		graf
+subastas de Hacienda	graf:sub_origen		graf
+desahucios	graf:llancaments|llancaments|graf:llanc_tipus|pj_llanc		graf|prov|ind|rank
