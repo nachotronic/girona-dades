@@ -169,9 +169,9 @@
  },
  "eurostat": {
   "estat": "ok",
-  "intent": "2026-12-04T11:45:06Z",
-  "ok": "2026-12-04T11:45:06Z",
-  "durada": 18,
+  "intent": "2026-12-04T11:56:19Z",
+  "ok": "2026-12-04T11:56:19Z",
+  "durada": 20,
   "resum": "nama_10r_3gdp: 94326 filas, 1346 regiones, 2000–2024\nnama_10r_3gva: 1518 filas, 6 regiones, 2000–2024\nnama_10r_3empers: 1518 filas, 6 regiones, 2000–2024\ntour_occ_nin3: 17055 filas, 1312 regiones, 2020–2025\ndemo_r_gind3: 201056 filas, 1619 regiones, 2000–2026"
  },
  "exportacions": {
