@@ -2,15 +2,8 @@
 
 | id | estado | tipo | tamaño | url final |
 | --- | --- | --- | --- | --- |
-| igae_2021 | 200 | text/html | 20345 | https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/isdistribucioninversion2021.aspx |
-| igae_2022 | 200 | text/html | 20352 | https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/isdistribucioninversion2022.aspx |
-| igae_2023 | 200 | text/html | 20132 | https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/isdistribucioninversion2023.aspx |
-| igae_2024 | 200 | text/html | 20131 | https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/isdistribucioninversion2024.aspx |
-| igae_2025 | 200 | text/html | 20108 | https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/isdistribucioninversion2025.aspx |
-| igae_xlsx_2022s1 | 200 | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 362855 | https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/DISTRIBUCI%C3%93N%20TERRITORIAL%20DE%20LA%20INVERSI%C3%93N%20PRIMER%20SEMESTRE%202022%20%28EXCEL%29.xlsx |
-| serpavi_cat | 200 | application/json | 958 | https://datos.gob.es/apidata/catalog/dataset/e05233601-referencia-del-precio-del-alquiler-de-vivienda.json |
-| cnh_home | 200 | text/html | 21495 | https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/home.htm |
-| ss_est24 | 200 | text/html | 20436 | https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24 |
-| mites_http | error | ConnectTimeout: HTTPConnectionPool(host='www.mites.gob.es', port=80): Max retries exceeded with  | | http://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/EAT/welcome.htm |
-| socrata_accidents | 404 | application/json | 64 | https://api.us.socrata.com/api/catalog/v1?domains=analisi.transparenciacatalunya.cat&q=accidents%20de%20treball&limit=20 |
-| bde_be0428_full | 200 | text/csv | 874991 | https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0428.csv |
+| ss_edpr | 200 | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 661512 | https://www.seg-social.es/wps/wcm/connect/wss/88c183bb-80a1-420a-add2-093c06cc65a5/EDPR202611.xlsx?MOD=AJPERES |
+| ss_trpr | 200 | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 511227 | https://www.seg-social.es/wps/wcm/connect/wss/7c80b6ff-9a04-439b-af3a-8ae5858456d3/TRPR202611.xlsx?MOD=AJPERES |
+| ss_s | 200 | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 116584 | https://www.seg-social.es/wps/wcm/connect/wss/85c56f05-1d11-4a4b-974f-14c4e5386427/S202611.xlsx?MOD=AJPERES |
+| ss_reg | 200 | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 75555 | https://www.seg-social.es/wps/wcm/connect/wss/d6861a1d-a8ae-4791-b054-59a84eb6d250/REG202611.xlsx?MOD=AJPERES |
+| cnh_xlsx | 200 | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 493631 | https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/docs/CNH_2025.xlsx |
