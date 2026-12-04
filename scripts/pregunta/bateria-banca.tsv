@@ -1,0 +1,12 @@
+# Dades noves: Banc d'Espanya, Euríbor i pensions de la Seguretat Social
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+cuánto crédito dan los bancos	graf:bde_cred		graf
+deute de les famílies amb els bancs	graf:bde_cred		graf
+cuánto dinero hay en depósitos	graf:bde_dep		graf
+estalvi al banc	graf:bde_dep		graf
+euríbor	graf:euribor		graf
+cómo está el euríbor	graf:euribor		graf
+pensión de viudedad	graf:ss_classe		graf
+quants pensionistes hi ha	graf:ss_classe		graf
+pensión de las mujeres jubiladas	graf:ss_sexe		graf
+pensiones de menos de 900 euros	graf:ss_trams		graf

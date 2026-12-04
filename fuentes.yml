@@ -450,3 +450,18 @@ europa:
     frecuencia: anual
     estado: comprobada
     nota: Girona = ES512. La OCDE (TL3) repite las mismas cifras y su API bloquea el runner; no se usa.
+  - id: banca
+    nombre: Créditos y depósitos por provincia (cuadro 4.28) y Euríbor
+    organismo: Banco de España y Banco Central Europeo
+    url: https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0428.csv
+    nivel: [provincia]
+    frecuencia: trimestral/mensual
+    estado: comprobada
+  - id: pensions
+    nombre: Pensiones contributivas en vigor por provincia, clase, sexo y tramo de importe
+    organismo: Seguridad Social
+    url: https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24
+    nivel: [provincia]
+    frecuencia: mensual
+    estado: comprobada
+    nota: Solo se publica el último mes; se acumula mes a mes desde 2026-11.
