@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-04 12:30 UTC
+Última ejecución: 2026-12-04 23:19 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -70,34 +70,33 @@
 | eurostat — Eurostat: PIB, valor afegit, ocupació, turisme i població de les regions europees (NUTS 3) | ok | 2026-12-04 11:56 | 2026-12-04 11:56 | anual |
 | banca — Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor) | ok | 2026-12-04 12:06 | 2026-12-04 12:06 | trimestral/mensual |
 | pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-04 12:07 | 2026-12-04 12:07 | mensual |
-| hospitals — Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital | avís | — | 2026-12-04 12:30 | anual |
-| sinistralitat — Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província | ok | 2026-12-04 12:30 | 2026-12-04 12:30 | anual |
+| subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-04 21:30 | 2026-12-04 21:30 | setmanal |
+| placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-04 21:31 | 2026-12-04 21:31 | setmanal |
 
 ## Detalle de la última ejecución
 
-### hospitals: avís (9 s)
+### subastes: ok (40 s)
 
 ```
-ERROR CNH 2005: RuntimeError: zip sin Excel: ['CNH 2005.txt']
-ERROR CNH 2013: RuntimeError: zip sin Excel: ['CNH2013_BD.mdb']
-ERROR CNH 2014: RuntimeError: zip sin Excel: ['CNH2014.mdb']
-ERROR CNH 2015: RuntimeError: zip sin Excel: ['CNH2015.mdb']
-ERROR CNH 2016: RuntimeError: zip sin Excel: ['CNH2016.mdb']
-ERROR CNH 2017: RuntimeError: zip sin Excel: ['CNH_2017.mdb']
-ERROR CNH 2018: RuntimeError: zip sin Excel: ['CNH_2018.mdb']
-ERROR CNH 2019: RuntimeError: zip sin Excel: ['CNH_2019.mdb']
-CNH 2020: 837 hospitales, 157249 camas; Girona 2927
-CNH 2021: 831 hospitales, 158648 camas; Girona 2927
-CNH 2022: 832 hospitales, 158567 camas; Girona 2941
-CNH 2023: 845 hospitales, 159049 camas; Girona 2941
-CNH 2024: 840 hospitales, 159587 camas; Girona 2944
-CNH 2025: 848 hospitales, 159679 camas; Girona 2944
+BOE subastas de inmuebles: 540 leídas en 40 s; total 6450 (2015-12-14 – 2026-12-21)
 ```
 
-### sinistralitat: ok (3 s)
+### placsp: ok (6488 s)
 
 ```
-Idescat AEC 15317 provincies: 0 años (…)
-Idescat AEC 15318 comarques: 0 años (…)
-Idescat AEC 16000 incidencia: 0 años (…)
+202612: 1 entradas del ámbito (1 s); total 1
+202611: 152 entradas del ámbito (339 s); total 104
+202610: 114 entradas del ámbito (509 s); total 138
+202609: 169 entradas del ámbito (780 s); total 176
+202608: 96 entradas del ámbito (941 s); total 194
+202607: 125 entradas del ámbito (1123 s); total 234
+202606: 145 entradas del ámbito (1350 s); total 266
+202605: 130 entradas del ámbito (1552 s); total 305
+202604: 100 entradas del ámbito (1723 s); total 323
+202603: 132 entradas del ámbito (2225 s); total 356
+202602: 95 entradas del ámbito (2426 s); total 383
+202601: 84 entradas del ámbito (2586 s); total 412
+2025: 1328 entradas del ámbito (4688 s); total 759
+2024: 1148 entradas del ámbito (6488 s); total 1012
+tiempo agotado: quedan 6 periodos para la próxima vez
 ```
