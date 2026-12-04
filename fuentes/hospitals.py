@@ -49,7 +49,7 @@ def _enllacos() -> dict[int, str]:
             html = get(BASE + pag, timeout=120).text
         except Exception:  # noqa: BLE001 - la de años anteriores es opcional
             continue
-        for h in re.findall(r'href="([^"]*CNH_?(20\d\d)(?:_BD)?\.(xlsx|zip))"', html, re.I):
+        for h in re.findall(r'href="([^"]*CNH_?(20\d\d)(?:_BD)?\.(xlsx))"', html, re.I):
             a, u = int(h[1]), urllib.parse.urljoin(BASE + pag, h[0])
             if a not in out or (h[2].lower() == "xlsx" and out[a].lower().endswith(".zip")):
                 out[a] = u

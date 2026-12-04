@@ -239,8 +239,9 @@
     const sec = document.getElementById("s-tre"), x = XT();
     if (!x || !x.prov || !Object.keys(x.prov).length) { if (sec) sec.hidden = true; return; }
     if (sec) sec.hidden = false;
-    const G = grafics();
-    window.PG.pintaGrafics(document.getElementById("tre-grafics"), G, ["tr_taxa", "tr_atur", "tr_contr", "tr_contr_pct", "tr_llocs", "tr_ocup", "tr_nf", "tr_go", "tr_act"], () => "font_tre");
+    const G = { ...grafics() };
+    ["sin_sect", "sin_com", "sin_evol"].forEach((k) => { if (D.prov && D.prov[k]) G[k] = D.prov[k]; });
+    window.PG.pintaGrafics(document.getElementById("tre-grafics"), G, ["tr_taxa", "tr_atur", "tr_contr", "tr_contr_pct", "tr_llocs", "tr_ocup", "tr_nf", "tr_go", "tr_act", "sin_sect", "sin_com", "sin_evol"], (id) => (/^sin_/.test(id) ? "font_sin" : "font_tre"));
     const el = document.getElementById("tre-xifres"); if (!el) return;
     const P = x.prov, it = ultIdx(P.taxa), ic = ultIdx(P.contr), il = ultIdx(P.llocs_serv), io = ultIdx(P.ocup_est);
     const c4 = suma4(P.contr, ic);

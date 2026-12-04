@@ -465,6 +465,14 @@ europa:
     frecuencia: mensual
     estado: comprobada
     nota: Solo se publica el último mes; se acumula mes a mes desde 2026-11.
+  - id: sinistralitat
+    nombre: Accidentes de trabajo con baja por provincia, comarca, sector y gravedad
+    organismo: Departament d'Empresa i Treball (Anuari estadístic de Catalunya, Idescat)
+    url: https://www.idescat.cat/indicadors/?id=aec&n=15318
+    nivel: [comarca, provincia]
+    frecuencia: anual
+    estado: comprobada
+    nota: El Ministerio de Trabajo (www.mites.gob.es) no responde desde GitHub. Solo se publica el último año; se acumula.
   - id: hospitals
     nombre: Catálogo Nacional de Hospitales (camas, clase, dependencia, concierto y equipos de alta tecnología)
     organismo: Ministerio de Sanidad
