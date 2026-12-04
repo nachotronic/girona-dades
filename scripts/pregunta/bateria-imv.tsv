@@ -1,0 +1,13 @@
+# Dades noves: Ingrés Mínim Vital (Seguretat Social, per províncies)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+cuánta gente cobra el ingreso mínimo vital	graf:soc_imv		graf
+quants cobren l'IMV a Girona	graf:soc_imv	Girona	graf
+beneficiarios del IMV	graf:soc_imv		graf
+ingreso mínimo vital mes a mes	graf:soc_imv		graf
+ingrés mínim vital	graf:soc_imv		graf
+renda mínima	rgc		rank|prov
+niños con el complemento de ayuda para la infancia	graf:soc_imv_men		graf
+quants infants tenen el complement de l'IMV	graf:soc_imv_men		graf
+pobreza infantil	graf:soc_imv_men		graf
+IMV por provincias	graf:soc_imv_prov		graf
+quina província catalana té més ingrés mínim vital	graf:soc_imv_prov		graf

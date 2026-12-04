@@ -2,7 +2,9 @@
 
 | id | estado | tipo | tamaño | url final |
 | --- | --- | --- | --- | --- |
-| ine_TABLAS_OPERACION_ECP | 200 | application/json | 24401 | https://servicios.ine.es/wstempus/js/ES/TABLAS_OPERACION/ECP |
-| ine_TABLAS_OPERACION_22 | 200 | application/json | 17289 | https://servicios.ine.es/wstempus/js/ES/TABLAS_OPERACION/22 |
-| ine_DATOS_TABLA_2852_nult_1 | 200 | application/json | 36306 | https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2852?nult=1 |
-| ine_DATOS_TABLA_56934_nult_1 | 200 | application/json | 76837 | https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/56934?nult=1 |
+| idescat_aec_14931 | 200 | text/html | 124282 | https://www.idescat.cat/indicadors/?id=aec&m=i&n=14931 |
+| idescat_aec_15240 | 200 | text/html | 124279 | https://www.idescat.cat/indicadors/?id=aec&m=i&n=15240 |
+| idescat_aec_15905 | 200 | text/html | 124280 | https://www.idescat.cat/indicadors/?id=aec&m=i&n=15905 |
+| idescat_aec_15881 | 200 | text/html | 124281 | https://www.idescat.cat/indicadors/?id=aec&m=i&n=15881 |
+| idescat_taules | 200 | application/json | 948 | https://api.idescat.cat/taules/v2?lang=ca |
+| idescat_paae_sinistralitat | 200 | text/html | 22828 | https://www.idescat.cat/pec/2017-2020/?id=040308&paae=2024 |

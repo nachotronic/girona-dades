@@ -8,7 +8,7 @@ construir(municipios) devuelve un dict con:
   fitxa  {ine: {...}}                          bloque de la ficha
   prov   gráficos de la sección (Girona y Cataluña)
   refs   referencias de las comarcas (Girona y Cataluña)
-  xifres cifras de cabecera
+  xifres cifras de cabecera (xifres.imv: Ingreso Mínimo Vital, de imv_web.py)
 """
 from __future__ import annotations
 
@@ -375,6 +375,15 @@ def construir(municipios) -> dict:
         res["xifres"]["com"] = {k: {"any": ser[k]["gi"][-1][0], "gi": ser[k]["gi"][-1][2], "cat": ser[k]["cat"][-1][2] if ser[k]["cat"] else None}
                                 for k in ser}
         resum.append(f"comarcal {sorted(ult.items())}")
+    try:
+        import imv_web
+        iw = imv_web.construir()
+        if iw["x"]:
+            res["prov"].update(iw["prov"])
+            res["xifres"]["imv"] = iw["x"]
+        resum.append(iw["resum"])
+    except Exception as e:  # noqa: BLE001 - sin IMV la sección sale igual
+        resum.append(f"IMV ERROR {type(e).__name__}: {e}")
     res["resum"] = "; ".join(resum)
     return res
 

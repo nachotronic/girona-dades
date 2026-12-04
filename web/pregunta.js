@@ -54,6 +54,15 @@
       zqa_est: (l, a) => `S'avalua amb les estacions de la XVPCA de la zona: ${l} (${a}, µg/m³).`, zqa_sense: "La part gironina de la zona no té cap estació de la XVPCA: s'avalua amb les de fora.",
       zqa_prov: (n) => `Catalunya té 14 zones de qualitat de l'aire; els municipis de la província són a <b>${n}</b>:`, zqa_fila: (z, n, e) => `<b>${z}</b>: ${n} ${n === "1" ? "municipi" : "municipis"}${e ? ` · estacions: ${e}` : " · cap estació a la província"}`,
       afil_nota: (r, p) => `Són ${r} per cada 100 residents de 15 a 64 anys. Els autònoms són el ${p} dels afiliats.`,
+      nac_nota: (m, n, g, p, ex) => `A ${m} hi viuen <b>${n}</b> persones amb nacionalitat ${g}: el ${p} dels ${ex} estrangers del municipi.`,
+      nac_top_nota: (m, c, n) => `La primera nacionalitat estrangera de ${m} és <b>${c}</b> (${n} persones).`,
+      estr_nota: (m, ex, l) => `A ${m} hi viuen ${ex} estrangers. Les nacionalitats més nombroses: ${l}.`,
+      nac_recent: (n, a) => `Segons el cens anual de l'Idescat, a 1 de gener de ${a} eren ${n}.`,
+      pais_tit: (p) => `Nacionalitat: ${p}`,
+      pais_n: (m, n, p, ex, a) => `A ${m} hi viuen <b>${n}</b> persones amb nacionalitat de ${p}: el ${ex} dels estrangers del municipi (Idescat, cens anual a 1 de gener de ${a}).`,
+      pais_cap: (m, p, a) => `L'Idescat no compta cap resident de ${p} a ${m} (o menys de 5) a 1 de gener de ${a}.`,
+      pais_grup: (m, p, g, n) => `L'INE no detalla ${p} per municipi: només el total del continent. A ${m} hi viuen ${n} persones amb nacionalitat ${g}.`,
+      pais_rank: (p, a) => `Municipis amb més residents de ${p} (Idescat, cens anual ${a}; només els municipis grans, on l'Idescat detalla tots els països):`,
       asal_nota: "Assalariats: afiliacions totals menys les d'autònoms (règim general), segons el municipi de residència.",
       habitants: "habitants",
       // Comparació amb la mitjana
@@ -134,6 +143,15 @@
       zqa_est: (l, a) => `Se evalúa con las estaciones de la XVPCA de la zona: ${l} (${a}, µg/m³).`, zqa_sense: "La parte gerundense de la zona no tiene ninguna estación de la XVPCA: se evalúa con las de fuera.",
       zqa_prov: (n) => `Cataluña tiene 14 zonas de calidad del aire; los municipios de la provincia están en <b>${n}</b>:`, zqa_fila: (z, n, e) => `<b>${z}</b>: ${n} ${n === "1" ? "municipio" : "municipios"}${e ? ` · estaciones: ${e}` : " · ninguna estación en la provincia"}`,
       afil_nota: (r, p) => `Son ${r} por cada 100 residentes de 15 a 64 años. Los autónomos son el ${p} de los afiliados.`,
+      nac_nota: (m, n, g, p, ex) => `En ${m} viven <b>${n}</b> personas de nacionalidad ${g}: el ${p} de los ${ex} extranjeros del municipio.`,
+      nac_top_nota: (m, c, n) => `La primera nacionalidad extranjera de ${m} es <b>${c}</b> (${n} personas).`,
+      estr_nota: (m, ex, l) => `En ${m} viven ${ex} extranjeros. Las nacionalidades más numerosas: ${l}.`,
+      nac_recent: (n, a) => `Según el censo anual de Idescat, a 1 de enero de ${a} eran ${n}.`,
+      pais_tit: (p) => `Nacionalidad: ${p}`,
+      pais_n: (m, n, p, ex, a) => `En ${m} viven <b>${n}</b> personas con nacionalidad de ${p}: el ${ex} de los extranjeros del municipio (Idescat, censo anual a 1 de enero de ${a}).`,
+      pais_cap: (m, p, a) => `Idescat no cuenta ningún residente de ${p} en ${m} (o menos de 5) a 1 de enero de ${a}.`,
+      pais_grup: (m, p, g, n) => `El INE no detalla ${p} por municipio: solo el total del continente. En ${m} viven ${n} personas con nacionalidad ${g}.`,
+      pais_rank: (p, a) => `Municipios con más residentes de ${p} (Idescat, censo anual ${a}; solo los municipios grandes, donde Idescat detalla todos los países):`,
       asal_nota: "Asalariados: afiliaciones totales menos las de autónomos (régimen general), según el municipio de residencia.",
       habitants: "habitantes",
       vs: (qui, d, ref, rv) => `${qui} está ${d} ${ref} (${rv}).`,
@@ -257,7 +275,7 @@
   ].map(([w, id, dir]) => ({ w: new Set(w.split(" ")), id, dir }));
   const URB_MARCA = new Set("urban urbano urbanos urbana urbanas urbans urbanes audit ine espana espanya capital capitales capitals europa".split(" ").map(stem));
   const PRI = ["q_asal", "q_afil", "pob", "renda", "lloguer", "cj_atur", "cj_atur_n", "compra", "hut", "edat", "estrangers", "int_total", "cj_afil", "atur", "ocupats", "renda_llar", "esforc"];
-  const RISC = new Set(["casa", "cases", "casas", "das", "pau", "quart", "pera", "colera", "torrent", "verges", "salt", "ger", "pals", "alp", "sils", "cabanes", "ordis", "osor", "llers", "mieres", "jafre", "foixa", "saus", "serinya", "escala", "breda", "amer", "pont de molins", "flaca", "urus", "ulla", "bolvir", "toses", "cistella", "juia", "quart", "sant mori", "garrigas", "porqueres", "beuda", "palau", "vilaur", "crespia", "regencos"]);
+  const RISC = new Set(["casa", "cases", "casas", "das", "pau", "quart", "pera", "colera", "torrent", "verges", "salt", "ger", "pals", "alp", "sils", "cabanes", "ordis", "osor", "llers", "mieres", "jafre", "foixa", "saus", "serinya", "escala", "breda", "amer", "pont de molins", "flaca", "urus", "ulla", "bolvir", "toses", "cistella", "juia", "quart", "sant mori", "garrigas", "porqueres", "beuda", "palau", "vilaur", "crespia", "regencos", "cabra", "cobra", "cobran", "cobren"]);
   const PREP = new Set(["de", "d", "en", "a", "al", "del", "entre", "y", "i", "vs", "o", "per", "por", "con", "amb", "sobre", "que", "desde", "hasta", "fins"]);
 
   // Partits (blocs dels resultats electorals)
@@ -421,7 +439,8 @@
           else if (buidaIni) return;
           else if (k.length >= 5 && e.k.length >= 5 && k[0] === e.k[0]) {
             // Aproximat: només si la finestra no és vocabulari de les dades
-            if (n === 1 && (VOCAB.has(fin[0]) || STOP.has(fin[0]) || XERRA.has(fin[0]))) return;
+            const nua = fin.filter((w) => !ART.has(w));
+            if (nua.length === 1 && (VOCAB.has(nua[0]) || STOP.has(nua[0]) || XERRA.has(nua[0]))) return;
             // …ni si, tret dels articles, només hi ha vocabulari («los bebés» ≠ Begues)
             const plenes = fin.filter((w) => !STOP.has(w) && !ART.has(w));
             if (plenes.length && plenes.every((w) => VOCAB.has(w) || XERRA.has(w))) return;
@@ -804,6 +823,62 @@
     return cap(esc(nomMun(m)) + " · " + esc(m.comarca), nom) + `<p class="pq-frase">${tx("zqa", esc(nomMun(m)), esc(m.zqa), fmt(z.n), z.n_cat)}</p><p class="pq-sub">${z.est.length ? tx("zqa_est", estZQA(z), D.anys && D.anys.amb_aire) : tx("zqa_sense")}</p>` + src + btnZQA(m);
   }
 
+  // Nacionalitats: quantes persones són (padró de l'INE) i, per als estrangers, d'on són
+  function notaNac(i, m) {
+    const x = m.x || {}, nn = x.nac_n || {}, nm = esc(nomMun(m));
+    if (/^nac_[A-Z]+$/.test(i.id)) {
+      const c = i.id.slice(4), n = nn[c], def = (window.mapaApi && window.mapaApi.nacs || {})[c];
+      if (!num(n) || !def) return "";
+      const cens = window.mapaApi.nacCens && window.mapaApi.nacCens.has(c), ex = cens && x.nac_ex_c ? x.nac_ex_c : x.nac_ex || (m.nac && m.nac.ex);
+      const rec = !cens && m.nac && m.nac.font === "idescat" && m.nac.tot && m.nac.tot[c] != null ? " " + tx("nac_recent", fmt(m.nac.tot[c]), m.nac.any) : "";
+      return `<p class="pq-nota">${tx("nac_nota", nm, fmt(n), def[LANG === "ca" ? 0 : 1], ex ? pct((100 * n) / ex, 1) : "—", ex ? fmt(ex) : "—")}${rec}</p>`;
+    }
+    const ex = x.nac_ex || (m.nac && m.nac.ex);
+    if (i.id === "nac_top_pct" && x.nac_top) return `<p class="pq-nota">${tx("nac_top_nota", nm, esc(nomPais(x.nac_top)), fmt(x.nac_top_n))}</p>`;
+    if (i.id === "estrangers" && m.nac && m.nac.p && m.nac.p.length) {
+      const l = m.nac.p.slice(0, 5).map(([c, n]) => `${esc(nomPais(c))} (${fmt(n)})`).join(", ");
+      return `<p class="pq-nota">${tx("estr_nota", nm, fmt(m.nac.ex), l)}${m.nac.any ? ` <small>${m.nac.font === "idescat" ? "Idescat" : "INE"}, ${m.nac.any}</small>` : ""}</p>`;
+    }
+    return "";
+  }
+
+  // Països que no són indicadors del mapa (Índia, Hondures, Gàmbia…): xifra de l'Idescat als municipis grans
+  let paisosTk = null;
+  function paisExtra(q) {
+    if (!paisosTk) {
+      paisosTk = [];
+      Object.entries(DIC.PAISOS || {}).forEach(([c, [g, txt]]) => txt.split(",").map((x) => norm(x).trim()).filter(Boolean).forEach((f) => paisosTk.push({ c, g, f: f.split(/\s+/) })));
+      paisosTk.sort((a, b) => b.f.length - a.f.length);
+    }
+    const ws = q.qs.map((o) => o.w);
+    for (const p of paisosTk) {
+      for (let k = 0; k + p.f.length <= ws.length; k++) if (p.f.every((w, j) => eqTok(ws[k + j], w))) return p;
+    }
+    return null;
+  }
+  function respPais(q, p) {
+    const nomR = nomPais(p.c) === p.c ? DIC.PAISOS[p.c][1].split(",").slice(-1)[0].trim() : nomPais(p.c), nomP = esc(nomR);
+    const amb = D.municipios.filter((m) => m.nac && m.nac.font === "idescat" && m.nac.tot);
+    const any_ = amb.length ? amb[0].nac.any : "";
+    if (q.muns.length) {
+      return q.muns.map((m) => {
+        const nm = esc(nomMun(m)), sobre = `${nm} · ${esc(m.comarca)}`;
+        if (m.nac && m.nac.font === "idescat" && m.nac.tot) {
+          const n = m.nac.tot[p.c];
+          if (!num(n)) return cap(sobre, tx("pais_tit", nomR)) + `<p class="pq-frase">${tx("pais_cap", nm, nomP, m.nac.any)}</p>` + botons(BYID.estrangers && BYID.estrangers.i, m);
+          return cap(sobre, tx("pais_tit", nomR)) + `<p class="pq-valor"><span class="pq-num">${fmt(n)}</span><span class="pq-unitat">${esc(LANG === "ca" ? "residents" : "residentes")} · ${m.nac.any}</span></p><p class="pq-frase">${tx("pais_n", nm, fmt(n), nomP, pct((100 * n) / m.nac.ex, 1), m.nac.any)}</p>` + botons(BYID.estrangers && BYID.estrangers.i, m);
+        }
+        const g = (m.x && m.x.nac_n && m.x.nac_n[p.g]) || null, gi = BYID["nac_" + p.g] && BYID["nac_" + p.g].i;
+        const def = (window.mapaApi && window.mapaApi.nacs || {})[p.g];
+        return cap(sobre, tx("pais_tit", nomR)) + `<p class="pq-frase">${tx("pais_grup", nm, nomP, def ? def[LANG === "ca" ? 0 : 1] : p.g, num(g) ? fmt(g) : "—")}</p>` + botons(gi || null, m);
+      }).join("");
+    }
+    const vals = amb.map((m) => ({ m, v: m.nac.tot[p.c] })).filter((o) => num(o.v)).sort((a, b) => b.v - a.v);
+    if (!vals.length) return noEntenc("");
+    const max = vals[0].v;
+    return cap(esc(LANG === "es" ? "Provincia de Girona" : "Província de Girona"), tx("pais_tit", nomR)) + `<p class="pq-frase">${tx("pais_rank", nomP, any_)}</p><ol class="pq-ranquing">${vals.map((o, k) => `<li><span class="pq-r-n">${k + 1}</span><button type="button" class="pq-r-nom" data-fitxa="${o.m.ine}">${esc(nomMun(o.m))}<small>${esc(o.m.comarca)}</small></button>${barra(o.v, max)}<span class="pq-r-v">${fmt(o.v)}</span></li>`).join("")}</ol>`;
+  }
+
   function respMun(q, i, m) {
     if (i.id === "alcalde") {
       const a = m.pol && m.pol.alcalde;
@@ -830,6 +905,7 @@
       const ra = BYID.cj_afil && BYID.cj_afil.i.t(m, aa), rr = BYID.cj_reta && BYID.cj_reta.i.t(m, aa);
       if (num(ra) && num(rr)) extra = `<p class="pq-nota">${tx("afil_nota", fmt(ra, 1), pct(rr, 0))}${i.id === "q_asal" ? " " + tx("asal_nota") : ""}</p>`;
     }
+    extra += notaNac(i, m);
     if (a && a !== serie(i).slice(-1)[0]) { const vu = valFn(i)(m); if (num(vu)) extra += `<p class="pq-nota">${tx("ultim", periode(i), i.f(vu))}</p>`; }
     return cap(sobre, nomCurt(i)) + avis +
       `<p class="pq-valor"><span class="pq-num">${esc(i.f(mv.v))}</span><span class="pq-unitat">${esc(nomLlarg(i))}${periode(i, a) ? ` · ${esc(periode(i, a))}` : ""}</span></p>` +
@@ -1142,6 +1218,8 @@
       const iSc = q.cands.length ? q.cands[0].sc : 0, nomesGi = !q.muns.length || (q.muns.length === 1 && q.muns[0].ine === "17079");
       if (!i && (!q.tema || g.fr) && (!q.muns.length || g.fr || g.sc >= 12)) return { tipus: "graf" };
       if (i && nomesGi && (!q.muns.length || g.cur) && ninds <= 1 && (!q.tema || g.fr) && g.sc > iSc * 1.15) return { tipus: "graf" };
+      // Una frase sencera d'un gràfic amb «y/i» («hospitales públicos y privados») no són dues dades del mapa
+      if (i && !q.muns.length && ninds > 1 && g.fr && g.sc >= 40 && g.sc > iSc * 1.15) return { tipus: "graf" };
     }
     // «Evolución de…» con un indicador sin serie (p. ej. el precio de hoy de la gasolina): mejor el gráfico histórico de la sección
     if (g && g.sc >= 8 && q.evol && i && !i.especial && !q.muns.length && serie(i).length <= 1) return { tipus: "graf" };
@@ -1188,6 +1266,7 @@
       else if (tipus === "sec") { html = await respSeccions(q, i, q.muns[0] || null); }
       else if (tipus === "tema") html = respTema(q, q.tema, q.muns[0] || null);
       else if (tipus === "multi") html = respMulti(q, q.inds, q.muns);
+      else if ((tipus === "resum" || tipus === "no") && paisExtra(q)) html = respPais(q, paisExtra(q));
       else if (tipus === "resum") html = `<p class="pq-frase">${q.ignora.length ? tx("no_tinc_mun", esc(nomMun(q.muns[0])), esc(q.ignora.join(" "))) : tx("nomes_mun", esc(nomMun(q.muns[0])))}</p>` + respResum(q.muns[0]) + chips(q.alt, tx("semblants"), q.muns[0].ine);
       else if (tipus === "comp" && !i) html = ["pob", "renda", "lloguer", "cj_atur"].map((id) => BYID[id] && respComparacio(q, BYID[id].i, q.muns)).filter(Boolean).map((h) => `<section class="pq-bloc">${h}</section>`).join("");
       else if (tipus === "no") html = noEntenc(chips(q.alt, tx("semblants")));

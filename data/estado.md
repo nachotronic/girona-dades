@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-03 14:55 UTC
+Última ejecución: 2026-12-04 12:30 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -66,14 +66,38 @@
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
+| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-04 09:38 | 2026-12-04 09:38 | mensual |
+| eurostat — Eurostat: PIB, valor afegit, ocupació, turisme i població de les regions europees (NUTS 3) | ok | 2026-12-04 11:56 | 2026-12-04 11:56 | anual |
+| banca — Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor) | ok | 2026-12-04 12:06 | 2026-12-04 12:06 | trimestral/mensual |
+| pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-04 12:07 | 2026-12-04 12:07 | mensual |
+| hospitals — Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital | avís | — | 2026-12-04 12:30 | anual |
+| sinistralitat — Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província | ok | 2026-12-04 12:30 | 2026-12-04 12:30 | anual |
 
 ## Detalle de la última ejecución
 
-### gbif: ok (354 s)
+### hospitals: avís (9 s)
 
 ```
-municipios: 221, 150171 registros precisos (≤1000 m), 0 con la lista de especies cortada
-secciones: 536, 108166 registros precisos (≤100 m)
-ámbito: 1026980 registros, 1000 especies; precisos 150118
-nombres: 383 especies, 214 con nombre en catalán, 279 en castellano
+ERROR CNH 2005: RuntimeError: zip sin Excel: ['CNH 2005.txt']
+ERROR CNH 2013: RuntimeError: zip sin Excel: ['CNH2013_BD.mdb']
+ERROR CNH 2014: RuntimeError: zip sin Excel: ['CNH2014.mdb']
+ERROR CNH 2015: RuntimeError: zip sin Excel: ['CNH2015.mdb']
+ERROR CNH 2016: RuntimeError: zip sin Excel: ['CNH2016.mdb']
+ERROR CNH 2017: RuntimeError: zip sin Excel: ['CNH_2017.mdb']
+ERROR CNH 2018: RuntimeError: zip sin Excel: ['CNH_2018.mdb']
+ERROR CNH 2019: RuntimeError: zip sin Excel: ['CNH_2019.mdb']
+CNH 2020: 837 hospitales, 157249 camas; Girona 2927
+CNH 2021: 831 hospitales, 158648 camas; Girona 2927
+CNH 2022: 832 hospitales, 158567 camas; Girona 2941
+CNH 2023: 845 hospitales, 159049 camas; Girona 2941
+CNH 2024: 840 hospitales, 159587 camas; Girona 2944
+CNH 2025: 848 hospitales, 159679 camas; Girona 2944
+```
+
+### sinistralitat: ok (3 s)
+
+```
+Idescat AEC 15317 provincies: 0 años (…)
+Idescat AEC 15318 comarques: 0 años (…)
+Idescat AEC 16000 incidencia: 0 años (…)
 ```

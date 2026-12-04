@@ -119,6 +119,15 @@ renta:
     nivel: [municipio, comarca]
     frecuencia: anual
     estado: por_confirmar
+  - id: imv
+    nombre: Ingreso Mínimo Vital, dosier mensual por comunidad y provincia
+    organismo: Seguridad Social (INSS)
+    url: https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/cbe2fda1-3ac7-4bc8-a5ec-06c178839e11/0e716715-d290-4745-a74a-28cc1c3bc9ea
+    nivel: [provincia]
+    nota: no se publica por municipio (el mapa municipal de elDiario.es de 2025 eran datos no publicados)
+    frecuencia: mensual
+    años: 2024-
+    estado: comprobada
 hacienda_transportes:
   - id: hacienda_conprel
     nombre: Presupuestos y liquidaciones de entidades locales
@@ -430,3 +439,44 @@ eleccions:
     estado: comprobada
     licencia: CC BY 4.0 (República, CC BY-NC-SA 4.0)
     nota: Solo se usan las convocatorias que no publica la Generalitat (antes de 2010) y las nuevas mientras la Generalitat no las tenga. Votos agrupados por familias políticas.
+
+europa:
+  - id: eurostat
+    nombre: Cuentas regionales, empleo, turismo y demografía por regiones NUTS 3
+    organismo: Eurostat
+    url: https://ec.europa.eu/eurostat/web/regions/database
+    conjuntos: [nama_10r_3gdp, nama_10r_3gva, nama_10r_3empers, tour_occ_nin3, demo_r_gind3]
+    nivel: [provincia]
+    frecuencia: anual
+    estado: comprobada
+    nota: Girona = ES512. La OCDE (TL3) repite las mismas cifras y su API bloquea el runner; no se usa.
+  - id: banca
+    nombre: Créditos y depósitos por provincia (cuadro 4.28) y Euríbor
+    organismo: Banco de España y Banco Central Europeo
+    url: https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0428.csv
+    nivel: [provincia]
+    frecuencia: trimestral/mensual
+    estado: comprobada
+  - id: pensions
+    nombre: Pensiones contributivas en vigor por provincia, clase, sexo y tramo de importe
+    organismo: Seguridad Social
+    url: https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24
+    nivel: [provincia]
+    frecuencia: mensual
+    estado: comprobada
+    nota: Solo se publica el último mes; se acumula mes a mes desde 2026-11.
+  - id: sinistralitat
+    nombre: Accidentes de trabajo con baja por provincia, comarca, sector y gravedad
+    organismo: Departament d'Empresa i Treball (Anuari estadístic de Catalunya, Idescat)
+    url: https://www.idescat.cat/indicadors/?id=aec&n=15318
+    nivel: [comarca, provincia]
+    frecuencia: anual
+    estado: comprobada
+    nota: El Ministerio de Trabajo (www.mites.gob.es) no responde desde GitHub. Solo se publica el último año; se acumula.
+  - id: hospitals
+    nombre: Catálogo Nacional de Hospitales (camas, clase, dependencia, concierto y equipos de alta tecnología)
+    organismo: Ministerio de Sanidad
+    url: https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/home.htm
+    nivel: [hospital, municipio, provincia]
+    frecuencia: anual
+    estado: comprobada
