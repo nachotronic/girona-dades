@@ -2,7 +2,7 @@
 
 Lee data/processed/banca/ (fuentes/banca.py) y la población semestral del INE de data/processed/imv/poblacio.csv.
 Créditos y depósitos «de otros sectores residentes» = hogares y empresas (sin administraciones públicas).
-Cataluña y España = suma de provincias (el BdE deja una parte «sin clasificar por provincia», que no se cuenta).
+Cataluña y España = suma de provincias (sin la parte «sin clasificar por provincia» ni la banca electrónica, que el BdE no reparte).
 
 construir() devuelve {"prov": {id: gráfico}, "resum": texto}; ids bde_cred, bde_dep, bde_ratio, euribor.
 """
@@ -41,7 +41,9 @@ def construir() -> dict:
     for c, k in CAT.items():
         for n in [PROVINCIAS[c]["nom"], *PROVINCIAS[c].get("alt", [])]:
             noms[n] = k
-    fora = {"Total nacional", "Sin clasificar por provincia"}
+    # Fuera: totales, banca electrónica y desgloses «A la vista. …» / «A plazo. …»
+    fora = {"Total nacional", "Sin clasificar por provincia", "Banca electrónica"}
+    b = b[~b["prov"].str.contains(r"\. ", regex=True)]
     b["zona"] = b["prov"].map(noms)
     esp = b[~b["prov"].isin(fora)].groupby(["trimestre", "serie"], as_index=False)["valor"].sum().assign(zona="esp")
     cat = b[b["zona"].notna()].groupby(["trimestre", "serie"], as_index=False)["valor"].sum().assign(zona="cat")
