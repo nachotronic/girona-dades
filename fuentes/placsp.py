@@ -19,6 +19,7 @@ from __future__ import annotations
 import datetime as dt
 import io
 import tempfile
+import time
 import zipfile
 
 import pandas as pd
@@ -30,6 +31,7 @@ from .comun import carpeta, get
 BASE = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_{}.zip"
 NUTS = {"08": "ES511", "17": "ES512", "25": "ES513", "43": "ES514"}
 DES = 2018
+LIMIT_S = 100 * 60  # por ejecución; los años que falten se leen en las siguientes
 COLS = ["id", "actualitzat", "estat", "organ", "pare", "tipus", "procediment", "objecte", "nuts", "municipi", "pressupost",
         "resultat", "ofertes", "adjudicatari", "import_adjudicacio", "data_adjudicacio", "cpv"]
 
@@ -101,24 +103,26 @@ def ejecutar(periodes: list[str] | None = None) -> str:
             periodes += [f"{avui.year - 1}{m:02d}" for m in range(1, 13)]
     # Los años cerrados y los meses ya pasados se leen una vez; el mes en curso, siempre
     actual = f"{avui.year}{avui.month:02d}"
-    pend = [p for p in periodes if p not in fets or p == actual]
+    pend = sorted((p for p in periodes if p not in fets or p == actual), reverse=True)  # lo más reciente primero
     f = d / "contractes.csv"
-    ant = pd.read_csv(f, dtype=str) if f.exists() else pd.DataFrame(columns=COLS)
-    lin, noves = [], []
+    lin, t0 = [], time.monotonic()
     for p in pend:
+        if time.monotonic() - t0 > LIMIT_S:
+            lin.append(f"tiempo agotado: quedan {len(pend) - pend.index(p)} periodos para la próxima vez")
+            break
         try:
             files = _periode(p, nuts)
         except Exception as x:  # noqa: BLE001 - un periodo que falta no debe parar los demás
             lin.append(f"ERROR {p}: {type(x).__name__}: {str(x)[:120]}")
             continue
-        noves += files
-        fets.add(p)
-        lin.append(f"{p}: {len(files)} entradas del ámbito")
-    if noves:
-        nou = pd.DataFrame(noves, columns=COLS).astype(str).replace("None", "")
+        # Se guarda tras cada periodo: si el trabajo se corta, lo hecho queda
+        ant = pd.read_csv(f, dtype=str) if f.exists() else pd.DataFrame(columns=COLS)
+        nou = pd.DataFrame(files, columns=COLS).astype(str).replace("None", "")
         tot = pd.concat([ant, nou], ignore_index=True).sort_values("actualitzat").drop_duplicates("id", keep="last")
-        tot.sort_values(["actualitzat"]).to_csv(f, index=False)
-        lin.append(f"total: {len(tot)} licitaciones ({tot['actualitzat'].min()[:10]} – {tot['actualitzat'].max()[:10]})")
+        tot.to_csv(f, index=False)
+        fets.add(p)
+        fets_f.write_text("\n".join(sorted(fets)) + "\n")
+        lin.append(f"{p}: {len(files)} entradas del ámbito ({time.monotonic() - t0:.0f} s); total {len(tot)}")
     fets_f.write_text("\n".join(sorted(fets)) + "\n")
     return "\n".join(lin) or "PLACSP: nada nuevo"
 
