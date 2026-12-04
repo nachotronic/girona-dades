@@ -132,6 +132,13 @@ for k, u in {"ss_edpr": "88c183bb-80a1-420a-add2-093c06cc65a5/EDPR202611.xlsx", 
     CANDIDATAS_E[k] = SSW + u + "?MOD=AJPERES"
 CANDIDATAS_E["cnh_xlsx"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/docs/CNH_2025.xlsx"
 
+# Ronda: formulario de subastas del BOE y PLACSP
+CANDIDATAS_E = {}
+CANDIDATAS_E["boe_form"] = "https://subastas.boe.es/subastas_ava.php"
+CANDIDATAS_E["boe_reg"] = "https://subastas.boe.es/reg/subastas_ava.php"
+CANDIDATAS_E["placsp_sindicacion"] = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
+CANDIDATAS_E["placsp_datosabiertos"] = "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx"
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
