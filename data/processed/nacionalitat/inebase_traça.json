@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "padre": 11555,
+  "cami": "",
+  "mida": 24426,
+  "enllaços": [
+   [
+    "en/index.htm?padre=11555",
+    "English"
+   ],
+   [
+    "index.htm?padre=10607",
+    "Censo de Población y Viviendas"
+   ],
+   [
+    "?padre=11555&capsel=11398",
+    "Cifras de población"
+   ],
+   [
+    "?padre=11555&capsel=11529",
+    "Resultados nacionales, por comunidades autónomas y provincias"
+   ],
+   [
+    "?padre=11555&capsel=11531",
+    "Resultados por islas y municipios"
+   ],
+   [
+    "?padre=11555&capsel=11532",
+    "Resultados por municipios"
+   ],
+   [
+    "?padre=11555&capsel=11100",
+    "Resultados por secciones censales"
+   ]
+  ]
+ },
+ {
+  "padre": 10607,
+  "cami": " / Censo de Población y Viviendas",
+  "mida": 23535,
+  "enllaços": [
+   [
+    "en/index.htm?padre=10607",
+    "English"
+   ],
+   [
+    "?padre=10607&capsel=11555",
+    "Censo anual de población 2021-2026"
+   ],
+   [
+    "?padre=10607&capsel=10608",
+    "Censo anual de población (Educación y Relación con la actividad) 2021-2024"
+   ],
+   [
+    "?padre=10607&capsel=11676",
+    "Censo anual de población (Ocupación y actividad) 2021-2024"
+   ],
+   [
+    "?padre=10607&capsel=11805",
+    "Censo anual de población (Años de llegada y residencia anterior) 2021-2025"
+   ],
+   [
+    "?padre=10607&capsel=12790",
+    "Censo anual de población (Estado civil) 2021-2025"
+   ]
+  ]
+ }
+]
