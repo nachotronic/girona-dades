@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-04 09:38 UTC
+Última ejecución: 2026-12-04 12:13 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@
 | provincia — INE, sèries de la província | ok | 2026-12-03 10:55 | 2026-12-03 10:55 | mensual |
 | emex — Idescat, El municipi en xifres | ok | 2026-11-30 15:21 | 2026-11-30 15:21 | anual |
 | educacio — Departament d'Educació i INE, cens 2021 | ok | 2026-11-30 15:22 | 2026-11-30 15:22 | anual |
-| nacionalitat — INE i Idescat, població per nacionalitat | ok | 2026-11-30 15:23 | 2026-11-30 15:23 | anual |
+| nacionalitat — INE i Idescat, població per nacionalitat | avís | 2026-11-30 15:23 | 2026-12-04 12:13 | anual |
 | universitaris — Idescat, mobilitat universitària | ok | 2026-11-30 15:23 | 2026-11-30 15:23 | anual |
 | conjuntura — SEPE, atur i contractes | ok | 2026-12-03 10:49 | 2026-12-03 10:49 | mensual |
 | emergencies — Bombers, Agents Rurals i incendis forestals | ok | 2026-12-03 11:51 | 2026-12-03 11:51 | mensual (Bombers) / anual |
@@ -70,10 +70,14 @@
 
 ## Detalle de la última ejecución
 
-### imv: ok (4 s)
+### nacionalitat: avís (21 s)
 
 ```
-IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total
-Girona 2026-10: 12,367 hogares, 42,654 personas
-población: 245 filas, 2002-01–2026-01
+taules per secció (INEbase cens anual): 0
+idescat 6000: 3290 filas, 7 municipios, columnas ['YEAR', 'MUN', 'COUNTRY_G', 'SEX', 'CONCEPT', 'valor']
+idescat 16352: 35055 filas, 26 municipios, columnas ['YEAR', 'MUN', 'AGE', 'NATION', 'SEX', 'CONCEPT', 'valor']
+tablas Girona: {'nacionalitats': [33790], 'edat_nacionalitat': [33789]}
+
+Ficheros restaurados (habrían perdido más de la mitad):
+data/processed/nacionalitat/idescat_paisos.csv.gz: 50 KB -> 16 KB, restaurat
 ```
