@@ -167,6 +167,13 @@
   "durada": 64,
   "resum": "certificados: 155560 únicos, 96% con sección, hasta 2026-11-28\nrecarga: 350 puntos\ngasolineras: 277 hoy, 203 meses (0 nuevos), refs {'cat': {'g95': 1.509, 'diesel': 1.724, 'g98': 1.685, 'glp': 1.179}, 'esp': {'g95': 1.509, 'diesel': 1.749, 'g98': 1.688, 'glp': 1.169}}\ncobertura: Cobertura_BA_España_2021-2025_MUN_PROV_CCAA_Nacional_datosgob_DEF.xlsx/Municipio_%hogar: 221 municipios, 27 columnas (4G, 5G, 5G-Banda 3,5GHz, Cob. 100Mbps condiciones máxima demanda, Cob. 1Gbps descarga condiciones máxima demanda, Cob. 30Mbps condiciones máxima demanda, FTTH, HFC, Inalámbrico fijo); Cobertura_BA_España_2021-2025_MUN_PROV_CCAA_Nacional_datosgob_DEF.xlsx/Municipio_%viviendas: 221 municipios, 42 columnas (4G, 5G, 5G-Banda 3,5GHz, Cob. 100Mbps, Cob. 100Mbps condiciones máxima demanda, Cob. 1Gbps descarga condiciones máxima demanda, Cob. 30Mbps, Cob. 30Mbps condiciones máxima demanda, FTTH, HFC, Inalámbrico fijo); cobertura_ba_espana_2013-2020_esp_mun_prov_ccaa_nacional_datosgob.xlsx/Municipio: 221 municipios, 106 columnas (ADSL 10Mbps, ADSL 2Mbps, Cob. 100Mbps, Cob. 10Mbps, Cob. 2Mbps, Cob. 30Mbps, Cob. 30Mbps criterio A.E., FTTH, HFC, HSPA, Inal. 2Mbps, Inal. 30Mbps, Inal. 30Mbps criterio A.E., LTE, VDSL 30Mbps)\n\nFicheros restaurados (habrían perdido más de la mitad):\ndata/processed/energia/cobertura_fulls.txt: 2 KB -> 0 KB, restaurat"
  },
+ "eurostat": {
+  "estat": "ok",
+  "intent": "2026-12-04T11:45:06Z",
+  "ok": "2026-12-04T11:45:06Z",
+  "durada": 18,
+  "resum": "nama_10r_3gdp: 94326 filas, 1346 regiones, 2000–2024\nnama_10r_3gva: 1518 filas, 6 regiones, 2000–2024\nnama_10r_3empers: 1518 filas, 6 regiones, 2000–2024\ntour_occ_nin3: 17055 filas, 1312 regiones, 2020–2025\ndemo_r_gind3: 201056 filas, 1619 regiones, 2000–2026"
+ },
  "exportacions": {
   "estat": "ok",
   "intent": "2026-11-30T16:53:30Z",

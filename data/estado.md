@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-04 09:38 UTC
+Última ejecución: 2026-12-04 11:45 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -67,13 +67,16 @@
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
 | imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-04 09:38 | 2026-12-04 09:38 | mensual |
+| eurostat — Eurostat: PIB, valor afegit, ocupació, turisme i població de les regions europees (NUTS 3) | ok | 2026-12-04 11:45 | 2026-12-04 11:45 | anual |
 
 ## Detalle de la última ejecución
 
-### imv: ok (4 s)
+### eurostat: ok (18 s)
 
 ```
-IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total
-Girona 2026-10: 12,367 hogares, 42,654 personas
-población: 245 filas, 2002-01–2026-01
+nama_10r_3gdp: 94326 filas, 1346 regiones, 2000–2024
+nama_10r_3gva: 1518 filas, 6 regiones, 2000–2024
+nama_10r_3empers: 1518 filas, 6 regiones, 2000–2024
+tour_occ_nin3: 17055 filas, 1312 regiones, 2020–2025
+demo_r_gind3: 201056 filas, 1619 regiones, 2000–2026
 ```
