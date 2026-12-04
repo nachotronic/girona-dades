@@ -95,7 +95,7 @@ def construir() -> dict:
                 u = t.index[-1]
                 abs_[k] = {"n": int(t.iloc[-1]), "d": int(t.iloc[-1] - t.get(f"{int(u[:4]) - 1}{u[4:]}", float("nan"))) if f"{int(u[:4]) - 1}{u[4:]}" in t.index else None}
         if series:
-            G["cv_pob"] = {"tipus": "linia", "u": "%", "dec": 1, "zero": False, "series": series, "abs": abs_}
+            G["cv_pob"] = {"tipus": "linia", "u": "%", "dec": 2, "zero": False, "series": series, "abs": abs_}
 
     # ECV: pobreza o exclusión (AROPE), con sus componentes en el titular
     v = d[d["taula"] == "ecv_arope"]
@@ -197,7 +197,7 @@ def construir() -> dict:
             pc = pc[pc["periodo"] == pc["periodo"].max()]["valor"].sum() if len(pc) else None
             mx = eu.loc[eu["valor"].idxmax()]
             G["cv_deute"] = {"tipus": "linia", "u": "%", "dec": 1, "noms": "cv_deute", "series": series,
-                             "abs": {"mm": _r(u["valor"] / 1e6, 1), "hab": _r(u["valor"] * 1000 / pc, 0) if pc else None,
+                             "abs": {"mm": _r(u["valor"] / 1e3, 0), "hab": _r(u["valor"] * 1000 / pc, 0) if pc else None,
                                      "tri": f"{u['trimestre'][:4]}T{(int(u['trimestre'][5:7]) + 2) // 3}"}}
 
     # Listas de espera quirúrgica por comunidad (SISLE, Ministerio de Sanidad)
@@ -212,12 +212,13 @@ def construir() -> dict:
         if series:
             ab = {}
             for z in ("cat", "esp"):
-                for k in ("taxa", "pacients"):
+                for k in ("taxa", "pacients", "mes6", "cons_dies"):
                     t = s_[(s_["zona"] == z) & (s_["serie"] == k)].sort_values("periodo")
-                    ab.setdefault(z, {})[k] = _r(t["valor"].iloc[-1], 2 if k == "taxa" else 0) if len(t) else None
+                    ab.setdefault(z, {})[k] = _r(t["valor"].iloc[-1], 1 if k in ("taxa", "mes6") else 0) if len(t) else None
             rk = s_[(s_["serie"] == "dies") & (s_["periodo"] == s_["periodo"].max()) & ~s_["zona"].isin(["esp"])].sort_values("valor", ascending=False)
             ab["pos"] = int(rk["zona"].tolist().index("cat") + 1) if "cat" in rk["zona"].tolist() else None
             ab["n"] = len(rk)
+            ab["per"] = s_["periodo"].max()
             G["cv_espera"] = {"tipus": "linia", "u": "dies", "dec": 0, "series": series, "abs": ab}
 
     res["resum"] = f"comparativa: {sorted(G)}"

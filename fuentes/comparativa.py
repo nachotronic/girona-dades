@@ -9,7 +9,7 @@ INE (API Tempus, servicios.ine.es):
   28191  Encuesta anual de estructura salarial: ganancia media anual por sexo y CCAA
   79662  ETCL: coste laboral por trabajador y mes por CCAA (trimestral)
   75808  Índice de comercio al por menor por CCAA, precios constantes (mensual)
-  56945  Estadística Continua de Población: población residente por provincia (trimestral; se filtra
+  59589  Estadística Continua de Población: población residente por provincia (trimestral; se filtra
          «todas las edades» porque la tabla entera supera el límite de la API)
 
 Banco de España, Boletín estadístico, capítulo 13 (deuda según el Protocolo de Déficit Excesivo):
@@ -97,11 +97,11 @@ def _taula(ident: str, freq: str, nult: int = 400) -> list[tuple]:
 
 
 def _ecp() -> list[tuple]:
-    """Población residente por provincia, todas las edades (56945). La tabla entera supera el límite de volumen
+    """Población residente por provincia, todas las edades (59589, con los trimestres provisionales). La tabla entera supera el límite de volumen
     de la API: se pide provincia a provincia (tv=115:<id>) con «todas las edades» (tv=356:15668)."""
     out = []
     for z, tv in {"gi": "115:18", "bcn": "115:9", "lle": "115:26", "tar": "115:43", "esp": "349:16473"}.items():
-        d = get(f"{API}/DATOS_TABLA/56945?tv=356:15668&tv={tv}&nult=300&tip=A", timeout=600).json()
+        d = get(f"{API}/DATOS_TABLA/59589?tv=356:15668&tv={tv}&nult=300&tip=A", timeout=600).json()
         if isinstance(d, dict):
             raise RuntimeError(f"{z}: {str(d)[:200]}")
         s = next((x for x in d if x.get("Nombre", "").startswith("Total") and "Hombres" not in x["Nombre"] and "Mujeres" not in x["Nombre"]), None)
@@ -278,9 +278,9 @@ def ejecutar() -> str:
     try:
         f = _ecp()
         files += f
-        lin.append(f"INE 56945 (ecp): {len(f)} valores, último {max(x[3] for x in f)}")
+        lin.append(f"INE 59589 (ecp): {len(f)} valores, último {max(x[3] for x in f)}")
     except Exception as e:  # noqa: BLE001
-        lin.append(f"INE 56945 (ecp): ERROR {type(e).__name__}: {str(e)[:120]}")
+        lin.append(f"INE 59589 (ecp): ERROR {type(e).__name__}: {str(e)[:120]}")
     try:
         b = _bde()
         pd.DataFrame(b, columns=["serie", "zona", "trimestre", "valor"]).to_csv(d / "bde.csv", index=False)

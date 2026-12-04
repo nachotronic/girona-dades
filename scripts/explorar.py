@@ -4,6 +4,7 @@ Se ejecuta en GitHub Actions (workflow explorar.yml). Escribe:
   exploracion/informe.md        tabla con estado HTTP, tipo y tamaño
   exploracion/muestras/<id>.*   primeros 150 KB de cada respuesta
 """
+import os
 import pathlib
 import re
 import time
@@ -367,8 +368,30 @@ def extension(tipo: str) -> str:
     return "txt"
 
 
+def prova_comparativa() -> None:
+    """Ejecuta la parte de fuentes/comparativa.py que no llega desde fuera de GitHub (BdE y Sanidad)."""
+    import csv, sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+    from fuentes import comparativa
+    d = SALIDA / "comparativa"
+    d.mkdir(parents=True, exist_ok=True)
+    try:
+        b = comparativa._bde()
+        with open(d / "bde.csv", "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["serie", "zona", "trimestre", "valor"]); w.writerows(b)
+    except Exception as e:  # noqa: BLE001
+        (d / "bde_error.txt").write_text(repr(e))
+    s, err = comparativa._sisle()
+    with open(d / "sisle.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["serie", "zona", "periodo", "valor"]); w.writerows(s)
+    (d / "sisle_log.txt").write_text("\n".join(err) + f"\n{len(s)} filas, {len({x[2] for x in s})} semestres\n")
+
+
 def main() -> None:
     MUESTRAS.mkdir(parents=True, exist_ok=True)
+    if os.environ.get("NOMES_COMPARATIVA"):
+        prova_comparativa()
+        return
     filas = ["| id | estado | tipo | tamaño | url final |", "| --- | --- | --- | --- | --- |"]
     for clave, url in CANDIDATAS_E.items():
         try:
