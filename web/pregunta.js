@@ -422,6 +422,9 @@
           else if (k.length >= 5 && e.k.length >= 5 && k[0] === e.k[0]) {
             // Aproximat: només si la finestra no és vocabulari de les dades
             if (n === 1 && (VOCAB.has(fin[0]) || STOP.has(fin[0]) || XERRA.has(fin[0]))) return;
+            // …ni si, tret dels articles, només hi ha vocabulari («los bebés» ≠ Begues)
+            const plenes = fin.filter((w) => !STOP.has(w) && !ART.has(w));
+            if (plenes.length && plenes.every((w) => VOCAB.has(w) || XERRA.has(w))) return;
             const max = e.k.length >= 9 ? 2 : 1;
             const d = lev(k, e.k, max);
             if (d > max) return;
@@ -531,6 +534,8 @@
   // ---------------------------------------------------------------- Anàlisi de la pregunta
   function analitza(raw, forcat) {
     const tk = toks(String(raw).replace(/,/g, " y "));
+    // Primer els gràfics: les seves paraules entren al vocabulari i no es confonen amb municipis («bebés» ≠ Begues)
+    grafics();
     const { res, usat } = entitats(raw, tk);
     const txt = " " + tk.join(" ") + " ";
     const has = (...w) => w.some((x) => tk.includes(x));

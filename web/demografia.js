@@ -117,7 +117,8 @@
   // (terrText de provincia.js) i el mapa d'Espanya ressalta les províncies catalanes.
   const PROVS = window.TERR ? ["08", "17", "25", "43"] : ["17"];
   if (window.TERR) {
-    const terr = (t) => (window.terrText ? window.terrText(t) : t).replace(/(de la |la )?província de Girona/g, "Catalunya").replace(/(de la |la )?provincia de Girona/g, "Cataluña");
+    const terr = (t) => (window.terrText ? window.terrText(t) : t).replace(/(de la |la )?província de Girona/g, "Catalunya").replace(/(de la |la )?provincia de Girona/g, "Cataluña")
+      .replace(/regió sanitària de Girona/g, "Catalunya").replace(/región sanitaria de Girona/g, "Cataluña");
     const reescriu = (v) => (typeof v === "function" ? (...a) => terr(v(...a)) : Array.isArray(v) ? v.map(reescriu) : typeof v === "string" ? terr(v) : v);
     ["ca", "es"].forEach((l) => Object.keys(TX[l]).forEach((k) => { if (!/_noms$/.test(k)) TX[l][k] = reescriu(TX[l][k]); }));
     Object.assign(TX.ca, {
@@ -329,8 +330,8 @@
     const hR = window.TERR ? PROVS.filter(pos).sort((a, b) => pos(a) - pos(b)).map((c) => `${nomProv(c)} <b>${pos(c)}a</b> (${fmtInd(v[c], dec)})`).join(", ") : r;
     document.getElementById("dem-esp-h").innerHTML = r ? tx("h_m", hR, n, fmtInd(v[PROVS[0]], dec), esp != null ? fmtInd(esp, dec) : null) : "";
     const rq = ord.slice(0, 10);
-    PROVS.forEach((c) => { const k = pos(c); if (k > 10) rq.push(ord[k - 1]); });
-    document.getElementById("dem-esp-rq").innerHTML = barres(rq.map(([c, x], k) => [`${k < 10 ? k + 1 : pos(c)}. ${PROVS.includes(c) ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, x, "", PROVS.includes(c) ? "ex-gi" : "pg-bg-esp"]), (x) => fmtInd(x, dec));
+    PROVS.map(pos).filter((k) => k > 10).sort((a, b) => a - b).forEach((k) => rq.push(ord[k - 1]));
+    document.getElementById("dem-esp-rq").innerHTML = barres(rq.map(([c, x], k) => [`${pos(c)}. ${PROVS.includes(c) ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, x, "", PROVS.includes(c) ? "ex-gi" : "pg-bg-esp"]), (x) => fmtInd(x, dec));
     document.getElementById("dem-esp-font").textContent = tx("font_m");
   }
   function controlsEsp() {

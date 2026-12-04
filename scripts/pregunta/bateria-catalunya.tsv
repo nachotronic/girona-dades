@@ -52,3 +52,8 @@ Mezquitas en Vic	cul_ct_isl	Vic	mun
 Centros de culto en Manresa	cul_ct_h|cul_ct_n	Manresa	mun
 Comercios en Igualada	com_est_h|com_n	Igualada	mun
 Locales vacíos en Mataró	com_buits	Mataró	mun
+Nombres de los bebés	graf:noms		graf
+Defunciones semana a semana	graf:dm_setm		graf
+Turistas extranjeros en Salou	tur_mov_rec|tur_mov_rec_h	Salou	mun
+Pisos turísticos en Cadaqués	tur_vte_pct|tur_hut_viv|tur_vte_pl_h|hut	Cadaqués	mun
+Accidentes de tráfico en Sabadell	acc_s_n|acc_s_mfg_h|acc_s_mfg_h5	Sabadell	mun
