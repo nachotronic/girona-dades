@@ -122,6 +122,16 @@ CANDIDATAS_E["mites_http"] = "http://www.mites.gob.es/es/estadisticas/condicione
 CANDIDATAS_E["socrata_accidents"] = "https://api.us.socrata.com/api/catalog/v1?domains=analisi.transparenciacatalunya.cat&q=accidents%20de%20treball&limit=20"
 CANDIDATAS_E["bde_be0428_full"] = "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0428.csv"
 
+# Tercera ronda: pensiones por provincia (Seguridad Social) y Catálogo Nacional de Hospitales
+CANDIDATAS_E = {}
+SSW = "https://www.seg-social.es/wps/wcm/connect/wss/"
+for k, u in {"ss_edpr": "88c183bb-80a1-420a-add2-093c06cc65a5/EDPR202611.xlsx", "ss_trpr": "7c80b6ff-9a04-439b-af3a-8ae5858456d3/TRPR202611.xlsx",
+             "ss_s": "85c56f05-1d11-4a4b-974f-14c4e5386427/S202611.xlsx", "ss_reg": "d6861a1d-a8ae-4791-b054-59a84eb6d250/REG202611.xlsx"}.items():
+    CANDIDATAS_E[k + ".zip"] = None
+    CANDIDATAS_E.pop(k + ".zip")
+    CANDIDATAS_E[k] = SSW + u + "?MOD=AJPERES"
+CANDIDATAS_E["cnh_xlsx"] = "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/docs/CNH_2025.xlsx"
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
@@ -337,7 +347,7 @@ def main() -> None:
                 filas.append(f"| {clave} | {r.status_code} | zip | {len(r.content)} | {url} |")
                 continue
             r = requests.get(url, headers=UA, timeout=120, stream=True)
-            contenido = r.raw.read(LIMITE * 20 if clave.startswith(("ine_", "idescat_", "socrata_", "aena_", "dgt_")) else LIMITE, decode_content=True)
+            contenido = r.raw.read(LIMITE * 20 if clave.startswith(("ine_", "idescat_", "socrata_", "aena_", "dgt_", "ss_", "cnh_")) else LIMITE, decode_content=True)
             tipo = r.headers.get("content-type", "")
             (MUESTRAS / f"{clave}.{extension(tipo)}").write_bytes(contenido)
             filas.append(f"| {clave} | {r.status_code} | {tipo.split(';')[0]} | {r.headers.get('content-length', len(contenido))} | {r.url} |")
