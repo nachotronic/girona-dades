@@ -4,7 +4,7 @@ quirúrgica por comunidad (SISLE) y población trimestral por provincia (ECP).
 
 Lee data/processed/comparativa/ (fuentes/comparativa.py). Casi todo es dato de comunidad autónoma: las series van
 con las claves «cat» (Cataluña) y «esp» (España). La población sí es provincial: «gi» es el ámbito de la web
-(Girona, o Cataluña en la web de Cataluña) y en la de Cataluña se añaden bcn, lle y tar.
+(Girona, o Cataluña entera en la web de Cataluña).
 
 construir() devuelve {"prov": {id: gráfico}, "resum": texto}; ids cv_*.
 """
@@ -81,7 +81,7 @@ def construir() -> dict:
     if len(e):
         cat = e[e["zona"].isin(["gi", "bcn", "lle", "tar"])].groupby("periodo", as_index=False)["valor"].sum().assign(zona="cat")
         e = pd.concat([e[["zona", "periodo", "valor"]], cat], ignore_index=True)
-        zones = {"gi": "cat", "bcn": "bcn", "lle": "lle", "tar": "tar", "esp": "esp"} if multi else {"gi": "gi", "cat": "cat", "esp": "esp"}
+        zones = {"gi": "cat", "esp": "esp"} if multi else {"gi": "gi", "cat": "cat", "esp": "esp"}
         series, abs_ = {}, {}
         for k, z in zones.items():
             t = e[e["zona"] == z].set_index("periodo")["valor"].sort_index()

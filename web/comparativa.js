@@ -8,8 +8,8 @@
   if (!window.PG) return;
   const ca = {
     cv_pob: ["Població", "Creixement de la població en un any (%)"],
-    h_cv_pob: (n, f, d, p, c, e) => `La província té <b>${n} habitants</b> (${f}), ${d} més que un any abans: <b>${p}</b>.${c ? ` Catalunya, ${c};` : ""} Espanya, ${e}.`,
-    h_cv_pob_menys: (n, f, d, p, c, e) => `La província té <b>${n} habitants</b> (${f}), ${d} menys que un any abans: <b>${p}</b>.${c ? ` Catalunya, ${c};` : ""} Espanya, ${e}.`,
+    h_cv_pob: (n, f, d, p, c, e) => `Hi ha <b>${n} habitants</b> a la província (${f}), ${d} més que un any abans: <b>${p}</b>.${c ? ` Catalunya, ${c};` : ""} Espanya, ${e}.`,
+    h_cv_pob_menys: (n, f, d, p, c, e) => `Hi ha <b>${n} habitants</b> a la província (${f}), ${d} menys que un any abans: <b>${p}</b>.${c ? ` Catalunya, ${c};` : ""} Espanya, ${e}.`,
     cv_arope: ["Pobresa o exclusió", "Població en risc de pobresa o exclusió social, taxa AROPE (%)"],
     h_cv_arope: (c, a, e, p, m) => `A Catalunya, el <b>${c}</b> de la població està en risc de pobresa o exclusió social (${a}), davant del ${e} d'Espanya. El ${p} viu per sota del llindar de pobresa i el ${m} pateix carència material i social severa.`,
     cv_gini: ["Desigualtat", "Índex de Gini de la renda (0 = tothom igual; 100 = una persona ho té tot)"],
@@ -41,8 +41,8 @@
   };
   const es = {
     cv_pob: ["Población", "Crecimiento de la población en un año (%)"],
-    h_cv_pob: (n, f, d, p, c, e) => `La provincia tiene <b>${n} habitantes</b> (${f}), ${d} más que un año antes: <b>${p}</b>.${c ? ` Cataluña, ${c};` : ""} España, ${e}.`,
-    h_cv_pob_menys: (n, f, d, p, c, e) => `La provincia tiene <b>${n} habitantes</b> (${f}), ${d} menos que un año antes: <b>${p}</b>.${c ? ` Cataluña, ${c};` : ""} España, ${e}.`,
+    h_cv_pob: (n, f, d, p, c, e) => `Hay <b>${n} habitantes</b> en la provincia (${f}), ${d} más que un año antes: <b>${p}</b>.${c ? ` Cataluña, ${c};` : ""} España, ${e}.`,
+    h_cv_pob_menys: (n, f, d, p, c, e) => `Hay <b>${n} habitantes</b> en la provincia (${f}), ${d} menos que un año antes: <b>${p}</b>.${c ? ` Cataluña, ${c};` : ""} España, ${e}.`,
     cv_arope: ["Pobreza o exclusión", "Población en riesgo de pobreza o exclusión social, tasa AROPE (%)"],
     h_cv_arope: (c, a, e, p, m) => `En Cataluña, el <b>${c}</b> de la población está en riesgo de pobreza o exclusión social (${a}), frente al ${e} de España. El ${p} vive por debajo del umbral de pobreza y el ${m} sufre carencia material y social severa.`,
     cv_gini: ["Desigualdad", "Índice de Gini de la renta (0 = todos igual; 100 = una persona lo tiene todo)"],

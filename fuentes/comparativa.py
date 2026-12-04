@@ -250,7 +250,7 @@ def _sisle_valors(blocs: dict) -> dict:
                         val = sum(x or 0 for x in v)
                     elif cap == "taxa":
                         val = sum(x or 0 for x in v)
-                    elif pz and len(pz) == len(v) and sum(x or 0 for x in pz):
+                    elif pz and len(pz) == len(v) and sum(a or 0 for a, x in zip(pz, v) if x is not None):
                         val = sum((a or 0) * (x or 0) for a, x in zip(pz, v)) / sum(a or 0 for a, x in zip(pz, v) if x is not None)
                     else:
                         val = None
