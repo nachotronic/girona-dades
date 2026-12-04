@@ -1,0 +1,136 @@
+{
+  "results" :
+    [
+      {
+        "resource" :
+          {
+            "name" : "FGC - Ecocalculadora",
+            "id" : "2bqb-jhpd",
+            "resource_name" : null,
+            "parent_fxf" : [],
+            "description" : "<p>Taula font de l'Ecocalculadora d'FGC:&nbsp;<a href=\"https://www.fgc.cat/info-ecocalculadora/\" target=\"_blank\">https://www.fgc.cat/info-ecocalculadora/</a>&nbsp;</p><p>Aquest conjunt de dades mostra per a tots els trajectes realitzables en FGC, una comparativa entre realitzar el trajecte en FGC i realitzar el mateix trajecte en cotxe pel que fa a nivell de consum, contaminació, congestió viària i sinistralitat.&nbsp;</p><p>Demostrant que el tren és un dels transports públics més sostenibles.&nbsp;</p>",
+            "attribution" : "Ferrocarrils de la Generalitat de Catalunya (FGC)",
+            "attribution_link" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+            "contact_email" : null,
+            "type" : "href",
+            "updatedAt" : "2025-10-27T08:43:37.000Z",
+            "createdAt" : "2020-12-18T12:00:18.000Z",
+            "metadata_updated_at" : "2025-10-27T08:43:37.000Z",
+            "data_updated_at" : "2020-12-18T12:00:18.000Z",
+            "page_views" :
+              {
+                "page_views_last_week" : 6,
+                "page_views_last_month" : 72,
+                "page_views_total" : 2733,
+                "page_views_last_week_log" : 2.807354922057604,
+                "page_views_last_month_log" : 6.189824558880018,
+                "page_views_total_log" : 11.41679752760606
+              },
+            "columns_name" : [],
+            "columns_field_name" : [],
+            "columns_datatype" : [],
+            "columns_description" : [],
+            "columns_format" : [],
+            "download_count" : 0,
+            "provenance" : "official",
+            "lens_view_type" : "href",
+            "lens_display_type" : "href",
+            "locked" : false,
+            "backend" : "not_a_dataset",
+            "blob_mime_type" : null,
+            "hide_from_data_json" : false,
+            "publication_date" : "2020-12-18T12:00:20.000Z"
+          },
+        "classification" :
+          {
+            "categories" : [],
+            "tags" : [],
+            "domain_category" : "Medi Ambient",
+            "domain_tags" :
+              [
+                "ecocalculadora",
+                "consum",
+                "contaminació",
+                "fgc",
+                "ferrocarrils",
+                "ods7_energia assequible i no contaminant",
+                "ods8_treball decent i creixement econòmic",
+                "ods11_ciutats i comunitats sostenibles"
+              ],
+            "domain_metadata" :
+              [
+                {
+                  "key" : "Informació-de-gènere-o-sexe_Informació-de-gènere-o-sexe",
+                  "value" : "No aplicable"
+                },
+                { "key" : "Idioma_Idioma", "value" : "Català" },
+                {
+                  "key" : "Idioma_Dataset-name-(EN)",
+                  "value" : "FGC - Ecocalculator"
+                },
+                {
+                  "key" : "Idioma_Nombre-del-conjunto-de-datos-(ES)",
+                  "value" : "FGC - Ecocalculadora"
+                },
+                {
+                  "key" : "Àmbit-geogràfic_Àmbit-geogràfic",
+                  "value" : "Catalunya"
+                },
+                {
+                  "key" : "Actors_Departament",
+                  "value" : "Territori, Habitatge i Transició Ecològica"
+                },
+                {
+                  "key" : "Actors_Tipus-actor",
+                  "value" : "Generalitat de Catalunya"
+                },
+                {
+                  "key" : "Actors_Organisme-o-institució",
+                  "value" : "Ferrocarrils de la Generalitat de Catalunya"
+                },
+                {
+                  "key" : "Freqüència-d'actualització_Freqüència-d'actualització",
+                  "value" : "Variable"
+                }
+              ]
+          },
+        "metadata" :
+          {
+            "domain" : "analisi.transparenciacatalunya.cat",
+            "license" : "See Terms of Use",
+            "additional_access_points" :
+              [
+                {
+                  "urls" :
+                    {
+                      "ENLLAÇ" : "https://fgc.opendatasoft.com/explore/dataset/ecocalculadora/table/"
+                    },
+                  "description" : "Consulteu les dades al Portal de dades obertes de FGC",
+                  "title" : "Enllaç al portal de FGC"
+                }
+              ],
+            "access_points" :
+              {
+                "ENLLAÇ" : "https://fgc.opendatasoft.com/explore/dataset/ecocalculadora/table/"
+              }
+          },
+        "permalink" : "https://analisi.transparenciacatalunya.cat/d/2bqb-jhpd",
+        "link" : "https://analisi.transparenciacatalunya.cat/Medi-Ambient/FGC-Ecocalculadora/2bqb-jhpd",
+        "owner" :
+          {
+            "id" : "a4b5-gx6v",
+            "user_type" : "interactive",
+            "display_name" : "Dades Obertes Catalunya"
+          },
+        "creator" :
+          {
+            "id" : "a4b5-gx6v",
+            "user_type" : "interactive",
+            "display_name" : "Dades Obertes Catalunya"
+          }
+      }
+    ],
+  "resultSetSize" : 1,
+  "timings" : { "serviceMillis" : 32, "searchMillis" : [ 3, 8 ] },
+  "warnings" : []
+}
