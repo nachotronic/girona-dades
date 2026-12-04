@@ -76,6 +76,39 @@ for k in ("TABLAS_OPERACION/ECP", "TABLAS_OPERACION/22", "DATOS_TABLA/2852?nult=
     CANDIDATAS_E["ine_" + re.sub(r"\W", "_", k)] = "https://servicios.ine.es/wstempus/js/ES/" + k
 STF = "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/"
 
+
+# Fuentes oficiales de datosclaros.es que faltan (2026-12-04)
+CANDIDATAS_E = {}
+EST = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+for k, q in {"nama_10r_3gdp": "geo=ES512&geo=ES51&geo=ES&geo=EU27_2020",
+             "nama_10r_3gva": "geo=ES512", "nama_10r_3empers": "geo=ES512",
+             "demo_r_pjanaggr3": "geo=ES512&sex=T", "demo_r_gind3": "geo=ES512",
+             "demo_r_mwk3_t": "geo=ES512", "nama_10r_2hhinc": "geo=ES51",
+             "tour_occ_nin3": "geo=ES512", "nama_10r_3gdp_all": "unit=PPS_EU27_2020_HAB&time=2022"}.items():
+    CANDIDATAS_E["eurostat_" + k] = EST + k.replace("_all", "") + "?" + q
+BDE = "https://www.bde.es/webbe/es/estadisticas/"
+CANDIDATAS_E["bde_cap4"] = BDE + "otras-clasificaciones/publicaciones/boletin-estadistico/capitulo-4.html"
+for t in ("be0428", "be0429", "be0430", "be0455", "be0449b"):
+    CANDIDATAS_E["bde_" + t] = BDE + f"compartido/datos/csv/{t}.csv"
+CANDIDATAS_E["ecb_euribor"] = "https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA?format=csvdata"
+CANDIDATAS_E["igae_inversion"] = "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/isdistribucioninversion.aspx"
+CANDIDATAS_E["datosgob_inversion"] = "https://datos.gob.es/apidata/catalog/dataset/e05250001-distribucion-territorial-de-la-inversion-del-estado-y-sus-organismos.json"
+CANDIDATAS_E["mites_eat"] = "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/EAT/welcome.htm"
+CANDIDATAS_E["mites_anuario24"] = "https://www.mites.gob.es/es/estadisticas/anuarios/2024/index.htm"
+CANDIDATAS_E["mites_series"] = "https://expinterweb.mites.gob.es/series/"
+CANDIDATAS_E["segsocial_pensiones"] = "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23"
+CANDIDATAS_E["opi_residentes"] = "https://www.inclusion.gob.es/web/opi/estadisticas/catalogo/residentes"
+CANDIDATAS_E["sanidad_hospitales"] = "https://www.sanidad.gob.es/ciudadanos/prestaciones/centrosServiciosSNS/hospitales/home.htm"
+CANDIDATAS_E["ree_cat"] = ("https://apidatos.ree.es/es/datos/generacion/estructura-generacion?start_date=2024-01-01T00:00"
+                           "&end_date=2024-12-31T23:59&time_trunc=year&geo_trunc=electric_system&geo_limit=ccaa&geo_ids=9")
+CANDIDATAS_E["kohesio_nuts"] = "https://kohesio.ec.europa.eu/en/data/nuts/latest"
+CANDIDATAS_E["kohesio_api"] = "https://kohesio.ec.europa.eu/api/facet/eu/search/project?language=es&country=Q2&limit=5"
+CANDIDATAS_E["serpavi"] = "https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi"
+CANDIDATAS_E["placsp_datos"] = "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx"
+CANDIDATAS_E["boe_subastas"] = "https://subastas.boe.es/subastas_ava.php?campo%5B4%5D=SUBASTA.PROVINCIA&dato%5B4%5D=17&accion=Buscar"
+CANDIDATAS_E["oecd_tl3"] = "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_ECO@DF_GDP,/A.TL3.ES512...?format=csvfile"
+
+
 def explora_territoriales(filas: list) -> None:
     import io, zipfile, collections
     from pypdf import PdfReader
