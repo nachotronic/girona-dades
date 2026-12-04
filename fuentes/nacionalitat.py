@@ -117,6 +117,7 @@ def _idescat(sal, mun: pd.DataFrame) -> str:
 
 INEBASE = "https://www.ine.es/dynt3/inebase/index.htm?padre={}"
 CENS_ANUAL = 11555  # Censo anual de población 2021- (INEbase)
+INEBASE_ALT = ["https://www.ine.es/dynt3/inebase/es/index.htm?padre=11555&capsel=11115", "https://www.ine.es/dynt3/inebase/index.htm?padre=10607&capsel=11128", "https://www.ine.es/dynt3/inebase/index.htm?padre=11555&capsel=11532"]
 
 
 def _taules_seccio(sal) -> list[dict]:
@@ -124,7 +125,12 @@ def _taules_seccio(sal) -> list[dict]:
     Las tablas por sección son PC-Axis (jaxi, tpx) y no están en la API Tempus."""
     import re
     from bs4 import BeautifulSoup
-    vistos, cua, trobades = set(), [(CENS_ANUAL, 0, "")], []
+    vistos, cua, trobades, traça = set(), [(CENS_ANUAL, 0, "")], [], []
+    for k, u in enumerate(INEBASE_ALT):
+        try:
+            (sal / f"inebase_{k}.html").write_text(get(u).text, encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            (sal / f"inebase_{k}.html").write_text(f"ERROR {e}", encoding="utf-8")
     while cua and len(vistos) < 250:
         padre, nivell, cami = cua.pop(0)
         if padre in vistos:
@@ -134,7 +140,9 @@ def _taules_seccio(sal) -> list[dict]:
             html = get(INEBASE.format(padre), pausa=0.3).text
         except Exception:  # noqa: BLE001
             continue
-        for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        enllaços = BeautifulSoup(html, "html.parser").find_all("a", href=True)
+        traça.append({"padre": padre, "cami": cami, "mida": len(html), "enllaços": [[a["href"][:200], " ".join(a.get_text(" ").split())[:120]] for a in enllaços if re.search(r"padre=|tpx=|[?&]t=|secci", a["href"] + a.get_text(), re.I)][:200]})
+        for a in enllaços:
             h, txt = a["href"], " ".join(a.get_text(" ").split())
             m = re.search(r"padre=(\d+)", h)
             if m and nivell < 4 and int(m.group(1)) not in vistos:
@@ -143,6 +151,7 @@ def _taules_seccio(sal) -> list[dict]:
             if t and re.search(r"secci", f"{cami} {txt}", re.I):
                 trobades.append({"padre": padre, "cami": cami, "text": txt, "href": h, "tipus": t.group(1), "id": int(t.group(2))})
     (sal / "taules_seccio.json").write_text(json.dumps(trobades, ensure_ascii=False, indent=1), encoding="utf-8")
+    (sal / "inebase_traça.json").write_text(json.dumps(traça, ensure_ascii=False, indent=1), encoding="utf-8")
     return trobades
 
 
