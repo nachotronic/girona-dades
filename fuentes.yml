@@ -119,6 +119,15 @@ renta:
     nivel: [municipio, comarca]
     frecuencia: anual
     estado: por_confirmar
+  - id: imv
+    nombre: Ingreso Mínimo Vital, dosier mensual por comunidad y provincia
+    organismo: Seguridad Social (INSS)
+    url: https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/cbe2fda1-3ac7-4bc8-a5ec-06c178839e11/0e716715-d290-4745-a74a-28cc1c3bc9ea
+    nivel: [provincia]
+    nota: no se publica por municipio (el mapa municipal de elDiario.es de 2025 eran datos no publicados)
+    frecuencia: mensual
+    años: 2024-
+    estado: comprobada
 hacienda_transportes:
   - id: hacienda_conprel
     nombre: Presupuestos y liquidaciones de entidades locales

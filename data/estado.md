@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-03 14:55 UTC
+Última ejecución: 2026-12-04 09:38 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -66,14 +66,14 @@
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
+| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-04 09:38 | 2026-12-04 09:38 | mensual |
 
 ## Detalle de la última ejecución
 
-### gbif: ok (354 s)
+### imv: ok (4 s)
 
 ```
-municipios: 221, 150171 registros precisos (≤1000 m), 0 con la lista de especies cortada
-secciones: 536, 108166 registros precisos (≤100 m)
-ámbito: 1026980 registros, 1000 especies; precisos 150118
-nombres: 383 especies, 214 con nombre en catalán, 279 en castellano
+IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total
+Girona 2026-10: 12,367 hogares, 42,654 personas
+población: 245 filas, 2002-01–2026-01
 ```

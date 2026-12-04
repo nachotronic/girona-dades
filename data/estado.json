@@ -202,6 +202,13 @@
   "durada": 66,
   "resum": "iniciats i acabats 1990-2025 (Girona 2025: 2834 iniciats, 2454 acabats); HPO 2002-2025; cèdules 1919-2026, Girona 2026: 12089; 91533 punts 2021-2026 a 536 seccions; IHB 2018-2025: 161 municipis; Girona 2025: 439 pisos; àrees de política d'habitatge: 221 municipis, 47 en zona tensionada; mapa urbanístic 2012-2025; sectors: 1616 a Girona, 113334 habitatges previstos, 88265 pendents; població de Catalunya 1996-2021; MUC per secció: 9943 polígons, columna «CODI_CLAS_MUC», classes ['SNC', 'SND', 'SNU', 'SUC', 'SUD'], 536 seccions; columnes ['id', 'ID', 'CODI_CLAS_MUC', 'DESC_CLAS_MUC', 'CODI_CLAS_AJUNT', 'DESC_CLAS_AJUNT', 'CODI_INE']"
  },
+ "imv": {
+  "estat": "ok",
+  "intent": "2026-12-04T09:38:45Z",
+  "ok": "2026-12-04T09:38:45Z",
+  "durada": 4,
+  "resum": "IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total\nGirona 2026-10: 12,367 hogares, 42,654 personas\npoblación: 245 filas, 2002-01–2026-01"
+ },
  "ine": {
   "estat": "ok",
   "intent": "2026-11-30T14:45:58Z",
