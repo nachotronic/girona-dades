@@ -17,7 +17,11 @@ import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
+from fuentes.ambito import AMBITO  # noqa: E402
+
 P = RAIZ / "data" / "processed" / "ine_cens"
+# Zones de la població (condemnats/poblacio.csv.gz) de cada província
+ZONA_POB = {"08": "bcn", "17": "gi", "25": "lle", "43": "tar"}
 POB = RAIZ / "data" / "processed" / "condemnats" / "poblacio.csv.gz"
 
 # Censo anual: categories de cada taula -> clau (percentatge sobre el total de la taula)
@@ -104,7 +108,8 @@ def construir(municipios) -> dict:
         res["anys"]["ipva"] = int(im["any"].max())
     if len(ip):
         ip = ip[(ip["Tamaño de la vivienda"] == "Total") & ip["Tipo de vivienda"].isna()] if "Tipo de vivienda" in ip else ip
-        pr = ip[ip["ambit"].str.startswith("p")]
+        # Amb una sola província, la província; amb més, la comunitat autònoma (si la taula la té)
+        pr = ip[ip["ambit"].str.startswith("p")] if len(AMBITO) == 1 else ip[ip["ambit"].str.startswith("c")]
         for _, r in pr[pr["Tipo de dato"] == "Variación anual"].iterrows():
             ref("ipva_var", r["any"], "gi", r["valor"])
         b = pr[pr["Tipo de dato"] == "Índice"].set_index("any")["valor"]
@@ -131,15 +136,14 @@ def construir(municipios) -> dict:
     dv = _llegeix("divorcis")
     if len(dv):
         dv = dv[dv["Tipo de dato"] == "Dato base"]
-        for (amb, tipus, a), v in dv.groupby(["ambit", "Tipo de disolución matrimonial", "any"])["valor"].sum().items():
-            z = "esp" if amb == "esp" else zgi if amb.startswith("p") else None
-            if z is None:
-                continue
+        dv = dv.assign(z=dv["ambit"].map(lambda amb: "esp" if amb == "esp" else zgi if str(amb).startswith("p") else None)).dropna(subset=["z"])
+        for (z, tipus, a), v in dv.groupby(["z", "Tipo de disolución matrimonial", "any"])["valor"].sum().items():
             k = {"Total": "div_tot", "Divorcios": "div_div", "Separaciones": "div_sep", "Nulidades": "div_nul"}.get(tipus)
             if not k:
                 continue
             ref(k + "_n", a, z, v, 0)
-            n = pob.get(("gi" if z == zgi else "esp", int(a), "Total"))
+            ns = [pob.get((q, int(a), "Total")) for q in ([ZONA_POB[x] for x in AMBITO] if z == zgi else ["esp"])]
+            n = sum(ns) if all(ns) else None
             if n:
                 ref(k, a, z, v / n * 1000, 2)
         # Amb diverses províncies a l'àmbit es sumen abans de calcular la taxa

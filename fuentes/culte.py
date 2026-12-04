@@ -18,12 +18,15 @@ import urllib.parse
 
 import pandas as pd
 
+from .ambito import AMBITO
 from .comun import PROC, carpeta, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
-Q_OSM = '[out:json][timeout:180];area["ISO3166-2"="ES-GI"]->.a;nwr["amenity"="place_of_worship"](area.a);out center tags;'
+ISO_PROV = {"08": "ES-B", "17": "ES-GI", "25": "ES-L", "43": "ES-T"}
+Q_OSM = ('[out:json][timeout:300];(' + "".join(f'area["ISO3166-2"="{ISO_PROV[p]}"];' for p in AMBITO)
+         + ')->.a;nwr["amenity"="place_of_worship"](area.a);out center tags;')
 
 
 def soql(ident: str, **params) -> pd.DataFrame:
@@ -41,7 +44,7 @@ def _sesion_post(url, q):
 
 
 def _generalitat(d) -> str:
-    c = soql("fmpi-m3ni", **{"$where": "codi_provincia='17'", "$order": "any,codi_municipi,id_entitat"})
+    c = soql("fmpi-m3ni", **{"$where": "codi_provincia in (" + ",".join(f"'{q}'" for p in AMBITO for q in sorted({p, p.lstrip("0")})) + ")", "$order": "any,codi_municipi,id_entitat"})
     c["ine"] = c["codi_municipi"].str.zfill(6).str[:5]
     c = c[["any", "ine", "municipi", "id_entitat", "institucio", "confessi", "organitzaci_bisbat"]]
     c.to_csv(d / "culte.csv", index=False)

@@ -13,7 +13,8 @@ automática; estos conjuntos son los mismos datos en formato abierto:
     epsm-zskb  Mapa urbanístico de Cataluña: superficie por clasificación del suelo y municipio
     6wpu-9y2e  sectores de desarrollo del Mapa urbanístico: viviendas previstas y pendientes
 
-Se guarda el detalle de la provincia de Girona y el total de Cataluña para comparar.
+Se guarda el detalle de los municipios del ámbito (AMBITO: Girona o toda Cataluña) y el total
+de Cataluña para comparar.
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ import urllib.parse
 
 import pandas as pd
 
+from .ambito import AMBITO, PROVINCIAS, en_ambito
 from .comun import PROC, carpeta, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -51,8 +53,8 @@ def _ine(s: pd.Series) -> pd.Series:
 
 
 def _gi_cat(d: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
-    """Filas de los municipios de Girona más una fila «cat» por año con el total de Cataluña."""
-    gi = d[d["ine"].str.startswith("17")]
+    """Filas de los municipios del ámbito, una fila «gi» por año con su total y otra «cat» con el de Cataluña."""
+    gi = d[en_ambito(d["ine"])]
     cat = d.groupby("any", as_index=False)[cols].sum(min_count=1)
     cat["ine"] = "cat"
     gis = gi.groupby("any", as_index=False)[cols].sum(min_count=1)
@@ -87,7 +89,7 @@ def construccio(sal) -> str:
 
 def cedules(sal) -> str:
     """Cédulas de habitabilidad concedidas: agregado por municipio y año para toda Cataluña
-    y puntos de Girona (últimos años) para asignarlos a secciones censales."""
+    y puntos del ámbito (últimos años) para asignarlos a secciones censales."""
     agr = soql("3pqu-s3ga", **{
         "$select": "codi_ine, date_extract_y(data_resolucio) as any, count(*) as n, sum(superficie_util) as sup, count(superficie_util) as n_sup",
         "$where": "data_resolucio IS NOT NULL",
@@ -102,7 +104,7 @@ def cedules(sal) -> str:
     ult = int(t[t["ine"] == "gi"]["any"].max())
     p = soql("3pqu-s3ga", **{
         "$select": "codi_ine, date_extract_y(data_resolucio) as any, superficie_util, latitud, longitud",
-        "$where": f"provincia = 'Girona' AND data_resolucio >= '{ult - 5}-01-01T00:00:00'"})
+        "$where": f"provincia in ({', '.join(repr(PROVINCIAS[x]['nom']) for x in AMBITO)}) AND data_resolucio >= '{ult - 5}-01-01T00:00:00'"})
     p["ine"] = _ine(p["codi_ine"])
     p = p.drop(columns=["codi_ine"])
     for c in ("any", "superficie_util", "latitud", "longitud"):
@@ -143,13 +145,13 @@ def buits(sal) -> str:
     t = _gi_cat(w, ["ihb", "ihb_exempt"]).sort_values(["ine", "any"])
     t.to_csv(sal / "buits_ihb.csv.gz", index=False)
     g = t[t["ine"] == "gi"]
-    return f"IHB {int(t['any'].min())}-{int(t['any'].max())}: {len(t[t['ine'].str.startswith('17')]['ine'].unique())} municipis; Girona {int(g['any'].max())}: {int(g.iloc[-1]['ihb'] or 0)} pisos"
+    return f"IHB {int(t['any'].min())}-{int(t['any'].max())}: {t[en_ambito(t['ine'])]['ine'].nunique()} municipis; Girona {int(g['any'].max())}: {int(g.iloc[-1]['ihb'] or 0)} pisos"
 
 
 def arees(sal) -> str:
     d = soql("fftm-v9b6")
     d["ine"] = _ine(d["codmuni"])
-    d = d[d["ine"].str.startswith("17")]
+    d = d[en_ambito(d["ine"])]
     cols = ["ine", "area_ptsh", "municipis_d_intervencio", "hpo", "municipis_amb", "programa_d_actuacio_concertada", "zona_de_mercat_residencial_tensat"]
     d[[c for c in cols if c in d.columns]].to_csv(sal / "arees_politica.csv", index=False)
     tens = d["zona_de_mercat_residencial_tensat"].fillna("").str.lower()
@@ -171,13 +173,14 @@ def urbanisme(sal) -> str:
     for c in ("num_habitg", "hab_vacant", "superf_ha", "sostre", "sostre_vac"):
         s[c] = num(s[c])
     s.drop(columns=["codi_ine"]).to_csv(sal / "sectors_desenvolupament.csv.gz", index=False)
-    sg = s[s["ine"].str.startswith("17")]
+    sg = s[en_ambito(s["ine"])]
     return (f"mapa urbanístic {int(t['any'].min())}-{int(t['any'].max())}; sectors: {len(sg)} a Girona, "
             f"{int(sg['num_habitg'].sum())} habitatges previstos, {int(sg['hab_vacant'].sum())} pendents")
 
 
 WFS = "https://sig.gencat.cat/ows/PLANEJAMENT/wfs"
 BBOX_GIRONA = (370000, 4570000, 535000, 4760000)  # EPSG:25831
+BBOX_CATALUNYA = (255000, 4480000, 535000, 4760000)
 
 
 def muc_seccions(sal) -> str:
@@ -189,13 +192,13 @@ def muc_seccions(sal) -> str:
     while True:
         q = {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": "PLANEJAMENT:MUC_CLASSIFICACIONS",
              "outputFormat": "application/json", "srsName": "EPSG:25831", "count": pas, "startIndex": inici,
-             "bbox": ",".join(map(str, BBOX_GIRONA)) + ",EPSG:25831"}
+             "bbox": ",".join(map(str, BBOX_GIRONA if AMBITO == ["17"] else BBOX_CATALUNYA)) + ",EPSG:25831"}
         r = get(f"{WFS}?{urllib.parse.urlencode(q)}", timeout=900)
         g = gpd.read_file(io.BytesIO(r.content))
         if g.empty:
             break
         trossos.append(g)
-        if len(g) < pas or inici > 400_000:
+        if len(g) < pas or inici > 3_000_000:
             break
         inici += pas
     g = pd.concat(trossos, ignore_index=True)
@@ -207,7 +210,7 @@ def muc_seccions(sal) -> str:
     clase = max(cols, key=lambda c: g[c].astype(str).str.upper().str.fullmatch(r"S[UN][A-Z]{0,2}").mean())
     g["classe"] = g[clase].astype(str).str.upper().str.strip()
     sec = gpd.read_file(PROC / "geo" / "seccions.geojson").to_crs(25831)
-    sec = sec[sec["ine"].str.startswith("17")][["cusec", "geometry"]]
+    sec = sec[en_ambito(sec["ine"])][["cusec", "geometry"]]
     g["geometry"] = g.buffer(0)
     x = gpd.overlay(g[["classe", "geometry"]], sec, how="intersection", keep_geom_type=True)
     x["ha"] = x.area / 10_000

@@ -2907,7 +2907,7 @@ def comerc():
                 x_mun.setdefault(x["ine"], {})["com_buits"] = round(x["localb"] / x["total"] * 100, 1)
                 fitxa.setdefault(x["ine"], {})["buits"] = {"any": 2022, "buits": int(x["localb"]), "total": int(x["total"]),
                                                            "actius": int(x["actius"] or 0), "comercials": int(x["actius_comercials"] or 0)}
-        mg = mc[mc["ine"].str.startswith("17")]
+        mg = mc[en_ambito(mc["ine"])]
         refs_x["com_buits"] = {"cat": round(mc["localb"].sum() / mc["total"].sum() * 100, 1),
                                "gi": round(mg["localb"].sum() / mg["total"].sum() * 100, 1)}
     # Grandes establecimientos con licencia comercial favorable
@@ -2920,7 +2920,7 @@ def comerc():
         for x in ll.to_dict("records"):
             g = re.match(r"POINT \(([-\d.]+) ([-\d.]+)\)", str(x.get("georefer_ncia", "")))
             sup = pd.to_numeric(x.get("sup_venda_m2"), errors="coerce")
-            ine = str(x.get("codi_municipi", ""))[:5]
+            ine = str(x.get("codi_municipi", "")).zfill(6)[:5]
             data = str(x.get("data_resoluci_ferma") or x.get("data_entrada_dgc") or "")[:4]
             e = {"nom": str(x.get("sol_licitant", "")).strip(), "f": x.get("format_de_l_establiment"), "s": None if pd.isna(sup) else int(round(sup)), "a": data}
             fitxa.setdefault(ine, {}).setdefault("grans", []).append(e)
