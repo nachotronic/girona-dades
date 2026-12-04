@@ -4,7 +4,9 @@ https://subastas.boe.es/subastas_ava.php: búsqueda por provincia del bien, tipo
 búsqueda da demasiados resultados («excesivo») se parte la ventana de fechas por la mitad. El portal funciona
 desde octubre de 2015. Cada semana se vuelven a leer los últimos meses (las subastas en curso cambian de estado).
 
-Salida en data/processed/subastes/subastes.csv:
+Solo inmuebles (BIEN.TIPO = I): vehículos y otros muebles harían la descarga tres veces más larga.
+
+Salida en data/processed/subastes/subastes.csv (y fets.txt, meses ya leídos):
   id (SUB-JA-2026-...: JA judicial, AT Agencia Tributaria, SS Seguridad Social, NV/NE notarial, RC registral...), lots, prov,
   tipus_be (I inmueble, V vehículo, M otros muebles), autoritat, estat, data_fi (AAAA-MM-DD), descripcio, cp, localitat
 """
@@ -28,6 +30,7 @@ CAMPS = ["SUBASTA.ORIGEN", "SUBASTA.AUTORIDAD", "SUBASTA.ESTADO.CODIGO", "BIEN.T
          "SUBASTA.NUM_CUENTA_EXPEDIENTE_5", "SUBASTA.ID_SUBASTA_BUSCAR", "SUBASTA.ACREEDORES", "SUBASTA.FECHA_FIN", "SUBASTA.FECHA_INICIO"]
 COLS = ["id", "lots", "prov", "tipus_be", "autoritat", "estat", "data_fi", "descripcio", "cp", "localitat"]
 INICI = dt.date(2015, 10, 1)
+LIMIT_S = 60 * 60  # por ejecución; los meses que falten se leen en las siguientes
 
 
 def _url(prov: str, tipus: str, d0: dt.date, d1: dt.date) -> str:
@@ -96,26 +99,37 @@ def _mesos(des: dt.date, fins: dt.date):
 
 def ejecutar() -> str:
     d = carpeta("subastes")
-    f = d / "subastes.csv"
-    ant = pd.read_csv(f, dtype=str) if f.exists() else pd.DataFrame(columns=COLS)
+    f, fets_f = d / "subastes.csv", d / "fets.txt"
+    fets = set(fets_f.read_text().split()) if fets_f.exists() else set()
     avui = dt.date.today()
-    # Primera vez, todo; después, desde hace 4 meses hasta dentro de 6 (las subastas en curso concluyen más adelante)
-    des = INICI if ant.empty else (avui - dt.timedelta(days=120))
-    fins = avui + dt.timedelta(days=190)
-    files, errs = [], []
-    for prov in AMBITO:
-        for tipus in ("I", "V", "M"):
-            for d0, d1 in _mesos(des, fins):
-                try:
-                    files += _cerca(prov, tipus, d0, d1, errs)
-                except Exception as x:  # noqa: BLE001
-                    errs.append(f"{prov} {tipus} {d0:%Y-%m}: {type(x).__name__}: {str(x)[:80]}")
-    nou = pd.DataFrame(files, columns=COLS).astype(str).replace("None", "")
-    if nou.empty and ant.empty:
+    recent = avui - dt.timedelta(days=120)  # los últimos meses se releen siempre: las subastas cambian de estado
+    fins = avui + dt.timedelta(days=190)    # las que están en curso concluyen más adelante
+    t0, llegits, errs = time.monotonic(), 0, []
+    pend = [(prov, d0, d1) for prov in AMBITO for d0, d1 in _mesos(INICI, fins)
+            if d1 >= recent or f"{prov}-{d0:%Y-%m}" not in fets]
+    pend.sort(key=lambda x: x[1], reverse=True)  # lo más reciente primero
+    for prov, d0, d1 in pend:
+        if time.monotonic() - t0 > LIMIT_S:
+            errs.append(f"tiempo agotado: quedan {len(pend) - pend.index((prov, d0, d1))} meses para la próxima vez")
+            break
+        try:
+            files = _cerca(prov, "I", d0, d1, errs)
+        except Exception as x:  # noqa: BLE001
+            errs.append(f"{prov} {d0:%Y-%m}: {type(x).__name__}: {str(x)[:80]}")
+            continue
+        llegits += len(files)
+        if files:
+            ant = pd.read_csv(f, dtype=str) if f.exists() else pd.DataFrame(columns=COLS)
+            nou = pd.DataFrame(files, columns=COLS).astype(str).replace("None", "")
+            pd.concat([ant, nou], ignore_index=True).drop_duplicates("id", keep="last").to_csv(f, index=False)
+        if d1 < recent:
+            fets.add(f"{prov}-{d0:%Y-%m}")
+            fets_f.write_text("\n".join(sorted(fets)) + "\n")
+    tot = pd.read_csv(f, dtype=str) if f.exists() else pd.DataFrame(columns=COLS)
+    if tot.empty:
         raise RuntimeError("ninguna subasta: " + "; ".join(errs[:5]))
-    tot = pd.concat([ant, nou], ignore_index=True).drop_duplicates("id", keep="last").sort_values(["data_fi", "id"])
-    tot.to_csv(f, index=False)
-    lin = [f"BOE subastas: {len(nou)} leídas ({des} – {fins}); total {len(tot)} ({tot['data_fi'].min()} – {tot['data_fi'].max()})"]
+    tot.sort_values(["data_fi", "id"]).to_csv(f, index=False)
+    lin = [f"BOE subastas de inmuebles: {llegits} leídas en {time.monotonic() - t0:.0f} s; total {len(tot)} ({tot['data_fi'].min()} – {tot['data_fi'].max()})"]
     lin += [f"ERROR {e}" for e in errs[:20]]
     return "\n".join(lin)
 
