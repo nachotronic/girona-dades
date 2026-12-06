@@ -19,6 +19,16 @@ DIR = RAIZ / "data" / "processed" / "exportacions"
 UE = set("AT BE BG CY CZ DE DK EE FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK".split())
 NO_PAIS = {"WW", "YY", "XX", "QQ", "QR", "QS", "QU", "QV", "QW", "QX", "QY", "QZ", "XA", "XB", "XC"}
 M = 1e6
+CAT = ["08", "17", "25", "43"]
+
+
+def _gi() -> list[str]:
+    """Provincias de la zona «gi»: Girona, o las cuatro catalanas en la web de Catalunya."""
+    try:
+        from fuentes.ambito import AMBITO
+    except ImportError:
+        return ["17"]
+    return CAT if len(AMBITO) > 1 else ["17"]
 
 
 def _r(v, d=1):
@@ -32,6 +42,11 @@ def construir(salida: pathlib.Path) -> dict | None:
     a = pd.read_csv(fa, dtype={"per": str, "zona": str, "clau": str, "flux": str, "nivell": str})
     a["mes"] = a["per"].str.len() == 7
     a["any"] = a["per"].str[:4].astype(int)
+    GI = _gi()
+    if len(GI) > 1:
+        # Web de Catalunya: «gi» es Cataluña (países, capítulos y transporte); el detalle solo de Girona no sirve
+        no_gi = ~((a["zona"] == "gi") & (a["nivell"] != "prov"))
+        a = pd.concat([a[no_gi], a[(a["zona"] == "cat") & (a["nivell"] != "prov")].assign(zona="gi")], ignore_index=True)
     anuals = set(a.loc[~a["mes"], "any"])
     # Años completos: anual definitivo, o 12 meses provisionales
     mesos_any = a[a["mes"]].groupby("any")["per"].nunique()
@@ -51,8 +66,8 @@ def construir(salida: pathlib.Path) -> dict | None:
         return [_r(s.get(y, 0) / M) for y in anys]
 
     # Totales: provincia 17, Cataluña y España (la suma de «prov» incluye la mercancía sin provincia)
-    tot = {"gi": {f: serie("prov", "17", f) for f in "EI"}}
-    for z, provs in (("cat", ["08", "17", "25", "43"]), ("esp", None)):
+    tot = {}
+    for z, provs in (("gi", GI), ("cat", CAT), ("esp", None)):
         tot[z] = {}
         for f in "EI":
             d = an[(an.nivell == "prov") & (an.flux == f)]
@@ -65,7 +80,7 @@ def construir(salida: pathlib.Path) -> dict | None:
     mm = a[a["mes"] & (a.nivell == "prov")]
     mesos = sorted(mm["per"].unique())
     mes = {"per": mesos}
-    for z, filtre in (("gi", ["17"]), ("cat", ["08", "17", "25", "43"]), ("esp", None)):
+    for z, filtre in (("gi", GI), ("cat", CAT), ("esp", None)):
         d = mm if filtre is None else mm[mm.zona.isin(filtre)]
         p = d.pivot_table(index="per", columns="flux", values="valor", aggfunc="sum").reindex(mesos)
         mes[z] = {f: [_r(v / M, 2) for v in p.get(f, pd.Series(index=mesos, dtype=float))] for f in "EI"}
@@ -102,7 +117,7 @@ def construir(salida: pathlib.Path) -> dict | None:
     caps_ref = {z: {c: _r(v / M) for c, v in ca[(ca.zona == z) & (ca.flux == "E") & (ca["any"] == ult)].set_index("clau")["valor"].items()} for z in ("cat", "esp")}
     # Destinos principales de cada capítulo (último año)
     cp = an[(an.nivell == "cap_pais") & (an["any"] == ult) & (an.flux == "E")].copy()
-    cp[["cap", "pais"]] = cp["clau"].str.split("|", expand=True)
+    cp = cp.assign(cap=cp["clau"].str.split("|").str[0], pais=cp["clau"].str.split("|").str[1])
     cp = cp[~cp.pais.isin(NO_PAIS)]
     cap_pais = {}
     for c, g in cp.groupby("cap"):
@@ -131,7 +146,7 @@ def construir(salida: pathlib.Path) -> dict | None:
         p = pd.read_csv(fp, dtype={"prov": str})
         p = p[p["any"] == p["any"].max()]
         pob = {r.prov: int(r.poblacio) for r in p.itertuples()}
-        for z, cs in (("gi", ["17"]), ("cat", ["08", "17", "25", "43"])):
+        for z, cs in (("gi", GI), ("cat", CAT)):
             pob[z] = sum(pob.get(c, 0) for c in cs)
         pob["any"] = int(p["any"].max())
 
@@ -141,7 +156,7 @@ def construir(salida: pathlib.Path) -> dict | None:
             shutil.copy(DIR / g, salida / g)
     D = {"anys": anys, "prov_anys": prov_anys, "ult": ult, "tot": tot, "mes": mes, "u12": u12, "paisos": paisos,
          "cat_paisos": {c: _r(v / M) for c, v in cat_p.items() if v >= 1e5}, "ue": ue, "caps": caps, "caps_ref": caps_ref,
-         "cap_pais": cap_pais, "mode": mode, "eur_kg": pes, "provs": provs, "pob": pob}
+         "cap_pais": cap_pais, "mode": mode, "eur_kg": pes, "provs": provs, "pob": pob, "gi_provs": GI}
     (salida / "exportacions.json").write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return {"ult": ult, "anys": anys}
 

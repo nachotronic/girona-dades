@@ -879,7 +879,7 @@ window.PREGUNTA_DIC = {
     "s-not/not_esp": "herencias por provincia, herencies per provincia, notarios por provincia, provincias con mas herencias, provincies amb mes herencies",
     "s-exp": "exportaciones, exportacions, exporta, exportan, exporten, exportar, comercio exterior, comerc exterior, aduanas, duanes, ventas al extranjero, vendes a l estranger",
     "s-exp/caps": "que exporta, que exporten, que vende la provincia, que ven la provincia, productos exportados, productes exportats, que productos se exportan",
-    "s-exp/paisos": "a quien vende, a qui ven, clientes, clients, paises a los que exporta, paisos on exporta, principales clientes, principals clients",
+    "s-exp/paisos": "a quien vende, a qui ven, a quins paisos ven, a que paises vende, on ven, donde vende, clientes, clients, paises a los que exporta, paisos on exporta, principales clientes, principals clients",
     "s-exp/imp": "importaciones, importacions, importa, que compra la provincia, que compra la provincia, que importa",
     "s-exp/esp": "exportaciones por provincia, exportacions per provincia, provincias que mas exportan, provincies que mes exporten",
     "s-prov/pime_rf": "rentabilidad de las pymes, rendibilitat de les pimes, beneficios de las pymes, beneficis de les pimes, pymes de girona, pimes de girona, pimec, anuario de la pyme, anuari de la pime, pymes, pimes, pequenas y medianas empresas, petites i mitjanes empreses",

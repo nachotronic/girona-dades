@@ -116,7 +116,33 @@
       mesos: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
     },
   };
-  const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+  // Web de Catalunya (TERR): xifres de Catalunya i, al mapa, les quatre províncies catalanes ressaltades
+  const TERR = !!window.TERR;
+  const TXT = {
+    ca: {
+      xn_her: (v, c, e) => `per 1.000 habitants en 12 mesos (${v}); Espanya ${e}`,
+      xn_test: (v, c, e) => `per 1.000 habitants en 4 trimestres (${v}); Espanya ${e}`,
+      xn_don: (v, c, e) => `per 1.000 habitants en 4 trimestres (${v}); Espanya ${e}`,
+      m_tit: "Les províncies catalanes davant les altres",
+      h_rang: (llista) => `${llista}.`, rang_i: (nom, r, n, v) => `${nom} és la <b>${r}a</b> de ${n} (${v})`,
+      h: (t, v, q, c, e) => `${q}, a Catalunya hi va haver <b>${v} ${t} per cada 1.000 habitants</b>; a Espanya, ${e}.`,
+      h_imp: (t, v, q, c, e) => `${q}, ${t} a Catalunya era de <b>${v}</b>; a Espanya, ${e}.`,
+      h_hc: (q, a, b) => `${q}, a Catalunya es van signar <b>${a} hipoteques</b> i se'n van cancel·lar <b>${b}</b>.`,
+    },
+    es: {
+      xn_her: (v, c, e) => `por 1.000 habitantes en 12 meses (${v}); España ${e}`,
+      xn_test: (v, c, e) => `por 1.000 habitantes en 4 trimestres (${v}); España ${e}`,
+      xn_don: (v, c, e) => `por 1.000 habitantes en 4 trimestres (${v}); España ${e}`,
+      m_tit: "Las provincias catalanas frente a las demás",
+      h_rang: (llista) => `${llista}.`, rang_i: (nom, r, n, v) => `${nom} es la <b>${r}.ª</b> de ${n} (${v})`,
+      h: (t, v, q, c, e) => `${q}, en Cataluña hubo <b>${v} ${t} por cada 1.000 habitantes</b>; en España, ${e}.`,
+      h_imp: (t, v, q, c, e) => `${q}, ${t} en Cataluña era de <b>${v}</b>; en España, ${e}.`,
+      h_hc: (q, a, b) => `${q}, en Cataluña se firmaron <b>${a} hipotecas</b> y se cancelaron <b>${b}</b>.`,
+    },
+  };
+  const tx = (k, ...a) => { const v = TERR && TXT[LANG][k] !== undefined ? TXT[LANG][k] : TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+  const GI = () => (X && X.gi_provs) || ["17"];
+  const esGi = (c) => GI().includes(c);
   const MAPA = ["her", "test", "abint", "don", "pod", "hipv", "hipv_imp", "canc", "soc", "soc_cap", "pol", "seg", "sub"];
   const GRAF = ["not_her", "not_test", "not_abint", "not_don", "not_hipv", "not_hipv_imp", "not_hc", "not_soc", "not_soc_cap", "not_pod", "not_pol", "not_seg"];
   const eur = (v) => (v == null ? "–" : `${fmt(v)} €`);
@@ -170,7 +196,7 @@
       m.addSource("g", { type: "geojson", data: X.geo, promoteId: "c" });
       m.addLayer({ id: "f", type: "fill", source: "g", paint: { "fill-color": ["coalesce", ["feature-state", "col"], css("--sense") || "#e7e3da"] } });
       m.addLayer({ id: "l", type: "line", source: "g", paint: { "line-color": css("--paper") || "#fffefb", "line-width": 0.6 } });
-      m.addLayer({ id: "s", type: "line", source: "g", filter: ["==", ["get", "c"], "17"], paint: { "line-color": css("--accent") || "#e3001b", "line-width": 2 } });
+      m.addLayer({ id: "s", type: "line", source: "g", filter: ["in", ["get", "c"], ["literal", GI()]], paint: { "line-color": css("--accent") || "#e3001b", "line-width": 2 } });
       o.llest = true;
       if (o.pendent) { o.pendent(); o.pendent = null; }
       m.on("mousemove", "f", (e) => {
@@ -197,9 +223,12 @@
     const [tit, u] = tx("ind")[k];
     document.getElementById("not-esp-tit").textContent = tit;
     document.getElementById("not-esp-u").textContent = `${u} · ${tx(I.freq === "t" ? "quatre" : "dotze")}`;
-    document.getElementById("not-esp-h").innerHTML = r ? (esImp(k) ? tx("h_map_imp", r, n, eur(vals["17"])) : tx("h_map", r, n, f1(vals["17"]), tx("per_mil"))) + ` ${tx("ult", periode(I.ult))}` : "";
-    const rq = ord.slice(0, 10).map(([c, v], i) => [`${i + 1}. ${c === "17" ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, v, c === "17" ? "ex-gi" : "pg-bg-esp"]);
-    if (r > 10) rq.push([`${r}. <b>${nomProv("17")}</b>`, vals["17"], "ex-gi"]);
+    const fv = (v) => (esImp(k) ? eur(v) : `${f1(v)} ${tx("per_mil")}`);
+    document.getElementById("not-esp-h").innerHTML = TERR
+      ? tx("h_rang", ord.map(([c, v], i) => [c, v, i + 1]).filter(([c]) => esGi(c)).map(([c, v, i]) => tx("rang_i", nomProv(c), i, n, fv(v))).join("; ")) + ` ${tx("ult", periode(I.ult))}`
+      : r ? (esImp(k) ? tx("h_map_imp", r, n, eur(vals["17"])) : tx("h_map", r, n, f1(vals["17"]), tx("per_mil"))) + ` ${tx("ult", periode(I.ult))}` : "";
+    const rq = ord.slice(0, 10).map(([c, v], i) => [`${i + 1}. ${esGi(c) ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, v, esGi(c) ? "ex-gi" : "pg-bg-esp"]);
+    ord.forEach(([c, v], i) => { if (i >= 10 && esGi(c)) rq.push([`${i + 1}. <b>${nomProv(c)}</b>`, v, "ex-gi"]); });
     document.getElementById("not-esp-rq").innerHTML = barres(rq, esImp(k) ? eur : f1);
   }
 

@@ -287,6 +287,7 @@
   ].map(([w, id, dir]) => ({ w: new Set(w.split(" ")), id, dir }));
   const URB_MARCA = new Set("urban urbano urbanos urbana urbanas urbans urbanes audit ine espana espanya capital capitales capitals europa".split(" ").map(stem));
   const PRI = ["q_asal", "q_afil", "pob", "renda", "lloguer", "cj_atur", "cj_atur_n", "compra", "hut", "edat", "estrangers", "int_total", "cj_afil", "atur", "ocupats", "renda_llar", "esforc"];
+  const RISC_MAJ = new Set(["les", "las"]);
   const RISC = new Set(["casa", "cases", "casas", "das", "pau", "quart", "pera", "colera", "torrent", "verges", "salt", "ger", "pals", "alp", "sils", "cabanes", "ordis", "osor", "llers", "mieres", "jafre", "foixa", "saus", "serinya", "escala", "breda", "amer", "pont de molins", "flaca", "urus", "ulla", "bolvir", "toses", "cistella", "juia", "quart", "sant mori", "garrigas", "porqueres", "beuda", "palau", "vilaur", "crespia", "regencos", "cabra", "cobra", "cobran", "cobren"]);
   const PREP = new Set(["de", "d", "en", "a", "al", "del", "entre", "y", "i", "vs", "o", "per", "por", "con", "amb", "sobre", "que", "desde", "hasta", "fins"]);
 
@@ -462,6 +463,11 @@
             sc = k.length * 2 - 4 * d;
           } else return;
           // Noms que també són paraules corrents: amb majúscula o després de «de», «en», «a»…
+          // Noms que són un article («Les», a la Vall d'Aran): només amb majúscula
+          if (e.tipus === "mun" && RISC_MAJ.has(sencer)) {
+            const r = rawTk[s] || "";
+            if (!(r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase()) || s === 0) return;
+          }
           if (e.tipus === "mun" && (RISC.has(sencer) || (e.parcial && n === 1 && tk.length > 2))) {
             const r = rawTk[s] || "";
             const majus = r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase();

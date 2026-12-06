@@ -156,9 +156,27 @@ def _poblacio(sal) -> str:
     return "ERROR población INE: ninguna tabla da las provincias"
 
 
+# Copia en girona-dades (los ficheros no dependen del ámbito): la primera vez que se ejecuta en otro
+# repositorio (Catalunya en xifres) se parte de ella y solo se bajan los periodos nuevos.
+COPIA = "https://raw.githubusercontent.com/nachotronic/girona-dades/main/data/processed/exportacions/"
+
+
+def _sembra(sal) -> str:
+    for nom in ("agregats.csv.gz", "manifest.json", "mon.geojson", "provincies.geojson", "poblacio.csv"):
+        if not (sal / nom).exists():
+            (sal / nom).write_bytes(get(COPIA + nom, timeout=300).content)
+    return "punto de partida: copia de girona-dades"
+
+
 def ejecutar() -> str:
     sal = carpeta("exportacions")
     fa, fm = sal / "agregats.csv.gz", sal / "manifest.json"
+    sembra = ""
+    if not fa.exists():
+        try:
+            sembra = _sembra(sal)
+        except Exception as e:  # noqa: BLE001
+            sembra = f"sin copia de girona-dades ({type(e).__name__})"
     agr = pd.read_csv(fa, dtype={"per": str, "zona": str, "clau": str}) if fa.exists() else pd.DataFrame(columns=COLS)
     man = json.loads(fm.read_text()) if fm.exists() else {}
     enl = _enlaces()
@@ -204,4 +222,4 @@ def ejecutar() -> str:
         linies.append(f"ERROR población: {type(e).__name__}: {str(e)[:100]}")
     if not nous:
         linies.append(f"Sin cambios ({len(enl)} periodos publicados, último {max(enl)})")
-    return "\n".join(linies) + (f"\n{errors} periodos con ERROR" if errors else "")
+    return "\n".join(([sembra] if sembra else []) + linies) + (f"\n{errors} periodos con ERROR" if errors else "")

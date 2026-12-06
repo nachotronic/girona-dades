@@ -88,7 +88,18 @@ def _afegeix_cat(s: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([s, g], ignore_index=True)
 
 
+def _multi() -> bool:
+    """Web de Catalunya (varias provincias en el ámbito): la zona principal es Cataluña, no Girona."""
+    try:
+        from fuentes.ambito import AMBITO
+    except ImportError:
+        return False
+    return len(AMBITO) > 1
+
+
 def construir(salida: pathlib.Path) -> dict:
+    multi = _multi()
+    GI = "CAT" if multi else "17"
     fa = DIR / "actes.csv.gz"
     if not fa.exists():
         return {"resum": "sin datos"}
@@ -157,7 +168,7 @@ def construir(salida: pathlib.Path) -> dict:
                         pts.append([round(x, 4), et, _r(v / h * 1000, 3)])
             out[z] = pts
             lv = rn.get(ult)
-            if z not in ("CAT",) and lv is not None and not math.isnan(lv):
+            if (z != "CAT" or multi) and lv is not None and not math.isnan(lv):
                 o = {"n": int(lv)}
                 if var in IMPORT:
                     o["v"] = _r(rv.get(ult), 0)
@@ -167,13 +178,14 @@ def construir(salida: pathlib.Path) -> dict:
                 prov.setdefault(k, {})[z] = o
         et = f"{ult[0]}-{ult[1]:02d}" if freq == "m" else f"{ult[0]}T{ult[1]}"
         ind[k] = {"freq": freq, "ult": et, "u": "€" if var in IMPORT else "h",
-                  "series": {"gi": out.get("17", []), "cat": out.get("CAT", []), "esp": out.get("ES", [])}}
+                  "series": {"gi": out.get(GI, []), "cat": out.get("CAT", []), "esp": out.get("ES", [])}}
         resum.append(f"{k} {et}")
 
     # Girona: hipotecas nuevas frente a cancelaciones (suma de 12 meses, número de actos)
     if "hipv" in ind and "canc" in ind:
         def abs12(clau):
-            d = a[(a["clau"] == clau) & (a["zona"] == "17") & (a["var"] == "n")].sort_values(["any", "per"])
+            d = a[(a["clau"] == clau) & (a["zona"].isin(CAT if multi else ["17"])) & (a["var"] == "n")]
+            d = d.groupby(["any", "per"], as_index=False)["valor"].sum().sort_values(["any", "per"])
             r = d["valor"].rolling(12, min_periods=12).sum()
             return [[round(y + (q - 0.5) / 12, 4), f"{y}-{q:02d}", int(v)] for y, q, v in zip(d["any"], d["per"], r) if not math.isnan(v) and y >= DES_DE]
         ind["hc"] = {"freq": "m", "ult": ind["hip"]["ult"] if "hip" in ind else ind["hipv"]["ult"], "u": "n",
@@ -181,11 +193,11 @@ def construir(salida: pathlib.Path) -> dict:
     # Cifras de cabecera: Girona y su posición entre las provincias
     x = {}
     for k, o in prov.items():
-        g = o.get("17")
+        g = o.get(GI)
         if not g:
             continue
-        vals = sorted(((v["v"], c) for c, v in o.items() if c != "ES" and v.get("v") is not None), reverse=True)
-        rang = next((i + 1 for i, (_, c) in enumerate(vals) if c == "17"), None)
+        vals = sorted(((v["v"], c) for c, v in o.items() if c not in ("ES", "CAT") and v.get("v") is not None), reverse=True)
+        rang = next((i + 1 for i, (_, c) in enumerate(vals) if c == GI), None)
         x[k] = {**g, "es": o.get("ES", {}).get("v"), "rang": rang, "nprov": len(vals)}
         cs = [prov[k].get(c, {}) for c in CAT]
         if all(c.get("n") is not None for c in cs):
@@ -193,7 +205,10 @@ def construir(salida: pathlib.Path) -> dict:
                 x[k]["cat"] = None
             else:
                 x[k]["cat"] = _r(sum(c["n"] for c in cs) / hab("CAT", int(ind[k]["ult"][:4])) * 1000, 3)
-    D = {"ind": ind, "prov": prov, "x": x, "pob_any": pob_ult}
+    if multi:  # el mapa y el ranking son de provincias: Cataluña solo en las cifras de cabecera
+        for o in prov.values():
+            o.pop("CAT", None)
+    D = {"ind": ind, "prov": prov, "x": x, "pob_any": pob_ult, "gi_provs": CAT if multi else ["17"]}
     salida.mkdir(parents=True, exist_ok=True)
     (salida / "notariado.json").write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return {"resum": ", ".join(resum)}

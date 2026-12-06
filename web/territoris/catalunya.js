@@ -9,7 +9,7 @@ window.TERR = {
   // Secciones de Girona en xifres que todavía no tienen datos de toda Cataluña
   // Indicadores con datos solo en parte de Catalunya: se muestran, con el resto en gris
   parcial: [{ prefix: "xt_", nota: { ca: "Només hi ha aquestes dades per a les comarques de Girona (Xifra, Diputació de Girona) i de Tarragona (Mercuri, Diputació de Tarragona); la resta de Catalunya surt en gris. Mercuri publica la població activa (i, per tant, la taxa d'atur) fins al 4t trimestre del 2022.", es: "Solo hay estos datos para las comarcas de Girona (Xifra, Diputació de Girona) y de Tarragona (Mercuri, Diputació de Tarragona); el resto de Cataluña sale en gris. Mercuri publica la población activa (y, por tanto, la tasa de paro) hasta el 4.º trimestre de 2022." } }],
-  amaga: [".sec-xifres", "#s-tre", "#s-prov", "#s-tur", "#s-exp", "#s-mob", "#s-urb", "#s-not", "#proposa"],
+  amaga: [".sec-xifres", "#s-tre", "#s-tur", "#s-mob", "#proposa"],
   rotuls_mobil: ["Barcelona", "Girona", "Lleida", "Tarragona", "Tortosa", "Vic", "Manresa"],
   t: {
     ca: {
@@ -39,6 +39,14 @@ window.TERR = {
       reb_k: (k) => `${k} municipis en aquesta regió`,
       pr_assumpte: "Proposta de dada · Catalunya en xifres",
       lead_dem: "Naixements i defuncions de cada mes i de cada setmana, fills per dona, edat de les mares, causes de mort i els noms que es posen als nadons. Catalunya davant Espanya i la resta de províncies.",
+      nav_prov: "Catalunya i Espanya",
+      h_prov2: "Catalunya davant Espanya",
+      lead_prov: "Preus, feina, habitatge, banca, pensions, pobresa, seguretat i cultura: les grans xifres de Catalunya, comparades amb Espanya i, quan la font ho permet, amb les quatre províncies.",
+      h_exp: "Què ven Catalunya al món",
+      lead_exp: "Quant exporta i importa Catalunya, de quins productes i amb quins països, i com queden les quatre províncies catalanes davant les altres. Dades de Duanes (Agència Tributària): el detall més petit és la província.",
+      h_urb: "Les ciutats catalanes davant les d'Espanya",
+      lead_urb: "Els Indicadors urbans de l'INE comparen amb el mateix mètode tots els municipis d'Espanya de més de 20.000 habitants: preu de l'habitatge i del lloguer, atur, renda, estudis, delinqüència, edat, turisme… A Catalunya n'hi ha més de cinquanta. Tria un indicador i mira com queden entre elles i davant Espanya. Al mapa, el tema «Ciutats (INE)».",
+      lead_not: "Quantes herències, testaments, donacions, poders, hipoteques i societats noves passen per les notaries de Catalunya, i com queden les quatre províncies catalanes davant les altres. El Notariat només dona aquestes dades per província.",
     },
     es: {
       marca: "Catalunya en xifres",
@@ -67,6 +75,14 @@ window.TERR = {
       reb_k: (k) => `${k} municipios en esta región`,
       pr_assumpte: "Propuesta de dato · Catalunya en xifres",
       lead_dem: "Nacimientos y defunciones de cada mes y de cada semana, hijos por mujer, edad de las madres, causas de muerte y los nombres que se ponen a los bebés. Cataluña frente a España y el resto de provincias.",
+      nav_prov: "Cataluña y España",
+      h_prov2: "Cataluña frente a España",
+      lead_prov: "Precios, empleo, vivienda, banca, pensiones, pobreza, seguridad y cultura: las grandes cifras de Cataluña, comparadas con España y, cuando la fuente lo permite, con las cuatro provincias.",
+      h_exp: "Qué vende Cataluña al mundo",
+      lead_exp: "Cuánto exporta e importa Cataluña, de qué productos y con qué países, y cómo quedan las cuatro provincias catalanas frente a las demás. Datos de Aduanas (Agencia Tributaria): el detalle más pequeño es la provincia.",
+      h_urb: "Las ciudades catalanas frente a las de España",
+      lead_urb: "Los Indicadores Urbanos del INE comparan con el mismo método todos los municipios de España de más de 20.000 habitantes: precio de la vivienda y del alquiler, paro, renta, estudios, delincuencia, edad, turismo… En Cataluña hay más de cincuenta. Elige un indicador y mira cómo quedan entre ellas y frente a España. En el mapa, el tema «Ciudades (INE)».",
+      lead_not: "Cuántas herencias, testamentos, donaciones, poderes, hipotecas y sociedades nuevas pasan por las notarías de Cataluña, y cómo quedan las cuatro provincias catalanas frente a las demás. El Notariado solo da estos datos por provincia.",
     },
   },
   // Buscador «Pregunta a les dades»: textos que a Girona parlen de la província

@@ -328,6 +328,7 @@
     rp_fets: ["Regions policials", "Fets penals coneguts per 1.000 habitants, últims 12 mesos"],
     rp_noms: { gi: "Fets per 1.000 habitants" },
     h_rp_fets: (p, v, c) => `La Regió Policial Girona és la <b>${p}</b> de nou en delictes per habitant (${v} per 1.000), davant de ${c} a tot Catalunya.`,
+    h_rp_fets_terr: (r, v, r2, v2, c) => `La Regió Policial ${r} és la que té més delictes per habitant (<b>${v} per 1.000</b>), i la ${r2}, la que menys (${v2}). A tot Catalunya, ${c}.`,
     rp_tipus: ["Quins delictes", "Fets coneguts per 1.000 habitants, últims 12 mesos"],
     rpt_noms: { gi: "Regió Policial Girona", cat: "Catalunya" },
     h_rp_tipus: (t, v, c) => `El delicte més freqüent són els <b>${t.toLowerCase()}</b>: ${v} per 1.000 habitants a la regió, ${c} a Catalunya.`,
@@ -356,6 +357,7 @@
     rp_fets: ["Regiones policiales", "Hechos penales conocidos por 1.000 habitantes, últimos 12 meses"],
     rp_noms: { gi: "Hechos por 1.000 habitantes" },
     h_rp_fets: (p, v, c) => `La Región Policial Girona es la <b>${p}</b> de nueve en delitos por habitante (${v} por 1.000), frente a ${c} en toda Cataluña.`,
+    h_rp_fets_terr: (r, v, r2, v2, c) => `La Región Policial ${r} es la que tiene más delitos por habitante (<b>${v} por 1.000</b>), y la ${r2}, la que menos (${v2}). En toda Cataluña, ${c}.`,
     rp_tipus: ["Qué delitos", "Hechos conocidos por 1.000 habitantes, últimos 12 meses"],
     rpt_noms: { gi: "Región Policial Girona", cat: "Cataluña" },
     h_rp_tipus: (t, v, c) => `El delito más frecuente son los <b>${t.toLowerCase()}</b>: ${v} por 1.000 habitantes en la región, ${c} en Cataluña.`,
@@ -547,7 +549,8 @@
   const EXT = { grup: [], titular: [] };
   const nomGrup = (g, c) => EXT.grup.reduce((r, f) => r || f(g, c), null) || nomGrup0(g, c);
   const nomGrup0 = (g, c) => (c && /^a[sn]:/.test(c) ? tp("ag")[c.slice(3)] || g : c && c.startsWith("ae:") ? `${c.slice(3)} ${tp("anys_edat")}` : c && c.startsWith("cu:") ? tp("cu")[c.slice(3)] || g : c && c.startsWith("hu:") ? tp("hu")[c.slice(3)] || g : c && c.startsWith("esca:") ? (ESCA[c.slice(5)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("sem:") ? (SEM[c.slice(4)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("tt:") ? tp("tt")[c.slice(3)] || g : c && c.startsWith("cti:") ? tp("ct")[c.slice(4)] || g : c && c.startsWith("mes:") ? tp("mesos_c")[+c.slice(4) - 1] : c && c.startsWith("or:") ? (ORIG[c.slice(3)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("atc:") ? (ATC[c.slice(4)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("mo:") ? (MO[c.slice(3)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("z:") ? tp("z_" + c.slice(2)) : c && c.startsWith("pais:") ? nomPais(c.slice(5)) : c && MATERIES[c] ? MATERIES[c][LANG === "ca" ? 0 : 1] : c && CAUSES[c] ? CAUSES[c][LANG === "ca" ? 0 : 1] : LANG === "ca" ? GRUPS_CA[g] || g : GRUPS_ES[g] || g);
-  const nomSerie = (sp, k) => (sp.noms ? tp(sp.noms + "_noms")[k] : window.TERR && k === "gi" ? (LANG === "es" ? "Cataluña" : "Catalunya") : tp(k));
+  const PROVS_CAT = { bcn: "Barcelona", lle: "Lleida", tar: "Tarragona" };
+  const nomSerie = (sp, k) => (sp.noms ? tp(sp.noms + "_noms")[k] : window.TERR && k === "gi" ? (LANG === "es" ? "Cataluña" : "Catalunya") : tp(k) || PROVS_CAT[k] || k);
   const unitat = (sp) => (sp.u === "%" ? " %" : sp.u === "€" ? " €" : sp.u === "M" ? " M" : sp.u === "dies" ? " " + tp("dies") : sp.u === "W" ? " W" : sp.u === "m²" ? " m²" : "");
   const etiqueta = (e) => {
     const m = /^(\d{4})-(\d{2})$/.exec(e); if (m) return `${tp("mesos")[+m[2] - 1]} ${m[1]}`;
@@ -663,6 +666,7 @@
     if (id === "cad_usos") { const g = sp.grups[0]; return g && sp.res ? tp("h_cad_usos", pct(sp.res.gi, 0), sp.any, nomGrup(g.g, g.c), pct(g.gi, 1)) : ""; }
     if (id === "esperanca") { const g = ult(sp, "gi"), d = ult(sp, "cat"), h = ult(sp, "esp"); return g ? tp("h_esperanca", fmt(g[2], 1), g[1], fmt(d && d[2], 1), fmt(h && h[2], 1)) : ""; }
     if (id === "mossos_mes") { const g = ult(sp, "gi"); const a = sp.abs || {}; return g && a.n12 ? tp("h_mossos_mes", fmt(a.n12), etiqueta(g[1]), a.n12_ant ? delta((a.n12 / a.n12_ant) * 100) : "") : ""; }
+    if (id === "rp_fets" && window.TERR) { const g = sp.grups, a = g[0], b = g[g.length - 1]; return a && sp.abs ? tp("h_rp_fets_terr", a.g, fmt(a.gi, 1), b.g, fmt(b.gi, 1), fmt(sp.abs.cat, 1)) : ""; }
     if (id === "rp_fets") { const i = sp.grups.findIndex((x) => x.g === "Girona"); const ords = LANG === "ca" ? ["primera", "segona", "tercera", "quarta", "cinquena", "sisena", "setena", "vuitena", "novena"] : ["primera", "segunda", "tercera", "cuarta", "quinta", "sexta", "séptima", "octava", "novena"]; return i >= 0 ? tp("h_rp_fets", ords[i] || i + 1, fmt(sp.grups[i].gi, 1), fmt(sp.abs.cat, 1)) : ""; }
     if (id === "bomb_mes") { const i = ult(sp, "gi"), a = ult(sp, "esp"); return i ? tp("h_bomb_mes", fmt(sp.total), fins(sp.fins), fmt(i[2]), fmt(a && a[2])) : ""; }
     if (id === "rp_tipus") { const g = sp.grups[0]; return g ? tp("h_rp_tipus", nomGrup(g.g, g.c), fmt(g.gi, 1), fmt(g.cat, 1)) : ""; }
@@ -733,17 +737,34 @@
   const terrText = (t) => {
     if (!window.TERR || !t) return t;
     const ca = LANG !== "es", C = ca ? "Catalunya" : "Cataluña";
+    const CC = "(?:Catalunya|Cataluña)", N = "(?:[^.,;<]|[.,](?=\\d))";
+    const re = (x, f = "g") => new RegExp(x, f);
     return String(t)
-      .replace(/\s*\((?:Catalunya|Cataluña),?[^)]*\)/g, "")
-      .replace(/([.;:])\s*(?:A|a|En|en) (?:Catalunya|Cataluña),?[^.;<]*\./g, ".")
-      .replace(/;\s*(?:a|en) (?:Catalunya|Cataluña),?[^.;<]*/g, "")
-      .replace(/,?\s*(?:davant (?:de|del|dels)|frente a) [^.,;<]*? (?:a|de|en) (?:Catalunya|Cataluña)/g, "")
+      // «… frente al 4,8 % en Cataluña y el 4,1 % en España» → «… frente al 4,1 % en España»
+      .replace(re(`(,?\\s*)(davant(?: de les| de la| dels| del| de)?|frente (?:a las|a los|a la|al|a)) ${N}*? (?:a|de|en) ${CC}\\b(?: (?:y|i) (?:el |la |els |los |las |les |al |a |de |del )?)?`), (m, sp, con) => (/ (?:y|i) \S*\s?$/.test(m) ? `${sp}${con} ` : ""))
+      // «más que en Cataluña (20 %) y en España» → «más que en España»
+      .replace(re(` (?:en|a) ${CC} \\([^)]*\\) (?:y|i) `), " ")
+      .replace(re(`,? (?:más|menos|més|menys) que (?:en|a) ${CC} \\([^)]*\\)`), "")
+      .replace(re(`,? (?:un|una) ${N}*? (?:más|menos|més|menys) (?:que|del que) (?:en|a) ${CC}\\b`), "")
+      // «Cataluña, un 1 % más; España, …» i «En Cataluña, 3,1; en España, 2,5»
+      .replace(re(`(En|A) ${CC},? [^;<]*; (?:en|a) `), "$1 ")
+      .replace(re(` ${CC},? [^;<]*; (España|Espanya)`), " $1")
+      .replace(re(`\\s*\\(${CC},?[^)]*\\)`), "")
+      .replace(re(`([.;:])\\s*(?:A|a|En|en) ${CC},?${N}*\\.`), ".")
+      .replace(re(`;\\s*(?:a|en) ${CC},?${N}*`), "")
+      .replace(re(`,? \\d(?:[\\d.]|,(?=\\d))* (?:en|a) ${CC}\\b`), "")
       .replace(/(A|a) les comarques de Girona/g, "$1 Catalunya").replace(/(En|en) las comarcas de Girona/g, "$1 Cataluña")
       .replace(/la regió sanitària de Girona|la regió de Girona/g, C).replace(/la región sanitaria de Girona|la región de Girona/g, C)
+      .replace(/ a la regió(?=[\s.,;]|$)/g, " a Catalunya").replace(/ en la región(?=[\s.,;]|$)/g, " en Cataluña")
       .replace(/de la província/g, "de Catalunya").replace(/a la província/g, "a Catalunya").replace(/la província/g, "Catalunya")
       .replace(/de la provincia/g, "de Cataluña").replace(/en la provincia/g, "en Cataluña").replace(/la provincia/g, "Cataluña")
-      .replace(/\s+\./g, ".").replace(/\.\./g, ".");
+      .replace(/[Pp]rovíncia de Girona/g, "Catalunya").replace(/[Pp]rovincia de Girona/g, "Cataluña")
+      .replace(/La província/g, "Catalunya").replace(/La provincia/g, "Cataluña")
+      .replace(/ (de|en|a) Girona\b/g, (m, p) => ` ${p} ${C}`)
+      .replace(/\s+\./g, ".").replace(/\.\./g, ".").replace(/\s+,/g, ",");
   };
+  // Titulars amb buits (xifres que només hi ha per a Girona): millor sense titular
+  const terrBuit = (t) => window.TERR && /(^|[\s(])–(?=[\s)€%,;.]|$)|undefined|NaN|\s{2}/.test(t || "");
   window.terrText = terrText;
   const terrSp = (sp) => {
     if (!window.TERR || !sp) return sp;
@@ -759,6 +780,11 @@
     return sp;
   };
 
+  // A la web de Catalunya alguns gràfics arriben sense les xifres de Girona (abs): sense titular abans que un error
+  const titularSegur = (id, sp, P) => {
+    try { const t = terrText(titular(id, sp, P)); return /undefined|NaN/.test(t || "") || terrBuit(t) ? "" : t; } catch (e) { return ""; }
+  };
+
   function pintaGrafics(cont, P, ids, font) {
     if (!cont || !P) return;
     const PG0 = P;
@@ -769,7 +795,7 @@
       const claus = sp.tipus === "barres" ? sp.claus || ["gi", "esp"] : ORDRE.filter((k) => sp.series[k] && sp.series[k].length).reverse();
       return `<figure class="pg-fig" data-id="${id}">
         <figcaption><span class="pg-tit">${tp(id)[0]}</span><span class="unitat">${terrText(tp(sp.q4 && TP[LANG][id + "_q"] ? id + "_q" : id)[1])}</span></figcaption>
-        <p class="pg-h">${terrText(titular(id, window.TERR ? (PG0[id] || sp) : sp, window.TERR ? PG0 : P))}</p>
+        <p class="pg-h">${titularSegur(id, window.TERR ? (PG0[id] || sp) : sp, window.TERR ? PG0 : P)}</p>
         <p class="pg-lleg">${claus.map((k) => `<span><i class="pg-dot pg-${k}"></i>${nomSerie(sp, k)}</span>`).join("")}</p>
         <div class="pg-c"></div>${TP[LANG][id + "_nota"] ? `
         <p class="pg-nota">${tp(id + "_nota")}</p>` : ""}

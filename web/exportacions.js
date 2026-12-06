@@ -105,7 +105,47 @@
       mes: "más", menys: "menos",
     },
   };
-  const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+  // Web de Catalunya (TERR): «gi» és Catalunya i el rànquing de províncies ressalta les quatre catalanes
+  const TERR = !!window.TERR;
+  const ORD_CA = (r) => (r === 1 ? "1a" : r === 2 ? "2a" : r === 3 ? "3a" : r === 4 ? "4a" : `${r}a`);
+  const TXT = {
+    ca: {
+      x_hab: "Per habitant", xn_hab: (c, e) => `Espanya ${e} €`, xn_ue: (c, e) => `Espanya ${e}`,
+      m_mon: ["On venen els productes catalans", "milions d'euros"], m_mon_i: ["D'on compra Catalunya", "milions d'euros"],
+      h_mon: (p, v, s, n) => `<b>${p}</b> s'emporta ${v} de les vendes a l'estranger; entre els cinc primers països sumen ${s}. Catalunya ven a ${n} països.`,
+      h_mon_i: (p, v, n) => `El primer proveïdor és <b>${p}</b> (${v} de les compres a l'estranger). Catalunya compra a ${n} països.`,
+      m_esp: ["Les províncies catalanes davant les altres", ""],
+      h_rang: (ind, llista) => `${ind}: ${llista}.`, rang_i: (nom, r, n) => `${nom}, la <b>${ORD_CA(r)}</b> de ${n}`,
+      ind_txt: { hab: "En exportacions per habitant", tot: "En valor exportat", var: "En creixement de les exportacions", saldo: "En saldo comercial per habitant" },
+      h_evol: (a0, v0, a1, v1, s) => `De ${fmtM(v0)} M€ el ${a0} a ${fmtM(v1)} M€ el ${a1}. Catalunya ${s}.`,
+      h_idx: (g, c, e, a) => `Des del ${a}, les exportacions catalanes han crescut un ${g} i les d'Espanya un ${e}.`,
+      g_caps: (a) => ["Què ven Catalunya", `milions d'euros exportats el ${a} · % del total`],
+      h_caps: (c, v, c2, v2) => `El primer producte és <b>${c.toLowerCase()}</b>: ${v} de tot el que s'exporta. Després, ${c2.toLowerCase()} (${v2}).`,
+      g_imp: (a) => ["Què compra Catalunya", `milions d'euros importats el ${a}`],
+      h_ue: (g, c, e) => `El ${g} de les vendes de Catalunya a l'estranger van a la Unió Europea, davant el ${e} de les d'Espanya.`,
+      zona: { gi: "Catalunya", cat: "Catalunya", esp: "Espanya" },
+    },
+    es: {
+      x_hab: "Por habitante", xn_hab: (c, e) => `España ${e} €`, xn_ue: (c, e) => `España ${e}`,
+      m_mon: ["Adónde van los productos catalanes", "millones de euros"], m_mon_i: ["De dónde compra Cataluña", "millones de euros"],
+      h_mon: (p, v, s, n) => `<b>${p}</b> se lleva ${v} de las ventas al extranjero; entre los cinco primeros países suman ${s}. Cataluña vende a ${n} países.`,
+      h_mon_i: (p, v, n) => `El primer proveedor es <b>${p}</b> (${v} de las compras al extranjero). Cataluña compra a ${n} países.`,
+      m_esp: ["Las provincias catalanas frente a las demás", ""],
+      h_rang: (ind, llista) => `${ind}: ${llista}.`, rang_i: (nom, r, n) => `${nom}, la <b>${r}.ª</b> de ${n}`,
+      ind_txt: { hab: "En exportaciones por habitante", tot: "En valor exportado", var: "En crecimiento de las exportaciones", saldo: "En saldo comercial por habitante" },
+      h_evol: (a0, v0, a1, v1, s) => `De ${fmtM(v0)} M€ en ${a0} a ${fmtM(v1)} M€ en ${a1}. Cataluña ${s}.`,
+      h_idx: (g, c, e, a) => `Desde ${a}, las exportaciones catalanas han crecido un ${g} y las de España un ${e}.`,
+      g_caps: (a) => ["Qué vende Cataluña", `millones de euros exportados en ${a} · % del total`],
+      h_caps: (c, v, c2, v2) => `El primer producto es <b>${c.toLowerCase()}</b>: ${v} de todo lo que se exporta. Después, ${c2.toLowerCase()} (${v2}).`,
+      g_imp: (a) => ["Qué compra Cataluña", `millones de euros importados en ${a}`],
+      h_ue: (g, c, e) => `El ${g} de las ventas de Cataluña al extranjero van a la Unión Europea, frente al ${e} de las de España.`,
+      zona: { gi: "Cataluña", cat: "Cataluña", esp: "España" },
+    },
+  };
+  const tx = (k, ...a) => { const v = TERR && TXT[LANG][k] !== undefined ? TXT[LANG][k] : TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+  const GI = () => (X && X.gi_provs) || ["17"];
+  const esGi = (c) => GI().includes(c);
+  const ZONES = () => (TERR ? ["gi", "esp"] : ["gi", "cat", "esp"]);
   const L = () => (LANG === "ca" ? 0 : 1);
   const nomCap = (c) => (CAP[c] || CAP[+c] || [c, c])[L()];
   const nomP = (c) => { try { const n = new Intl.DisplayNames([LANG === "ca" ? "ca" : "es"], { type: "region" }).of(c); return n && n !== c ? n : nomPais(c); } catch (e) { return nomPais(c); } };
@@ -223,7 +263,7 @@
       mapa.addSource("g", { type: "geojson", data: geo, promoteId: "c" });
       mapa.addLayer({ id: "f", type: "fill", source: "g", paint: { "fill-color": ["coalesce", ["feature-state", "col"], css("--sense") || "#e7e3da"] } });
       mapa.addLayer({ id: "l", type: "line", source: "g", paint: { "line-color": css("--paper") || "#fffefb", "line-width": 0.6 } });
-      mapa.addLayer({ id: "s", type: "line", source: "g", filter: ["==", ["get", "c"], opts.ressalta || "__"], paint: { "line-color": css("--accent") || "#e3001b", "line-width": 2 } });
+      mapa.addLayer({ id: "s", type: "line", source: "g", filter: Array.isArray(opts.ressalta) ? ["in", ["get", "c"], ["literal", opts.ressalta]] : ["==", ["get", "c"], opts.ressalta || "__"], paint: { "line-color": css("--accent") || "#e3001b", "line-width": 2 } });
       o.llest = true;
       if (o.pendent) { o.pendent(); o.pendent = null; }
       mapa.on("mousemove", "f", (e) => { const f = e.features[0]; mapa.getCanvas().style.cursor = "default"; const h = opts.tip(f.properties.c); if (h) mostraTip(h, e.originalEvent.clientX, e.originalEvent.clientY); else amagaTip(); });
@@ -273,17 +313,19 @@
     if (div) { const vs = Object.values(out).filter((v) => v != null).sort((a, b) => a - b); const mx = Math.max(Math.abs(vs[0]), Math.abs(vs[vs.length - 1])); const p = est.ind === "var" ? [-0.5, -0.25, -0.05, 0.05, 0.25, 0.5] : [-0.5, -0.2, -0.05, 0.05, 0.2, 0.5]; t = p.map((k) => { const v = k * mx; const a = Math.abs(v), r = a >= 1000 ? 100 : a >= 100 ? 10 : 1; return Math.round(v / r) * r; }); rampa = DIVERG; if (est.ind === "var") { const c = vs[Math.floor(vs.length / 2)]; t = [-10, 0, 10, 20, 30, 40].map((x) => x + Math.round(c / 10) * 10 - 20); rampa = DIVERG; } }
     const col = {}; Object.entries(out).forEach(([c, v]) => { col[c] = colorDe(v, t, rampa); });
     const f = est.ind === "var" ? (v) => pct(v, 0) : est.ind === "tot" ? fmtM : (v) => fmt(v);
-    if (!mapes.esp) mapes.esp = creaMapa("exp-esp", X.geo_prov, { bounds: [[-13, 34.2], [4.4, 43.9]], ressalta: "17", tip: (c) => { const { out: o } = valorsProv(); const n = (X.geo_prov.features.find((x) => x.properties.c === c) || { properties: {} }).properties.n; return `<b>${n || c}</b><br>${o[c] == null ? tx("sense") : est.ind === "var" ? pct(o[c], 1, true) : est.ind === "tot" ? `${fmtM(o[c])} M€` : `${fmt(o[c])} €`}`; } });
+    if (!mapes.esp) mapes.esp = creaMapa("exp-esp", X.geo_prov, { bounds: [[-13, 34.2], [4.4, 43.9]], ressalta: GI(), tip: (c) => { const { out: o } = valorsProv(); const n = (X.geo_prov.features.find((x) => x.properties.c === c) || { properties: {} }).properties.n; return `<b>${n || c}</b><br>${o[c] == null ? tx("sense") : est.ind === "var" ? pct(o[c], 1, true) : est.ind === "tot" ? `${fmtM(o[c])} M€` : `${fmt(o[c])} €`}`; } });
     if (mapes.esp) pinta(mapes.esp, col);
     llegenda(document.getElementById("exp-esp-lleg"), t, rampa, f);
     const ord = Object.entries(out).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
     const r = ord.findIndex((x) => x[0] === "17") + 1, n = ord.length;
-    document.getElementById("exp-esp-u").textContent = est.ind === "var" ? tx("u_var", a0, X.ult) : tx("u_" + est.ind);
-    document.getElementById("exp-esp-h").innerHTML = est.ind === "hab" ? tx("h_esp", r, n, fmt(out["17"])) : est.ind === "tot" ? tx("h_esp_tot", r, n) : est.ind === "var" ? tx("h_esp_var", r, n, pct(out["17"], 0)) : tx("h_esp_saldo", r, n, fmt(out["17"]));
     const nom = (c) => (X.geo_prov.features.find((x) => x.properties.c === c) || { properties: {} }).properties.n || c;
-    const rq = ord.slice(0, 10);
-    if (r > 10) rq.push(ord[r - 1]);
-    document.getElementById("exp-esp-rq").innerHTML = barres(rq.map(([c, v], k) => [`${k < 10 ? k + 1 : r}. ${c === "17" ? `<b>${nom(c)}</b>` : nom(c)}`, v, "", c === "17" ? "ex-gi" : "pg-bg-esp"]), f);
+    document.getElementById("exp-esp-u").textContent = est.ind === "var" ? tx("u_var", a0, X.ult) : tx("u_" + est.ind);
+    document.getElementById("exp-esp-h").innerHTML = TERR
+      ? tx("h_rang", tx("ind_txt")[est.ind], ord.map(([c], k) => [c, k + 1]).filter(([c]) => esGi(c)).map(([c, k]) => tx("rang_i", nom(c), k, n)).join("; "))
+      : est.ind === "hab" ? tx("h_esp", r, n, fmt(out["17"])) : est.ind === "tot" ? tx("h_esp_tot", r, n) : est.ind === "var" ? tx("h_esp_var", r, n, pct(out["17"], 0)) : tx("h_esp_saldo", r, n, fmt(out["17"]));
+    const rq = ord.slice(0, 10).map((x, k) => [...x, k + 1]);
+    ord.forEach((x, k) => { if (k >= 10 && esGi(x[0])) rq.push([...x, k + 1]); });
+    document.getElementById("exp-esp-rq").innerHTML = barres(rq.map(([c, v, k]) => [`${k}. ${esGi(c) ? `<b>${nom(c)}</b>` : nom(c)}`, v, "", esGi(c) ? "ex-gi" : "pg-bg-esp"]), f);
   }
 
   function controls() {
@@ -307,7 +349,7 @@
     const u = X.u12;
     if (u && u.gi.E_ant) tiles.push(tile(tx("x_12"), `${fmt(u.gi.E)} <small>M€</small>`, tx("xn_12", etMes(u.de), etMes(u.a), varTxt((u.gi.E / u.gi.E_ant - 1) * 100))));
     tiles.push(tile(tx("x_saldo"), `${E - I >= 0 ? "+" : ""}${fmt(E - I)} <small>M€</small>`, tx(E >= I ? "xn_saldo" : "xn_saldo_n", fmt(I))));
-    if (pob.gi && pob.cat) tiles.push(tile(tx("x_pes"), p1((E / T.cat.E[i]) * 100), tx("xn_pes", p1((pob.gi / pob.cat) * 100))));
+    if (pob.gi && pob.cat && !TERR) tiles.push(tile(tx("x_pes"), p1((E / T.cat.E[i]) * 100), tx("xn_pes", p1((pob.gi / pob.cat) * 100))));
     if (pob.gi) tiles.push(tile(tx("x_hab"), `${fmt((E * 1e6) / pob.gi)} <small>€</small>`, tx("xn_hab", fmt((T.cat.E[i] * 1e6) / pob.cat), fmt((T.esp.E[i] * 1e6) / pob.esp))));
     tiles.push(tile(tx("x_ue"), p0(X.ue.gi[i]), tx("xn_ue", p0(X.ue.cat[i]), p0(X.ue.esp[i]))));
     document.getElementById("exp-xifres").innerHTML = tiles.join("");
@@ -323,7 +365,7 @@
     const ix = (z) => T[z].E.map((v, k) => [A[k], T[z].E[0] ? (v / T[z].E[0]) * 100 : null]);
     const dl = (z) => p0((T[z].E[i] / T[z].E[0] - 1) * 100);
     figs.push(figura("idx", tx("g_idx", A[0]), tx("h_idx", dl("gi"), dl("cat"), dl("esp"), A[0]),
-      `<p class="pg-lleg">${["gi", "cat", "esp"].map((z) => `<span><i class="pg-dot pg-${z}"></i>${tx("zona")[z]}</span>`).join("")}</p><div class="pg-c" data-g="idx"></div>`));
+      `<p class="pg-lleg">${ZONES().map((z) => `<span><i class="pg-dot pg-${z}"></i>${tx("zona")[z]}</span>`).join("")}</p><div class="pg-c" data-g="idx"></div>`));
     // Mes a mes
     const M = X.mes;
     if (M && M.per.length > 12) {
@@ -337,7 +379,7 @@
     // Especialización frente a Cataluña
     const cr = X.caps_ref.cat || {};
     const esp = caps.filter((c) => ci(c) >= 20 && cr[c]).map((c) => [c, (ci(c) / cr[c]) * 100]).sort((a, b) => b[1] - a[1]).slice(0, 12);
-    if (esp.length) figs.push(figura("espec", tx("g_espec", ult), tx("h_espec", nomCap(esp[0][0]), p0(esp[0][1])), barres(esp.map(([c, v]) => [nomCap(c), v, `${fmtM(ci(c))} M€`]), p0)));
+    if (esp.length && !TERR) figs.push(figura("espec", tx("g_espec", ult), tx("h_espec", nomCap(esp[0][0]), p0(esp[0][1])), barres(esp.map(([c, v]) => [nomCap(c), v, `${fmtM(ci(c))} M€`]), p0)));
     // Qué sube y qué baja
     if (n > 1) {
       const dv = Object.keys(F).map((c) => [c, (F[c][i] || 0) - (F[c][i - 1] || 0)]).sort((a, b) => b[1] - a[1]);
@@ -368,8 +410,8 @@
     const totI = capsI.reduce((s, c) => s + cii(c), 0) || 1;
     if (capsI.length) figs.push(figura("imp", tx("g_imp", ult), tx("h_imp", nomCap(capsI[0]), p0((cii(capsI[0]) / totI) * 100)), barres(capsI.slice(0, 10).map((c) => [nomCap(c), cii(c), p1((cii(c) / totI) * 100)]))));
     // Europa
-    figs.push(figura("ue", tx("g_ue"), tx("h_ue", p0(X.ue.gi[i]), p0(X.ue.cat[i])),
-      `<p class="pg-lleg">${["gi", "cat", "esp"].map((z) => `<span><i class="pg-dot pg-${z}"></i>${tx("zona")[z]}</span>`).join("")}</p><div class="pg-c" data-g="ue"></div>`));
+    figs.push(figura("ue", tx("g_ue"), tx("h_ue", p0(X.ue.gi[i]), p0(X.ue.cat[i]), p0(X.ue.esp[i])),
+      `<p class="pg-lleg">${ZONES().map((z) => `<span><i class="pg-dot pg-${z}"></i>${tx("zona")[z]}</span>`).join("")}</p><div class="pg-c" data-g="ue"></div>`));
     // Transporte
     const mo = X.mode.E || {}, tm = Object.values(mo).reduce((s, v) => s + v, 0) || 1;
     const mos = Object.entries(mo).filter(([, v]) => v / tm >= 0.001).sort((a, b) => b[1] - a[1]);
@@ -379,8 +421,8 @@
     g.innerHTML = figs.join("");
     const c = (k) => g.querySelector(`[data-g="${k}"]`);
     linies(c("evol"), [{ nom: tx("e"), cls: "ex-e", d: A.map((a, k) => [a, T.gi.E[k]]) }, { nom: tx("i"), cls: "ex-i", d: A.map((a, k) => [a, T.gi.I[k]]) }]);
-    linies(c("idx"), ["esp", "cat", "gi"].map((z) => ({ nom: tx("zona")[z], cls: `pg-${z}`, d: ix(z) })), { idx: true });
-    linies(c("ue"), ["esp", "cat", "gi"].map((z) => ({ nom: tx("zona")[z], cls: `pg-${z}`, d: A.map((a, k) => [a, X.ue[z][k]]) })), { dec: 1 });
+    linies(c("idx"), ZONES().slice().reverse().map((z) => ({ nom: tx("zona")[z], cls: `pg-${z}`, d: ix(z) })), { idx: true });
+    linies(c("ue"), ZONES().slice().reverse().map((z) => ({ nom: tx("zona")[z], cls: `pg-${z}`, d: A.map((a, k) => [a, X.ue[z][k]]) })), { dec: 1 });
     if (c("mes")) columnes(c("mes"), M.per, M.gi.E);
   }
 
