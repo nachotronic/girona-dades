@@ -465,6 +465,22 @@ europa:
     frecuencia: mensual
     estado: comprobada
     nota: Solo se publica el último mes; se acumula mes a mes desde 2026-11.
+  - id: subastes
+    nombre: Subastas de inmuebles (judiciales, AEAT, Seguridad Social, notariales y registrales)
+    organismo: Agencia Estatal Boletín Oficial del Estado (Portal de Subastas)
+    url: https://subastas.boe.es/
+    nivel: [provincia]
+    frecuencia: semanal
+    estado: comprobada
+    nota: Solo inmuebles situados en la provincia, desde octubre de 2015; búsqueda mes a mes.
+  - id: placsp
+    nombre: Licitaciones que se ejecutan en la provincia (casi todas del Estado)
+    organismo: Ministerio de Hacienda (Plataforma de Contratación del Sector Público)
+    url: https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx
+    nivel: [provincia]
+    frecuencia: semanal
+    estado: comprobada
+    nota: Ficheros ATOM de toda España filtrados por lugar de ejecución (NUTS 3); desde 2018.
   - id: sinistralitat
     nombre: Accidentes de trabajo con baja por provincia, comarca, sector y gravedad
     organismo: Departament d'Empresa i Treball (Anuari estadístic de Catalunya, Idescat)
