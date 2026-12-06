@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-06 15:40 UTC
+Última ejecución: 2026-12-06 22:46 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -74,24 +74,18 @@
 | sinistralitat — Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província | ok | 2026-12-04 12:30 | 2026-12-04 12:30 | anual |
 | comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-05 21:19 | 2026-12-05 21:19 | mensual/trimestral/semestral |
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-04 21:30 | 2026-12-04 21:30 | setmanal |
-| placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-04 21:31 | 2026-12-04 21:31 | setmanal |
+| placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-06 21:17 | 2026-12-06 21:17 | setmanal |
 
 ## Detalle de la última ejecución
 
-### carburants: error (160 s)
+### placsp: ok (5334 s)
 
 ```
-Traceback (most recent call last):
-  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 197, in main
-    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 124, in ejecutar
-    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 86, in _json
-    raise RuntimeError("; ".join(errs[-3:]))
-RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
-curl: (22) The requested URL returned error: 503
-curl: (22) Th
-
+202612: 1 entradas del ámbito (1 s); total 1012
+2023: 1176 entradas del ámbito (1964 s); total 1257
+2022: 778 entradas del ámbito (3239 s); total 1446
+2021: 660 entradas del ámbito (3908 s); total 1607
+2020: 392 entradas del ámbito (4394 s); total 1729
+2019: 474 entradas del ámbito (5032 s); total 1860
+2018: 303 entradas del ámbito (5333 s); total 1944
 ```

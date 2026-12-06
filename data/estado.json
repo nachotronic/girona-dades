@@ -337,10 +337,10 @@
  },
  "placsp": {
   "estat": "ok",
-  "intent": "2026-12-04T21:31:30Z",
-  "ok": "2026-12-04T21:31:30Z",
-  "durada": 6488,
-  "resum": "202612: 1 entradas del ámbito (1 s); total 1\n202611: 152 entradas del ámbito (339 s); total 104\n202610: 114 entradas del ámbito (509 s); total 138\n202609: 169 entradas del ámbito (780 s); total 176\n202608: 96 entradas del ámbito (941 s); total 194\n202607: 125 entradas del ámbito (1123 s); total 234\n202606: 145 entradas del ámbito (1350 s); total 266\n202605: 130 entradas del ámbito (1552 s); total 305\n202604: 100 entradas del ámbito (1723 s); total 323\n202603: 132 entradas del ámbito (2225 s); total 356\n202602: 95 entradas del ámbito (2426 s); total 383\n202601: 84 entradas del ámbito (2586 s); total 412\n2025: 1328 entradas del ámbito (4688 s); total 759\n2024: 1148 entradas del ámbito (6488 s); total 1012\ntiempo agotado: quedan 6 periodos para la próxima vez"
+  "intent": "2026-12-06T21:17:10Z",
+  "ok": "2026-12-06T21:17:10Z",
+  "durada": 5334,
+  "resum": "202612: 1 entradas del ámbito (1 s); total 1012\n2023: 1176 entradas del ámbito (1964 s); total 1257\n2022: 778 entradas del ámbito (3239 s); total 1446\n2021: 660 entradas del ámbito (3908 s); total 1607\n2020: 392 entradas del ámbito (4394 s); total 1729\n2019: 474 entradas del ámbito (5032 s); total 1860\n2018: 303 entradas del ámbito (5333 s); total 1944"
  },
  "policia": {
   "estat": "ok",
