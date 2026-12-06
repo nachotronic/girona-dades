@@ -32,7 +32,26 @@ def _r(v, d=1):
     return None if v is None or (isinstance(v, float) and not math.isfinite(v)) else round(float(v), d)
 
 
-def _qui(pare: str) -> str:
+ORGANS = [(r"\bTGSS\b|\bINSS\b|seguridad social|\bIMSERSO\b|mayores y servicios sociales", "Seguridad Social (TGSS, INSS...)"),
+          (r"carreteras", "Min. Transportes (Carreteras)"), (r"intendencia|defensa|ej[eé]rcito|armada", "Min. Defensa"),
+          (r"econom[ií]a y hacienda|agencia tributaria|catastro", "Min. Hacienda"), (r"subdelegaci[oó]n del gobierno", "Subdelegación del Gobierno"),
+          (r"servicio p[uú]blico de empleo", "SEPE"), (r"\bCSIC\b|investigaciones cient", "CSIC"), (r"universidad", "Universidades")]
+
+
+def _qui_organ(organ: str) -> str:
+    o = str(organ)
+    for pat, nom in EMPRESES:
+        if re.search(pat, o, re.I):
+            return nom
+    for pat, nom in ORGANS:
+        if re.search(pat, o, re.I):
+            return nom
+    return o
+
+
+def _qui(pare: str, organ: str = "") -> str:
+    if not isinstance(pare, str) or not pare.strip():
+        return _qui_organ(organ)
     p = [x.strip() for x in str(pare).split("|")]
     tot = " ".join(p).lower()
     if "mutuas" in tot:
@@ -42,8 +61,12 @@ def _qui(pare: str) -> str:
             if re.search(pat, tot):
                 return nom
         return p[4] if len(p) > 4 else p[-1]
+    if "inclusión, seguridad social" in tot or "inclusion, seguridad social" in tot:
+        return "Seguridad Social (TGSS, INSS...)"
+    if "carreteras" in tot or "carreteras" in str(organ).lower():
+        return "Min. Transportes (Carreteras)"
     if len(p) > 2 and p[2].lower().startswith("ministerio"):
-        return re.sub(r"^Ministerio (de la |de los |del |de |para la |para el )", "Min. ", p[2])
+        return re.sub(r",.*$| y (Movilidad|Agenda).*$| y el Reto.*$", "", re.sub(r"^Ministerio (de la |de los |del |de |para la |para el )", "Min. ", p[2]))
     if "universidades" in tot:
         return "Universidades"
     if "entidades locales" in tot or "comunidades" in tot or "cataluña" in tot:
@@ -67,7 +90,7 @@ def construir() -> dict:
     d["any"] = pd.to_numeric(d["data_adjudicacio"].str[:4], errors="coerce")
     d = d[d["imp"].notna() & d["any"].notna()]
     d["any"] = d["any"].astype(int)
-    d["qui"] = d["pare"].map(_qui)
+    d["qui"] = [_qui(p, o) for p, o in zip(d["pare"], d["organ"])]
     d["of"] = pd.to_numeric(d["ofertes"], errors="coerce")
     avui = dt.date.today()
     anys = sorted(int(a) for a in d["any"].unique() if a >= 2018)
