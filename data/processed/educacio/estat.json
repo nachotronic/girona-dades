@@ -1,5 +1,5 @@
 [
- "censo 2021: 533 secciones de Girona",
+ "censo: ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /censos2021/C2021_Indicadores.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))",
  "matrícula 2025/2026: 15261 filas (2683 de Girona); histórico 9713 filas",
  "centros 2026/2027: 635 en Girona",
  "preinscripción: 76479 filas, cursos ['2024-2025', '2025-2026', '2026-2027']",

@@ -3,7 +3,7 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 030104,Classificació urbanística del sòl,0,,2025,0,221,5,030104_classificacio-urbanistica-del-sol_dades_2025_0.csv,https://www.ddgi.cat/xifra/entorn/csu.asp?tipo=1&IdMenu=03010401
 030201,Població. Recomptes,0,,DCE2025,0,221,5,030201_poblacio-recomptes_dades_DCE2025_0.csv,https://www.ddgi.cat/xifra/demografia/dpt.asp?IdMenu=03020101
 030202,Llars,0,,2021,0,222,8,030202_llars_dades_2021_0.csv,https://www.ddgi.cat/xifra/demografia/qll.asp?IdMenu=03020201
-030204,Moviment natural de la població,0,,2024,0,221,5,030204_moviment-natural-de-la-poblacio_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/dna.asp?IdMenu=03020401
+030204,Moviment natural de la població,0,,2025,0,221,5,030204_moviment-natural-de-la-poblacio_dades_2025_0.csv,https://www.ddgi.cat/xifra/demografia/dna.asp?IdMenu=03020401
 030205,Moviment migratori,0,,2024,0,221,7,030205_moviment-migratori_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/dii.asp?IdMenu=03020501
 030206,Projeccions,0,,2044,0,221,6,030206_projeccions_dades_2044_0.csv,https://www.ddgi.cat/xifra/demografia/mpr.asp?Escenari=MIT&IdMenu=03020601
 030302,Equipaments culturals,0,,2024,0,221,8,030302_equipaments-culturals_dades_2024_0.csv,https://www.ddgi.cat/xifra/qualitat/qbi.asp?IdMenu=03030201
@@ -56,22 +56,22 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 03020302,Població segons nacionalitat i sexe,0,,2025,0,55,4,03020302_poblacio-segons-nacionalitat-i-sexe_dades_2025_0.csv,https://www.ddgi.cat/xifra/demografia/dpn2.asp?IdMenu=03020302
 03020303,Població estrangera per sexe i edat,0,,2025,0,20,4,03020303_poblacio-estrangera-per-sexe-i-edat_dades_2025_0.csv,https://www.ddgi.cat/xifra/demografia/dpest.asp?IdMenu=03020303
 03020305,Població segons coneixement del català,0,,2011,0,221,8,03020305_poblacio-segons-coneixement-del-catala_dades_2011_0.csv,https://www.ddgi.cat/xifra/demografia/dnc.asp?IdMenu=03020305
-03020402,Defuncions,0,,2024,0,221,5,03020402_defuncions_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/dde.asp?IdMenu=03020402
+03020402,Defuncions,0,,2025,0,221,5,03020402_defuncions_dades_2025_0.csv,https://www.ddgi.cat/xifra/demografia/dde.asp?IdMenu=03020402
 03020502,Emigració interna,0,,2024,0,221,7,03020502_emigracio-interna_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/dei.asp?IdMenu=03020502
 03020503,Immigració exterior,0,,2024,0,221,10,03020503_immigracio-exterior_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/die.asp?IdMenu=03020503
 03020504,Emigració exterior,0,,2024,0,221,10,03020504_emigracio-exterior_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/dee.asp?IdMenu=03020504
 03030202,Biblioteques per tipologia,0,,2024,0,221,7,03030202_biblioteques-per-tipologia_dades_2024_0.csv,https://www.ddgi.cat/xifra/qualitat/qbt.asp?IdMenu=03030202
-03030203,Arxius i museus,0,,2025,0,221,4,03030203_arxius-i-museus_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/equip_cult1.asp?IdMenu=03030203
-03030204,"Cinemes, teatres i auditoris",0,,2025,0,221,5,03030204_cinemes-teatres-i-auditoris_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/equip_cult2.asp?IdMenu=03030204
-03030205,Centres culturals,0,,2025,0,221,6,03030205_centres-culturals_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/ccc.asp?IdMenu=03030205
-03030206,Espais d'arts visuals,0,,2025,0,221,6,03030206_espais-d-arts-visuals_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/cav.asp?IdMenu=03030206
+03030203,Arxius i museus,0,,2026,0,221,4,03030203_arxius-i-museus_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/equip_cult1.asp?IdMenu=03030203
+03030204,"Cinemes, teatres i auditoris",0,,2026,0,221,5,03030204_cinemes-teatres-i-auditoris_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/equip_cult2.asp?IdMenu=03030204
+03030205,Centres culturals,0,,2026,0,221,6,03030205_centres-culturals_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/ccc.asp?IdMenu=03030205
+03030206,Espais d'arts visuals,0,,2026,0,221,6,03030206_espais-d-arts-visuals_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/cav.asp?IdMenu=03030206
 03030402,Residus industrials,0,,2025,0,221,6,03030402_residus-industrials_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/resid_ind.asp?IdMenu=03030402
 03030502,Consum d'energia elèctrica,,,2024,0,221,8,03030502_consum-d-energia-electrica_dades_2024_0.csv,https://www.ddgi.cat/xifra/qualitat/cee.asp?IdMenu=03030502
 03030602,Emissions de CO 2 d'edificis del sector terciari,0,,2019,0,221,7,03030602_emissions-de-co-2-d-edificis-del-sector-_dades_2019_0.csv,https://www.ddgi.cat/xifra/qualitat/CO2EST.asp?IdMenu=03030602
 03030603,Emissions de CO 2 per tractament de residus sòlids i urbans,0,,2019,0,221,3,03030603_emissions-de-co-2-per-tractament-de-resi_dades_2019_0.csv,https://www.ddgi.cat/xifra/qualitat/CO2TRSU.asp?IdMenu=03030603
 03030604,Emissions de CO 2 del transport,0,,2019,0,221,7,03030604_emissions-de-co-2-del-transport_dades_2019_0.csv,https://www.ddgi.cat/xifra/qualitat/CO2T.asp?IdMenu=03030604
 03030605,Emissions de CO 2 industrial,0,,2019,0,221,5,03030605_emissions-de-co-2-industrial_dades_2019_0.csv,https://www.ddgi.cat/xifra/qualitat/CO2INDU.asp?IdMenu=03030605
-03030704,Centres sanitaris,0,,2025,0,221,7,03030704_centres-sanitaris_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/scs.asp?IdMenu=03030704
+03030704,Centres sanitaris,0,,2026,0,221,7,03030704_centres-sanitaris_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/scs.asp?IdMenu=03030704
 03030802,"Centres, grups i alumnat",0,,2025,0,221,5,03030802_centres-grups-i-alumnat_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/edu_tipus.asp?IdMenu=03030802
 03030803,Alumnat infantil 1r cicle per edat,0,,2025,0,221,6,03030803_alumnat-infantil-1r-cicle-per-edat_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/eie.asp?IdMenu=03030803
 03030804,Alumnat postobligatòria per edat,0,,2025,0,221,8,03030804_alumnat-postobligatoria-per-edat_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/epe.asp?IdMenu=03030804
@@ -80,7 +80,7 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 03030903,Centres ocupacionals per a persones amb discapacitat,0,,2025,0,221,5,03030903_centres-ocupacionals-per-a-persones-amb-_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/cent_dism.asp?IdMenu=03030903
 03030904,Pensions no contributives de la Seguretat Social,0,,2025,0,221,8,03030904_pensions-no-contributives-de-la-segureta_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/qpc.asp?IdMenu=03030904
 03030906,Pensions contributives en vigor,0,,,0,221,8,03030906_pensions-contributives-en-vigor_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/qualitat/pco.asp?IdMenu=03030906
-03031002,Dependències i parcs,0,,2025,0,221,5,03031002_dependencies-i-parcs_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/edp.asp?IdMenu=03031002
+03031002,Dependències i parcs,0,,2026,0,221,5,03031002_dependencies-i-parcs_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/edp.asp?IdMenu=03031002
 03031102,Habitatges principals segons la superfície útil,0,,2021,0,221,11,03031102_habitatges-principals-segons-la-superfic_dades_2021_0.csv,https://www.ddgi.cat/xifra/qualitat/hab_hsu.asp?IdMenu=03031102
 03031107,Locals per activitat,0,,2001,0,221,5,03031107_locals-per-activitat_dades_2001_0.csv,https://www.ddgi.cat/xifra/qualitat/hab_lpa.asp?IdMenu=03031107
 03031202,Certificacions energètiques,0,,2026,0,221,10,03031202_certificacions-energetiques_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/hce.asp?IdMenu=03031202
@@ -111,7 +111,7 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 03062403,Relació de llocs de treball i residents,0,,2011,0,221,6,03062403_relacio-de-llocs-de-treball-i-residents_dades_2011_0.csv,https://www.ddgi.cat/xifra/mobilitat/MobilLlocs.asp?IdMenu=03062403
 03010401,Sòl urbà,0,,2025,0,221,5,03010401_sol-urba_dades_2025_0.csv,https://www.ddgi.cat/xifra/entorn/csu.asp?tipo=1&IdMenu=03010401
 03020101,Població total per sexe,0,,DCE2025,0,221,5,03020101_poblacio-total-per-sexe_dades_DCE2025_0.csv,https://www.ddgi.cat/xifra/demografia/dpt.asp?IdMenu=03020101
-03020401,Naixements,0,,2024,0,221,5,03020401_naixements_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/dna.asp?IdMenu=03020401
+03020401,Naixements,0,,2025,0,221,5,03020401_naixements_dades_2025_0.csv,https://www.ddgi.cat/xifra/demografia/dna.asp?IdMenu=03020401
 03020501,Immigració interna,0,,2024,0,221,7,03020501_immigracio-interna_dades_2024_0.csv,https://www.ddgi.cat/xifra/demografia/dii.asp?IdMenu=03020501
 03030201,Biblioteques per titularitat,0,,2024,0,221,8,03030201_biblioteques-per-titularitat_dades_2024_0.csv,https://www.ddgi.cat/xifra/qualitat/qbi.asp?IdMenu=03030201
 03030501,Consum de gas natural,,,2023,0,221,6,03030501_consum-de-gas-natural_dades_2023_0.csv,https://www.ddgi.cat/xifra/qualitat/cgn.asp?IdMenu=03030501
