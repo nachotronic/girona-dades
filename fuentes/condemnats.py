@@ -68,7 +68,23 @@ def _condemnats(sal) -> str:
     return f"INE condenados: {len(d)} filas ({d['any'].min()}-{d['any'].max()}), origen {len(o)}, tipos {t['tipus'].nunique()}"
 
 
+# Copia del mismo fichero en girona-dades (lleva las cuatro provincias y España): desde algunos runners
+# www.ine.es corta la conexión SSL, y sin esta población no salen las tasas de Cataluña.
+COPIA_POB = "https://raw.githubusercontent.com/nachotronic/girona-dades/main/data/processed/condemnats/poblacio.csv.gz"
+
+
 def _poblacio(sal) -> str:
+    try:
+        return _poblacio_ine(sal)
+    except Exception as e:  # noqa: BLE001
+        r = get(COPIA_POB, timeout=300)
+        (sal / "poblacio.csv.gz").write_bytes(r.content)
+        p = pd.read_csv(sal / "poblacio.csv.gz")
+        return (f"INE población 56947: {type(e).__name__} en www.ine.es; copia de girona-dades: {len(p)} filas, "
+                f"{p['data'].min()}-{p['data'].max()}")
+
+
+def _poblacio_ine(sal) -> str:
     """Población por provincia, edad, sexo y nacionalidad: el CSV completo pesa ~100 MB; se filtra al vuelo."""
     r = get(CSV_INE.format(56947), timeout=1800, stream=True)
     r.encoding = "utf-8"

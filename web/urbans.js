@@ -15,7 +15,7 @@
       ind: "Indicador", any: (a) => `Dades del ${a}`,
       auf: "Àrea urbana de Girona", kernel: "Conurbació de Girona", esp: "Espanya",
       pista: "Toca una ciutat per seguir-la al gràfic.",
-      evol: "Evolució", barres: "Les deu ciutats",
+      evol: "Evolució", barres: (n) => (n === 10 ? "Les deu ciutats" : `Les ${n} ciutats`),
       x_car: "Habitatge més car", x_lloguer: "Lloguer més alt", x_atur: "Més atur", x_jove: "Ciutat més jove", x_ext: "Més població nascuda fora",
       xn: (c, p, n, e) => `${c} · ${p}a de ${n} ciutats d'Espanya · Espanya ${e}`,
       xn_jove: (c, p, n, e) => `${c}, d'edat mediana · ${n - p + 1}a més jove de ${n} · Espanya ${e}`,
@@ -32,7 +32,7 @@
       ind: "Indicador", any: (a) => `Datos de ${a}`,
       auf: "Área urbana de Girona", kernel: "Conurbación de Girona", esp: "España",
       pista: "Toca una ciudad para seguirla en el gráfico.",
-      evol: "Evolución", barres: "Las diez ciudades",
+      evol: "Evolución", barres: (n) => (n === 10 ? "Las diez ciudades" : `Las ${n} ciudades`),
       x_car: "Vivienda más cara", x_lloguer: "Alquiler más alto", x_atur: "Más paro", x_jove: "Ciudad más joven", x_ext: "Más población nacida fuera",
       xn: (c, p, n, e) => `${c} · ${p}.ª de ${n} ciudades de España · España ${e}`,
       xn_jove: (c, p, n, e) => `${c}, de edad mediana · ${n - p + 1}.ª más joven de ${n} · España ${e}`,
@@ -211,15 +211,15 @@
         <h3 class="urb-tit" id="urb-tit"></h3>
         <div class="urb-dues"><div><p class="fx-sub2" id="urb-bar-tit"></p><div id="urb-barres"></div></div>
         <div><p class="fx-sub2" id="urb-evol-tit"></p><div id="urb-linies" class="urb-linies"></div><p class="lleg-ul"><span class="ul-sel"><i></i><span id="urb-lleg-sel"></span></span><span class="ul-esp"><i></i><span id="urb-lleg-esp"></span></span><span class="ul-alt"><i></i><span id="urb-lleg-alt"></span></span></p></div></div>
-        <p class="ref-nota">${tx("nota_auf")}</p><p class="pg-font">${tx("font")}</p>`;
+        <p class="ref-nota">${D.ua && D.ua.z && D.ua.z.auf ? tx("nota_auf") : ""}</p><p class="pg-font">${tx("font")}</p>`;
       let w = c.clientWidth;
       addEventListener("resize", () => { if (Math.abs(c.clientWidth - w) > 40) { w = c.clientWidth; pintaComp(); } });
     }
     // Textos que dependen del idioma
     c.querySelector(".urb-ctl .sobre").textContent = tx("ind");
     document.getElementById("urb-pista").textContent = tx("pista");
-    document.getElementById("urb-bar-tit").textContent = tx("barres");
-    c.querySelector(".ref-nota").textContent = tx("nota_auf");
+    document.getElementById("urb-bar-tit").textContent = tx("barres", ciutats().length);
+    c.querySelector(".ref-nota").textContent = D.ua && D.ua.z && D.ua.z.auf ? tx("nota_auf") : "";
     c.querySelector(".pg-font").textContent = tx("font");
     document.getElementById("urb-lleg-esp").textContent = tx("esp");
     document.getElementById("urb-lleg-alt").textContent = LANG === "es" ? "Las demás" : "Les altres";

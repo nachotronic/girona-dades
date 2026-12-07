@@ -1462,6 +1462,63 @@ def sem_series():
     return out
 
 
+# Web de Catalunya: gràfics de «La província» que només hi ha per a Girona (o per a una sola província)
+PROV_NOMES_GIRONA = {"ipc_grups", "execucions", "hipoteques", "hipoteca_mitjana", "causes", "dn_pais", "sub_evol", "sub_origen",
+                     "mt_qui", "mt_ini", "ipva_evol", "esperanca", "llanc_tipus", "univ_fora_prov", "acc_mossos", "destins",
+                     "turisme", "pernoct_total"}
+# Noms de sèrie que són zones (la «gi» és la província de Girona o la seva regió policial)
+NOMS_ZONA = {"cnz", "odia", "odib", "mmes", "rpt", "cul_ct_nocat", "acc_mo", "cul_prog"}
+
+
+def prov_territori(prov: dict) -> dict:
+    """Amb diverses províncies a l'àmbit (Catalunya), la sèrie «gi» dels gràfics ha de ser Catalunya.
+
+    Si un gràfic té la sèrie «cat» i la «gi» és diferent (és la de Girona), «gi» passa a ser una còpia de «cat». Les xifres
+    absolutes (abs) que no van per zones són de Girona i es treuen. Els gràfics que només hi ha per a Girona es treuen.
+    """
+    try:
+        from fuentes.ambito import AMBITO
+    except ImportError:
+        AMBITO = ["17"]
+    if len(AMBITO) <= 1:
+        return prov
+    res = {}
+    for k, sp in prov.items():
+        if k in PROV_NOMES_GIRONA or not isinstance(sp, dict):
+            continue
+        noms = sp.get("noms")
+        if noms and noms not in NOMS_ZONA:
+            res[k] = sp
+            continue
+        sp = dict(sp)
+        canvi = False
+        # «gi» passa a valer el mateix que «cat»: la web ja amaga la sèrie repetida i treu dels titulars
+        # la comparació amb Catalunya (vegeu terrSp i terrText a provincia.js)
+        if sp.get("tipus") == "barres":
+            claus = sp.get("claus") or ["gi", "esp"]
+            gr = sp.get("grups") or []
+            if "gi" in claus and "cat" in claus and any(g.get("gi") != g.get("cat") for g in gr):
+                sp["grups"] = [{**g, "gi": g.get("cat")} for g in gr]
+                canvi = True
+        else:
+            ser = sp.get("series") or {}
+            if ser.get("gi") and ser.get("cat") and ser["gi"] != ser["cat"]:
+                sp["series"] = {**ser, "gi": ser["cat"]}
+                canvi = True
+        if canvi and "abs" in sp:
+            a = sp["abs"]
+            if isinstance(a, dict) and "gi" in a and "cat" in a:
+                sp["abs"] = {**a, "gi": a["cat"]}
+            else:
+                del sp["abs"]
+        sp.pop("noms", None)
+        res[k] = sp
+    # Infraccions per municipi (Interior): la barra de Catalunya ja és la de «gi»
+    if "int_munis" in res:
+        res["int_munis"] = {**res["int_munis"], "grups": [g for g in res["int_munis"].get("grups", []) if g.get("c") != "z:cat"]}
+    return res
+
+
 def salut_series():
     out = _salut_series()
     try:
@@ -3654,7 +3711,7 @@ def main():
         refs.setdefault("lloguer", {})["gi"] = prov_alq[max(prov_alq)]
     datos = {
         "generado": dt.date.today().isoformat(),
-        "arees": zones, "ref": refs, "prov": {**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"], **bkw["prov"], **psw["prov"], **snw["prov"], **cvw["prov"], **sbw["prov"]}, "salut": {**salut_series(), **hpw["salut"]}, "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
+        "arees": zones, "ref": refs, "prov": prov_territori({**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"], **bkw["prov"], **psw["prov"], **snw["prov"], **cvw["prov"], **sbw["prov"]}), "salut": {**salut_series(), **hpw["salut"]}, "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
         "anys": {**anys_extra, **hw["anys"], **({"trib": any_trib} if any_trib else {}), **({"trib_coef": max(y for x in trib.values() for y in x.get("ibi_coef", {}))} if any(x.get("ibi_coef") for x in trib.values()) else {}), **({"veh": any_veh} if any_veh else {}), **({"sol": any_sol} if any_sol else {}), **({"irpf": aw["any"]} if aw["any"] else {}), **({"com": any_com} if any_com else {}), **({"cad": any_cad} if any_cad else {}), **anys_cd, **({"cad_vm2": cad_districtes()[3], "cad_ibi": max(refs_cad.get("ibi_rec") or {0: 0}) or None} if any_cad else {})},
         "acc_ref": trw["refs"], "cul_ref": cuw["refs"], "xm_ref": xmw["refs"], "xm": xmw["prov"], "amb_ref": maw["refs"], "en_ref": enw["refs"], "dp_ref": dpw["refs"], "dp": {"prov": dpw["prov"], "x": dpw["xifres"]}, "soc_ref": sow["refs"], "soc": {"prov": sow["prov"], "x": sow["xifres"]}, "eu": {"prov": euw["prov"], "x": euw["x"], "noms": euw["noms"]} if euw["prov"] else None, "mc_ref": mcw["refs"], "mort": {"prov": mcw["prov"], "x": mcw["xifres"]} if mcw["prov"] else None, "en": {"prov": enw["prov"], "x": enw["xifres"]}, "ins": {"prov": iw["prov"], "x": iw["xifres"]} if iw["mun"] else None, "ic": {"ref": inw["refs"], "x": inw["xifres"]} if inw["refs"] else None, "aig": {"prov": agw["prov"], "x": agw["xifres"], "ref": agw["refs"], **({"esc_avanc": 1} if agw["anys"].get("esc_avanc") else {})} if agw["mun"] else None, "inu": {"prov": nw["prov"], "x": nw["xifres"]} if nw["mun"] else None, "bany": {"prov": bw["prov"], "x": bw["xifres"]} if bw["pb"] else None, "ri": {"prov": riw["prov"], "x": riw["xifres"]} if riw["mun"] else None, "gb": {"prov": gbw["prov"], "x": gbw["xifres"], "noms": gbw["noms"]} if gbw["mun"] else None, "sor": {"prov": srw["prov"], "x": srw["xifres"], "ref": srw["refs"]} if srw["mun"] else None, "ua": {"z": uaw["zones"], "n": uaw["n"]} if uaw["mun"] else None, "amb": {"prov": maw["prov"], **({"emb": maw["emb"]} if maw.get("emb") else {}), **({"zqa": maw["zqa_info"]} if maw.get("zqa_info") else {})}, "trib_ref": refs_trib, "veh_ref": refs_veh, "ats_ref": refs_ats, "sol_ref": refs_sol, "irpf_ref": aw["refs"], "cad_ref": refs_cad, "hb_ref": hw["refs"], "cad_u_ref": usos_cad_ref, "cad_t_ref": {k[1:]: v for k, v in tit_cad.items() if k.startswith("_")}, "com_ref": refs_com, "sol_mes": mes_sol, "tur": tw["prov"], "tur_ref": tw["refs"], "mob": {"ref": mw["ref"], "s": mw["seccio"], "min_n": mobilitat_web.MIN_N} if mw["any"] else None,
         "provincia": {

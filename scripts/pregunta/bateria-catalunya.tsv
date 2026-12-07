@@ -57,3 +57,22 @@ Defunciones semana a semana	graf:dm_setm		graf
 Turistas extranjeros en Salou	tur_mov_rec|tur_mov_rec_h	Salou	mun
 Pisos turísticos en Cadaqués	tur_vte_pct|tur_hut_viv|tur_vte_pl_h|hut	Cadaqués	mun
 Accidentes de tráfico en Sabadell	acc_s_n|acc_s_mfg_h|acc_s_mfg_h5	Sabadell	mun
+# Seccions noves a Catalunya (2026-12-06): La província, Exportacions, Notaries i Ciutats
+cuánto exporta Cataluña	graf:mon|graf:evol		graf
+a quins països exporta Catalunya	graf:paisos|graf:mon		graf
+principales clientes de las exportaciones catalanas	graf:paisos|graf:mon		graf
+qué vende Cataluña al extranjero	graf:caps|graf:mon		graf
+exportaciones de Tarragona	graf:mon	Tarragona	graf
+herencias en Cataluña	graf:not_her		graf
+testaments a Catalunya	graf:not_test		graf
+notarías en Cataluña	graf:not_esp|graf:not_her		graf
+pensión media en Cataluña	graf:ss_classe|pensio_mitjana		graf|prov
+euríbor	graf:euribor		graf
+crédito de los bancos en Cataluña	graf:bde_cred		graf
+divorcios en Cataluña	graf:div_evol		graf
+condenados extranjeros en Cataluña	graf:cn_taxa|graf:cn_pes		graf
+deuda de la Generalitat	graf:cv_deute		graf
+la ciudad más joven	ua_23121|edat		rank
+inflación en Cataluña	graf:ipc		graf
+Turismo en Les	tur_mov_rec	Les	mun
+a quins països ven Catalunya	graf:paisos|graf:mon		graf

@@ -72,7 +72,11 @@ def construir(municipios) -> dict:
     esp = m[m["cod"] == "00"]
     zones = {"esp": esp}
     fz = D / "urbans_zones.csv"
-    if fz.exists():
+    try:
+        from fuentes.ambito import AMBITO
+    except ImportError:
+        AMBITO = ["17"]
+    if fz.exists() and len(AMBITO) == 1:  # el área urbana y la conurbación son las de Girona
         z = pd.read_csv(fz)
         z["valor"] = pd.to_numeric(z["valor"], errors="coerce")
         z["k"] = "u" + z["ind"].astype(str)
@@ -85,7 +89,7 @@ def construir(municipios) -> dict:
         for k, g in z.groupby("k"):
             res["zones"].setdefault(nom, {})[k] = {int(a): _r(v) for a, v in zip(g["any"], g["valor"]) if _r(v) is not None}
     res["anys"]["ua"] = int(gi["any"].max()) if len(gi) else None
-    res["resum"] = (f"{len(res['mun'])} ciudades de Girona, {gi['k'].nunique()} indicadores, posición entre {res['n']} municipios; "
+    res["resum"] = (f"{len(res['mun'])} ciudades del ámbito, {gi['k'].nunique()} indicadores, posición entre {res['n']} municipios; "
                     f"zonas: {', '.join(sorted(res['zones']))}")
     return res
 
