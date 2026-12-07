@@ -26,7 +26,7 @@ import pandas as pd
 from lxml import etree
 
 from .ambito import AMBITO
-from .comun import carpeta, get
+from .comun import carpeta, fi_font, get
 
 BASE = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_{}.zip"
 NUTS = {"08": "ES511", "17": "ES512", "25": "ES513", "43": "ES514"}
@@ -106,8 +106,9 @@ def ejecutar(periodes: list[str] | None = None) -> str:
     pend = sorted((p for p in periodes if p not in fets or p == actual), reverse=True)  # lo más reciente primero
     f = d / "contractes.csv"
     lin, t0 = [], time.monotonic()
+    fi = fi_font(LIMIT_S)
     for p in pend:
-        if time.monotonic() - t0 > LIMIT_S:
+        if time.time() > fi:
             lin.append(f"tiempo agotado: quedan {len(pend) - pend.index(p)} periodos para la próxima vez")
             break
         try:

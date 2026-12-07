@@ -1,6 +1,7 @@
 """Utilidades comunes: sesión HTTP, rutas y normalización de nombres."""
 from __future__ import annotations
 
+import os
 import pathlib
 import re
 import time
@@ -32,6 +33,16 @@ def get(url: str, *, reintentos: int = 3, pausa: float = 0.0, **kw) -> requests.
                 raise
             time.sleep(2 ** (intento + 1))
     raise RuntimeError("inalcanzable")
+
+
+def fi_font(segons: float) -> float:
+    """Hora (time.time()) a la que debe parar una fuente con límite de tiempo: su propio límite o el
+    que le da scripts/actualizar.py en FONT_FI para que la ejecución completa quepa en el tiempo del Action."""
+    fi = time.time() + segons
+    try:
+        return min(fi, float(os.environ["FONT_FI"]))
+    except (KeyError, ValueError):
+        return fi
 
 
 def post(url: str, data: dict, **kw) -> requests.Response:

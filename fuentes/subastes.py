@@ -21,7 +21,7 @@ import urllib.parse
 import pandas as pd
 
 from .ambito import AMBITO
-from .comun import carpeta, get
+from .comun import carpeta, fi_font, get
 
 URL = "https://subastas.boe.es/subastas_ava.php"
 CAMPS = ["SUBASTA.ORIGEN", "SUBASTA.AUTORIDAD", "SUBASTA.ESTADO.CODIGO", "BIEN.TIPO", None, "BIEN.DIRECCION", "BIEN.CODPOSTAL",
@@ -105,11 +105,12 @@ def ejecutar() -> str:
     recent = avui - dt.timedelta(days=120)  # los últimos meses se releen siempre: las subastas cambian de estado
     fins = avui + dt.timedelta(days=190)    # las que están en curso concluyen más adelante
     t0, llegits, errs = time.monotonic(), 0, []
+    fi = fi_font(LIMIT_S)
     pend = [(prov, d0, d1) for prov in AMBITO for d0, d1 in _mesos(INICI, fins)
             if d1 >= recent or f"{prov}-{d0:%Y-%m}" not in fets]
     pend.sort(key=lambda x: x[1], reverse=True)  # lo más reciente primero
     for prov, d0, d1 in pend:
-        if time.monotonic() - t0 > LIMIT_S:
+        if time.time() > fi:
             errs.append(f"tiempo agotado: quedan {len(pend) - pend.index((prov, d0, d1))} meses para la próxima vez")
             break
         try:
