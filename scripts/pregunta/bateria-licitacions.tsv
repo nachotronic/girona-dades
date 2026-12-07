@@ -1,0 +1,8 @@
+# Dades noves: licitacions de la Plataforma de Contractació del Sector Públic
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+cuánto contrata el Estado en la provincia	graf:lic_evol		graf
+quins organismes contracten a la província	graf:lic_qui		graf
+quién gana los contratos del Estado	graf:lic_empreses		graf
+contratos de ADIF	graf:lic_qui		graf
+licitaciones con una sola oferta del Estado	graf:lic_oferta		graf
+empresas adjudicatarias	graf:lic_empreses		graf
