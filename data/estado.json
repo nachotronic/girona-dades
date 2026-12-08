@@ -57,10 +57,10 @@
  },
  "carburants": {
   "estat": "error",
-  "intent": "2026-12-07T19:43:17Z",
+  "intent": "2026-12-06T15:38:12Z",
   "ok": "2026-12-01T10:55:43Z",
   "durada": 160,
-  "resum": "Traceback (most recent call last):\n  File \"/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py\", line 242, in main\n    res = str(importlib.import_module(f\"fuentes.{n}\").ejecutar())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 124, in ejecutar\n    ara = pd.concat([_df(_json(f\"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}\"), avui.isoformat()) for p in AMBITO], ignore_index=True)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 86, in _json\n    raise RuntimeError(\"; \".join(errs[-3:]))\nRuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503\ncurl: (22) The requested URL returned error: 503\ncurl: (22) Th\n"
+  "resum": "Traceback (most recent call last):\n  File \"/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py\", line 197, in main\n    res = str(importlib.import_module(f\"fuentes.{n}\").ejecutar())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 124, in ejecutar\n    ara = pd.concat([_df(_json(f\"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}\"), avui.isoformat()) for p in AMBITO], ignore_index=True)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 86, in _json\n    raise RuntimeError(\"; \".join(errs[-3:]))\nRuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503\ncurl: (22) The requested URL returned error: 503\ncurl: (22) Th\n"
  },
  "catastro": {
   "estat": "ok",
@@ -400,16 +400,16 @@
  },
  "subastes": {
   "estat": "ok",
-  "intent": "2026-12-07T19:45:57Z",
-  "ok": "2026-12-07T19:45:57Z",
-  "durada": 16,
-  "resum": "BOE subastas de inmuebles: 122 leídas en 15 s; total 6450 (2015-12-14 – 2026-12-21)"
+  "intent": "2026-12-04T21:30:50Z",
+  "ok": "2026-12-04T21:30:50Z",
+  "durada": 40,
+  "resum": "BOE subastas de inmuebles: 540 leídas en 40 s; total 6450 (2015-12-14 – 2026-12-21)"
  },
  "territorio": {
   "estat": "ok",
-  "intent": "2026-12-07T19:43:16Z",
-  "ok": "2026-12-07T19:43:16Z",
-  "durada": 1,
+  "intent": "2026-11-30T14:44:47Z",
+  "ok": "2026-11-30T14:44:47Z",
+  "durada": 2,
   "resum": "221 municipios, 9 comarcas"
  },
  "transferencias": {
