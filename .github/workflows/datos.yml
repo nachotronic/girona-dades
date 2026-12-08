@@ -46,6 +46,7 @@ jobs:
       - name: DIAG temporal
         run: |
           for u in https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 http://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 https://geoportalgasolineras.es/ https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 https://sedeaplicaciones.minetur.gob.es/ ; do echo "== $u"; curl -s -m 60 -o /tmp/o -w "%{http_code} %{size_download} %{remote_ip}\n" -A "Mozilla/5.0" "$u"; head -c 300 /tmp/o; echo; done; true
+      - name: Descargar y procesar
         id: descarga
         timeout-minutes: 300  # deja margen dentro de las 340 del job para guardar y avisar
         env:
