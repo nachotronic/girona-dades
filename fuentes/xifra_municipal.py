@@ -21,7 +21,7 @@ import time
 
 import pandas as pd
 
-from .comun import carpeta
+from .comun import carpeta, fi_font
 from .xifra_treball import _municipis, _num, _opcions, _peticio, _taules, Bloqueig
 
 LIMIT_S = 60 * int(os.environ.get("XIFRA_MUNICIPAL_MIN", "90"))
@@ -246,7 +246,7 @@ def _turisme_comarca(fi):
 
 
 def ejecutar() -> str:
-    fi = time.time() + LIMIT_S
+    fi = fi_font(LIMIT_S)
     res = []
     for fn in (_prestacions, _turisme_comarca, _policia, _naixement,
                lambda fi: _financera("romanent", "financera/rop.asp", "03070107", fi),

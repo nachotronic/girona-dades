@@ -35,7 +35,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .ambito import AMBITO
-from .comun import _sesion, carpeta as _carpeta
+from .comun import _sesion, carpeta as _carpeta, fi_font
 from .xifra import _html
 
 # El mismo programa lo usan la Diputació de Girona (Xifra) y la de Tarragona (Mercuri).
@@ -425,11 +425,11 @@ def _executa_sistema() -> list[str]:
         except Exception as e:  # noqa: BLE001
             res.append(f"{nom}: ERROR {e}")
     try:
-        res.append(_atur_categories(time.time() + 60 * 30))
+        res.append(_atur_categories(min(time.time() + 60 * 30, fi_font(60 * 30))))
     except Exception as e:  # noqa: BLE001
         res.append(f"atur_cat: ERROR {e}")
     try:
-        res.append(_poblacio_activa(time.time() + 60 * LIMIT_MIN))
+        res.append(_poblacio_activa(fi_font(60 * LIMIT_MIN)))
     except Exception as e:  # noqa: BLE001
         res.append(f"pa: ERROR {e}")
     return res

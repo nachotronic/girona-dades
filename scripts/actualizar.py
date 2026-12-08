@@ -20,6 +20,13 @@ PERMETRE_REDUCCIO=1 se acepta la reducción.
 
 Si la variable PROBLEMES_MD apunta a un fichero, se escribe en él la lista de fuentes con
 problemas (error, avís o sin descarga correcta en DIES_CADUCAT días) para abrir una issue.
+
+Tiempo: con LIMIT_TOTAL_MIN (el Action lo pone) la ejecución entera cabe en ese tiempo. Primero van
+las fuentes normales y al final las que bajan series largas a trozos (LLARGUES), que reparten el
+tiempo que queda (FONT_FI) y siguen en la ejecución siguiente. Ninguna otra fuente pasa de
+LIMIT_FONT_MIN: si se cuelga, se corta con «error» y siguen las demás. Las que ya no caben se
+saltan (se ejecutarán la vez siguiente). data/estado.json se guarda después de cada fuente, así
+que un corte del Action no pierde el estado.
 """
 from __future__ import annotations
 
@@ -28,6 +35,7 @@ import importlib
 import json
 import os
 import pathlib
+import signal
 import subprocess
 import sys
 import time
@@ -38,6 +46,10 @@ sys.path.insert(0, str(RAIZ))
 PROC = RAIZ / "data" / "processed"
 F_JSON = RAIZ / "data" / "estado.json"
 F_MD = RAIZ / "data" / "estado.md"
+# Fuentes que bajan a trozos con un límite de tiempo propio (comun.fi_font): van al final y se reparten lo que queda
+LLARGUES = ["xifra_municipal", "subastes", "placsp", "xifra_treball"]
+LIMIT_FONT_MIN = float(os.environ.get("LIMIT_FONT_MIN", "180"))
+MARGE_S = 5 * 60  # lo que se deja al final de cada tramo para escribir ficheros
 DIES_CADUCAT = 15  # todas las fuentes se ejecutan cada semana: dos semanas sin éxito es un problema
 
 TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp"]
@@ -186,19 +198,57 @@ def escriu_md(estat: dict, blocs: list[str]) -> None:
     F_MD.write_text("\n".join(text), encoding="utf-8")
 
 
+class TempsEsgotat(BaseException):  # no Exception: que los «except Exception» de las fuentes no lo traguen
+    pass
+
+
+def _alarma(signum, frame):  # noqa: ARG001
+    raise TempsEsgotat("la fuente ha superado su tiempo máximo y se ha cortado")
+
+
+def desa(estat: dict) -> None:
+    F_JSON.parent.mkdir(exist_ok=True)
+    F_JSON.write_text(json.dumps({k: estat[k] for k in sorted(estat)}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main(nombres: list[str]) -> int:
     nombres = nombres or TODAS
+    # Las largas al final, en el orden de LLARGUES
+    nombres = [n for n in nombres if n not in LLARGUES] + [n for n in LLARGUES if n in nombres]
+    lim = os.environ.get("LIMIT_TOTAL_MIN")
+    fi_total = time.time() + 60 * float(lim) if lim else None
+    signal.signal(signal.SIGALRM, _alarma)
     estat = llegeix_estat()
-    blocs, errors = [], 0
-    for n in nombres:
+    blocs, errors, saltades = [], 0, []
+    for i, n in enumerate(nombres):
+        queda = (fi_total - time.time()) if fi_total else None
+        if queda is not None and queda < 2 * MARGE_S:
+            saltades = nombres[i:]
+            break
+        # Las largas paran solas (FONT_FI); las demás, como mucho LIMIT_FONT_MIN
+        tope = None if queda is None else queda - MARGE_S
+        if n not in LLARGUES:
+            tope = 60 * LIMIT_FONT_MIN if tope is None else min(60 * LIMIT_FONT_MIN, tope)
+        os.environ.pop("FONT_FI", None)
+        if n in LLARGUES and queda is not None:
+            # Reparte el tiempo que queda entre las largas que faltan; lo que no gaste una pasa a las siguientes
+            pendents = len(nombres) - i
+            os.environ["FONT_FI"] = str(time.time() + (queda - MARGE_S) / pendents - MARGE_S)
         t0, inici = time.time(), ara()
         abans = mides()
+        if tope is not None:
+            signal.alarm(max(60, int(tope)))
         try:
             res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
             e = "avís" if "ERROR" in res else "ok"
-        except Exception:  # noqa: BLE001
+        except BaseException as x:  # noqa: BLE001 - también TempsEsgotat
+            if isinstance(x, KeyboardInterrupt):
+                raise
             res, e = traceback.format_exc(limit=3), "error"
             errors += 1
+        finally:
+            signal.alarm(0)
+        os.environ.pop("FONT_FI", None)
         restaurats = protegeix(abans)
         if restaurats:
             res += "\n\nFicheros restaurados (habrían perdido más de la mitad):\n" + "\n".join(restaurats)
@@ -210,14 +260,20 @@ def main(nombres: list[str]) -> int:
         bloc = f"### {n}: {e} ({durada} s)\n\n```\n{res}\n```\n"
         print(bloc, flush=True)
         blocs.append(bloc)
-    F_JSON.parent.mkdir(exist_ok=True)
-    F_JSON.write_text(json.dumps({k: estat[k] for k in sorted(estat)}, ensure_ascii=False, indent=1), encoding="utf-8")
+        desa(estat)
+    if saltades:
+        bloc = f"### Sin tiempo: no se han ejecutado {', '.join(saltades)} (irán en la próxima ejecución)\n"
+        print(bloc, flush=True)
+        blocs.append(bloc)
+    desa(estat)
     escriu_md(estat, blocs)
     if os.environ.get("PROBLEMES_MD"):
         p = problemes(estat)
         pathlib.Path(os.environ["PROBLEMES_MD"]).write_text("\n".join(p), encoding="utf-8")
         print(f"{len(p)} problemas pendientes", flush=True)
-    return 1 if errors == len(nombres) else 0
+    # Que falle una fuente ya se avisa en la issue; el Action solo falla si han fallado todas (red caída, etc.)
+    ejecutadas = len(nombres) - len(saltades)
+    return 1 if ejecutadas > 1 and errors == ejecutadas else 0
 
 
 if __name__ == "__main__":
