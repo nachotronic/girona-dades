@@ -27,6 +27,8 @@ from .ambito import AMBITO
 from .comun import carpeta, get
 
 CARB = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"
+# El mismo servicio en otro servidor del Ministerio: sedeaplicaciones da 503 a GitHub desde el 2-dic-2026
+CARB_ALT = ["https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"]
 # Carburantes que se guardan por estación (clave corta -> campo de la API)
 PREUS = {
     "Precio Gasolina 95 E5": "g95",
@@ -70,6 +72,17 @@ def _curl(url: str) -> bytes:
 
 
 def _json(url: str, intents: int = 4) -> list[dict]:
+    """Primero el servidor alternativo (un intento rápido) y, si falla, sedeaplicaciones con reintentos."""
+    for base in CARB_ALT:
+        if url.startswith(CARB):
+            try:
+                return json.loads(get(base + url[len(CARB):], headers={"Accept": "application/json"}, timeout=300).content).get("ListaEESSPrecio") or []
+            except Exception:  # noqa: BLE001
+                pass
+    return _json_sede(url, intents)
+
+
+def _json_sede(url: str, intents: int = 4) -> list[dict]:
     # El servidor del Ministerio corta a ratos la conexión TLS (SSLEOFError): se prueba con requests, con TLS 1.2
     # heredado y con curl, y se reintenta con esperas largas
     errs = []

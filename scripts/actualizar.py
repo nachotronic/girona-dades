@@ -19,7 +19,10 @@ respuesta vacía o un cambio de formato en origen no machaca datos buenos). Con
 PERMETRE_REDUCCIO=1 se acepta la reducción.
 
 Si la variable PROBLEMES_MD apunta a un fichero, se escribe en él la lista de fuentes con
-problemas (error, avís o sin descarga correcta en DIES_CADUCAT días) para abrir una issue.
+problemas para abrir una issue: error o avís repetido en llindar() ejecuciones seguidas (3 las diarias,
+1 las mensuales, 2 el resto), o sin descarga correcta en DIES_CADUCAT días. Una fuente que aún no se ha
+ejecutado nunca (nueva, esperando su turno del calendario) no avisa. Un dato que el organismo aún no ha
+publicado no es un fallo: las fuentes no deben escribir «ERROR» por eso.
 
 Tiempo: con LIMIT_TOTAL_MIN (el Action lo pone) la ejecución entera cabe en ese tiempo. Primero van
 las fuentes normales y al final las que bajan series largas a trozos (LLARGUES), que reparten el
@@ -181,7 +184,7 @@ def protegeix(abans: dict[str, int]) -> list[str]:
     despres, restaurats = mides(), []
     for ruta, mida in abans.items():
         nova = despres.get(ruta)
-        if mida < 2048 or (nova is not None and nova >= mida / 2):
+        if mida < 2048 or ruta.endswith(".txt") or (nova is not None and nova >= mida / 2):
             continue
         if not en_git(ruta):
             continue
@@ -198,22 +201,32 @@ def llegeix_estat() -> dict:
         return {}
 
 
+def llindar(n: str) -> int:
+    """Ejecuciones seguidas con fallo antes de avisar: un corte de un día del organismo no es un problema."""
+    if n in DIARI:
+        return 3
+    if n in MENSUAL:
+        return 1  # solo se ejecutan una vez al mes
+    return 2
+
+
 def problemes(estat: dict) -> list[str]:
+    """Una línea por fuente con problemas. El texto no cambia mientras dura el mismo problema (fecha de inicio,
+    no del último intento), para que la issue no reciba un comentario nuevo en cada ejecución."""
     avui = dt.datetime.now(dt.timezone.utc)
     res = []
     for n in TODAS:
         e = estat.get(n)
-        nom = FONTS.get(n, (n,))[0]
         if not e:
-            res.append(f"- **{n}** ({nom}): encara no s'ha executat")
-            continue
-        if e["estat"] != "ok":
-            res.append(f"- **{n}** ({nom}): {e['estat']} el {e['intent'][:10]}")
+            continue  # fuente nueva que aún no le ha tocado según el calendario (las que se quedan sin tiempo sí constan)
+        nom = FONTS.get(n, (n,))[0]
         ok = e.get("ok")
-        if not ok:
-            res.append(f"- **{n}** ({nom}): cap descàrrega correcta registrada")
-        elif (avui - dt.datetime.fromisoformat(ok.replace("Z", "+00:00"))).days > (DIES_CADUCAT_MENSUAL if n in MENSUAL else DIES_CADUCAT):
-            res.append(f"- **{n}** ({nom}): última descàrrega correcta el {ok[:10]}")
+        caduca = DIES_CADUCAT_MENSUAL if n in MENSUAL else DIES_CADUCAT
+        vell = not ok or (avui - dt.datetime.fromisoformat(ok.replace("Z", "+00:00"))).days > caduca
+        if e["estat"] in ("avís", "error") and e.get("falla", 1) >= llindar(n):
+            res.append(f"- **{n}** ({nom}): falla des del {(e.get('falla_des') or e['intent'])[:10]}")
+        elif vell:
+            res.append(f"- **{n}** ({nom}): " + (f"última descàrrega correcta el {ok[:10]}" if ok else "cap descàrrega correcta registrada"))
     return res
 
 
@@ -286,12 +299,20 @@ def main(nombres: list[str]) -> int:
             e = "error" if e == "error" else "avís"
         durada = round(time.time() - t0)
         prev = estat.get(n, {})
+        # Fallos seguidos y desde cuándo (para avisar solo si se repite y con un texto estable)
+        prev_falla = prev.get("falla", 1 if prev.get("estat") in ("avís", "error") else 0)
+        falla = 0 if e == "ok" else prev_falla + 1
+        falla_des = None if e == "ok" else ((prev.get("falla_des") or prev.get("intent")) if prev_falla else inici)
         estat[n] = {"estat": e, "intent": inici, "ok": inici if e == "ok" else prev.get("ok"),
-                    "durada": durada, "resum": res[-1500:]}
+                    "falla": falla, "falla_des": falla_des, "durada": durada, "resum": res[-1500:]}
         bloc = f"### {n}: {e} ({durada} s)\n\n```\n{res}\n```\n"
         print(bloc, flush=True)
         blocs.append(bloc)
         desa(estat)
+    for n in saltades:
+        # Que conste: una fuente nueva que se queda sin tiempo debe avisar (las que nunca constan no avisan)
+        estat.setdefault(n, {"estat": "sense temps", "intent": ara(), "ok": None, "falla": 0, "falla_des": None,
+                             "durada": 0, "resum": "sin tiempo en la ejecución"})
     if saltades:
         bloc = f"### Sin tiempo: no se han ejecutado {', '.join(saltades)} (irán en la próxima ejecución)\n"
         print(bloc, flush=True)

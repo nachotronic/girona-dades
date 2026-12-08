@@ -89,10 +89,13 @@ jobs:
           fi
           if [ -s "$COS" ]; then
             if [ -n "$OBERTA" ]; then
-              # No repetir el aviso si la lista de problemas no ha cambiado desde el último
-              ULTIM=$(gh issue view "$OBERTA" --json body,comments -q 'if (.comments | length) > 0 then .comments[-1].body else .body end' | grep '^- ' || true)
-              if [ "$JOB" = "success" ] && [ "$ULTIM" = "$(grep '^- ' "$COS" || true)" ]; then
-                echo "Problemas sin cambios desde el último aviso"
+              # Solo se comenta (y llega un correo) si aparece un problema que no estaba en el último aviso;
+              # si solo se han arreglado algunos, no se avisa (la issue se cierra sola cuando están todos)
+              ULTIM="$RUNNER_TEMP/ultim.txt"
+              gh issue view "$OBERTA" --json body,comments -q 'if (.comments | length) > 0 then .comments[-1].body else .body end' | grep '^- ' | sort > "$ULTIM" || true
+              NOUS=$(grep '^- ' "$COS" | sort | comm -13 "$ULTIM" - || true)
+              if [ "$JOB" = "success" ] && [ -z "$NOUS" ]; then
+                echo "Ningún problema nuevo desde el último aviso"
               else
                 gh issue comment "$OBERTA" --body-file "$COS"
               fi
