@@ -4,7 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       fuentes:
-        description: "Fuentes a ejecutar, separadas por espacios (vacío = todas)"
+        description: "Fuentes a ejecutar, separadas por espacios (vacío = todas, o el grupo de abajo)"
+        required: false
+        default: ""
+      grup:
+        description: "Grupo de fuentes (diari, inici_mes, setmanal, mensual); se usa si «fuentes» está vacío"
         required: false
         default: ""
       xifra_historico:
@@ -12,9 +16,12 @@ on:
         required: false
         default: "0"
   schedule:
-    - cron: "0 4 * * 1"  # lunes a las 04:00 UTC: todas las fuentes
-    - cron: "0 9 2-8 * *"  # primeros días de mes: solo las fuentes mensuales y trimestrales (SEPE, INE, Mossos, Bombers…)
-    - cron: "17 6 * * *"  # cada día: precios de las gasolineras (el Ministerio los actualiza a diario)
+    # Grupos de fuentes en scripts/actualizar.py (DIARI, INICI_MES, MENSUAL; el resto, setmanal).
+    # Minutos no en punto: GitHub retrasa horas las programadas a en punto.
+    - cron: "23 3 * * 1"  # lunes: setmanal (todo lo semanal, mensual y trimestral)
+    - cron: "41 7 2-8 * *"  # días 2-8: inici_mes (paro, afiliación, matriculaciones... en cuanto salen)
+    - cron: "17 6 * * *"  # cada día: diari (precios de las gasolineras)
+    - cron: "47 2 15 * *"  # día 15: mensual (anuales, fijas y por edición)
 
 permissions:
   contents: write
@@ -42,9 +49,11 @@ jobs:
         env:
           PROBLEMES_MD: ${{ runner.temp }}/problemes.md
           XIFRA_HISTORICO: ${{ inputs.xifra_historico || '0' }}
-          FUENTES: ${{ github.event.schedule == '17 6 * * *' && 'carburants' || github.event.schedule == '0 9 2-8 * *' && 'conjuntura afiliacio dgt transferencias aena provincia mitma llistes_espera turisme policia emergencies interior cgpj demografia transit xifra_treball xifra_municipal imv banca pensions comparativa' || inputs.fuentes }}
+          FUENTES: ${{ inputs.fuentes }}
+          GRUP: ${{ github.event.schedule == '17 6 * * *' && 'diari' || github.event.schedule == '41 7 2-8 * *' && 'inici_mes' || github.event.schedule == '23 3 * * 1' && 'setmanal' || github.event.schedule == '47 2 15 * *' && 'mensual' || inputs.grup }}
           LIMIT_TOTAL_MIN: "285"  # las 300 del paso menos margen: las fuentes largas se reparten lo que quede
-        run: python scripts/actualizar.py $FUENTES
+        run: |
+          if [ -z "$FUENTES" ] && [ -n "$GRUP" ]; then python scripts/actualizar.py --grup "$GRUP"; else python scripts/actualizar.py $FUENTES; fi
       - name: Guardar resultados
         if: always()
         run: |

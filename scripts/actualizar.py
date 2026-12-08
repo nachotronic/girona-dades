@@ -50,7 +50,8 @@ F_MD = RAIZ / "data" / "estado.md"
 LLARGUES = ["xifra_municipal", "subastes", "placsp", "xifra_treball"]
 LIMIT_FONT_MIN = float(os.environ.get("LIMIT_FONT_MIN", "180"))
 MARGE_S = 5 * 60  # lo que se deja al final de cada tramo para escribir ficheros
-DIES_CADUCAT = 15  # todas las fuentes se ejecutan cada semana: dos semanas sin éxito es un problema
+DIES_CADUCAT = 15  # fuentes que se ejecutan cada semana: dos semanas sin éxito es un problema
+DIES_CADUCAT_MENSUAL = 40  # las del grupo mensual: un mes y pico sin éxito
 
 TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp"]
 
@@ -129,6 +130,36 @@ FONTS = {
     "habitatge": ("Generalitat: habitatges iniciats i acabats, HPO, cèdules, impost de pisos buits i mapa urbanístic", "anual/trimestral"),
 }
 
+# Calendario (datos.yml). Cada fuente va en un grupo según cada cuánto publica el organismo:
+#   diari     cada día, 06:17 UTC
+#   inici_mes días 2-8 de cada mes, 07:41 UTC: las mensuales ligeras que publican a primeros (paro, afiliación...),
+#             para tener el dato del mes en cuanto sale (también van en el grupo setmanal)
+#   setmanal  cada lunes, 03:23 UTC: todas las que publican cada semana, mes o trimestre (todo lo que no es
+#             diari ni mensual; una fuente nueva cae aquí si no se pone en otro grupo)
+#   mensual   día 15 de cada mes, 02:47 UTC: anuales, fijas y por edición (un año nuevo entra como mucho un mes tarde)
+#             y el mercado de trabajo de Xifra (trimestral y muy lento)
+# Los minutos no son en punto porque GitHub retrasa horas las ejecuciones programadas a las en punto.
+DIARI = ["carburants"]
+INICI_MES = ["conjuntura", "afiliacio", "dgt", "transferencias", "aena", "imv", "pensions", "banca", "llistes_espera",
+             "policia", "emergencies", "interior", "cgpj", "demografia", "comparativa"]
+MENSUAL = ["territorio", "geometria", "ine", "xifra", "catastro", "referencies", "emex", "educacio", "nacionalitat",
+           "universitaris", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs",
+           "condemnats", "comerc", "cadastre", "emq", "cultura", "zqa", "culte", "urbans", "insolacio", "inundacio",
+           "risc_incendi", "soroll", "aigua", "liquidacions", "ine_cens", "gbif", "eurostat", "hospitals", "sinistralitat",
+           "xifra_treball"]  # trimestral, pero tarda de 30 min a 2 h: basta con mirar una vez al mes
+
+
+def grup(g: str) -> list[str]:
+    if g == "diari":
+        return DIARI
+    if g == "inici_mes":
+        return INICI_MES
+    if g == "mensual":
+        return MENSUAL
+    if g == "setmanal":
+        return [n for n in TODAS if n not in MENSUAL and n not in DIARI]
+    raise SystemExit(f"grupo desconocido: {g} (diari, inici_mes, setmanal, mensual)")
+
 
 def ara() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -181,7 +212,7 @@ def problemes(estat: dict) -> list[str]:
         ok = e.get("ok")
         if not ok:
             res.append(f"- **{n}** ({nom}): cap descàrrega correcta registrada")
-        elif (avui - dt.datetime.fromisoformat(ok.replace("Z", "+00:00"))).days > DIES_CADUCAT:
+        elif (avui - dt.datetime.fromisoformat(ok.replace("Z", "+00:00"))).days > (DIES_CADUCAT_MENSUAL if n in MENSUAL else DIES_CADUCAT):
             res.append(f"- **{n}** ({nom}): última descàrrega correcta el {ok[:10]}")
     return res
 
@@ -277,4 +308,7 @@ def main(nombres: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    args = sys.argv[1:]
+    if args[:1] == ["--grup"]:
+        args = grup(args[1]) + args[2:]
+    sys.exit(main(args))

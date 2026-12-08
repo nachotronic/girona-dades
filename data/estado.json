@@ -8,16 +8,16 @@
  },
  "aena": {
   "estat": "ok",
-  "intent": "2026-12-07T22:21:51Z",
-  "ok": "2026-12-07T22:21:51Z",
-  "durada": 5,
+  "intent": "2026-12-08T07:24:00Z",
+  "ok": "2026-12-08T07:24:00Z",
+  "durada": 6,
   "resum": "0 filas nuevas\n"
  },
  "afiliacio": {
   "estat": "ok",
-  "intent": "2026-12-07T22:16:34Z",
-  "ok": "2026-12-07T22:16:34Z",
-  "durada": 304,
+  "intent": "2026-12-08T07:19:00Z",
+  "ok": "2026-12-08T07:19:00Z",
+  "durada": 286,
   "resum": "223 ámbitos, meses 2012-03-2026-10, 0 errores"
  },
  "aigua": {
@@ -43,9 +43,9 @@
  },
  "banca": {
   "estat": "ok",
-  "intent": "2026-12-08T01:47:14Z",
-  "ok": "2026-12-08T01:47:14Z",
-  "durada": 6,
+  "intent": "2026-12-08T07:24:11Z",
+  "ok": "2026-12-08T07:24:11Z",
+  "durada": 13,
   "resum": "BdE 4.28: 70765 filas, 219 provincias, 1970-12–2026-06\nEuríbor: 395 meses, 1994-01–2026-11, último 3.3139048 %"
  },
  "cadastre": {
@@ -71,9 +71,9 @@
  },
  "cgpj": {
   "estat": "ok",
-  "intent": "2026-12-07T23:04:09Z",
-  "ok": "2026-12-07T23:04:09Z",
-  "durada": 119,
+  "intent": "2026-12-08T07:26:45Z",
+  "ok": "2026-12-08T07:26:45Z",
+  "durada": 197,
   "resum": "n forzosa medidas proteccion menores | Expedientes de dominio | Expedientes relativos a patria potestad (Ejercicio inadecuado/desacuerdo) | Extraccion de organos de donantes vivos | Guarda, Custodia o Alimentos de hijos no matrimoniales menores o con discapacidad con medidas de apoyo de progenitores,  no consensuada | Guarda, Custodia o Alimentos de hijos no matrimoniales menores o con discapacidad con medidas de apoyo de progenitores, consensuadas | INCIDENTES EN PROCESOS FAMILIA, INFANCIA Y CAPACIDAD. TOTAL | INCIDENTES TOTAL CIVIL | INTERNAMIENTOS | INTERNAMIENTOS DE LARGA DURACION SUJETOS A SEGUIMIENTO Y CONTROL | Incidentes Concursales (Civil) | Incidentes del Art. 241.1 LOPJ (Civil) | Incidentes del Art. 241.1 LO\nOUJII021 (llancaments): años 2013-2025, partidos de Girona 9, procedimientos 4: Consecuencia proc. Ejecucion hipotecaria | Consecuencia proc. Ley Arrendamientos Urbanos | Otros | TOTAL LANZAMIENTOS PRACTICADOS\nOUJII012 (impagament): años 2021-2025, partidos de Girona 9, procedimientos 5: Decreto final por archivo para ejecucion (art. 440.3 pf.5 LEC) | Decreto final por enervacion (art. 22.4 LEC) | Decreto final por entrega de posesion (art.440.3 pf.6 LEC) | Decreto final por otras causas (arts. 22.1 y 242.1 LEC) | Total\nOUJII009 (concursos): años 2016-2025, partidos de Girona 9, procedimientos 1: Numero\nOUSCN002 (scn): años 2012-2025, partidos de Girona 7, procedimientos 4: DILIGENCIAS EN COMISION. TOTAL | EMBARGOS | LANZAMIENTOS | OTRAS DILIGENCIAS EN COMISION"
  },
  "comerc": {
@@ -85,9 +85,9 @@
  },
  "comparativa": {
   "estat": "ok",
-  "intent": "2026-12-08T01:47:21Z",
-  "ok": "2026-12-08T01:47:21Z",
-  "durada": 52,
+  "intent": "2026-12-08T07:35:08Z",
+  "ok": "2026-12-08T07:35:08Z",
+  "durada": 69,
   "resum": "INE 76847 (ecv_arope): 96 valores, 2014–2025\nINE 76846 (ecv_desig): 144 valores, 2008–2025\nINE 9972 (ecv_carencia): 380 valores, 2004–2025\nINE 9990 (ecv_finmes): 291 valores, 2004–2025\nINE 28191 (eaes): 612 valores, 2008–2024\nINE 79662 (etcl): 1036 valores, 2008T1–2026T2\nINE 75808 (icm): 2360 valores, 2000-01–2026-10\nINE 59589 (ecp): 620 valores, último 2026-10-01\nBdE deuda de las CCAA: 486 valores, último 2026-06\nSISLE por comunidad: 20 semestres, 2016-12–2026-06\nSISLE 2012-12: sin datos de Cataluña\nSISLE 2013-12: sin datos de Cataluña\nSISLE 2014-12: sin datos de Cataluña\nSISLE 2015-12: sin datos de Cataluña\nSISLE 2016-06: sin datos de Cataluña"
  },
  "condemnats": {
@@ -99,9 +99,9 @@
  },
  "conjuntura": {
   "estat": "ok",
-  "intent": "2026-12-07T22:16:26Z",
-  "ok": "2026-12-07T22:16:26Z",
-  "durada": 7,
+  "intent": "2026-12-08T07:18:31Z",
+  "ok": "2026-12-08T07:18:31Z",
+  "durada": 30,
   "resum": "paro 2019: ya guardado\nparo 2020: ya guardado\nparo 2021: ya guardado\nparo 2022: ya guardado\nparo 2023: ya guardado\nparo 2024: ya guardado\nparo 2025: ya guardado\nparo 2026: 2210 filas de Girona, meses 202601-202610\ncontratos 2020: ya guardado\ncontratos 2021: ya guardado\ncontratos 2022: ya guardado\ncontratos 2023: ya guardado\ncontratos 2024: ya guardado\ncontratos 2025: ya guardado\ncontratos 2026: 2210 filas de Girona, meses 202601-202610\ndtes 2019: ya guardado\ndtes 2020: ya guardado\ndtes 2021: ya guardado\ndtes 2022: ya guardado\ndtes 2023: ya guardado\ndtes 2024: ya guardado\ndtes 2025: ya guardado\ndtes 2026: 2210 filas de Girona, meses 202601-202610"
  },
  "culte": {
@@ -120,14 +120,14 @@
  },
  "demografia": {
   "estat": "ok",
-  "intent": "2026-12-07T23:06:08Z",
-  "ok": "2026-12-07T23:06:08Z",
-  "durada": 227,
+  "intent": "2026-12-08T07:30:01Z",
+  "ok": "2026-12-08T07:30:01Z",
+  "durada": 306,
   "resum": "les y acumulados por provincia (provisional): 64 series, último año 2026\nINE 62278 EDeS: defunciones mensuales y acumuladas por provincia (provisional): 53 series, último año 2026\nINE 35168 EDeS: defunciones semanales y acumuladas por provincia (provisional): 64 series, último año 2026\nINE 1470 IDB: tasa bruta de natalidad por provincia: 53 series, último año 2025\nINE 1478 IDB: indicador coyuntural de fecundidad por provincia: 265 series, último año 2025\nINE 1581 IDB: edad media a la maternidad por provincia: 261 series, último año 2025\nINE 1482 IDB: tasa bruta de mortalidad por provincia: 53 series, último año 2025\nINE 1484 IDB: tasa de mortalidad infantil por provincia: 159 series, último año 2025\nINE 1487 IDB: saldo vegetativo por mil habitantes por provincia: 53 series, último año 2025\nINE 1485 IDB: esperanza de vida al nacimiento por provincia: 156 series, último año 2025\nINE 73035 ECM: defunciones por causas (capítulos) por sexo y provincia: 2862 series, último año 2025\nINE 6510 Nacimientos por grupo de edad de la madre (Girona): 54 series, último año 2025\nINE 6549 Defunciones por sexo y grupo de edad (Girona): 126 series, último año 2025\nCatSalut diario: 2017-01-01 a 2026-11-20, Girona 77238 defunciones\nCatSalut por ABS y mes: 380 ABS, 2017-01 a 2026-11\nCatSalut por edad (RS Girona): 2848 filas\nnoms: años 1997-2025 (2 bajados), 301 nombres en 2025; primeros JAN y JULIA; comarcas ['Alt Empordà', 'Baix Empordà', 'Garrotxa', 'Gironès', 'Osona', \"Pla de l'Estany\", 'Selva']"
  },
  "dgt": {
   "estat": "avís",
-  "intent": "2026-12-07T22:21:37Z",
+  "intent": "2026-12-08T07:23:46Z",
   "ok": "2026-11-30T15:29:33Z",
   "durada": 7,
   "resum": "0 meses nuevos\n2026-11: ERROR HTTPError: 404 Client Error: Not Found for url: https://www.dgt.es/microdatos/salida/2026/11/vehiculos/matricul"
@@ -155,9 +155,9 @@
  },
  "emergencies": {
   "estat": "ok",
-  "intent": "2026-12-07T23:03:12Z",
-  "ok": "2026-12-07T23:03:12Z",
-  "durada": 11,
+  "intent": "2026-12-08T07:25:33Z",
+  "ok": "2026-12-08T07:25:33Z",
+  "durada": 6,
   "resum": "relación Idescat: 938 municipios (221 del ámbito); regiones Bombers en el ámbito: {'Centre': 14, 'Girona': 207}; áreas regionales AR: {'Alt Pirineu': 11, 'Catalunya Central': 3, 'Girona': 207}\n9 áreas básicas de Agents Rurals en la provincia: Cerdanya, Osona - Lluçanès, Alt Empordà, Baix Empordà, Garrotxa, Gironès, Pla de l'Estany, Ripollès, Selva; municipios sin área: []\nactuaciones Bombers: 88805 filas; códigos de ejemplo ['08223', '08200', '25023']; grupos ['activitat no urgent', 'altres urgents', 'assistència tècnica', 'dispositiu preventiu', 'fuites perilloses', 'incendi urbà', 'incendi vegetació', 'mobilitat', 'pràctiques', 'salvaments', 'simulacres', 'suport tècnic']\nactuaciones Bombers mensuales (ámbito): 82548 filas, último mes 2026-08\naños: 2023 2023-01-01→2023-12-26 (81796); 2024 2024-01-01→2024-12-31 (65153); 2025 2025-01-01→2025-12-29 (67948); 2026 2026-01-01→2026-08-17 (62536)\nincendios forestales: 8010 (2011-2025); códigos de ejemplo ['431299', '430483', '170545']; columnas ['data_incendi', 'codi_comarca', 'comarca', 'codi_municipi', 'termemunic', 'haarbrades', 'hanoarbrad', 'hanoforest', 'haforestal', 'font', 'any']"
  },
  "emex": {
@@ -232,9 +232,9 @@
  },
  "imv": {
   "estat": "ok",
-  "intent": "2026-12-08T01:47:11Z",
-  "ok": "2026-12-08T01:47:11Z",
-  "durada": 3,
+  "intent": "2026-12-08T07:24:06Z",
+  "ok": "2026-12-08T07:24:06Z",
+  "durada": 4,
   "resum": "IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total\nGirona 2026-10: 12,367 hogares, 42,654 personas\npoblación: 245 filas, 2002-01–2026-01"
  },
  "ine": {
@@ -260,9 +260,9 @@
  },
  "interior": {
   "estat": "ok",
-  "intent": "2026-12-07T23:03:22Z",
-  "ok": "2026-12-07T23:03:22Z",
-  "durada": 46,
+  "intent": "2026-12-08T07:25:39Z",
+  "ok": "2026-12-08T07:25:39Z",
+  "durada": 65,
   "resum": "2019T4: 3 tablas\n2020T4: 3 tablas\n2021T4: 3 tablas\n2022T4: 3 tablas\n2023T4: 3 tablas\n2024T4: 3 tablas\n2025T4: 3 tablas\n2026T2: 3 tablas\nmunicipios de Girona: Banyoles, Blanes, Figueres, Girona, Lloret de Mar, Olot, Palafrugell, Roses, Salt, Sant Feliu de Guíxols; años 2018-2026; último periodo: 2026T2"
  },
  "inundacio": {
@@ -281,8 +281,8 @@
  },
  "llistes_espera": {
   "estat": "ok",
-  "intent": "2026-12-07T22:33:30Z",
-  "ok": "2026-12-07T22:33:30Z",
+  "intent": "2026-12-08T07:24:24Z",
+  "ok": "2026-12-08T07:24:24Z",
   "durada": 19,
   "resum": "quirurgiques: 2 mesos baixats, últim 2026-10\nexternes: 2 mesos baixats, últim 2026-10\ndiagnostiques: 2 mesos baixats, últim 2026-10"
  },
@@ -330,8 +330,8 @@
  },
  "pensions": {
   "estat": "ok",
-  "intent": "2026-12-08T01:47:20Z",
-  "ok": "2026-12-08T01:47:20Z",
+  "intent": "2026-12-08T07:24:10Z",
+  "ok": "2026-12-08T07:24:10Z",
   "durada": 1,
   "resum": "EDPR 2026-11: ya estaba\nTRPR 2026-11: ya estaba"
  },
@@ -344,9 +344,9 @@
  },
  "policia": {
   "estat": "ok",
-  "intent": "2026-12-07T23:01:03Z",
-  "ok": "2026-12-07T23:01:03Z",
-  "durada": 128,
+  "intent": "2026-12-08T07:24:43Z",
+  "ok": "2026-12-08T07:24:43Z",
+  "durada": 50,
   "resum": "relación municipio-ABP: 956 filas, columnas ['OBJECTID', 'CODI_MUNICIPI', 'CODI_ABP_MOSSOS', 'CODI_DISTRICTE', 'NOM_DISTRICTE']\npoblación ABP (año 2026): total 8,204,407\n11 ABP en la provincia (de 60): Alt Empordà-Figueres, Alt Empordà-Roses, Baix Empordà-la Bisbal, Baix Empordà-Sant Feliu, Garrotxa, Gironès-Pla de l'Estany, Ripollès, Selva Interior, Selva Litoral, Cerdanya, Osona\nodio: 4457 hechos 2020-2025, Girona 470 (2020: 46, 2021: 55, 2022: 57, 2023: 73, 2024: 93, 2025: 146)\nseries mensuales: 10 regiones, 14 tipos, hasta 2026-10; 12 meses por ABP: 62 ABP\n12 meses por ABP y título: 62 ABP, 2025-11 a 2026-10\nhechos penales: años completos [2023, 2024, 2025], 62 ABP; ABP de Girona sin datos: []"
  },
  "pressupostos": {
@@ -414,8 +414,8 @@
  },
  "transferencias": {
   "estat": "ok",
-  "intent": "2026-12-07T22:21:44Z",
-  "ok": "2026-12-07T22:21:44Z",
+  "intent": "2026-12-08T07:23:53Z",
+  "ok": "2026-12-08T07:23:53Z",
   "durada": 7,
   "resum": "0 meses nuevos\n2026-11: aún no publicado"
  },

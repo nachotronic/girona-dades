@@ -25,12 +25,22 @@ Web de dades obertes sobre la província de Girona: habitatge, renda, població,
 
 ## Actualizar los datos
 
-La Action **Actualizar datos** se ejecuta cada lunes y también a mano desde la pestaña Actions. En local:
+La Action **Actualizar datos** se ejecuta sola por grupos de fuentes (listas en `scripts/actualizar.py`):
+
+| Grupo | Cuándo (UTC) | Qué |
+|---|---|---|
+| `diari` | cada día, 06:17 | precios de las gasolineras |
+| `inici_mes` | días 2-8, 07:41 | mensuales ligeras que salen a primeros (paro, afiliación, matriculaciones…) |
+| `setmanal` | lunes, 03:23 | todo lo semanal, mensual y trimestral (una fuente nueva va aquí por defecto) |
+| `mensual` | día 15, 02:47 | anuales, fijas y por edición, y el mercado de trabajo de Xifra |
+
+También se lanza a mano desde la pestaña Actions (con fuentes concretas o un grupo). En local:
 
 ```
 pip install -r requirements.txt
 python scripts/actualizar.py            # todas las fuentes
 python scripts/actualizar.py xifra ine  # solo algunas
+python scripts/actualizar.py --grup inici_mes
 ```
 
 Fuentes disponibles: `territorio`, `generalitat`, `ine`, `mitma`, `xifra`, `catastro`, `conjuntura` y el resto de módulos de `fuentes/`.

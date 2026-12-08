@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-08 01:48 UTC
+Última ejecución: 2026-12-08 07:36 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -12,19 +12,19 @@
 | catastro — Catastro INSPIRE, edificis | ok | 2026-11-30 14:50 | 2026-11-30 14:50 | semestral |
 | geometria — INE, seccionat censal 2024 | ok | 2026-11-30 14:55 | 2026-11-30 14:55 | fix |
 | salut — CatSalut: àrees bàsiques de salut, receptes, infeccions i centres | ok | 2026-11-30 14:56 | 2026-11-30 14:56 | setmanal/mensual |
-| policia — Mossos d'Esquadra, fets penals i delictes d'odi | ok | 2026-12-07 23:01 | 2026-12-07 23:01 | mensual |
+| policia — Mossos d'Esquadra, fets penals i delictes d'odi | ok | 2026-12-08 07:24 | 2026-12-08 07:24 | mensual |
 | referencies — Valors de referència de Catalunya i Espanya | ok | 2026-11-30 15:02 | 2026-11-30 15:02 | anual |
 | provincia — INE, sèries de la província | ok | 2026-12-07 22:21 | 2026-12-07 22:21 | mensual |
 | emex — Idescat, El municipi en xifres | ok | 2026-11-30 15:21 | 2026-11-30 15:21 | anual |
 | educacio — Departament d'Educació i INE, cens 2021 | ok | 2026-11-30 15:22 | 2026-11-30 15:22 | anual |
 | nacionalitat — INE i Idescat, població per nacionalitat | avís | 2026-11-30 15:23 | 2026-12-04 12:31 | anual |
 | universitaris — Idescat, mobilitat universitària | ok | 2026-11-30 15:23 | 2026-11-30 15:23 | anual |
-| conjuntura — SEPE, atur i contractes | ok | 2026-12-07 22:16 | 2026-12-07 22:16 | mensual |
-| emergencies — Bombers, Agents Rurals i incendis forestals | ok | 2026-12-07 23:03 | 2026-12-07 23:03 | mensual (Bombers) / anual |
-| afiliacio — Idescat, afiliació a la Seguretat Social | ok | 2026-12-07 22:16 | 2026-12-07 22:16 | mensual |
-| dgt — DGT, matriculacions | avís | 2026-11-30 15:29 | 2026-12-07 22:21 | mensual |
-| transferencias — DGT, transferències de vehicles (segona mà) | ok | 2026-12-07 22:21 | 2026-12-07 22:21 | mensual |
-| aena — Aena, passatgers de l'aeroport | ok | 2026-12-07 22:21 | 2026-12-07 22:21 | mensual |
+| conjuntura — SEPE, atur i contractes | ok | 2026-12-08 07:18 | 2026-12-08 07:18 | mensual |
+| emergencies — Bombers, Agents Rurals i incendis forestals | ok | 2026-12-08 07:25 | 2026-12-08 07:25 | mensual (Bombers) / anual |
+| afiliacio — Idescat, afiliació a la Seguretat Social | ok | 2026-12-08 07:19 | 2026-12-08 07:19 | mensual |
+| dgt — DGT, matriculacions | avís | 2026-11-30 15:29 | 2026-12-08 07:23 | mensual |
+| transferencias — DGT, transferències de vehicles (segona mà) | ok | 2026-12-08 07:23 | 2026-12-08 07:23 | mensual |
+| aena — Aena, passatgers de l'aeroport | ok | 2026-12-08 07:24 | 2026-12-08 07:24 | mensual |
 | eleccions — Generalitat, processos electorals | ok | 2026-11-30 15:29 | 2026-11-30 15:29 | per elecció |
 | mapaelectoral — Mapa Electoral, resultats històrics (1933-2009) | ok | 2026-11-30 15:29 | 2026-11-30 15:29 | per elecció |
 | vehicles — DGT, parc de vehicles per municipi | ok | 2026-11-30 15:30 | 2026-11-30 15:30 | anual |
@@ -33,9 +33,9 @@
 | padro — INE, padró i empreses (DIRCE) | ok | 2026-11-30 15:32 | 2026-11-30 15:32 | anual |
 | pressupostos — Generalitat, liquidació dels pressupostos municipals | ok | 2026-11-30 15:32 | 2026-11-30 15:32 | anual |
 | tributs — Ministerio de Hacienda, tipus impositius municipals | ok | 2026-11-30 15:32 | 2026-11-30 15:32 | anual |
-| llistes_espera — CatSalut, llistes d'espera per hospital | ok | 2026-12-07 22:33 | 2026-12-07 22:33 | mensual |
-| cgpj — CGPJ, estadística judicial per partit judicial | ok | 2026-12-07 23:04 | 2026-12-07 23:04 | trimestral |
-| interior — Ministerio del Interior, Balance de Criminalidad | ok | 2026-12-07 23:03 | 2026-12-07 23:03 | trimestral |
+| llistes_espera — CatSalut, llistes d'espera per hospital | ok | 2026-12-08 07:24 | 2026-12-08 07:24 | mensual |
+| cgpj — CGPJ, estadística judicial per partit judicial | ok | 2026-12-08 07:26 | 2026-12-08 07:26 | trimestral |
+| interior — Ministerio del Interior, Balance de Criminalidad | ok | 2026-12-08 07:25 | 2026-12-08 07:25 | trimestral |
 | condemnats — INE, condemnats per nacionalitat, i Interior, detinguts i investigats estrangers | ok | 2026-11-30 15:42 | 2026-11-30 15:42 | anual |
 | comerc — Generalitat, cens d'establiments comercials i ocupació comercial | ok | 2026-11-30 15:43 | 2026-11-30 15:43 | anual |
 | turisme — Turisme: INE (ocupació, rendibilitat, despesa, telefonia mòbil), Xifra i Generalitat | avís | 2026-12-03 11:10 | 2026-12-07 22:33 | mensual |
@@ -43,7 +43,7 @@
 | habitatge — Generalitat: habitatges iniciats i acabats, HPO, cèdules, impost de pisos buits i mapa urbanístic | ok | 2026-11-30 16:51 | 2026-11-30 16:51 | anual/trimestral |
 | emq — ATM Girona, Enquesta de Mobilitat Quotidiana 2024-2025 (visor Power BI) | ok | 2026-11-30 16:52 | 2026-11-30 16:52 | per edició |
 | exportacions — Comerç exterior: AEAT (Duanes), fitxers territorials per província, país i producte | ok | 2026-11-30 16:53 | 2026-11-30 16:53 | mensual |
-| demografia — Naixements, defuncions i causes de mort (INE), defuncions per ABS (CatSalut) i noms dels nadons (Idescat) | ok | 2026-12-07 23:06 | 2026-12-07 23:06 | setmanal/mensual |
+| demografia — Naixements, defuncions i causes de mort (INE), defuncions per ABS (CatSalut) i noms dels nadons (Idescat) | ok | 2026-12-08 07:30 | 2026-12-08 07:30 | setmanal/mensual |
 | transit — Accidents de trànsit: Servei Català de Trànsit, DGT (vies urbanes) i Mossos | ok | 2026-12-07 23:09 | 2026-12-07 23:09 | anual/mensual |
 | cultura — Cultura: biblioteques públiques (DadesBib), equipaments, entitats, arxius, llibreries, Programa.cat i agenda cultural | ok | 2026-11-30 17:00 | 2026-11-30 17:00 | anual |
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-11-30 17:03 | 2026-11-30 17:03 | diari/anual |
@@ -66,19 +66,19 @@
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
-| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | mensual |
+| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-08 07:24 | 2026-12-08 07:24 | mensual |
 | eurostat — Eurostat: PIB, valor afegit, ocupació, turisme i població de les regions europees (NUTS 3) | ok | 2026-12-04 11:56 | 2026-12-04 11:56 | anual |
-| banca — Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor) | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | trimestral/mensual |
-| pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | mensual |
+| banca — Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor) | ok | 2026-12-08 07:24 | 2026-12-08 07:24 | trimestral/mensual |
+| pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-08 07:24 | 2026-12-08 07:24 | mensual |
 | hospitals — Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital | avís | — | 2026-12-04 12:30 | anual |
 | sinistralitat — Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província | ok | 2026-12-04 12:30 | 2026-12-04 12:30 | anual |
-| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | mensual/trimestral/semestral |
+| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-08 07:35 | 2026-12-08 07:35 | mensual/trimestral/semestral |
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-04 21:30 | 2026-12-04 21:30 | setmanal |
 | placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-06 21:17 | 2026-12-06 21:17 | setmanal |
 
 ## Detalle de la última ejecución
 
-### conjuntura: ok (7 s)
+### conjuntura: ok (30 s)
 
 ```
 paro 2019: ya guardado
@@ -106,7 +106,7 @@ dtes 2025: ya guardado
 dtes 2026: 2210 filas de Girona, meses 202601-202610
 ```
 
-### afiliacio: ok (304 s)
+### afiliacio: ok (286 s)
 
 ```
 223 ámbitos, meses 2012-03-2026-10, 0 errores
@@ -126,122 +126,33 @@ dtes 2026: 2210 filas de Girona, meses 202601-202610
 2026-11: aún no publicado
 ```
 
-### aena: ok (5 s)
+### aena: ok (6 s)
 
 ```
 0 filas nuevas
 
 ```
 
-### provincia: ok (670 s)
+### imv: ok (4 s)
 
 ```
-76143 IPC, variación anual por provincias: 6 series
-76140 IPC, variación anual por CCAA: 6 series
-76134 IPC, variación anual nacional: 3 series
-76154 IPC por provincias y grupos (anual): 56 series
-76141 IPC por provincias y grupos (mensual): 112 series
-65349 EPA, tasas de actividad, paro y empleo por provincia: 18 series
-2074 Hoteles, viajeros y pernoctaciones por CCAA y provincias: 18 series
-2062 Campings, viajeros y pernoctaciones por provincias: 4 series
-6150 ETDP compraventa de viviendas (mensual): 15 series
-6155 ETDP compraventa de viviendas (anual): 15 series
-49280 ETDP compraventa de viviendas: 15 series
-6149 ETDP viviendas transmitidas: 18 series
-10744 Viviendas con ejecución hipotecaria por provincia: 6 series
-6454 Sociedades constituidas por provincias: 36 series
-6464 Sociedades disueltas por provincias: 12 series
-6295 Sociedades constituidas por provincias (mensual): 36 series
-6305 Sociedades disueltas por provincias (mensual): 12 series
-76417 Sociedades por provincias (base nueva): 60 series
-65335 EPA, tasas de paro por sexo y CCAA: 12 series
-2078 Hoteles por puntos turísticos: 16 series
-2039 Hoteles por zonas turísticas: 12 series
-2076 Hoteles: plazas y ocupación por puntos turísticos: 28 series
-3201 HPT: Hipotecas por naturaleza de la finca, meses, provincias, capital prestado y número e importe.: 100 series
-3230 HPT: Hipotecas por naturaleza de la finca, meses, provincias, interés del préstamo y número e importe.: 100 series
-3229 HPT: Hipotecas por naturaleza de la finca (rústicas), meses, provincias, tramos de extensión y número e importe. : 40 series
-3231 HPT: Hipotecas por naturaleza de la finca (urbanas), meses, provincias, tramos de extensión y número e importe.: 60 series
-3232 HPT: Hipotecas por naturaleza de la finca, meses, provincias y número e importe.: 24 series
-76317 HPT: Hipotecas constituidas sobre el total de fincas por naturaleza de la finca. Resultados nacionales y por provincias.: 24 series
-3233 HPT: Hipotecas constituídas en fincas rústicas y urbanas por meses, provincias y número e importe.: 4 series
-3234 HPT: Hipotecas constituídas en bienes muebles por meses, provincias y número e importe.: 4 series
-3235 HPT: Hipotecas anuales por naturaleza de la finca, provincias, capital prestado y número e importe.: 180 series
-3236 HPT: Hipotecas anuales por naturaleza de la finca, provincias, interés del préstamo y número e importe. : 180 series
-3237 HPT: Hipotecas anuales por naturaleza de la finca (rústicas), provincias, tramos de extensión y número e importe. : 60 series
-3238 HPT: Hipotecas anuales por naturaleza de la finca (urbanas), provincias, tramos de extensión y número e importe. : 80 series
-3239 HPT: Hipotecas anuales por naturaleza de la finca, provincias, entidad que concede el préstamo y número e importe.: 180 series
-3240 HPT: Hipotecas anuales por naturaleza de la finca, provincias, duración en años y número e importe.: 180 series
-3241 HPT: Resumen anual de hipotecas por provincias, naturaleza de la finca y número e importe.: 24 series
-3242 HPT: Resumen anual de hipotecas por provincias, bienes muebles y número e importe.: 12 series
-3222 HPT: Hipotecas canceladas registralmente por provincias, naturaleza de la finca y entidad prestamista: 18 series
-73035 ECM: Defunciones por causas (capítulos) por sexo y provincia: 108 series
-2063 EOAP: Viajeros y pernoctaciones por provincias: 4 series
-2061 EOAP: Estancia media por provincias: 1 series
-2072 EOAP: Plazas, apartamentos, grados de ocupación y personal empleado por provincias: 6 series
-49380 EOTR: Viajeros y pernoctaciones por provincias: 4 series
-2073 EOTR: Viajeros y pernoctaciones por provincias: 4 series
-2067 EOTR: Estancia media por provincias: 1 series
-2070 EOTR: Establecimientos, plazas, grados de ocupación y personal empleado por provincias: 6 series
+IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total
+Girona 2026-10: 12,367 hogares, 42,654 personas
+población: 245 filas, 2002-01–2026-01
 ```
 
-### mitma: ok (24 s)
+### pensions: ok (1 s)
 
 ```
-34010210 (municipio): 1 hojas, 230 filas
-34010220 (municipio): 1 hojas, 227 filas
-34010230 (municipio): 1 hojas, 227 filas
-34010240 (municipio): 1 hojas, 227 filas
-34010250 (municipio): 1 hojas, 227 filas
-36102000 (municipio): 1 hojas, 9 filas
-36102500 (municipio): 1 hojas, 9 filas
-36103000 (municipio): 1 hojas, 9 filas
-36103500 (municipio): 1 hojas, 9 filas
-36104000 (municipio): 1 hojas, 9 filas
-36401000 (municipio): 1 hojas, 9 filas
-36401500 (municipio): 1 hojas, 9 filas
-36402000 (municipio): 1 hojas, 9 filas
-36402500 (municipio): 1 hojas, 9 filas
-36403000 (municipio): 1 hojas, 9 filas
-35103500 (municipio): 86 hojas, 1204 filas
-34010110 (provincia): 5 hojas, 365 filas
-34010120 (provincia): 5 hojas, 363 filas
-34010130 (provincia): 5 hojas, 364 filas
-34010140 (provincia): 5 hojas, 363 filas
-34010150 (provincia): 5 hojas, 366 filas
-34010160 (provincia): 5 hojas, 365 filas
-34010170 (provincia): 5 hojas, 364 filas
-34010180 (provincia): 5 hojas, 363 filas
-34010190 (provincia): 5 hojas, 364 filas
-340101a0 (provincia): 86 hojas, 6038 filas
-340101d0 (provincia): 78 hojas, 5612 filas
-340101f0 (provincia): 78 hojas, 4762 filas
-340101h0 (provincia): 78 hojas, 4763 filas
-340101l0 (provincia): 64 hojas, 1024 filas
-34020110 (provincia): 6 hojas, 436 filas
-34020150 (provincia): 6 hojas, 437 filas
-34020160 (provincia): 6 hojas, 437 filas
-34020170 (provincia): 6 hojas, 439 filas
-34020180 (provincia): 30 hojas, 2165 filas
-36100500 (provincia): 1 hojas, 71 filas
-36101000 (provincia): 1 hojas, 72 filas
-36101500 (provincia): 1 hojas, 72 filas
-36200500 (provincia): 1 hojas, 72 filas
-36201000 (provincia): 1 hojas, 73 filas
-36201500 (provincia): 1 hojas, 73 filas
-36300500 (provincia): 1 hojas, 72 filas
-36301000 (provincia): 1 hojas, 73 filas
-36301500 (provincia): 1 hojas, 73 filas
-36400500 (provincia): 1 hojas, 70 filas
-35101000 (provincia): 8 hojas, 581 filas
-35101500 (provincia): 4 hojas, 290 filas
-35102000 (provincia): 4 hojas, 287 filas
-35102500 (provincia): 6 hojas, 439 filas
-35103000 (provincia): 5 hojas, 366 filas
-32100500 (provincia): 1 hojas, 72 filas
-32101000 (provincia): 1 hojas, 71 filas
-32200500 (provincia): 1 hojas, 70 filas
-32201000 (provincia): 1 hojas, 70 filas
+EDPR 2026-11: ya estaba
+TRPR 2026-11: ya estaba
+```
+
+### banca: ok (13 s)
+
+```
+BdE 4.28: 70765 filas, 219 provincias, 1970-12–2026-06
+Euríbor: 395 meses, 1994-01–2026-11, último 3.3139048 %
 ```
 
 ### llistes_espera: ok (19 s)
@@ -252,66 +163,7 @@ externes: 2 mesos baixats, últim 2026-10
 diagnostiques: 2 mesos baixats, últim 2026-10
 ```
 
-### turisme: avís (1635 s)
-
-```
-INE 2074 Hoteles: viajeros y pernoctaciones por CCAA y provincias: 18 series
-INE 2066 Hoteles: establecimientos, plazas, ocupación y personal por CCAA y provincias: 21 series
-INE 2065 Hoteles: estancia media por CCAA y provincias: 3 series
-INE 2069 Hoteles: procedencia de los viajeros por provincia: 280 series
-INE 2039 Hoteles: viajeros y pernoctaciones por zonas turísticas: 8 series
-INE 2013 Hoteles: plazas y ocupación por zonas turísticas: 14 series
-INE 2040 Hoteles: estancia media por zonas turísticas: 2 series
-INE 2078 Hoteles: viajeros y pernoctaciones por puntos turísticos: 8 series
-INE 75197 Hoteles: viajeros y pernoctaciones por puntos turísticos (base nueva): 8 series
-INE 2076 Hoteles: plazas y ocupación por puntos turísticos: 14 series
-INE 75198 Hoteles: plazas y ocupación por puntos turísticos (base nueva): 14 series
-INE 2077 Hoteles: estancia media por puntos turísticos: 2 series
-INE 2059 ADR por CCAA y provincias: 6 series
-INE 2057 RevPAR por CCAA y provincias: 6 series
-INE 46297 ADR por zonas turísticas: 4 series
-INE 46300 RevPAR por zonas turísticas: 4 series
-INE 46298 ADR por puntos turísticos: 2 series
-INE 46301 RevPAR por puntos turísticos: 2 series
-INE 2062 Campings: viajeros y pernoctaciones por provincias: 4 series
-INE 2064 Campings: parcelas, ocupación y personal por provincias: 7 series
-INE 2068 Campings: estancia media por provincias: 1 series
-INE 2047 Campings: viajeros y pernoctaciones por zonas turísticas: 8 series
-INE 2084 Campings: viajeros y pernoctaciones por puntos turísticos: 36 series
-INE 75194 Campings: viajeros y pernoctaciones por puntos turísticos (base nueva): 36 series
-INE 2085 Campings: plazas y ocupación por puntos turísticos: 63 series
-INE 75196 Campings: plazas y ocupación por puntos turísticos (base nueva): 63 series
-INE 2063 Apartamentos: viajeros y pernoctaciones por provincias: 4 series
-INE 2072 Apartamentos: plazas, ocupación y personal por provincias: 6 series
-INE 2061 Apartamentos: estancia media por provincias: 1 series
-INE 2073 Turismo rural: viajeros y pernoctaciones por provincias: 4 series
-INE 2070 Turismo rural: plazas, ocupación y personal por provincias: 6 series
-INE 2067 Turismo rural: estancia media por provincias: 1 series
-INE 48427 Pernoctaciones en alojamientos turísticos y de corta estancia por provincias (mensual): 6 series
-INE 48440 Ocupación en alojamientos turísticos y de corta estancia (anual): 9 series
-INE 23998 EGATUR: gasto de los turistas internacionales por CCAA de destino: 16 series
-INE 24745 EGATUR: partidas de gasto por CCAA: 32 series
-INE 23988 FRONTUR: turistas internacionales por CCAA de destino: 4 series
-INE 52047 Turistas extranjeros por provincia de destino y país (telefonía móvil): 1266 series
-INE 52997 Turistas residentes por provincia de destino y provincia de origen (telefonía móvil): 1251 series
-Xifra hotels: 23 anys (2003–2025)
-Xifra campings: 23 anys (2003–2025)
-Xifra rural: 23 anys (2003–2025)
-Xifra oficines: 32 anys (1994–2025)
-Xifra hut: 11 anys (2015–2025)
-Xifra apart: 11 anys (2015–2025)
-Telefonía móvil int (53464): 221 municipios
-Telefonía móvil rec (52048): 221 municipios (INE: {'status': 'No puede mostrarse por restricciones de volumen'})
-Viviendas turísticas INE 39363 (viviendas y plazas): 221 municipios
-Viviendas turísticas INE 39366 (porcentaje sobre las viviendas): 221 municipios
-2nmt-74sj → ieet_comarques.csv: 790 files
-83qv-sib8 → platges.csv: 0 files
-
-Ficheros restaurados (habrían perdido más de la mitad):
-data/processed/turisme/platges.csv: 9 KB -> 0 KB, restaurat
-```
-
-### policia: ok (128 s)
+### policia: ok (50 s)
 
 ```
 relación municipio-ABP: 956 filas, columnas ['OBJECTID', 'CODI_MUNICIPI', 'CODI_ABP_MOSSOS', 'CODI_DISTRICTE', 'NOM_DISTRICTE']
@@ -323,7 +175,7 @@ series mensuales: 10 regiones, 14 tipos, hasta 2026-10; 12 meses por ABP: 62 ABP
 hechos penales: años completos [2023, 2024, 2025], 62 ABP; ABP de Girona sin datos: []
 ```
 
-### emergencies: ok (11 s)
+### emergencies: ok (6 s)
 
 ```
 relación Idescat: 938 municipios (221 del ámbito); regiones Bombers en el ámbito: {'Centre': 14, 'Girona': 207}; áreas regionales AR: {'Alt Pirineu': 11, 'Catalunya Central': 3, 'Girona': 207}
@@ -334,7 +186,7 @@ años: 2023 2023-01-01→2023-12-26 (81796); 2024 2024-01-01→2024-12-31 (65153
 incendios forestales: 8010 (2011-2025); códigos de ejemplo ['431299', '430483', '170545']; columnas ['data_incendi', 'codi_comarca', 'comarca', 'codi_municipi', 'termemunic', 'haarbrades', 'hanoarbrad', 'hanoforest', 'haforestal', 'font', 'any']
 ```
 
-### interior: ok (46 s)
+### interior: ok (65 s)
 
 ```
 2019T4: 3 tablas
@@ -348,7 +200,7 @@ incendios forestales: 8010 (2011-2025); códigos de ejemplo ['431299', '430483',
 municipios de Girona: Banyoles, Blanes, Figueres, Girona, Lloret de Mar, Olot, Palafrugell, Roses, Salt, Sant Feliu de Guíxols; años 2018-2026; último periodo: 2026T2
 ```
 
-### cgpj: ok (119 s)
+### cgpj: ok (197 s)
 
 ```
 partidos judiciales: 9 en la provincia, 221 municipios (Bisbal d'Empordà, la, Blanes, Figueres, Girona, Olot, Puigcerdà, Ripoll, Sant Feliu de Guíxols, Santa Coloma de Farners)
@@ -366,7 +218,7 @@ OUJII009 (concursos): años 2016-2025, partidos de Girona 9, procedimientos 1: N
 OUSCN002 (scn): años 2012-2025, partidos de Girona 7, procedimientos 4: DILIGENCIAS EN COMISION. TOTAL | EMBARGOS | LANZAMIENTOS | OTRAS DILIGENCIAS EN COMISION
 ```
 
-### demografia: ok (227 s)
+### demografia: ok (306 s)
 
 ```
 INE 6524 Nacimientos mensuales por provincia de residencia de la madre (desde 1975): 53 series, último año 2025
@@ -392,50 +244,7 @@ CatSalut por edad (RS Girona): 2848 filas
 noms: años 1997-2025 (2 bajados), 301 nombres en 2025; primeros JAN y JULIA; comarcas ['Alt Empordà', 'Baix Empordà', 'Garrotxa', 'Gironès', 'Osona', "Pla de l'Estany", 'Selva']
 ```
 
-### transit: ok (11 s)
-
-```
-SCT: 3453 accidentes graves en la provincia (2010-2023), 211 municipios; Cataluña 112 filas
-DGT 2024: 222 municipios de Girona; urbanas Girona 1129 accidentes, 6 muertos; España 66224
-DGT 2025: todavía no publicado
-Mossos: 190 meses, último 2026-10 (Girona 355 intervenciones)
-```
-
-### xifra_treball: ok (9281 s)
-
-```
-[17] atur: 2 trimestres nuevos o revisados hasta 2026T3; atur_est: 2 trimestres nuevos o revisados hasta 2026T3; contr: 2 trimestres nuevos o revisados hasta 2026T3; contr_est: 2 trimestres nuevos o revisados hasta 2026T3; contr_ett: 2 trimestres nuevos o revisados hasta 2026T3; llocs: 2 trimestres bajados hasta 2026T3 (assal 2210 valores, auton 2210 valores); ocup: 2 trimestres bajados hasta 2026T2 (ocup 1326 valores, ocup_edat 2210 valores, ocup_nac 1326 valores); atur_cat: al día (2026-10); pa: 34/74 trimestres completos hasta 2026T2 (2 tocados en esta ejecución)
-```
-
-### xifra_municipal: ok (144 s)
-
-```
-prestacions: 3 meses consultados hasta 2026-05; tur_comarca: 177 consultas; policia: al día; naixement: al día; romanent: al día; resultat: al día; cesel: al día; cens: al día (censo 2021)
-```
-
-### imv: ok (3 s)
-
-```
-IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total
-Girona 2026-10: 12,367 hogares, 42,654 personas
-población: 245 filas, 2002-01–2026-01
-```
-
-### banca: ok (6 s)
-
-```
-BdE 4.28: 70765 filas, 219 provincias, 1970-12–2026-06
-Euríbor: 395 meses, 1994-01–2026-11, último 3.3139048 %
-```
-
-### pensions: ok (1 s)
-
-```
-EDPR 2026-11: ya estaba
-TRPR 2026-11: ya estaba
-```
-
-### comparativa: ok (52 s)
+### comparativa: ok (69 s)
 
 ```
 INE 76847 (ecv_arope): 96 valores, 2014–2025
