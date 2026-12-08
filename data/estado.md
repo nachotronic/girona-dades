@@ -1,30 +1,30 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-06 21:16 UTC
+Última ejecución: 2026-12-08 01:48 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
 | territorio — Municipis i comarques (Idescat) | ok | 2026-11-30 14:44 | 2026-11-30 14:44 | fix |
 | generalitat — Dades obertes de la Generalitat: lloguer, turisme, habitatges iniciats, ens locals… | ok | 2026-11-30 14:44 | 2026-11-30 14:44 | mensual/trimestral |
 | ine — INE, Atlas de distribució de renda | ok | 2026-11-30 14:45 | 2026-11-30 14:45 | anual |
-| mitma — Ministerio de Transportes y Vivienda, Boletín Online | ok | 2026-12-06 17:52 | 2026-12-06 17:52 | trimestral |
+| mitma — Ministerio de Transportes y Vivienda, Boletín Online | ok | 2026-12-07 22:33 | 2026-12-07 22:33 | trimestral |
 | xifra — Xifra, Diputació de Girona | ok | 2026-11-30 14:47 | 2026-11-30 14:47 | anual |
 | catastro — Catastro INSPIRE, edificis | ok | 2026-11-30 14:50 | 2026-11-30 14:50 | semestral |
 | geometria — INE, seccionat censal 2024 | ok | 2026-11-30 14:55 | 2026-11-30 14:55 | fix |
 | salut — CatSalut: àrees bàsiques de salut, receptes, infeccions i centres | ok | 2026-11-30 14:56 | 2026-11-30 14:56 | setmanal/mensual |
-| policia — Mossos d'Esquadra, fets penals i delictes d'odi | ok | 2026-12-06 18:28 | 2026-12-06 18:28 | mensual |
+| policia — Mossos d'Esquadra, fets penals i delictes d'odi | ok | 2026-12-07 23:01 | 2026-12-07 23:01 | mensual |
 | referencies — Valors de referència de Catalunya i Espanya | ok | 2026-11-30 15:02 | 2026-11-30 15:02 | anual |
-| provincia — INE, sèries de la província | ok | 2026-12-06 17:38 | 2026-12-06 17:38 | mensual |
+| provincia — INE, sèries de la província | ok | 2026-12-07 22:21 | 2026-12-07 22:21 | mensual |
 | emex — Idescat, El municipi en xifres | ok | 2026-11-30 15:21 | 2026-11-30 15:21 | anual |
 | educacio — Departament d'Educació i INE, cens 2021 | ok | 2026-11-30 15:22 | 2026-11-30 15:22 | anual |
 | nacionalitat — INE i Idescat, població per nacionalitat | avís | 2026-11-30 15:23 | 2026-12-04 12:31 | anual |
 | universitaris — Idescat, mobilitat universitària | ok | 2026-11-30 15:23 | 2026-11-30 15:23 | anual |
-| conjuntura — SEPE, atur i contractes | ok | 2026-12-06 17:33 | 2026-12-06 17:33 | mensual |
-| emergencies — Bombers, Agents Rurals i incendis forestals | ok | 2026-12-06 18:29 | 2026-12-06 18:29 | mensual (Bombers) / anual |
-| afiliacio — Idescat, afiliació a la Seguretat Social | ok | 2026-12-06 17:33 | 2026-12-06 17:33 | mensual |
-| dgt — DGT, matriculacions | avís | 2026-11-30 15:29 | 2026-12-06 17:38 | mensual |
-| transferencias — DGT, transferències de vehicles (segona mà) | ok | 2026-12-06 17:38 | 2026-12-06 17:38 | mensual |
-| aena — Aena, passatgers de l'aeroport | ok | 2026-12-06 17:38 | 2026-12-06 17:38 | mensual |
+| conjuntura — SEPE, atur i contractes | ok | 2026-12-07 22:16 | 2026-12-07 22:16 | mensual |
+| emergencies — Bombers, Agents Rurals i incendis forestals | ok | 2026-12-07 23:03 | 2026-12-07 23:03 | mensual (Bombers) / anual |
+| afiliacio — Idescat, afiliació a la Seguretat Social | ok | 2026-12-07 22:16 | 2026-12-07 22:16 | mensual |
+| dgt — DGT, matriculacions | avís | 2026-11-30 15:29 | 2026-12-07 22:21 | mensual |
+| transferencias — DGT, transferències de vehicles (segona mà) | ok | 2026-12-07 22:21 | 2026-12-07 22:21 | mensual |
+| aena — Aena, passatgers de l'aeroport | ok | 2026-12-07 22:21 | 2026-12-07 22:21 | mensual |
 | eleccions — Generalitat, processos electorals | ok | 2026-11-30 15:29 | 2026-11-30 15:29 | per elecció |
 | mapaelectoral — Mapa Electoral, resultats històrics (1933-2009) | ok | 2026-11-30 15:29 | 2026-11-30 15:29 | per elecció |
 | vehicles — DGT, parc de vehicles per municipi | ok | 2026-11-30 15:30 | 2026-11-30 15:30 | anual |
@@ -33,18 +33,18 @@
 | padro — INE, padró i empreses (DIRCE) | ok | 2026-11-30 15:32 | 2026-11-30 15:32 | anual |
 | pressupostos — Generalitat, liquidació dels pressupostos municipals | ok | 2026-11-30 15:32 | 2026-11-30 15:32 | anual |
 | tributs — Ministerio de Hacienda, tipus impositius municipals | ok | 2026-11-30 15:32 | 2026-11-30 15:32 | anual |
-| llistes_espera — CatSalut, llistes d'espera per hospital | ok | 2026-12-06 17:52 | 2026-12-06 17:52 | mensual |
-| cgpj — CGPJ, estadística judicial per partit judicial | ok | 2026-12-06 18:30 | 2026-12-06 18:30 | trimestral |
-| interior — Ministerio del Interior, Balance de Criminalidad | ok | 2026-12-06 18:29 | 2026-12-06 18:29 | trimestral |
+| llistes_espera — CatSalut, llistes d'espera per hospital | ok | 2026-12-07 22:33 | 2026-12-07 22:33 | mensual |
+| cgpj — CGPJ, estadística judicial per partit judicial | ok | 2026-12-07 23:04 | 2026-12-07 23:04 | trimestral |
+| interior — Ministerio del Interior, Balance de Criminalidad | ok | 2026-12-07 23:03 | 2026-12-07 23:03 | trimestral |
 | condemnats — INE, condemnats per nacionalitat, i Interior, detinguts i investigats estrangers | ok | 2026-11-30 15:42 | 2026-11-30 15:42 | anual |
 | comerc — Generalitat, cens d'establiments comercials i ocupació comercial | ok | 2026-11-30 15:43 | 2026-11-30 15:43 | anual |
-| turisme — Turisme: INE (ocupació, rendibilitat, despesa, telefonia mòbil), Xifra i Generalitat | avís | 2026-12-03 11:10 | 2026-12-06 17:53 | mensual |
+| turisme — Turisme: INE (ocupació, rendibilitat, despesa, telefonia mòbil), Xifra i Generalitat | avís | 2026-12-03 11:10 | 2026-12-07 22:33 | mensual |
 | cadastre — Catastro, estadístiques per municipi i districte censal | ok | 2026-11-30 16:42 | 2026-11-30 16:42 | anual |
 | habitatge — Generalitat: habitatges iniciats i acabats, HPO, cèdules, impost de pisos buits i mapa urbanístic | ok | 2026-11-30 16:51 | 2026-11-30 16:51 | anual/trimestral |
 | emq — ATM Girona, Enquesta de Mobilitat Quotidiana 2024-2025 (visor Power BI) | ok | 2026-11-30 16:52 | 2026-11-30 16:52 | per edició |
 | exportacions — Comerç exterior: AEAT (Duanes), fitxers territorials per província, país i producte | ok | 2026-11-30 16:53 | 2026-11-30 16:53 | mensual |
-| demografia — Naixements, defuncions i causes de mort (INE), defuncions per ABS (CatSalut) i noms dels nadons (Idescat) | ok | 2026-12-06 18:33 | 2026-12-06 18:33 | setmanal/mensual |
-| transit — Accidents de trànsit: Servei Català de Trànsit, DGT (vies urbanes) i Mossos | ok | 2026-12-06 18:37 | 2026-12-06 18:37 | anual/mensual |
+| demografia — Naixements, defuncions i causes de mort (INE), defuncions per ABS (CatSalut) i noms dels nadons (Idescat) | ok | 2026-12-07 23:06 | 2026-12-07 23:06 | setmanal/mensual |
+| transit — Accidents de trànsit: Servei Català de Trànsit, DGT (vies urbanes) i Mossos | ok | 2026-12-07 23:09 | 2026-12-07 23:09 | anual/mensual |
 | cultura — Cultura: biblioteques públiques (DadesBib), equipaments, entitats, arxius, llibreries, Programa.cat i agenda cultural | ok | 2026-11-30 17:00 | 2026-11-30 17:00 | anual |
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-11-30 17:03 | 2026-11-30 17:03 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-01 10:13 | 2026-12-01 10:13 | anual |
@@ -55,8 +55,8 @@
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-11-30 17:11 | 2026-11-30 17:11 | setmanal/anual |
 | urbans — INE, Indicadors urbans (Urban Audit): ciutats de més de 20.000 habitants, àrea urbana funcional i conurbació de Girona | ok | 2026-11-30 17:11 | 2026-11-30 17:11 | anual |
 | notariado — Consell General del Notariat: herències, testaments, donacions, poders, hipoteques i societats per província | ok | 2026-11-30 17:14 | 2026-11-30 17:14 | mensual/trimestral |
-| xifra_treball — Xifra, Diputació de Girona: mercat de treball per municipi (població activa i taxa d'atur registral, atur, contractes, llocs de treball i ocupats), trimestral | ok | 2026-12-06 18:37 | 2026-12-06 18:37 | mensual |
-| xifra_municipal — Xifra, Diputació de Girona: policia local, lloc de naixement, cens d'habitatges 2021, romanent, resultat pressupostari, cost efectiu dels serveis i turisme per comarca | ok | 2026-12-06 21:12 | 2026-12-06 21:12 | mensual |
+| xifra_treball — Xifra, Diputació de Girona: mercat de treball per municipi (població activa i taxa d'atur registral, atur, contractes, llocs de treball i ocupats), trimestral | ok | 2026-12-07 23:10 | 2026-12-07 23:10 | mensual |
+| xifra_municipal — Xifra, Diputació de Girona: policia local, lloc de naixement, cens d'habitatges 2021, romanent, resultat pressupostari, cost efectiu dels serveis i turisme per comarca | ok | 2026-12-08 01:44 | 2026-12-08 01:44 | mensual |
 | insolacio — Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat) | ok | 2026-12-01 10:49 | 2026-12-01 10:49 | fix (mitjanes climàtiques) |
 | inundacio — Zones inundables (10, 100 i 500 anys), zona de flux preferent, àrees de risc i inundacions històriques (Agència Catalana de l'Aigua), creuades amb els habitatges del Cadastre | ok | 2026-12-01 14:27 | 2026-12-01 14:27 | anual |
 | risc_incendi — Risc d'incendi forestal: perímetres cremats des del 1986, mapa de perill bàsic, municipis d'alt risc i perímetres de protecció prioritària (Departament d'Agricultura) | ok | 2026-12-01 14:43 | 2026-12-01 14:43 | anual |
@@ -66,19 +66,19 @@
 | liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-01 14:47 | 2026-12-01 14:47 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions | ok | 2026-12-02 21:01 | 2026-12-02 21:01 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-03 14:49 | 2026-12-03 14:49 | mensual |
-| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-06 21:15 | 2026-12-06 21:15 | mensual |
+| imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | mensual |
 | eurostat — Eurostat: PIB, valor afegit, ocupació, turisme i població de les regions europees (NUTS 3) | ok | 2026-12-04 11:56 | 2026-12-04 11:56 | anual |
-| banca — Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor) | ok | 2026-12-06 21:15 | 2026-12-06 21:15 | trimestral/mensual |
-| pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-06 21:15 | 2026-12-06 21:15 | mensual |
+| banca — Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor) | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | trimestral/mensual |
+| pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | mensual |
 | hospitals — Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital | avís | — | 2026-12-04 12:30 | anual |
 | sinistralitat — Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província | ok | 2026-12-04 12:30 | 2026-12-04 12:30 | anual |
-| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-06 21:15 | 2026-12-06 21:15 | mensual/trimestral/semestral |
+| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-08 01:47 | 2026-12-08 01:47 | mensual/trimestral/semestral |
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-04 21:30 | 2026-12-04 21:30 | setmanal |
-| placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-04 21:31 | 2026-12-04 21:31 | setmanal |
+| placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-06 21:17 | 2026-12-06 21:17 | setmanal |
 
 ## Detalle de la última ejecución
 
-### conjuntura: ok (11 s)
+### conjuntura: ok (7 s)
 
 ```
 paro 2019: ya guardado
@@ -106,7 +106,7 @@ dtes 2025: ya guardado
 dtes 2026: 2210 filas de Girona, meses 202601-202610
 ```
 
-### afiliacio: ok (294 s)
+### afiliacio: ok (304 s)
 
 ```
 223 ámbitos, meses 2012-03-2026-10, 0 errores
@@ -126,14 +126,14 @@ dtes 2026: 2210 filas de Girona, meses 202601-202610
 2026-11: aún no publicado
 ```
 
-### aena: ok (11 s)
+### aena: ok (5 s)
 
 ```
 0 filas nuevas
 
 ```
 
-### provincia: ok (831 s)
+### provincia: ok (670 s)
 
 ```
 76143 IPC, variación anual por provincias: 6 series
@@ -185,7 +185,7 @@ dtes 2026: 2210 filas de Girona, meses 202601-202610
 2070 EOTR: Establecimientos, plazas, grados de ocupación y personal empleado por provincias: 6 series
 ```
 
-### mitma: ok (27 s)
+### mitma: ok (24 s)
 
 ```
 34010210 (municipio): 1 hojas, 230 filas
@@ -252,7 +252,7 @@ externes: 2 mesos baixats, últim 2026-10
 diagnostiques: 2 mesos baixats, últim 2026-10
 ```
 
-### turisme: avís (2120 s)
+### turisme: avís (1635 s)
 
 ```
 INE 2074 Hoteles: viajeros y pernoctaciones por CCAA y provincias: 18 series
@@ -311,7 +311,7 @@ Ficheros restaurados (habrían perdido más de la mitad):
 data/processed/turisme/platges.csv: 9 KB -> 0 KB, restaurat
 ```
 
-### policia: ok (56 s)
+### policia: ok (128 s)
 
 ```
 relación municipio-ABP: 956 filas, columnas ['OBJECTID', 'CODI_MUNICIPI', 'CODI_ABP_MOSSOS', 'CODI_DISTRICTE', 'NOM_DISTRICTE']
@@ -323,7 +323,7 @@ series mensuales: 10 regiones, 14 tipos, hasta 2026-10; 12 meses por ABP: 62 ABP
 hechos penales: años completos [2023, 2024, 2025], 62 ABP; ABP de Girona sin datos: []
 ```
 
-### emergencies: ok (7 s)
+### emergencies: ok (11 s)
 
 ```
 relación Idescat: 938 municipios (221 del ámbito); regiones Bombers en el ámbito: {'Centre': 14, 'Girona': 207}; áreas regionales AR: {'Alt Pirineu': 11, 'Catalunya Central': 3, 'Girona': 207}
@@ -334,7 +334,7 @@ años: 2023 2023-01-01→2023-12-26 (81796); 2024 2024-01-01→2024-12-31 (65153
 incendios forestales: 8010 (2011-2025); códigos de ejemplo ['431299', '430483', '170545']; columnas ['data_incendi', 'codi_comarca', 'comarca', 'codi_municipi', 'termemunic', 'haarbrades', 'hanoarbrad', 'hanoforest', 'haforestal', 'font', 'any']
 ```
 
-### interior: ok (54 s)
+### interior: ok (46 s)
 
 ```
 2019T4: 3 tablas
@@ -348,7 +348,7 @@ incendios forestales: 8010 (2011-2025); códigos de ejemplo ['431299', '430483',
 municipios de Girona: Banyoles, Blanes, Figueres, Girona, Lloret de Mar, Olot, Palafrugell, Roses, Salt, Sant Feliu de Guíxols; años 2018-2026; último periodo: 2026T2
 ```
 
-### cgpj: ok (149 s)
+### cgpj: ok (119 s)
 
 ```
 partidos judiciales: 9 en la provincia, 221 municipios (Bisbal d'Empordà, la, Blanes, Figueres, Girona, Olot, Puigcerdà, Ripoll, Sant Feliu de Guíxols, Santa Coloma de Farners)
@@ -366,7 +366,7 @@ OUJII009 (concursos): años 2016-2025, partidos de Girona 9, procedimientos 1: N
 OUSCN002 (scn): años 2012-2025, partidos de Girona 7, procedimientos 4: DILIGENCIAS EN COMISION. TOTAL | EMBARGOS | LANZAMIENTOS | OTRAS DILIGENCIAS EN COMISION
 ```
 
-### demografia: ok (259 s)
+### demografia: ok (227 s)
 
 ```
 INE 6524 Nacimientos mensuales por provincia de residencia de la madre (desde 1975): 53 series, último año 2025
@@ -401,19 +401,19 @@ DGT 2025: todavía no publicado
 Mossos: 190 meses, último 2026-10 (Girona 355 intervenciones)
 ```
 
-### xifra_treball: ok (9305 s)
+### xifra_treball: ok (9281 s)
 
 ```
 [17] atur: 2 trimestres nuevos o revisados hasta 2026T3; atur_est: 2 trimestres nuevos o revisados hasta 2026T3; contr: 2 trimestres nuevos o revisados hasta 2026T3; contr_est: 2 trimestres nuevos o revisados hasta 2026T3; contr_ett: 2 trimestres nuevos o revisados hasta 2026T3; llocs: 2 trimestres bajados hasta 2026T3 (assal 2210 valores, auton 2210 valores); ocup: 2 trimestres bajados hasta 2026T2 (ocup 1326 valores, ocup_edat 2210 valores, ocup_nac 1326 valores); atur_cat: al día (2026-10); pa: 34/74 trimestres completos hasta 2026T2 (2 tocados en esta ejecución)
 ```
 
-### xifra_municipal: ok (152 s)
+### xifra_municipal: ok (144 s)
 
 ```
 prestacions: 3 meses consultados hasta 2026-05; tur_comarca: 177 consultas; policia: al día; naixement: al día; romanent: al día; resultat: al día; cesel: al día; cens: al día (censo 2021)
 ```
 
-### imv: ok (4 s)
+### imv: ok (3 s)
 
 ```
 IMV: 34 dosieres (202401–202610), 0 meses nuevos, 34 en total
@@ -421,7 +421,7 @@ Girona 2026-10: 12,367 hogares, 42,654 personas
 población: 245 filas, 2002-01–2026-01
 ```
 
-### banca: ok (13 s)
+### banca: ok (6 s)
 
 ```
 BdE 4.28: 70765 filas, 219 provincias, 1970-12–2026-06
@@ -435,7 +435,7 @@ EDPR 2026-11: ya estaba
 TRPR 2026-11: ya estaba
 ```
 
-### comparativa: ok (56 s)
+### comparativa: ok (52 s)
 
 ```
 INE 76847 (ecv_arope): 96 valores, 2014–2025
