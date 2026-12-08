@@ -16,6 +16,9 @@ from __future__ import annotations
 
 import io
 import re
+import shutil
+import subprocess
+import tempfile
 import urllib.parse
 import zipfile
 
@@ -56,39 +59,77 @@ def _enllacos() -> dict[int, str]:
     return out
 
 
-def _excel(contingut: bytes) -> pd.ExcelFile:
-    """El Excel del catálogo; los años viejos vienen en un .zip con el Excel dentro."""
+class FormatAntic(Exception):
+    """Año viejo en un formato que no se puede leer aquí: se omite sin contar como fallo."""
+
+
+def _mdb(dades: bytes) -> dict[str, pd.DataFrame]:
+    """Tablas de una base de datos Access (los años 2013-2019), con mdbtools (lo instala el Action)."""
+    if not shutil.which("mdb-export"):
+        raise FormatAntic("Access (.mdb) sin mdbtools instalado")
+    with tempfile.NamedTemporaryFile(suffix=".mdb") as f:
+        f.write(dades)
+        f.flush()
+        taules = subprocess.run(["mdb-tables", "-1", f.name], capture_output=True, text=True, check=True).stdout.split("\n")
+        out = {}
+        for t in (t.strip() for t in taules):
+            if not t or t.lower().startswith("msys"):
+                continue
+            csv = subprocess.run(["mdb-export", f.name, t], capture_output=True, check=True).stdout
+            out[t] = pd.read_csv(io.BytesIO(csv), header=None, dtype=str)
+        return out
+
+
+def _llibre(contingut: bytes) -> dict[str, pd.DataFrame]:
+    """Hojas (o tablas) del catálogo, sin cabecera. Los años viejos vienen en un .zip con un Excel o un Access."""
     if contingut[:2] == b"PK" and not any(n.startswith("xl/") for n in zipfile.ZipFile(io.BytesIO(contingut)).namelist()):
         z = zipfile.ZipFile(io.BytesIO(contingut))
-        noms = sorted((n for n in z.namelist() if re.search(r"\.xlsx?$", n, re.I)), key=lambda n: -z.getinfo(n).file_size)
-        if not noms:
-            raise RuntimeError(f"zip sin Excel: {z.namelist()[:5]}")
-        contingut = z.read(noms[0])
-    return pd.ExcelFile(io.BytesIO(contingut))
+        gran = lambda rx: sorted((n for n in z.namelist() if re.search(rx, n, re.I)), key=lambda n: -z.getinfo(n).file_size)  # noqa: E731
+        if gran(r"\.xlsx?$"):
+            contingut = z.read(gran(r"\.xlsx?$")[0])
+        elif gran(r"\.(mdb|accdb)$"):
+            return _mdb(z.read(gran(r"\.(mdb|accdb)$")[0]))
+        else:
+            raise FormatAntic(f"zip sin Excel ni Access: {z.namelist()[:5]}")
+    return pd.read_excel(io.BytesIO(contingut), sheet_name=None, header=None, dtype=str)
+
+
+def _taula(cru: pd.DataFrame, clau: str) -> pd.DataFrame:
+    """La tabla con la cabecera en la primera fila (de las 30 primeras) que tiene la columna «clau»."""
+    fila = next((i for i in range(min(30, len(cru))) if any(_norm(x) == _norm(clau) for x in cru.iloc[i])), 0)
+    d = cru.iloc[fila + 1:].reset_index(drop=True)
+    d.columns = [str(c).strip() for c in cru.iloc[fila]]
+    return d
+
+
+def _amb(fulls: dict[str, pd.DataFrame], clau: str) -> list[str]:
+    return [k for k, v in fulls.items() if any(_norm(x) == _norm(clau) for x in v.head(30).to_numpy().ravel())]
 
 
 def _llegeix(contingut: bytes, any_: int) -> tuple[pd.DataFrame, pd.DataFrame]:
-    xl = _excel(contingut)
-    fd = next((s for s in xl.sheet_names if "DIRECTORIO" in s.upper() or "HOSPITALES" in s.upper()), xl.sheet_names[0])
-    d = pd.read_excel(xl, fd, dtype=str)
-    if not _col(d, "CAMAS"):  # cabecera más abajo en algunos años
-        cru = pd.read_excel(xl, fd, header=None, dtype=str, nrows=30)
-        fila = next((i for i in range(len(cru)) if any(_norm(x) == "camas" for x in cru.iloc[i])), None)
-        if fila is not None:
-            d = pd.read_excel(xl, fd, dtype=str, header=fila)
+    fulls = _llibre(contingut)
+    noms = list(fulls)
+    fd = next((s for s in noms if "DIRECTORIO" in s.upper() or "HOSPITALES" in s.upper()), None)
+    if fd is None or not _amb({fd: fulls[fd]}, "CAMAS"):
+        fd = (_amb(fulls, "CAMAS") or [noms[0]])[0]
+    d = _taula(fulls[fd], "CAMAS")
     c = {k: _col(d, *v) for k, v in {
-        "codcnh": ["CODCNH"], "nom": ["Nombre Centro"], "muni": ["Cód. Municipio", "Cod Municipio"], "municipi": ["Municipio"],
-        "prov": ["Cód. Provincia", "Cod Provincia"], "llits": ["CAMAS"], "classe": ["Clase de Centro"],
-        "dependencia": ["Dependencia Funcional"], "complex": ["CODIDCOM"]}.items()}
+        "codcnh": ["CODCNH"], "nom": ["Nombre Centro", "Nombre"], "muni": ["Cód. Municipio", "Cod Municipio", "CODMUN"],
+        "municipi": ["Municipio"], "prov": ["Cód. Provincia", "Cod Provincia", "CODPROV"], "llits": ["CAMAS"],
+        "classe": ["Clase de Centro"], "dependencia": ["Dependencia Funcional"], "complex": ["CODIDCOM"]}.items()}
+    for k in ("codcnh", "muni", "prov", "llits"):
+        if not c[k]:
+            raise FormatAntic(f"sin columna {k} en {fd}: {list(d.columns)[:12]}")
     h = pd.DataFrame({k: d[v] if v else None for k, v in c.items()})
-    h["prov"] = h["prov"].str.strip().str.zfill(2)
-    h["muni"] = h["muni"].str.strip().str.zfill(6).str[:5]
+    h = h[h["codcnh"].notna()]
+    h["prov"] = h["prov"].str.strip().str.replace(r"\.0$", "", regex=True).str.zfill(2)
+    h["muni"] = h["muni"].str.strip().str.replace(r"\.0$", "", regex=True).str.zfill(6).str[:5]
     h["llits"] = pd.to_numeric(h["llits"], errors="coerce")
     e = None
-    fe = next((s for s in xl.sheet_names if "ESTRUCTURA" in s.upper()), None)
+    fe = next((s for s in noms if "ESTRUCTURA" in s.upper()), None)
     if fe:
-        e = pd.read_excel(xl, fe, dtype=str)
-        cc, ck, cp = _col(e, "CODCNH"), _col(e, "Concierto"), _col(e, "Cód. Provincia", "Cod Provincia")
+        e = _taula(fulls[fe], "CODCNH")
+        cc, ck, cp = _col(e, "CODCNH"), _col(e, "Concierto"), _col(e, "Cód. Provincia", "Cod Provincia", "CODPROV")
         conc = dict(zip(e[cc], e[ck])) if cc and ck else {}
         h["concert"] = h["codcnh"].map(conc)
         dc = h["concert"].isin(["DC", None]) | h["concert"].isna()
@@ -99,9 +140,11 @@ def _llegeix(contingut: bytes, any_: int) -> tuple[pd.DataFrame, pd.DataFrame]:
             if not cq or not cp:
                 continue
             v = pd.to_numeric(e[cq], errors="coerce")
-            for p, n in v.groupby(e[cp].str.strip().str.zfill(2)).sum().items():
+            for p, n in v.groupby(e[cp].astype(str).str.strip().str.zfill(2)).sum().items():
                 files.append((any_, p, q, int(n)))
         e = pd.DataFrame(files, columns=["any", "prov", "equip", "n"])
+    else:
+        h["concert"] = None
     h.insert(0, "any", any_)
     return h, e if e is not None else pd.DataFrame(columns=["any", "prov", "equip", "n"])
 
@@ -122,6 +165,9 @@ def ejecutar() -> str:
             continue
         try:
             h, e = _llegeix(get(enl[a], timeout=180).content, a)
+        except FormatAntic as x:
+            lin.append(f"CNH {a}: omitido, formato no legible ({str(x)[:150]})")
+            continue
         except Exception as x:  # noqa: BLE001 - un año viejo con otro formato no debe parar los demás
             lin.append(f"ERROR CNH {a}: {type(x).__name__}: {str(x)[:100]}")
             continue

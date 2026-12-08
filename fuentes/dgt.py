@@ -67,6 +67,11 @@ def ejecutar() -> str:
                 nous += 1
                 linies.append(f"{a}-{m:02d}: {int(df['n'].sum())} vehículos en Girona")
             except Exception as e:  # noqa: BLE001
-                linies.append(f"{a}-{m:02d}: ERROR {type(e).__name__}: {str(e)[:100]}")
+                # La DGT publica el mes hacia mediados del mes siguiente: un 404 de un mes reciente no es un fallo
+                fi_mes = dt.date(a + (m == 12), m % 12 + 1, 1)
+                if getattr(getattr(e, "response", None), "status_code", None) == 404 and (avui - fi_mes).days < 45:
+                    linies.append(f"{a}-{m:02d}: aún no publicado")
+                else:
+                    linies.append(f"{a}-{m:02d}: ERROR {type(e).__name__}: {str(e)[:100]}")
         a, m = (a + 1, 1) if m == 12 else (a, m + 1)
     return f"{nous} meses nuevos\n" + "\n".join(linies[-40:])

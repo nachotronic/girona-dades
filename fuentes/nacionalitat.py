@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import json
+import time
 
 import pandas as pd
 
@@ -83,20 +84,34 @@ def _idescat(sal, mun: pd.DataFrame) -> str:
         parts, etiquetes = [], {}
         # Idescat solo publica este detalle para los municipios grandes: se piden los que lista el nodo
         disp = set(get(f"{node}/mun?lang=ca").json()["dimension"]["MUN"]["category"]["index"])
-        for codi in [c for c in mun["codi6"] if c in disp]:
-            try:
-                d = get(f"{node}/mun/data?lang=ca&MUN={codi}{extra}", pausa=0.15).json()
-            except Exception:  # noqa: BLE001
-                continue
-            parts.append(_jsonstat(d))
-            if not etiquetes:
-                etiquetes = {k: v["category"].get("label", {}) for k, v in d["dimension"].items()}
+        pendents = [c for c in mun["codi6"] if c in disp]
+        # Idescat corta a ratos cuando se le piden muchos municipios seguidos: los que fallan se reintentan
+        # con más pausa, y si aun así faltan no se sobrescribe el fichero bueno
+        for ronda, pausa in enumerate((0.15, 2, 10)):
+            if ronda:
+                time.sleep(30 * ronda)
+            fallits = []
+            for codi in pendents:
                 try:
-                    de = get(f"{node}/mun/data?lang=es&MUN={codi}{extra}").json()
-                    etiquetes = {k: {c: [etiquetes[k].get(c, c), v["category"].get("label", {}).get(c, c)] for c in v["category"].get("label", {})}
-                                 for k, v in de["dimension"].items()}
+                    d = get(f"{node}/mun/data?lang=ca&MUN={codi}{extra}", pausa=pausa).json()
                 except Exception:  # noqa: BLE001
-                    pass
+                    fallits.append(codi)
+                    continue
+                parts.append(_jsonstat(d))
+                if not etiquetes:
+                    etiquetes = {k: v["category"].get("label", {}) for k, v in d["dimension"].items()}
+                    try:
+                        de = get(f"{node}/mun/data?lang=es&MUN={codi}{extra}").json()
+                        etiquetes = {k: {c: [etiquetes[k].get(c, c), v["category"].get("label", {}).get(c, c)] for c in v["category"].get("label", {})}
+                                     for k, v in de["dimension"].items()}
+                    except Exception:  # noqa: BLE001
+                        pass
+            pendents = fallits
+            if not pendents:
+                break
+        if pendents:
+            lineas.append(f"idescat {taula}: ERROR faltan {len(pendents)} municipios tras 3 rondas ({', '.join(pendents[:10])}); se mantiene el fichero anterior")
+            continue
         try:
             pv = _jsonstat(get(f"{node}/prov/data?lang=ca{extra}").json())
             pv = pv.rename(columns={"PROV": "MUN"})
@@ -111,7 +126,7 @@ def _idescat(sal, mun: pd.DataFrame) -> str:
         df = pd.concat(parts)
         df.to_csv(sal / f"idescat_{nom}.csv.gz", index=False)
         (sal / f"idescat_{nom}_etiquetes.json").write_text(json.dumps(etiquetes, ensure_ascii=False), encoding="utf-8")
-        lineas.append(f"idescat {taula}: {len(df)} filas, {df['MUN'].nunique()} municipios, columnas {list(df.columns)}")
+        lineas.append(f"idescat {taula}: {len(df)} filas, {df['MUN'].nunique()} municipios ({len(disp)} en Idescat), columnas {list(df.columns)}")
     return "\n".join(lineas)
 
 

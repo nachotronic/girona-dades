@@ -288,7 +288,7 @@ def socrata() -> list[str]:
         try:
             d = pd.read_csv(io.BytesIO(get(f"{SOC}/{ident}.csv?$limit=50000").content), dtype=str)
             if "ide_municipi" in d.columns:
-                d = d[en_ambito(d["ide_municipi"].astype(str).str.zfill(6))]
+                d = d[en_ambito(d["ide_municipi"].astype(str).str.zfill(5))]  # código INE de 5 cifras
             d.to_csv(sal / fitxer, index=False)
             lin.append(f"{ident} → {fitxer}: {len(d)} files")
         except Exception as e:  # noqa: BLE001
