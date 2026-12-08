@@ -44,8 +44,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: for i in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q mdbtools && break; sleep 30; done; true  # Access de Hisenda (fuente liquidacions); si falla, solo esa fuente da error
       - name: DIAG temporal
+        continue-on-error: true
         run: |
-          for u in https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 http://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 https://geoportalgasolineras.es/ https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 https://sedeaplicaciones.minetur.gob.es/ ; do echo "== $u"; curl -s -m 60 -o /tmp/o -w "%{http_code} %{size_download} %{remote_ip}\n" -A "Mozilla/5.0" "$u"; head -c 300 /tmp/o; echo; done; true
+          set +e
+          for u in https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/Listados/Provincias/ https://sedeaplicaciones.minetur.gob.es/ https://geoportalgasolineras.es/geoportal-instalaciones/Inicio https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/17 ; do echo "== $u"; : > /tmp/o; curl -s -m 60 -o /tmp/o -w "%{http_code} %{size_download} %{remote_ip}\n" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "$u"; head -c 200 /tmp/o; echo; done
+          true
       - name: Descargar y procesar
         id: descarga
         timeout-minutes: 300  # deja margen dentro de las 340 del job para guardar y avisar
