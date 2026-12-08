@@ -169,7 +169,10 @@ def ejecutar() -> str:
             lin.append(f"CNH {a}: omitido, formato no legible ({str(x)[:150]})")
             continue
         except Exception as x:  # noqa: BLE001 - un año viejo con otro formato no debe parar los demás
-            lin.append(f"ERROR CNH {a}: {type(x).__name__}: {str(x)[:100]}")
+            if fets and a < min(int(f) for f in fets if str(f).isdigit()):
+                lin.append(f"CNH {a}: omitido, formato antiguo no legible ({type(x).__name__}: {str(x)[:100]})")
+            else:
+                lin.append(f"ERROR CNH {a}: {type(x).__name__}: {str(x)[:100]}")
             continue
         if not (h["prov"] == "17").any():
             lin.append(f"ERROR CNH {a}: sin hospitales de Girona")

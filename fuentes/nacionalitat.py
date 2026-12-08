@@ -124,9 +124,19 @@ def _idescat(sal, mun: pd.DataFrame) -> str:
         except Exception as e:  # noqa: BLE001
             lineas.append(f"idescat {taula} prov/cat: ERROR {type(e).__name__}: {str(e)[:200]}")
         df = pd.concat(parts)
-        df.to_csv(sal / f"idescat_{nom}.csv.gz", index=False)
+        # Idescat ya solo da los últimos años (y no siempre los mismos municipios): se acumula con lo que ya
+        # había, sustituyendo solo los pares año-municipio que llegan ahora
+        fi = sal / f"idescat_{nom}.csv.gz"
+        if fi.exists():
+            vell = pd.read_csv(fi, dtype=str)
+            if set(vell.columns) == set(df.columns):
+                df = df.astype({"YEAR": str, "MUN": str})
+                nous = set(zip(df["YEAR"], df["MUN"]))
+                vell = vell[[k not in nous for k in zip(vell["YEAR"], vell["MUN"])]]
+                df = pd.concat([vell, df[vell.columns]], ignore_index=True).sort_values(["YEAR", "MUN"], kind="stable")
+        df.to_csv(fi, index=False)
         (sal / f"idescat_{nom}_etiquetes.json").write_text(json.dumps(etiquetes, ensure_ascii=False), encoding="utf-8")
-        lineas.append(f"idescat {taula}: {len(df)} filas, {df['MUN'].nunique()} municipios ({len(disp)} en Idescat), columnas {list(df.columns)}")
+        lineas.append(f"idescat {taula}: {len(df)} filas, {df['MUN'].nunique()} municipios, años {df['YEAR'].min()}-{df['YEAR'].max()}, columnas {list(df.columns)}")
     return "\n".join(lineas)
 
 
