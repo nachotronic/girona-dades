@@ -48,7 +48,7 @@ function servidor() {
   const p = await b.newPage();
   p.on("pageerror", (e) => console.log("ERROR de la página:", e.message.slice(0, 300)));
   const ML = process.env.MAPLIBRE_DIST;
-  await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
+  await p.route(/^https?:\/\/(?!localhost|unpkg\.com)/, (r) => r.abort());
   if (ML) await p.route(/unpkg\.com\/maplibre-gl@[^/]+\/dist\/(.*)/, (r) => r.fulfill({ path: path.join(ML, r.request().url().split("/dist/")[1]) }));
   await p.goto(`http://localhost:${PORT}/#mapa`, { waitUntil: "load", timeout: 600000 });
   await p.waitForFunction(() => window.mapaApi && typeof D !== "undefined" && D && D.municipios && document.querySelector("#mapa canvas"), null, { timeout: 600000 });

@@ -220,7 +220,10 @@ let LANG = "ca";
 try {
   const q = new URLSearchParams(location.search).get("lang");
   const guardat = localStorage.getItem("lang");
-  LANG = ["ca", "es"].includes(q) ? q : ["ca", "es"].includes(guardat) ? guardat : ((navigator.language || "").startsWith("es") ? "es" : "ca");
+  LANG = ["ca", "es"].includes(q) ? q : ["ca", "es"].includes(guardat) ? guardat
+    // Web de España: en castellano salvo que el navegador esté en catalán
+    : window.TERR && TERR.lang === "es" ? ((navigator.language || "").startsWith("ca") ? "ca" : "es")
+    : ((navigator.language || "").startsWith("es") ? "es" : "ca");
 } catch (e) { /* sin almacenamiento */ }
 const t = (k, ...a) => { const v = T[LANG][k]; return typeof v === "function" ? v(...a) : v; };
 

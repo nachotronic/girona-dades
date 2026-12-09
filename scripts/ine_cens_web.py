@@ -17,7 +17,7 @@ import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
-from fuentes.ambito import AMBITO  # noqa: E402
+from fuentes.ambito import AMBITO, ESPANA  # noqa: E402
 
 P = RAIZ / "data" / "processed" / "ine_cens"
 # Zones de la població (condemnats/poblacio.csv.gz) de cada província
@@ -142,7 +142,7 @@ def construir(municipios) -> dict:
             if not k:
                 continue
             ref(k + "_n", a, z, v, 0)
-            ns = [pob.get((q, int(a), "Total")) for q in ([ZONA_POB[x] for x in AMBITO] if z == zgi else ["esp"])]
+            ns = [pob.get((q, int(a), "Total")) for q in ([ZONA_POB.get(x, x) for x in AMBITO] if z == zgi and not ESPANA else ["esp"])]
             n = sum(ns) if all(ns) else None
             if n:
                 ref(k, a, z, v / n * 1000, 2)
