@@ -379,7 +379,7 @@
       { id: "comarca", especial: true, ca: ["Comarca", "Comarca"], es: ["Comarca", "Comarca"] },
       ...(D.amb && D.amb.zqa ? [{ id: "zqa", especial: true, ca: ["Zona de qualitat de l'aire", "Zona de qualitat de l'aire (ZQA)"], es: ["Zona de calidad del aire", "Zona de calidad del aire (ZQA)"] }] : []),
     ];
-    INDS = [...virtuals(IND), ...base, ...especials].map((i) => {
+    INDS = [...virtuals(IND).map((i) => window.mapaApi.lazyInd(i)), ...base, ...especials].map((i) => {
       const sh = new Set(), lg = new Set();
       ["ca", "es"].forEach((l) => {
         toks(i[l][0]).filter((w) => !STOP.has(w)).forEach((w) => { sh.add(stem(w)); VOCAB.add(w); });
@@ -1315,6 +1315,14 @@
     const { tipus } = planifica(q, forcat);
     const i = q.ind;
     const pinta = (html) => { if (meu !== torn) return; out.innerHTML = `<div class="pq-cos">${html}</div>`; out.hidden = false; out.dataset.tipus = tipus; out.dataset.indicador = q.inds.map((x) => x.id).join("+"); };
+    // Web de España (datos partidos): se bajan los indicadores y los municipios de la pregunta
+    if (D.lazy) {
+      const ids = new Set([...q.inds, i].filter(Boolean).map((x) => x.id));
+      if (tipus === "tema" && q.tema) window.mapaApi.IND.forEach((x) => { if (x.tema === q.tema) ids.add(x.id); });
+      if (tipus === "comp" && !i) ["pob", "renda", "lloguer", "cj_atur"].forEach((x) => ids.add(x));
+      await Promise.all([...[...ids].map((x) => window.mapaApi.carrega(x)), ...q.muns.map((m) => window.carregaMun(m.ine))]);
+      if (meu !== torn) return;
+    }
     let html = "";
     const capM = (x) => x.charAt(0).toUpperCase() + x.slice(1);
     const bonic = (n) => n.replace(/\b([lsd]) (?=[aeiouh])/g, "$1'").split(" ").map((w, k) => { const a = /^([lsd]')(.+)$/.exec(w); if (a) return (k ? a[1] : a[1].toUpperCase()) + capM(a[2]); return k && /^(de|del|la|les|el|els|i)$/.test(w) ? w : capM(w); }).join(" ");
@@ -1508,6 +1516,8 @@
   // Per a les proves (scripts/pregunta/prova.mjs)
   window.preguntaDades = {
     respon,
+    // Para scripts/partir/compila.js: indicadores propios del buscador, que también se parten
+    virtuals: () => virtuals(window.mapaApi.IND),
     analitza: (s) => (prepara() ? analitza(s) : null),
     pla: async (s) => {
       prepara(); const q = analitza(s); const p = planifica(q);

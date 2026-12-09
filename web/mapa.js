@@ -1532,6 +1532,33 @@
     const p = window.TERR.parcial.find((x) => i.id.startsWith(x.prefix));
     if (p) i.nota = { ca: (i.nota ? i.nota.ca + " " : "") + p.nota.ca, es: (i.nota ? i.nota.es + " " : "") + p.nota.es };
   });
+  // Web de España (D.lazy, scripts/partir/compila.js): los valores de cada indicador están en datos/ind/<id>.json
+  // y se bajan al elegirlo; sin bajar, el valor sale del municipio solo si ya tiene sus datos enteros (ficha)
+  const COL = {}, COLP = {};
+  const POS = {};
+  function carregaInd(i) {
+    if (!D.lazy || !i || COL[i.id] || !D.lazy.fitxer[i.id]) return Promise.resolve();
+    if (!COLP[i.id]) COLP[i.id] = fetch(`datos/ind/${D.lazy.fitxer[i.id]}.json`).then((r) => r.json()).then((o) => {
+      const c = {}; o.a.forEach((a, k) => { c[a] = o.v[k]; }); if (o.u) c[""] = o.u; COL[i.id] = c;
+    }).catch(() => { delete COLP[i.id]; });
+    return COLP[i.id];
+  }
+  function lazyInd(i) {
+    if (i.el || !(i.t || i.v) || i._lazy) return i;
+    const t0 = i.t, v0 = i.v, as = D.lazy.anys[i.id] || [];
+    const col = (m, a) => { const c = COL[i.id]; if (!c) return undefined; const x = c[a]; return x ? x[POS[m.ine]] : null; };
+    if (t0) i.t = (m, a) => { const v = col(m, String(a)); return v !== undefined ? v : m._full ? t0(m, a) : null; };
+    const v = (m) => { const c = COL[i.id]; if (!c) return m._full && v0 ? v0(m) : null; const x = c[""] || c[as[as.length - 1]]; return x ? x[POS[m.ine]] : null; };
+    Object.defineProperty(i, "v", { value: v, writable: true, configurable: true, enumerable: true });
+    i._lazy = true;
+    return i;
+  }
+  function preparaLazy() {
+    if (!D.lazy || preparaLazy.fet) return;
+    preparaLazy.fet = true;
+    D.municipios.forEach((m, k) => { POS[m.ine] = k; });
+    IND.forEach(lazyInd);
+  }
   const nomInd = (i, curt) => {
     const txt = i[LANG][curt ? 0 : 1];
     if (curt) return txt;
@@ -1559,6 +1586,7 @@
   const cacheAnys = {};
   function anysDe(i) {
     if (!i.t) return [];
+    if (D && D.lazy) return D.lazy.anys[i.id] || [];
     if (i.per) {
       if (!D.cj) return [];
       if (!cacheAnys[i.id]) cacheAnys[i.id] = D.cj.per[i.per].filter((a) => D.municipios.filter((m) => { const v = i.t(m, a); return v != null && isFinite(v); }).length >= D.municipios.length * (i.cob || 0.3));
@@ -1838,6 +1866,7 @@
 
   // Comparación con la provincia, Cataluña y España
   function valorProvincia(i = ind) {
+    if (D.lazy && !i.el) return D.lazy.vp ? (D.lazy.vp[i.id] ?? null) : null;
     if (i.el) { const d = elDades(); return d && d.prov && !i.cat && !absent(i) ? i.ez(d.prov) : null; }
     if (i.pv) { const u = anysDe(i).slice(-1)[0]; return u ? i.pv(u) : null; }
     if (i.ref && !i.t) { const g = i.ref().gi; if (g != null) return g; }
@@ -1976,6 +2005,7 @@
   const cacheBuit = {};
   function buitI(i) {
     if (i.buit && i.buit()) return true;
+    if (D && D.lazy && !i.el && (i.t || i.v)) return !(i.id in D.lazy.fitxer) || (D.lazy.buit || []).includes(i.id);
     if (!window.TERR || i.el) return false;
     // Categóricos solo por zonas (playas, etc.): no se pueden comprobar por municipio
     if (i.cat && !i.v) return false;
@@ -2122,7 +2152,7 @@
     if (focus && disponible(i, "sec") && nivell === "mun") { nivell = "sec"; fixat = null; baixat = true; }
     if (focus) { mapa.fitBounds(focus, { padding: 40, maxZoom: 12.5, duration: 800 }); enfocat = true; }
     else if (nou && enfocat && mapa) { enfocat = false; mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: 24, duration: 800 }); }
-    await carregaNivell(nivell);
+    await Promise.all([carregaNivell(nivell), carregaInd(i)]);
     if (i.el) await carregaConv(elConv);
     omplirSelector(); botonsNivell(); pinta();
   }
@@ -2296,16 +2326,19 @@
         const gi = valorProvincia(i), cat = r.cat, esp = r.esp;
         // Escala: todos los municipios (o áreas) y las referencias
         const zk = i.abs ? "abs" : i.abp ? "abp" : "pj";
-        const tots = i.v ? D.municipios.map((x) => i.v(x)) : Object.values(AR[zk] || {}).map((x) => i[zk](x));
-        const vs = tots.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
+        // Web de España (datos partidos): mínimo, máximo y posición vienen calculados
+        const lz = D.lazy && i.v ? [(D.lazy.mm || {})[i.id], (m._pos || {})[i.id]] : null;
+        const tots = lz ? [] : i.v ? D.municipios.map((x) => i.v(x)) : Object.values(AR[zk] || {}).map((x) => i[zk](x));
+        const vs = lz ? (lz[0] || [v, v]) : tots.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
         const mn = Math.min(vs[0], ...[gi, cat, esp].filter((x) => x != null)), mx = Math.max(vs[vs.length - 1], ...[gi, cat, esp].filter((x) => x != null));
         const X = (x) => (mx > mn ? 3 + ((x - mn) / (mx - mn)) * 94 : 50);
-        const pos = vs.length - vs.filter((x) => x <= v).length + 1;
+        const pos = lz ? (lz[1] ? lz[1][0] : 1) : vs.length - vs.filter((x) => x <= v).length + 1;
+        const nv = lz ? (lz[1] ? lz[1][2] : 1) : vs.length;
         const marca = (x, cls, tit) => (x != null && isFinite(x) ? `<i class="${cls}" style="left:${X(x).toFixed(1)}%" title="${tit}: ${i.f(x)}"></i>` : "");
         const area = !i.v ? `<span class="fi-area">${(i.abs ? abs : i.abp ? abp : pj).nom}</span>` : "";
         return `<div class="fi-fila"><span class="fi-nom">${nomInd(i, true)}<small>${i[LANG][1]}${area ? " · " : ""}${area}</small></span>
           <span class="fi-strip" aria-hidden="true"><b></b>${marca(esp, "m-esp", t("ref_esp"))}${marca(cat, "m-cat", t("ref_cat"))}${marca(gi, "m-gi", t("ref_gi"))}${marca(v, "m-mun", m.nom)}</span>
-          <span class="fi-v">${i.f(v)}${i.v && !i.cat ? `<small>${t("posicio_curt", pos, vs.length)}</small>` : ""}</span>
+          <span class="fi-v">${i.f(v)}${i.v && !i.cat ? `<small>${t("posicio_curt", pos, nv)}</small>` : ""}</span>
           <span class="fi-r fi-gi">${gi != null ? i.f(gi) : "–"}</span><span class="fi-r">${cat != null ? i.f(cat) : "–"}</span><span class="fi-r">${esp != null ? i.f(esp) : "–"}</span></div>`;
       }).join("");
       const zones = tm.id === "eme" && m.x && m.x.aar ? `<p class="fi-zones">${t("area_aar")}: <b>${m.x.aar}</b> · ${t("reb_info", `<b>${m.x.reb}</b>`)}</p>` : "";
@@ -2325,7 +2358,10 @@
   };
   // Para mapamobil.js
   window.mapaApi = {
-    IND, TEMES, nomInd,
+    IND, TEMES, nomInd, anysDe,
+    carrega: (id) => carregaInd({ id }),
+    // Para pregunta.js: sus indicadores propios (afiliados, asalariados...) también salen de datos/ind
+    lazyInd: (i) => (D.lazy ? lazyInd(i) : i),
     nacs: Object.fromEntries(NACS.map((n) => [n[0], [n[3], n[4]]])), nacCens: NAC_CENS,
     ok: (i) => NIVELLS.some((n) => disponible(i, n)) && !absent(i),
     llegenda: () => { if (ind) llegenda(); },
@@ -2391,6 +2427,7 @@
   }
 
   window.iniciaMapa = async () => {
+    preparaLazy();
     if (typeof maplibregl === "undefined") return;
     ind = IND.find((i) => i.id === "renda");
     if (buitI(ind)) { ind = ["renda", "pob", "estrangers", "atur"].map((id) => IND.find((i) => i.id === id)).find((i) => i && !buitI(i)) || IND.find((i) => !buitI(i) && i.v && !i.el && !i.cat) || ind; tema = ind.tema; }
@@ -2429,6 +2466,7 @@
       mapa.addLayer({ id: "seleccio-pt", type: "circle", source: "seleccio", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 6.5, 10, 9, 14, 13], "circle-stroke-color": "#c8553d", "circle-stroke-width": 2.5 } });
       colorsBase();
       pinta();
+      if (D.lazy) carregaInd(ind).then(() => { omplirSelector(); pinta(); });
       encaixaProv();
       llest();
       // Si cambia el tamaño del contenedor (giro del móvil, barra lateral) y nadie ha movido el mapa, se vuelve a encuadrar

@@ -82,6 +82,8 @@
 
   const vals = (i) => D.municipios.map((x) => [x, i.v(x)]).filter(([, v]) => v != null && isFinite(v));
   function posicio(i, m) {
+    // Web de España (datos partidos): las posiciones vienen calculadas en el fichero del municipio
+    if (D.lazy) { const p = (m._pos || {})[i.id]; return p ? { alt: p[0], baix: p[1], n: p[2], iguals: p[3] } : null; }
     const l = vals(i), v = i.v(m);
     if (v == null || !isFinite(v)) return null;
     const alts = l.filter(([, x]) => x > v).length, baixos = l.filter(([, x]) => x < v).length;

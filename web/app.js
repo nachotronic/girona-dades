@@ -525,9 +525,24 @@ function pintaTaula() {
 }
 
 // ---------- Ficha ----------
+// Web de España (D.lazy): cada municipio entero está en datos/mun/<provincia>/<ine>.json
+const munP = {};
+function carregaMun(ine) {
+  const m = D.municipios.find((x) => x.ine === ine);
+  if (!m || !D.lazy || m._full) return Promise.resolve(m);
+  if (!munP[ine]) munP[ine] = fetch(`datos/mun/${ine.slice(0, 2)}/${ine}.json`).then((r) => r.json()).then((r) => {
+    if (D.cj && r._cj) D.cj.mun[ine] = r._cj;
+    if (D.cj && D.cj.xt && r._xt) D.cj.xt.mun[ine] = r._xt;
+    delete r._cj; delete r._xt;
+    Object.assign(m, r); m._full = true; return m;
+  }).catch(() => { delete munP[ine]; return m; });
+  return munP[ine];
+}
+window.carregaMun = carregaMun;
 function obreFitxa(ine, desplaca) {
   const m = D.municipios.find((x) => x.ine === ine);
   if (!m) return;
+  if (D.lazy && !m._full) { carregaMun(ine).then(() => obreFitxa(ine, desplaca)); return; }
   seleccionat = ine;
   if (!window.EMB) try { history.replaceState(history.state, "", `#${ine}`); } catch (e) { /* */ }
   const f = document.getElementById("fitxa");
