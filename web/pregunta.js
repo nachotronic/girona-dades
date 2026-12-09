@@ -326,6 +326,9 @@
   }
   const zonaDe = (i) => (i.v ? null : i.abs ? "abs" : i.abp ? "abp" : i.pj ? "pj" : i.aar ? "aar" : i.com ? "com" : i.aire ? "aire" : i.met ? "met" : null);
 
+  // Artículos pospuestos en los nombres oficiales: «Bisbal d'Empordà, la» (Idescat), «Rozas de Madrid, Las», «Coruña, A» (INE)
+  const ARTS = "el|la|l'|els|les|s'|lo|los|las|a|o|os|as|es|sa|ses";
+  const ART_RE = new RegExp(`^(.*), (${ARTS})$`, "i"), ART_FI = new RegExp(`, (${ARTS})$`, "i");
   function prepara() {
     if (LISTO) return true;
     if (typeof D === "undefined" || !D || !D.municipios || !window.indMapa || !window.mapaApi) return false;
@@ -336,11 +339,11 @@
     const perNom = {}, foraN = [];
     D.municipios.forEach((m) => { perNom[m.nom] = m; });
     D.municipios.forEach((m) => {
-      const mm = /^(.*), (el|la|l'|els|les|s')$/.exec(m.nom);
+      const mm = ART_RE.exec(m.nom);
       const base = mm ? mm[1] : m.nom;
       add(base, { tipus: "mun", m });
       if (mm) add(`${mm[2]} ${base}`, { tipus: "mun", m });
-      const parts = base.split(/, | i /);
+      const parts = base.split(/, | i |\//);
       if (parts.length > 1) parts.forEach((p, k) => { if (k === 0 || !/^Sant[a]? /.test(p)) add(p, { tipus: "mun", m }); });
       (DIC.ALIES[m.nom] || "").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "mun", m }));
     });
@@ -362,7 +365,7 @@
     if (window.TERR) {
       const curts = {};
       D.municipios.forEach((m) => {
-        const mm = /^(.*?) (de|del|d') ?\S.*$/.exec(m.nom.replace(/, (el|la|l'|els|les)$/, ""));
+        const mm = /^(.*?) (de|del|d') ?\S.*$/.exec(m.nom.replace(ART_FI, ""));
         if (mm && mm[1].length > 3) { const k = clau(toks(mm[1])); if (!jaMun.has(k) && (!curts[k] || pobM(m) > pobM(curts[k][1]))) curts[k] = [mm[1], m]; }
       });
       Object.values(curts).forEach(([n, m]) => add(n, { tipus: "mun", m }));
@@ -408,7 +411,7 @@
     const jaK = new Set(ENT.map((e) => e.k));
     const parc = {};
     D.municipios.forEach((m) => {
-      const tk = toks(m.nom.replace(/, (el|la|l'|els|les|s')$/, ""));
+      const tk = toks(m.nom.replace(ART_FI, ""));
       for (let a = 0; a < tk.length; a++) for (let b = a; b < Math.min(tk.length, a + 3); b++) {
         if (a === 0 && b === tk.length - 1) continue;
         const sub = tk.slice(a, b + 1);
@@ -767,7 +770,7 @@
   }
 
   // ---------------------------------------------------------------- Peces de la resposta
-  const nomMun = (m) => { const mm = /^(.*), (el|la|l'|els|les|s')$/.exec(m.nom); return mm ? (mm[2].endsWith("'") ? mm[2] + mm[1] : `${mm[2]} ${mm[1]}`).replace(/^./, (c) => c.toUpperCase()) : m.nom; };
+  const nomMun = (m) => { const mm = ART_RE.exec(m.nom); return mm ? (mm[2].endsWith("'") ? mm[2] + mm[1] : `${mm[2]} ${mm[1]}`).replace(/^./, (c) => c.toUpperCase()) : m.nom; };
   function botons(i, m, extra) {
     const id = i && (i.mapa || i.id);
     return `<p class="pq-accions">${id && !i.especial ? `<button type="button" class="pq-btn" data-mapa="${esc(id)}"${m ? ` data-ine="${m.ine}"` : ""}>${tx("mapa")} →</button>` : ""}${extra || ""}${m ? `<button type="button" class="pq-btn pq-btn-2" data-fitxa="${m.ine}">${esc(tx("fitxa", nomMun(m)))} →</button>` : ""}</p>`;
