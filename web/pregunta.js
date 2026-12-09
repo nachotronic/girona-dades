@@ -633,7 +633,9 @@
     const elTipus = Object.entries(EL_TIPUS).find(([, s]) => s.split(" ").some((w) => tk.includes(w)));
     const blocs = [];
     BLOC_TK.forEach((b) => b.fr.forEach((f) => { const k = fraseA(tk, f); if (k >= 0 && !usat[k] && !blocs.includes(b.b)) { blocs.push(b.b); for (let j = 0; j < f.length; j++) usat[k + j] = true; } }));
-    const elec = tk.some((w) => EL_PARAULES.has(w)) || (blocs.length > 0 && (has("voto", "vot", "votos", "vots", "votan", "voten", "vota") || !!elTipus)) || (blocs.length > 0 && tk.length <= 6);
+    // «partidos corruptos», «votarías a un partido corrupto»: és el baròmetre de la corrupció, no unes eleccions
+    const corrup = tk.some((w) => /^corrup/.test(w));
+    const elec = !corrup && (tk.some((w) => EL_PARAULES.has(w)) || (blocs.length > 0 && (has("voto", "vot", "votos", "vots", "votan", "voten", "vota") || !!elTipus)) || (blocs.length > 0 && tk.length <= 6));
     // Paraules per a l'indicador, separades en parts per «y», «i», comes
     const qs = [], segs = [[]];
     // «más» només separa dades si hi ha algun altre separador («paro y más alquiler»); sol és comparatiu («quién lee más libros»)
