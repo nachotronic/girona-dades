@@ -8,6 +8,9 @@ window.TERR = {
   bbox: [[-9.4, 35.9], [4.4, 43.8]],
   centre: [-3.7, 40.2],
   zoom: 5.2,
+  minZoom: 3.5,
+  // Las fuentes estatales no cubren todo (régimen foral, municipios pequeños): un indicador se muestra si tiene algún dato
+  tot_parcial: true,
   rotuls: ["Madrid", "Barcelona", "València", "Sevilla", "Zaragoza", "Málaga", "Bilbao", "Coruña, A", "Valladolid", "Murcia", "Palma", "Palmas de Gran Canaria, Las",
     "Santa Cruz de Tenerife", "Badajoz", "Oviedo", "Granada", "Toledo", "Salamanca", "Pamplona/Iruña", "Santander", "Logroño", "Cáceres", "Albacete", "León", "Almería",
     "Girona", "Lleida", "Tarragona", "Burgos", "Alicante/Alacant", "Córdoba", "Cádiz", "Huelva", "Jaén", "Lugo", "Ourense", "Vigo", "Gijón", "Donostia/San Sebastián",

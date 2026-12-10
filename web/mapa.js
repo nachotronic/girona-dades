@@ -2021,7 +2021,8 @@
       try {
         const amb = new Set(D.municipios.map((m) => m.ine.slice(0, 2))), amb_d = new Set();
         D.municipios.forEach((m) => { const x = i.v(m); if (x != null && x === x) amb_d.add(m.ine.slice(0, 2)); });
-        cacheBuit[i.id] = parcial(i) ? amb_d.size === 0 : amb_d.size < amb.size;
+        // Web de España: muchas fuentes no llegan a todas partes (País Vasco y Navarra, por ejemplo); basta con que haya algo
+        cacheBuit[i.id] = parcial(i) || (window.TERR && TERR.tot_parcial) ? amb_d.size === 0 : amb_d.size < amb.size;
       } catch (e) { cacheBuit[i.id] = true; }
     }
     return cacheBuit[i.id];
@@ -2441,7 +2442,7 @@
     const encaixaProv = () => mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: innerWidth < 640 ? { top: 56, bottom: 10, left: 10, right: 14 } : { top: 64, bottom: 24, left: 24, right: 24 }, duration: 0 });
     mapa = new maplibregl.Map({
       container: "mapa", style: estil, center: (window.TERR && TERR.centre) || [2.6, 42.05], zoom: (window.TERR && TERR.zoom) || 8,
-      minZoom: 6, maxZoom: 14, cooperativeGestures: !!window.EMB || matchMedia("(pointer: coarse)").matches,
+      minZoom: (window.TERR && TERR.minZoom) || 6, maxZoom: 14, cooperativeGestures: !!window.EMB || matchMedia("(pointer: coarse)").matches,
       attributionControl: false, dragRotate: false, pitchWithRotate: false,
     });
     mapa.touchZoomRotate.disableRotation();
