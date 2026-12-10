@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-10 08:15 UTC
+Última ejecución: 2026-12-10 22:46 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-11-30 17:03 | 2026-11-30 17:03 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-01 10:13 | 2026-12-01 10:13 | anual |
 | energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital) | avís | 2026-11-23 20:40 | 2026-11-30 17:07 | setmanal/anual |
-| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-09 20:54 | diari |
+| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-10 22:37 | diari |
 | diners_publics — Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública) | ok | 2026-11-30 17:08 | 2026-11-30 17:08 | setmanal/anual |
 | culte — Centres de culte: llocs de culte per municipi i confessió (Afers Religiosos, Generalitat) i edificis religiosos per secció (OpenStreetMap) | ok | 2026-11-30 17:10 | 2026-11-30 17:10 | anual |
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-11-30 17:11 | 2026-11-30 17:11 | setmanal/anual |
@@ -79,17 +79,21 @@
 
 ## Detalle de la última ejecución
 
-### antifrau: ok (16 s)
+### carburants: error (568 s)
 
 ```
-Antifrau (REO del CEO): 9 estudios de corrupción, 7 con microdatos: 620, 708, 759, 837, 909, 1042, 1116
-REO620 (sav): con provincia; columnas: ordrecine;Num;RENTRE;Q1;Q1L;ANY;MES;DIA;HOR_INI;MIN_INI;SEG_INI;DIA_FIN;HOR_FIN;MIN_FIN;SEG_FIN;DURADA;CODIENT;SEXENT;ANYENT;ESTUENT;NACENT;NQUEST;PROV;COMARCA;HABITAT;CODMUN;SEXE;EDAT;EDATGRUP;Edat_CEO;P1A;P1B;P1C;P1D;P1E;P1F;P1G;P1H;P1I;P1J;P1K;P1L;P2;P3A;P3B;P3C;P3D;P3E;P3F;P3G;P3H;P4;P5;P6;P7;P8
-REO708 (sav): con provincia; columnas: ORDRECINE;ORDRE;ENTREVISTADOR;FECHAINI;HORAINI;FECHAFIN;HORAFIN;ANY;MES;DURACION;ID_CONTACTO;PROVINCIA;HABITAT;MUNI;F1;F2;F3;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P1_8;P2;P3;P4_1_1;P4_1_2;P4_1_3;P4_1_4;P4_1_5;P4_1_6;P4_1_7;P4_1_8;P4_1_9;P4_2_1;P4_2_2;P4_2_3;P4_2_4;P4_2_5;P4_2_6;P4_3_1;P4_3_2;P4_3_3;P4_
-REO759 (sav): con provincia; columnas: ORDRECINE;ORDRE;ESTUDI;ENTREVISTADOR;REGISTRE;DATAINI;DATAFIN;MES;ANY;DURADA;ID_CONTACTE;ESTAT;IDIOMA;PROVINCIA;HABI;CODMUNI;F1;PI;F2;F3;Q1;Q2;EDAT;Edat_CEO;ALEA;C0;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P2_1;P2_2;P2_3;P2_4;P2_5;P2_6;P2_7;P2_8;P2_9;P2_10;P2_11;P2_12;P3;P3_OP;P4_1;P4_2;P4_3;P4_4;P4_5;P4_
-REO837 (sav): con provincia; columnas: ORDRECINE;ORDRE;ENTREVISTADOR;REGISTRE;MES;ANY;DURADA;ID_CONTACTE;ESTAT;IDIOMA;PROVINCIA;GRANDARIA;MUNICIPI;COMARCA;F1;F2;F3;F4;SEXE;EDAT_NUM;EDAT;EDAT_CEO;C0;P1A;P1B;P1C;P1D;P1E;P1F;P1G;P2A;P2B;P2C;P2D;P2E;P2F;P2G;P2H;P2I;P2J;P2K;P2L;P2M;P3A;P3B;P3C;P3D;P3E;P3F;P3G;P3H;P3I;P4_1;P4_2_1;P4_2_2;P4_2_3
-REO909 (sav): SIN provincia; columnas: ORDRECINE;REGISTRE;FECHAINI;HORAINI;FECHAFIN;HORAFIN;MES;ANY;DURADA;ENTREVISTADOR;CPROV;HABI;MOSTRA;PI;F1F1;F1F2;F1M;F2;F3;Q1;Q2;EDATCOD;EDAT_CEO;C0;P1A_1;P1A_2;P1A_3;P1A_4;P1A_5;P1A_6;P1A_7;P2A_1;P2A_2;P2A_3;P2A_4;P2A_5;P2A_6;P2A_7;P2A_8;P2A_9;P2A_10;P2A_11;P2B_1;P2B_2;P2B_3;P2B_4;P2B_5;P2B_6;P2B_7
-REO1042 (sav): con provincia; columnas: ORDRE;Id;DATA;HORA;PROV;mida;INE;F0;F1F1;F1F2;F1M;F2;F3;C1;Q1;Q2;EDAT;EDAT_CEO;GRUP;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P2_1;P2_2;P2_3;P2_4;P2_5;P2_6;P2_7;P2_8;P2_9;P2_10;P2_11;P3_1;P3_2;P3_3;P3_4;P3_5;P3_6;P3_7;P3_8;P4_1_A;P4_1_B_1;P4_1_B_2;P4_1_B_3;P4_1_B_4;P4_1_B_5;P4_1_B_97;P4_1_B_98;P4_1_B_99;P4
-REO1043: sin microdatos
-REO1116 (sav): con provincia; columnas: IDENTIFICADOR;ORDRE_REVISADA;PONDERA;F1;F2;PROVINCIA;HABITAT;DATA_HORA_INICI;DATA_HORA_FINAL;DURACIO_SEG;Q1;Q2;Q2_AGR;Q3;Q3_AGR;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P2_1;P2_2;P2_3;P2_4;P2_5;P2_6;P2_7;P2_8;P2_9;P2_10;P2_11;P3_1;P3_2;P3_3;P3_4;P3_5;P3_6;P3_7;P3_8;P4;P5;P6;P7;P8;P9_1;P9_2;P9_3;P10_1;P10_
-REO1175: sin microdatos
+Traceback (most recent call last):
+  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 287, in main
+    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
+    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
+    return _json_sede(url, intents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) Th
+
 ```

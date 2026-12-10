@@ -66,12 +66,12 @@
  },
  "carburants": {
   "estat": "error",
-  "intent": "2026-12-09T20:54:18Z",
+  "intent": "2026-12-10T22:37:29Z",
   "ok": "2026-12-01T10:55:43Z",
-  "falla": 2,
+  "falla": 3,
   "falla_des": "2026-12-08T18:19:51Z",
-  "durada": 566,
-  "resum": "Traceback (most recent call last):\n  File \"/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py\", line 286, in main\n    res = str(importlib.import_module(f\"fuentes.{n}\").ejecutar())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 137, in ejecutar\n    ara = pd.concat([_df(_json(f\"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}\"), avui.isoformat()) for p in AMBITO], ignore_index=True)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 82, in _json\n    return _json_sede(url, intents)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503\ncurl: (22) The requested URL returned error: 503\ncurl: (22) Th\n"
+  "durada": 568,
+  "resum": "Traceback (most recent call last):\n  File \"/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py\", line 287, in main\n    res = str(importlib.import_module(f\"fuentes.{n}\").ejecutar())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 137, in ejecutar\n    ara = pd.concat([_df(_json(f\"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}\"), avui.isoformat()) for p in AMBITO], ignore_index=True)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py\", line 82, in _json\n    return _json_sede(url, intents)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503\ncurl: (22) The requested URL returned error: 503\ncurl: (22) Th\n"
  },
  "catastro": {
   "estat": "ok",
