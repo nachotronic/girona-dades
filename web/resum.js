@@ -61,6 +61,9 @@
       sect: { alim: "Alimentación", qna: "Cotidiano no alimentario", pers: "Ropa y complementos", llar: "Equipamiento del hogar", lleure: "Ocio y cultura", auto: "Automoción y carburantes", mixt: "Comercio mixto", altres: "Otros" },
     },
   };
+  // Webs de Cataluña y España: los textos que hablan de «la provincia» (territoris/*.js, resum)
+  window.resumOrd = (n) => ord(n);
+  if (window.TERR && TERR.resum) ["ca", "es"].forEach((l) => Object.assign(TX[l], TERR.resum[l] || {}));
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   function ord(n) {
     if (LANG === "es") return `${n}.º`;

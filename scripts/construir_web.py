@@ -3789,7 +3789,16 @@ def main():
     emex = pd.read_csv(fe, dtype=str) if fe.exists() else pd.DataFrame(columns=["id", "ine", "mun", "cat"])
     e27 = emex[emex["id"] == "f27"]
     pob1564 = dict(zip(e27["ine"].str.zfill(5), pd.to_numeric(e27["mun"], errors="coerce")))
-    cj = conjuntura_web.construir(municipios, pob1564)
+    if not pob1564:
+        # Estimación con el Atlas de renta del INE: población menos <18 y ≥65, más 3/18 de los <18
+        # (de 15 a 17 años, suponiendo un reparto uniforme de edades bajo los 18)
+        for m in municipios:
+            x, pob = m.get("x") or {}, m.get("poblacion")
+            u = lambda v: (v[max(v)] if v else None) if isinstance(v, dict) else v
+            m18, m65 = u(x.get("menors18")), u(x.get("majors65"))
+            if pob and m18 is not None and m65 is not None:
+                pob1564[m["ine"]] = round(pob * (100 - m65 - m18 * 15 / 18) / 100)
+    cj =conjuntura_web.construir(municipios, pob1564)
     cj["generado"] = datos["generado"]
     # Mercado de trabajo de Xifra: series trimestrales largas por municipio
     import treball_web

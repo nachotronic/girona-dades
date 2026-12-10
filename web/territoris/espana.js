@@ -78,6 +78,27 @@ window.TERR = {
       lead_not: "Cuántas herencias, testamentos, donaciones, poderes, hipotecas y sociedades nuevas pasan por las notarías de cada provincia. El Notariado solo da estos datos por provincia.",
     },
   },
+  // Ficha, «En resumen» (resum.js): el conjunto de referencia en vez de «la provincia»
+  resum: {
+    ca: {
+      c_prov: "Espanya", prov_mitjana: "mitjana d'Espanya",
+      nota_pos: "Posició entre els municipis d'Espanya, de més a menys.",
+      pob: (nom, p, a, rk, n, sh) => `<b>${nom}</b> té <b>${p} habitants</b>${a ? ` (${a})` : ""}: ${rk === 1 ? "és el municipi més poblat d'Espanya" : `és el ${window.resumOrd(rk)} municipi més poblat dels ${n} d'Espanya`} i hi viu el ${sh} de la població.`,
+      creix: (a0, g, d, v, pv) => `Des del ${a0} ${g ? "ha guanyat" : "ha perdut"} ${d} habitants (${v}), quan el conjunt d'Espanya ha variat un ${pv}.`,
+      renda: (a, v, d, sobre, rk, n) => `La renda neta per persona (${a}) és de <b>${v}</b>, ${d} ${sobre ? "per sobre" : "per sota"} de la mitjana d'Espanya: és el ${window.resumOrd(rk)} de ${n}.`,
+      renda_igual: (a, v, rk, n) => `La renda neta per persona (${a}) és de <b>${v}</b>, a la mitjana d'Espanya: és el ${window.resumOrd(rk)} de ${n}.`,
+      atur: (v, p, pv) => `L'atur registrat equival al ${v} de la població de 15 a 64 anys (${p}), davant del ${pv} a Espanya.`,
+    },
+    es: {
+      c_prov: "España", prov_mitjana: "media de España",
+      nota_pos: "Posición entre los municipios de España, de más a menos.",
+      pob: (nom, p, a, rk, n, sh) => `<b>${nom}</b> tiene <b>${p} habitantes</b>${a ? ` (${a})` : ""}: ${rk === 1 ? "es el municipio más poblado de España" : `es el ${window.resumOrd(rk)} municipio más poblado de los ${n} de España`} y en él vive el ${sh} de la población.`,
+      creix: (a0, g, d, v, pv) => `Desde ${a0} ha ${g ? "ganado" : "perdido"} ${d} habitantes (${v}), mientras que el conjunto de España ha variado un ${pv}.`,
+      renda: (a, v, d, sobre, rk, n) => `La renta neta por persona (${a}) es de <b>${v}</b>, ${d} ${sobre ? "por encima" : "por debajo"} de la media de España: es el ${window.resumOrd(rk)} de ${n}.`,
+      renda_igual: (a, v, rk, n) => `La renta neta por persona (${a}) es de <b>${v}</b>, en la media de España: es el ${window.resumOrd(rk)} de ${n}.`,
+      atur: (v, p, pv) => `El paro registrado equivale al ${v} de la población de 15 a 64 años (${p}), frente al ${pv} en España.`,
+    },
+  },
   // Buscador «Pregunta a los datos»
   pregunta: {
     ambit: ["espana", "espanya", "toda espana", "tot espanya", "el conjunt d'espanya", "el conjunto de espana", "el pais", "el pais entero"],
