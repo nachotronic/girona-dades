@@ -18,12 +18,40 @@ _sesion = requests.Session()
 _sesion.headers["User-Agent"] = UA
 
 
+_CA_AIA: dict[str, str] = {}
+
+
+def ca_aia(host: str) -> str:
+    """Algunos servidores (www.ine.es) no envían el certificado intermedio y la verificación TLS falla.
+    Se descarga el intermedio de la URL «CA Issuers» (AIA) del propio certificado y se añade a los de
+    certifi: se sigue verificando."""
+    if host in _CA_AIA:
+        return _CA_AIA[host]
+    import pathlib, re, ssl, subprocess, tempfile, certifi
+    pem = ssl.get_server_certificate((host, 443))
+    txt = subprocess.run(["openssl", "x509", "-noout", "-text"], input=pem, capture_output=True, text=True).stdout
+    url = re.search(r"CA Issuers - URI:(\S+)", txt).group(1)
+    der = requests.get(url, timeout=60).content
+    inter = subprocess.run(["openssl", "x509", "-inform", "PEM" if der.startswith(b"-----") else "DER"], input=der, capture_output=True).stdout.decode()
+    f = pathlib.Path(tempfile.gettempdir()) / f"ca_{host}.pem"
+    f.write_text(pathlib.Path(certifi.where()).read_text() + "\n" + inter)
+    _CA_AIA[host] = str(f)
+    return _CA_AIA[host]
+
+
 def get(url: str, *, reintentos: int = 3, pausa: float = 0.0, **kw) -> requests.Response:
-    """GET con reintentos y espera exponencial."""
+    """GET con reintentos y espera exponencial. Si falla el certificado por falta del intermedio, se completa (ca_aia)."""
     kw.setdefault("timeout", 120)
     for intento in range(reintentos):
         try:
-            r = _sesion.get(url, **kw)
+            try:
+                r = _sesion.get(url, **kw)
+            except requests.exceptions.SSLError:
+                if "verify" in kw:
+                    raise
+                from urllib.parse import urlparse
+                kw["verify"] = ca_aia(urlparse(url).hostname)
+                r = _sesion.get(url, **kw)
             r.raise_for_status()
             if pausa:
                 time.sleep(pausa)

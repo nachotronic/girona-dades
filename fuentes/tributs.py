@@ -29,7 +29,7 @@ import pandas as pd
 import requests
 
 from .comun import UA, carpeta
-from .ambito import AMBITO
+from .ambito import AMBITO, ESPANA
 
 URL = "https://serviciostelematicosext.hacienda.gob.es/SGFAL/ConsultaTipos/aspx/listado_municipiosm.aspx"
 PRE = "ctl00$MainContentPlaceHolder$"
@@ -223,18 +223,22 @@ def ejecutar() -> str:
             continue
         try:
             trozos = []
-            for prov in AMBITO:
+            # Web de España: el fichero de todos los municipios de una vez (País Vasco y Navarra no están: régimen foral)
+            for prov in ([] if ESPANA else AMBITO):
                 fm.postback("lbAno", lbAno=str(a), lbProvincias=prov)
                 fm.postback("lbProvincias", lbAno=str(a), lbProvincias=prov)
                 t_p = lee_tabla(fm.postback("linkExcelMunicipio", lbAno=str(a), lbProvincias=prov).content)
                 trozos.append(t_p[t_p["prov"].astype(str).str.zfill(2) == prov])
+            if ESPANA:
+                fm.postback("lbAno", lbAno=str(a), lbProvincias="28")
+                trozos.append(lee_tabla(fm.postback("linkExcelTodo", lbAno=str(a), lbProvincias="28").content))
             g = pd.concat(trozos, ignore_index=True)
             g.insert(0, "any", str(a))
             girs.append(g.astype(str))
             kg = claves(g)
             ag = {"gi": agrega(kg)}
             try:
-                t = lee_tabla(fm.postback("linkExcelTodo", lbAno=str(a), lbProvincias=AMBITO[-1]).content)
+                t = trozos[-1] if ESPANA else lee_tabla(fm.postback("linkExcelTodo", lbAno=str(a), lbProvincias=AMBITO[-1]).content)
                 kt = claves(t)
                 ag["cat"], ag["esp"] = agrega(kt[kt["ccaa"] == "09"]), agrega(kt)
                 ag["n_esp"] = int(len(kt))
