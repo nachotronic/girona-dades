@@ -26,8 +26,11 @@
     ac_conf_nota: "La confiança en l'Oficina Antifrau només es pregunta a qui la coneix.",
     ac_actituds: ["Què en pensa la gent", "% de persones"],
     h_ac_actituds: (an, f, v) => `El <b>${f}</b> dels residents a la província creu que els partits es financen il·legalment, el ${v} tornaria a votar el seu partit encara que tingués casos de corrupció si ha millorat l'economia i el ${an} coneix l'Oficina Antifrau.`,
-    ac_evol_quanta: ["Edició rere edició", "Creu que hi ha molta o bastant corrupció a Catalunya (%)"],
-    h_ac_evol_quanta: (a, v, a0, v0) => `El ${a}, el <b>${v}</b> dels residents a la província creia que hi ha molta o bastant corrupció; el ${a0}, el ${v0}.`,
+    ac_s_quanta: ["Des del 2010", "Creu que a Catalunya hi ha molta o bastant corrupció (% de qui respon)"],
+    h_ac_s: (a, v, a0, v0, c) => `A la província, el <b>${v}</b> el ${a}, davant del ${v0} del ${a0}. A tot Catalunya, el ${c}.`,
+    ac_s_quanta_nota: "A la província s'hi van fer unes 80 entrevistes per edició del 2012 al 2020 (el 2010, 410; el 2024, 143): els salts d'una edició a l'altra poden ser soroll. Fins al 2020 les enquestes eren per telèfon i el 2024, per internet.",
+    ac_s_augment: ["Ha augmentat?", "Creu que en els últims anys la corrupció ha augmentat a Catalunya (% de qui respon)"],
+    ac_s_vota: ["Votar un partit amb corrupció", "Continuaria votant el seu partit amb casos de corrupció si ha governat bé l'economia (% de qui respon)"],
     acg: {
       "acq:molta": "Molta", "acq:bastant": "Bastant", "acq:poca": "Poca", "acq:gens": "Gens",
       "ace:augment": "Ha augmentat", "ace:igual": "S'ha mantingut", "ace:baixa": "Ha disminuït",
@@ -74,8 +77,11 @@
     ac_conf_nota: "La confianza en la Oficina Antifraude solo se pregunta a quien la conoce.",
     ac_actituds: ["Qué piensa la gente", "% de personas"],
     h_ac_actituds: (an, f, v) => `El <b>${f}</b> de los residentes en la provincia cree que los partidos se financian ilegalmente, el ${v} volvería a votar a su partido aunque tuviera casos de corrupción si ha mejorado la economía y el ${an} conoce la Oficina Antifraude.`,
-    ac_evol_quanta: ["Edición tras edición", "Cree que hay mucha o bastante corrupción en Cataluña (%)"],
-    h_ac_evol_quanta: (a, v, a0, v0) => `En ${a}, el <b>${v}</b> de los residentes en la provincia creía que hay mucha o bastante corrupción; en ${a0}, el ${v0}.`,
+    ac_s_quanta: ["Desde 2010", "Cree que en Cataluña hay mucha o bastante corrupción (% de quien responde)"],
+    h_ac_s: (a, v, a0, v0, c) => `En la provincia, el <b>${v}</b> en ${a}, frente al ${v0} de ${a0}. En toda Cataluña, el ${c}.`,
+    ac_s_quanta_nota: "En la provincia se hicieron unas 80 entrevistas por edición de 2012 a 2020 (en 2010, 410; en 2024, 143): los saltos de una edición a otra pueden ser ruido. Hasta 2020 las encuestas eran por teléfono y en 2024, por internet.",
+    ac_s_augment: ["¿Ha aumentado?", "Cree que en los últimos años la corrupción ha aumentado en Cataluña (% de quien responde)"],
+    ac_s_vota: ["Votar a un partido con corrupción", "Seguiría votando a su partido con casos de corrupción si ha gobernado bien la economía (% de quien responde)"],
     acg: {
       "acq:molta": "Mucha", "acq:bastant": "Bastante", "acq:poca": "Poca", "acq:gens": "Nada",
       "ace:augment": "Ha aumentado", "ace:igual": "Se ha mantenido", "ace:baixa": "Ha disminuido",
@@ -119,7 +125,7 @@
       return tp("h_" + id, minus(nom(o[0].c)), f(o[0].gi), minus(nom(u.c)), f(u.gi));
     }
     if (id === "ac_actituds") return tp("h_ac_actituds", p0(G("acx:antifrau").gi), p0(G("acx:finan").gi), p0(G("acx:vota").gi));
-    if (id === "ac_evol_quanta") { const s = (sp.series || {}).gi || []; return s.length > 1 ? tp("h_ac_evol_quanta", s[s.length - 1][1], p0(s[s.length - 1][2]), s[0][1], p0(s[0][2])) : ""; }
+    if (/^ac_s_/.test(id)) { const s = (sp.series || {}).gi || [], c = (sp.series || {}).cat || []; return s.length > 1 ? tp("h_ac_s", s[s.length - 1][1], p0(s[s.length - 1][2]), s[0][1], p0(s[0][2]), p0(c.length ? c[c.length - 1][2] : null)) : ""; }
     return "";
   });
 })();

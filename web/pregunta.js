@@ -1287,6 +1287,8 @@
     }
     // «Evolución de…» con un indicador sin serie (p. ej. el precio de hoy de la gasolina): mejor el gráfico histórico de la sección
     if (g && g.sc >= 8 && q.evol && i && !i.especial && !q.muns.length && serie(i).length <= 1) return { tipus: "graf" };
+    // «Evolución de la corrupción»: ninguna dada del mapa, pero una frase entera de un gráfico
+    if (g && g.sc >= 8 && q.evol && !i && g.fr && !q.muns.length) return { tipus: "graf" };
     if (q.seccio && i && !i.especial) return { tipus: "sec" };
     if (q.tema && !ninds) return { tipus: "tema" };
     if (ninds > 1) return { tipus: "multi" };

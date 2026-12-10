@@ -23,20 +23,24 @@ P = RAIZ / "data" / "processed" / "antifrau"
 sys.path.insert(0, str(RAIZ))
 PROV = {"08": 1, "17": 2, "25": 3, "43": 4}
 
-# Cuestionario 2024 (REO 1116). Claves de grupo = sufijo de la variable (P16a -> «a»).
+# Cuestionario 2024 (REO 1116, nombres del .sav). Clave de grupo = letra de la subpregunta (P16_1 -> «a»).
 V2024 = {
     "quanta": "P4",           # 1 mucha 2 bastante 3 poca 4 nada
     "evol": "P6",             # 1 ha aumentado 2 se ha mantenido 3 ha disminuido
-    "inst": [f"P16{x}" for x in "abcdefghijk"],   # 1 muy 2 bastante extendida 3 poco 4 nada 98 NS
-    "ambits": [f"P15{x}" for x in "abcdefghi"],
-    "tramits": [f"P17{x}" for x in "abcdefghi"],
-    "just": [f"P2{x}" for x in "abcdefghijk"],     # 1 muy 2 bastante justificable
-    "conf": [f"P31{x}" for x in "abcde"],          # 0-10
+    "inst": [f"P16_{i}" for i in range(1, 12)],   # 1 muy 2 bastante extendida 3 poco 4 nada 98 NS
+    "ambits": [f"P15_{i}" for i in range(1, 10)],
+    "tramits": [f"P17_{i}" for i in range(1, 10)],
+    "just": [f"P2_{i}" for i in range(1, 12)],     # 1 muy 2 bastante justificable
+    "conf": [f"P31_{i}" for i in range(1, 6)],     # 0-10
     "actituds": {"antifrau": ("P30", [1]), "finan": ("P11", [1]), "polit": ("P13", [3, 4]), "funcio": ("P14", [3, 4]),
                  "apartar": ("P12", [1]), "vota": ("P29", [1]), "ajudar": ("P20", [1]), "privilegi": ("P26", [1, 2]),
                  "transp": ("P25", [3, 4])},
 }
 VARS = {1116: V2024}
+# Preguntas repetidas en todas las ediciones (2010-): se buscan por el texto de la etiqueta del .sav
+SERIES = {"quanta": (r"hi ha molta, bastant", [1, 2]), "augment": (r"ultims anys la corrupcio ha augmentat", [1]),
+          "vota": (r"partit que voldria votar es veu afectat", [1])}
+NS = [98, 99]  # «no ho sap» y «no contesta»: fuera del denominador en las series (la edición 2024 por internet no los tiene)
 
 
 def _r(v, d=1):
@@ -53,7 +57,23 @@ def _llegeix(f: pathlib.Path) -> pd.DataFrame:
     d = d.apply(_num)
     w = d["PONDERA"] if "PONDERA" in d else pd.Series(1.0, index=d.index)
     d["_w"] = (w / w.mean()).fillna(0)
+    pv = next((c for c in ("PROVINCIA", "PROV", "CPROV") if c in d), None)
+    d["PROVINCIA"] = d[pv].replace({8: 1, 17: 2, 25: 3, 43: 4}) if pv else float("nan")
     return d
+
+
+def _etiquetes(reo: int) -> dict:
+    import json
+    f = P / f"REO{reo}_etiquetes.json"
+    return json.loads(f.read_text())["vars"] if f.exists() else {}
+
+
+def _var(reo: int, patro: str) -> str | None:
+    """Variable de la edición cuya etiqueta contiene el patrón (sin acentos ni mayúsculas)."""
+    import unicodedata
+    net = lambda x: unicodedata.normalize("NFKD", str(x or "")).encode("ascii", "ignore").decode().lower()
+    p = net(patro).replace("’", "'")
+    return next((k for k, v in _etiquetes(reo).items() if re.search(p, net(v))), None)
 
 
 def _any(reo: int) -> int | None:
@@ -132,7 +152,7 @@ def _barres(e: Enq, items, codis, excl=(), pref="", ordena=True, base=None):
     for var in items:
         o = e.pct(var, codis, excl)
         if o and o["cat"] is not None:
-            suf = re.sub(r"^P\d+", "", var)
+            suf = "abcdefghijklmnop"[int(var.rsplit("_", 1)[1]) - 1]
             gs.append({"g": var, "c": f"{pref}:{suf}", **o})
     if ordena:
         gs.sort(key=lambda x: -(x["gi"] if x["gi"] is not None else x["cat"] or 0))
@@ -149,11 +169,10 @@ def construir() -> dict:
     edicions = {}
     for f in fs:
         reo = int(re.search(r"\d+", f.name).group())
-        if reo in VARS:
-            edicions[reo] = Enq(_llegeix(f), prov)
+        edicions[reo] = Enq(_llegeix(f), prov)
     if not edicions:
         return {**res, "resum": f"ERROR: microdatos sin mapa de variables ({', '.join(f.name for f in fs)})"}
-    reo = max(edicions)
+    reo = max(r_ for r_ in edicions if r_ in VARS)
     e, V, a = edicions[reo], VARS[reo], _any(reo)
     base = {"any": a, "abs": {"any": a, "reo": reo, **e.n()}}
     out = res["dp"]
@@ -164,7 +183,7 @@ def construir() -> dict:
     out["ac_tramits"] = _barres(e, V["tramits"], [1, 2], pref="act", base=base)
     out["ac_ambits"] = _barres(e, V["ambits"], [1, 2], pref="aca", base=base)
     out["ac_just"] = _barres(e, V["just"], [1, 2], pref="acj", base=base)
-    gc = [{"g": v, "c": f"acc:{v[-1]}", **e.mitjana(v)} for v in V["conf"] if e.mitjana(v)]
+    gc = [{"g": v, "c": f"acc:{'abcde'[int(v[-1]) - 1]}", **e.mitjana(v)} for v in V["conf"] if e.mitjana(v)]
     out["ac_conf"] = {"tipus": "barres", "u": "", "dec": 1, "claus": ["gi", "cat"], "noms": "ac", **base,
                       "grups": sorted(gc, key=lambda x: -(x["gi"] or 0))}
     ga = []
@@ -173,22 +192,24 @@ def construir() -> dict:
         if o and o["cat"] is not None:
             ga.append({"g": k, "c": f"acx:{k}", **o})
     out["ac_actituds"] = {"tipus": "barres", "u": "%", "dec": 0, "claus": ["gi", "cat"], "noms": "ac", **base, "grups": ga}
-    # Evolución entre ediciones (solo si hay más de una con microdatos)
-    if len(edicions) > 1:
+    # Evolución entre ediciones: preguntas que se repiten desde 2010
+    for k, (patro, codis) in SERIES.items():
         series = {"gi": [], "cat": []}
         for r_, en in sorted(edicions.items()):
-            o = en.pct(VARS[r_]["quanta"], [1, 2])
-            y = _any(r_)
-            if o and y:
+            v, y = _var(r_, patro), _any(r_)
+            o = en.pct(v, codis, NS) if v and y and en.gi.any() else None
+            if o and o["gi"] is not None:
                 for z in series:
                     series[z].append([y, str(y), o[z]])
-        out["ac_evol_quanta"] = {"tipus": "linia", "u": "%", "dec": 0, "noms": "ac", "series": series}
+        if len(series["gi"]) > 1:
+            out[f"ac_s_{k}"] = {"tipus": "linia", "u": "%", "dec": 0, "noms": "ac", "series": series,
+                                "abs": {"n": {str(_any(r_)): int(en.gi.sum()) for r_, en in edicions.items() if _any(r_)}}}
     for k in list(out):
         sp = out[k]
         if sp.get("tipus") == "barres" and not sp.get("grups"):
             del out[k]
     n = base["abs"]
-    res["resum"] = f"{len(edicions)} ediciones ({', '.join(map(str, sorted(edicions)))}); {a}: {n['n_gi']} entrevistas en el ámbito de {n['n_cat']}, ±{n['marge']} puntos; {len(out)} gráficos"
+    res["resum"] = f"{len(edicions)} ediciones con microdatos ({', '.join(map(str, sorted(edicions)))}); {a}: {n['n_gi']} entrevistas en el ámbito de {n['n_cat']}, ±{n['marge']} puntos; {len(out)} gráficos"
     return res
 
 

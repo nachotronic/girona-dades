@@ -13,4 +13,5 @@ pagar sin factura para no pagar IVA	graf:ac_just		graf
 picaresca	graf:ac_just		graf
 confían en la justicia contra la corrupción	graf:ac_conf		graf
 financiación ilegal de los partidos	graf:ac_actituds		graf
-votarías a un partido corrupto	graf:ac_actituds		graf
+votarías a un partido corrupto	graf:ac_s_vota|graf:ac_actituds		graf
+evolución de la corrupción desde 2010	graf:ac_s_quanta		graf
