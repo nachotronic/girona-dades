@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-10 08:13 UTC
+Última ejecución: 2026-12-10 08:15 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -75,20 +75,21 @@
 | comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-08 07:35 | 2026-12-08 07:35 | mensual/trimestral/semestral |
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-04 21:30 | 2026-12-04 21:30 | setmanal |
 | placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-06 21:17 | 2026-12-06 21:17 | setmanal |
-| antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-10 08:12 | 2026-12-10 08:12 | biennal |
+| antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-10 08:14 | 2026-12-10 08:14 | biennal |
 
 ## Detalle de la última ejecución
 
-### antifrau: ok (51 s)
+### antifrau: ok (16 s)
 
 ```
-Antifrau (REO del CEO): 9 estudios de corrupción, 1 con microdatos por provincia: 1116
-REO620: sin microdatos (HTTPError)
-REO708: sin microdatos (HTTPError)
-REO759: sin microdatos (HTTPError)
-REO837: sin microdatos (HTTPError)
-REO909: microdatos sin PROVINCIA
-REO1042: sin microdatos (HTTPError)
-REO1043: sin microdatos (HTTPError)
-REO1175: sin microdatos (HTTPError)
+Antifrau (REO del CEO): 9 estudios de corrupción, 7 con microdatos: 620, 708, 759, 837, 909, 1042, 1116
+REO620 (sav): con provincia; columnas: ordrecine;Num;RENTRE;Q1;Q1L;ANY;MES;DIA;HOR_INI;MIN_INI;SEG_INI;DIA_FIN;HOR_FIN;MIN_FIN;SEG_FIN;DURADA;CODIENT;SEXENT;ANYENT;ESTUENT;NACENT;NQUEST;PROV;COMARCA;HABITAT;CODMUN;SEXE;EDAT;EDATGRUP;Edat_CEO;P1A;P1B;P1C;P1D;P1E;P1F;P1G;P1H;P1I;P1J;P1K;P1L;P2;P3A;P3B;P3C;P3D;P3E;P3F;P3G;P3H;P4;P5;P6;P7;P8
+REO708 (sav): con provincia; columnas: ORDRECINE;ORDRE;ENTREVISTADOR;FECHAINI;HORAINI;FECHAFIN;HORAFIN;ANY;MES;DURACION;ID_CONTACTO;PROVINCIA;HABITAT;MUNI;F1;F2;F3;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P1_8;P2;P3;P4_1_1;P4_1_2;P4_1_3;P4_1_4;P4_1_5;P4_1_6;P4_1_7;P4_1_8;P4_1_9;P4_2_1;P4_2_2;P4_2_3;P4_2_4;P4_2_5;P4_2_6;P4_3_1;P4_3_2;P4_3_3;P4_
+REO759 (sav): con provincia; columnas: ORDRECINE;ORDRE;ESTUDI;ENTREVISTADOR;REGISTRE;DATAINI;DATAFIN;MES;ANY;DURADA;ID_CONTACTE;ESTAT;IDIOMA;PROVINCIA;HABI;CODMUNI;F1;PI;F2;F3;Q1;Q2;EDAT;Edat_CEO;ALEA;C0;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P2_1;P2_2;P2_3;P2_4;P2_5;P2_6;P2_7;P2_8;P2_9;P2_10;P2_11;P2_12;P3;P3_OP;P4_1;P4_2;P4_3;P4_4;P4_5;P4_
+REO837 (sav): con provincia; columnas: ORDRECINE;ORDRE;ENTREVISTADOR;REGISTRE;MES;ANY;DURADA;ID_CONTACTE;ESTAT;IDIOMA;PROVINCIA;GRANDARIA;MUNICIPI;COMARCA;F1;F2;F3;F4;SEXE;EDAT_NUM;EDAT;EDAT_CEO;C0;P1A;P1B;P1C;P1D;P1E;P1F;P1G;P2A;P2B;P2C;P2D;P2E;P2F;P2G;P2H;P2I;P2J;P2K;P2L;P2M;P3A;P3B;P3C;P3D;P3E;P3F;P3G;P3H;P3I;P4_1;P4_2_1;P4_2_2;P4_2_3
+REO909 (sav): SIN provincia; columnas: ORDRECINE;REGISTRE;FECHAINI;HORAINI;FECHAFIN;HORAFIN;MES;ANY;DURADA;ENTREVISTADOR;CPROV;HABI;MOSTRA;PI;F1F1;F1F2;F1M;F2;F3;Q1;Q2;EDATCOD;EDAT_CEO;C0;P1A_1;P1A_2;P1A_3;P1A_4;P1A_5;P1A_6;P1A_7;P2A_1;P2A_2;P2A_3;P2A_4;P2A_5;P2A_6;P2A_7;P2A_8;P2A_9;P2A_10;P2A_11;P2B_1;P2B_2;P2B_3;P2B_4;P2B_5;P2B_6;P2B_7
+REO1042 (sav): con provincia; columnas: ORDRE;Id;DATA;HORA;PROV;mida;INE;F0;F1F1;F1F2;F1M;F2;F3;C1;Q1;Q2;EDAT;EDAT_CEO;GRUP;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P2_1;P2_2;P2_3;P2_4;P2_5;P2_6;P2_7;P2_8;P2_9;P2_10;P2_11;P3_1;P3_2;P3_3;P3_4;P3_5;P3_6;P3_7;P3_8;P4_1_A;P4_1_B_1;P4_1_B_2;P4_1_B_3;P4_1_B_4;P4_1_B_5;P4_1_B_97;P4_1_B_98;P4_1_B_99;P4
+REO1043: sin microdatos
+REO1116 (sav): con provincia; columnas: IDENTIFICADOR;ORDRE_REVISADA;PONDERA;F1;F2;PROVINCIA;HABITAT;DATA_HORA_INICI;DATA_HORA_FINAL;DURACIO_SEG;Q1;Q2;Q2_AGR;Q3;Q3_AGR;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P2_1;P2_2;P2_3;P2_4;P2_5;P2_6;P2_7;P2_8;P2_9;P2_10;P2_11;P3_1;P3_2;P3_3;P3_4;P3_5;P3_6;P3_7;P3_8;P4;P5;P6;P7;P8;P9_1;P9_2;P9_3;P10_1;P10_
+REO1175: sin microdatos
 ```

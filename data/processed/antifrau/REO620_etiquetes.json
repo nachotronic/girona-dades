@@ -1,0 +1,1205 @@
+{
+"vars": {
+"ordrecine": "ordre cine",
+"Num": "Número d'ordre de registre (variable anonimitzada)",
+"RENTRE": "Resultat de la trucada",
+"Q1": "Motiu de abandonament de l´entrevista",
+"Q1L": "Altres situacions",
+"ANY": "ANY",
+"MES": "MES",
+"DIA": "DIA (variable anonimitzada)",
+"HOR_INI": "HOR INI (variable anonimitzada)",
+"MIN_INI": "MIN INI (variable anonimitzada)",
+"SEG_INI": "SEG INI (variable anonimitzada)",
+"DIA_FIN": "DIA FIN (variable anonimitzada)",
+"HOR_FIN": "HOR FIN (variable anonimitzada)",
+"MIN_FIN": "MIN FIN (variable anonimitzada)",
+"SEG_FIN": "SEG FIN (variable anonimitzada)",
+"DURADA": "DURADA",
+"CODIENT": "CODIENT",
+"SEXENT": "Sexe entrevistador",
+"ANYENT": "Any de neixament de l'entrevistador",
+"ESTUENT": "Any de neixament de l'entrevistador",
+"NACENT": "Any de neixament de l'entrevistador",
+"NQUEST": "NQUEST (variable anonimitzada)",
+"PROV": "Província",
+"COMARCA": "Comarca",
+"HABITAT": "Grandària (milers)",
+"CODMUN": "CODMUN  (variable anonimitzada)",
+"SEXE": "Sexe",
+"EDAT": "Edat",
+"EDATGRUP": "Edat",
+"Edat_CEO": "Edat CEO (recodificació grups de 5 anys)",
+"P1A": "P1.Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Fotocopiar llibres sencers",
+"P1B": "Colar-se al metro",
+"P1C": "Contractar un servei sense factura per estalviar-se l’IVA",
+"P1D": "Copiar en un examen",
+"P1E": "Pagar un policia per tal d’evitar una multa",
+"P1F": "Pagar un funcionari per agilitzar un tràmit",
+"P1G": "Ocultar ingressos per pagar menys impost sobre la renda",
+"P1H": "Declarar dades falses en un document oficial per obtenir un benefici",
+"P1I": "Quedar-se una cartera amb 200 euros, en la que hi ha les dades de qui l’ha perdut",
+"P1J": "Trucar a un metge amic per evitar la llista d’espera",
+"P1K": "Contractar un parent o un amic per ocupar un lloc en un organisme públic",
+"P1L": "Passar factures personals fent veure que són despeses de la feina",
+"P2": "P2.Creu que les Administracions Públiques catalanes són molt, bastant, poc o gens transparents?",
+"P3A": "P3.A continuació li llegiré diferents situacions, em podria dir si vostè les considera molt, bastant, poc o gens acceptables en un servidor/a públic/a? Que un càrrec polític contracti a un amic íntim per un càrrec de confiança",
+"P3B": "Que un funcionari permeti que opinions interessades influeixin les seves decisions",
+"P3C": "Que un policia no apliqui una multa a un amic seu",
+"P3D": "Que un funcionari faci servir un bé públic (automòbil, telèfon...) per a una finalitat privada",
+"P3E": "Que un funcionari accepti diners per tal d’agilitzar un tràmit",
+"P3F": "Que un polític doni el seu suport a un projecte per beneficiar a un grup econòmic",
+"P3G": "Que una persona que treballa al sistema sanitari públic ajudi a un familiar a saltar la llista d’espera",
+"P3H": "Que un alt càrrec accepti una caixa de vi d’una empresa",
+"P4": "P4.En general, creu que els catalans/es som molt, bastant, poc o gens honestos?",
+"P5": "P5.Vostè considera que els catalans/es en general compleixen les lleis:",
+"P6": "P6.Vostè creu que els ciutadans/es haurien de tenir garantit l’accés a tota la informació de la que disposen les institucions públiques?",
+"P7": "P7.Em podria dir si a vostè la política li interessa molt, bastant, poc o gens?",
+"P8": "P8.Es considera vostè molt, bastant, poc o gens informat/ada del que passa en política?",
+"P9": "P9.Creu que la informació que ofereixen els mitjans de comunicació sobre els casos de corrupció és molt, bastant, poc o gens objectiva?",
+"P10": "P10.Per vostè, la corrupció a Catalunya és un problema molt, bastant, poc o gens greu?",
+"P11A": "P11.Expressi, si us plau, el seu grau d’acord amb les següents afirmacions: Els politics fan el que toca per lluitar contra la corrupció",
+"P11B": "Hi ha uns vincles massa estrets entre negocis i política",
+"P11C": "Els nomenaments a l’administració pública estan basats en el mèrit i la capacitat",
+"P11D": "Manca transparència en les decisions públiques",
+"P12A": "P12.Considera vostè que les conductes que li llegiré a continuació es podrien considerar com a corruptes? Que una persona aprofiti el seu càrrec per a beneficiar-se",
+"P12B": "Que un/a ex alt càrrec utilitzi els seus contactes per influir en decisions públiques",
+"P12C": "Que un/a polític/a voti un projecte per afavorir l’empresa del seu fill/a",
+"P12D": "Que un/a empresari/a pagui per obtenir un contracte públic",
+"P12E": "Que una empresa realitzi trobades extraoficials per frenar una llei",
+"P12F": "Que un/a metge/sa de la sanitat pública faci un viatge pagat per un laboratori farmacèutic",
+"P12G": "Que un/a funcionari/a realitzi activitats electorals durant el seu temps de treball (com, per exemple: redactar el programa electoral)",
+"P12H": "Que un càrrec públic accepti regularment regals d’una empresa proveïdora",
+"P12I": "Que un directiu d’una empresa privada accepti regals d’una empresa proveïdora",
+"P12J": "Que una empresa faci donacions a un partit després d’haver obtingut un contracte públic",
+"P13A": "P13.En els següents serveis públics vostè considera que la corrupció esta molt, bastant, poc o gens estesa? Sanitat",
+"P13B": "Cossos policials",
+"P13C": "Obres Públiques",
+"P13D": "Urbanisme",
+"P13E": "Habitatge de protecció oficial",
+"P13F": "Educació (guarderies, escoles, instituts, educació no universitària)",
+"P13G": "Serveis Socials",
+"P13H": "Cultura",
+"P13I": "Justicia",
+"P14A": "P14.I en les següents activitats públiques, considera que la corrupció esta molt, bastant, poc o gens estesa? Subvencions a entitats",
+"P14B": "Contractes Públics",
+"P14C": "Ajuts a empreses",
+"P14D": "Accés a la funció pública",
+"P14E": "Concessió de llicències i autoritzacions",
+"P14F": "Fons de la Unió Europea",
+"P15A": "P15.I en les següents institucions, considera que la corrupció esta molt, bastant, poc o gens estesa? Administració de la Generalitat",
+"P15B": "Ajuntaments de Catalunya",
+"P15C": "Sindicats",
+"P15D": "Mitjans de comunicació",
+"P15E": "Fundacions i associacions",
+"P15F": "Universitats",
+"P15G": "Partits Polítics",
+"P15H": "Parlament de Catalunya",
+"P15I": "Clubs esportius",
+"P15J": "Entitats financeres",
+"P16": "P16.Vostè creu que a Catalunya els partits polítics es financen il·legalment:",
+"P17": "P17.Creu que els grups econòmics influeixen indegudament en les decisions públiques?",
+"P18": "P18.En unes eleccions, com reaccionaria davant casos de corrupció:",
+"P19": "P19.Dels següents, quin creu que és el motiu principal que porta a la majoria de candidats/es a presentar-se a unes eleccions?",
+"P19L": "P19L",
+"P20A": "P20.Per cadascuna de les següents frases, em podria dir si vostè està molt, bastant, poc o gens d’acord...? La corrupció és inevitable",
+"P20B": "La societat catalana mai s’ha caracteritzat per la transparència i el joc net",
+"P20C": "Quan hi ha molt a guanyar, tothom té un preu",
+"P20D": "En determinades circumstàncies qualsevol persona pot tenir una conducta corrupta",
+"P21": "P21.Vostè considera que a Catalunya es destinen prous recursos a la lluita contra la corrupció?",
+"P22": "P22.En els casos de corrupció entre l’Administració Pública i l’empresa privada, qui creu vostè que és el principal responsable?",
+"P23": "P23.Alguna vegada ha presenciat en alguna institució pública que algun treballador es comportés d’una manera que vostè considerava corrupta?",
+"P24": "P24.Denunciaria un cas de corrupció en el cas de que tingués coneixement?",
+"P25C001": "P25C: Per por a represàlies",
+"P25C002": "P25C: Perquè es massa complicat",
+"P25C003": "P25C: Perquè no serveix per res",
+"P25C004": "P25C: Perquè no tinc proves",
+"P25C005": "P25C: Perquè així funcionen les coses",
+"P25C006": "P25C: És la seva forma de ser (jo sóc així)",
+"P25C007": "P25C: Perquè no és la seva responsabilitat",
+"P25C096": "P25C: Altres",
+"P25C098": "P25C: No sap",
+"P25C099": "P25C: No contesta",
+"P25L": "P25L",
+"P26C001": "P26C: Les represàlies",
+"P26C002": "P26C: El cost econòmic",
+"P26C003": "P26C: Per raons de parentiu/amistat",
+"P26C004": "P26C: El temps/complicació de fer-ho",
+"P26C005": "P26C: La gravetat del cas",
+"P26C006": "P26C: La falta de proves",
+"P26C007": "P26C: Si li pertoca fer-ho a ell",
+"P26C008": "P26C: En funció de la quantitat de gent afectada pel delicte",
+"P26C009": "P26C: La freqüècia del delicte",
+"P26C010": "P26C: El motiu de perquè ho ha fet (necessitat/afany de lucre)",
+"P26C011": "P26C: De l'eficàcia de la denúncia (que serveixi per alguna cosa)",
+"P26C098": "P26C: No sap",
+"P26C099": "P26C: No contesta",
+"P26L": "P26L",
+"P27": "P27.Actualment vostè considera que a Catalunya hi ha molta, bastant, poca o gens corrupció?",
+"P28": "P28.Vostè considera que en els últims anys la corrupció ha augmentat, s’ha mantingut o ha disminuït a Catalunya?",
+"P29": "P29.Vostè considera que en els propers anys la corrupció a Catalunya augmentarà, seguirà igual o disminuirà?",
+"P30": "P30.Creu que a Catalunya hi ha més o menys corrupció que a la resta d’Espanya?",
+"P31": "P31.Creu que a Catalunya hi ha més o menys corrupció que a la resta d’Europa?",
+"P32": "P32.Creu que, en general, a Catalunya el personal de la Administració és molt, bastant, poc o gens honest?",
+"P33": "P33.I els càrrecs polítics?",
+"P34": "P34.Quina hauria de ser la reacció de Institucions i Partits quan hi hagi indicis de corrupció que afectin un dels seus càrrecs públics?",
+"P34L": "P34L",
+"P35": "P35.A Catalunya creu que les Administracions Públiques tracten de forma privilegiada les persones i entitats afins al govern:",
+"P36": "P36.Ha sentit vostè parlar de l’Oficina Antifrau de Catalunya?",
+"P37": "P37.Considera molt, bastant, poc o gens positiva l’existència d’aquest organisme independent dedicat a la prevenció i investigació de la corrupció?",
+"P38": "P38.Quina és la seva situació laboral actual?",
+"P39": "P39.Vostè és/era?",
+"P40": "P40.On treballa o treballava?",
+"P41": "P41.En quin sector treballa/ava?",
+"P42": "P42.Em podria dir on va néixer?",
+"P42A": "P42a.Especificar pais europeu:",
+"P42AL": "P42AL",
+"P42B": "P42b.Especificar pais resta del món:",
+"P42BL": "P42BL",
+"P43": "P43.Quin és el nivell màxim de formació que ha assolit?",
+"P44": "P44.Aproximadament, quins són els ingressos familiars que entren cada mes a casa seva?",
+"PONDERA": "Coeficients de ponderació"
+},
+"valors": {
+"RENTRE": {
+"1": "Entrevista finalitzada",
+"2": "Entrevista anulada por encuestador o supervisor",
+"3": "Negativa a passar a la persona escollida",
+"4": "Negativa a contestar de la persona",
+"5": "Quota completa per zona",
+"6": "Quota completa per sexe o edat",
+"7": "Ajornaments pendents",
+"8": "No contactable durant treball de camp",
+"9": "Telèfons no útils (erronis,empreses,fax)",
+"10": "Telèfons a on no contesta ningú",
+"11": "No membre llar",
+"12": "Altres abandons"
+},
+"Q1": {
+"1": "Manca de temps de l’entrevistat/da",
+"2": "No vol parlar del tema proposat per l’estudi",
+"3": "No entén les preguntes del qüestionari",
+"4": "Últimament ha fet moltes enquestes",
+"97": "Altres situacions [Especificar]"
+},
+"SEXENT": {
+"1": "Home",
+"2": "Dona"
+},
+"ESTUENT": {
+"1": "Sense estudis",
+"2": "Estudis primaris no acabats",
+"3": "ESO, EGB, FP1, Batxiller elemental",
+"4": "Batxillerat, BUP, FP2, COU, Mòdul professional 2 I 3, Batxil",
+"5": "Universitari grau mig",
+"6": "Universitari grau superior",
+"98": "NO HO SAP",
+"99": "NO CONTESTA"
+},
+"NACENT": {
+"1": "Espanyola",
+"2": "Italiana",
+"3": "Mexicana",
+"4": "Veneçolana",
+"98": "NO HO SAP",
+"99": "NO CONTESTA"
+},
+"PROV": {
+"1": "Barcelona",
+"2": "Girona",
+"3": "Lleida",
+"4": "Tarragona"
+},
+"COMARCA": {
+"1": "Alt Camp",
+"2": "Alt Empordà",
+"3": "Alt Penedès",
+"4": "Alt Urgell",
+"5": "Alta Ribagorça",
+"6": "Anoia",
+"7": "Bages",
+"8": "Baix Camp",
+"9": "Baix Ebre",
+"10": "Baix Empordà",
+"11": "Baix Llobregat",
+"12": "Baix Penedès",
+"13": "Barcelonès",
+"14": "Berguedà",
+"15": "Cerdanya",
+"16": "Conca de Barberà",
+"17": "Garraf",
+"18": "Garrigues",
+"19": "Garrotxa",
+"20": "Gironès",
+"21": "Maresme",
+"22": "Montsià",
+"23": "Noguera",
+"24": "Osona",
+"25": "Pallars Jussà",
+"26": "Pallars Sobirà",
+"27": "Pla d'Urgell",
+"28": "Pla de l'Estany",
+"29": "Priorat",
+"30": "Ribera d'Ebre",
+"31": "Ripollès",
+"32": "Segarra",
+"33": "Segrià",
+"34": "Selva",
+"35": "Solsonès",
+"36": "Tarragonès",
+"37": "Terra Alta",
+"38": "Urgell",
+"39": "Val d'Aran",
+"40": "Vallès Occidental",
+"41": "Vallès Oriental"
+},
+"HABITAT": {
+"1": "<2000 habitants",
+"2": "2001-10000 habitants",
+"3": "10001-50000 habitants",
+"4": "50001-150000 habitants",
+"5": "150001-1000000 habitants",
+"6": ">1000000 habitants"
+},
+"SEXE": {
+"1": "Home",
+"2": "Dona"
+},
+"EDATGRUP": {
+"1": "De 18 a 34 anys",
+"2": "De 35 a 49 anys",
+"3": "De 50 a 64 anys",
+"4": "Més de 64 anys"
+},
+"Edat_CEO": {
+"1": "De 0 a 4 anys",
+"2": "De 5 a 9 anys",
+"3": "De 10 a 14 anys",
+"4": "De 15 a 19 anys",
+"5": "De 20 a 24 anys",
+"6": "De 25 a 29 anys",
+"7": "De 30 a 34 anys",
+"8": "De 35 a 39 anys",
+"9": "De 40 a 44 anys",
+"10": "De 45 a 49 anys",
+"11": "De 50 a 54 anys",
+"12": "De 55 a 59 anys",
+"13": "De 60 a 64 anys",
+"14": "De 65 a 69 anys",
+"15": "De 70 a 74 anys",
+"16": "De 75 a 79 anys",
+"17": "De 80 anys i més"
+},
+"P1A": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1B": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1C": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1D": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1E": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1F": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1G": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1H": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1I": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1J": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1K": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P1L": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P2": {
+"1": "Molt transparents",
+"2": "Bastant transparents",
+"3": "Poc transparents",
+"4": "Gens transparents",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3A": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3B": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3C": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3D": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3E": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3F": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3G": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P3H": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable",
+"98": "No sap",
+"99": "No contesta"
+},
+"P4": {
+"1": "Molt honestos",
+"2": "Bastant honestos",
+"3": "Poc honestos",
+"4": "Gens honestos",
+"98": "No sap",
+"99": "No contesta"
+},
+"P5": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P6": {
+"1": "Si, sempre",
+"2": "Gairebé sempre",
+"3": "Ocasionalment, en temes puntuals",
+"4": "Gairebé mai",
+"5": "Mai",
+"98": "No sap",
+"99": "No contesta"
+},
+"P7": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P8": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P9": {
+"1": "Molt objectiva",
+"2": "Bastant objectiva",
+"3": "Poc objectiva",
+"4": "Gens objectiva",
+"98": "No sap",
+"99": "No contesta"
+},
+"P10": {
+"1": "Molt greu",
+"2": "Bastant greu",
+"3": "Poc greu",
+"4": "Gens greu",
+"98": "No sap",
+"99": "No contesta"
+},
+"P11A": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P11B": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P11C": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P11D": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12A": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12B": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12C": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12D": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12E": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12F": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12G": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12H": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12I": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P12J": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13A": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13B": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13C": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13D": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13E": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13F": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13G": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13H": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P13I": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P14A": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P14B": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P14C": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P14D": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P14E": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P14F": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15A": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15B": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15C": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15D": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15E": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15F": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15G": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15H": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15I": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P15J": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P16": {
+"1": "Mai",
+"2": "Quasi mai",
+"3": "Quasi sempre",
+"4": "Sempre",
+"98": "No sap",
+"99": "No contesta"
+},
+"P17": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P18": {
+"1": "Votaria qualsevol partit o candidat amb independència dels c",
+"2": "Votaria candidats o partits no involucrats en casos de corru",
+"3": "Votaria en blanc",
+"4": "Preferiria no votar",
+"98": "No sap",
+"99": "No contesta"
+},
+"P19": {
+"1": "El poder i la influència que s’obté a través del càrrec",
+"2": "La possibilitat de lluitar per els seus ideals i els del par",
+"3": "La possibilitat de defensar els interessos dels ciutadans",
+"4": "Enriquir-se personalment",
+"94": "Combinació de tots ells",
+"95": "No es pot generalitzar",
+"96": "Altres",
+"97": "Especificar",
+"98": "No sap",
+"99": "No contesta"
+},
+"P20A": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P20B": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P20C": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P20D": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P21": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P22": {
+"1": "L’empresa",
+"2": "L’administració",
+"3": "Ambdós per igual",
+"98": "No sap",
+"99": "No contesta"
+},
+"P23": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P24": {
+"1": "Si",
+"2": "No",
+"3": "Depèn",
+"98": "No sap",
+"99": "No contesta"
+},
+"P25C001": {
+"0": "No",
+"1": "Sí"
+},
+"P25C002": {
+"0": "No",
+"1": "Sí"
+},
+"P25C003": {
+"0": "No",
+"1": "Sí"
+},
+"P25C004": {
+"0": "No",
+"1": "Sí"
+},
+"P25C005": {
+"0": "No",
+"1": "Sí"
+},
+"P25C006": {
+"0": "No",
+"1": "Sí"
+},
+"P25C007": {
+"0": "No",
+"1": "Sí"
+},
+"P25C096": {
+"0": "No",
+"1": "Sí"
+},
+"P25C098": {
+"0": "No",
+"1": "Sí"
+},
+"P25C099": {
+"0": "No",
+"1": "Sí"
+},
+"P26C001": {
+"0": "No",
+"1": "Sí"
+},
+"P26C002": {
+"0": "No",
+"1": "Sí"
+},
+"P26C003": {
+"0": "No",
+"1": "Sí"
+},
+"P26C004": {
+"0": "No",
+"1": "Sí"
+},
+"P26C005": {
+"0": "No",
+"1": "Sí"
+},
+"P26C006": {
+"0": "No",
+"1": "Sí"
+},
+"P26C007": {
+"0": "No",
+"1": "Sí"
+},
+"P26C008": {
+"0": "No",
+"1": "Sí"
+},
+"P26C009": {
+"0": "No",
+"1": "Sí"
+},
+"P26C010": {
+"0": "No",
+"1": "Sí"
+},
+"P26C011": {
+"0": "No",
+"1": "Sí"
+},
+"P26C098": {
+"0": "No",
+"1": "Sí"
+},
+"P26C099": {
+"0": "No",
+"1": "Sí"
+},
+"P27": {
+"1": "Molta corrupció",
+"2": "Bastant corrupció",
+"3": "Poca corrupció",
+"4": "Gens corrupció",
+"98": "No sap",
+"99": "No contesta"
+},
+"P28": {
+"1": "Ha augmentat",
+"2": "S’ha mantingut",
+"3": "Ha disminuït",
+"98": "No sap",
+"99": "No contesta"
+},
+"P29": {
+"1": "Augmentarà",
+"2": "Es mantindrà",
+"3": "Disminuirà",
+"98": "No sap",
+"99": "No contesta"
+},
+"P30": {
+"1": "Més",
+"2": "Igual",
+"3": "Menys",
+"98": "No sap",
+"99": "No contesta"
+},
+"P31": {
+"1": "Més",
+"2": "Igual",
+"3": "Menys",
+"98": "No sap",
+"99": "No contesta"
+},
+"P32": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P33": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P34": {
+"1": "Mantenir-lo en les seves funcions mentre no sigui condemnat",
+"2": "Apartar-lo de les seves funcions fins que el cas es resolgui",
+"3": "Deixar que l’interessat decideixi",
+"96": "Altres",
+"97": "Especificar",
+"98": "No sap",
+"99": "No contesta"
+},
+"P35": {
+"1": "Sempre",
+"2": "Quasi sempre",
+"3": "Quasi mai",
+"4": "Mai",
+"98": "No sap",
+"99": "No contesta"
+},
+"P36": {
+"1": "Si",
+"2": "No",
+"98": "No sap",
+"99": "No contesta"
+},
+"P37": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"98": "No sap",
+"99": "No contesta"
+},
+"P38": {
+"1": "Treballa",
+"2": "Jubilat/da o pensionista que ha treballat abans",
+"3": "Jubilat/da o pensionista que no ha treballat abans",
+"4": "Aturat/da que ha treballat abans",
+"5": "Aturat/da que no ha treballat abans",
+"6": "Estudiant",
+"7": "Treball domèstic no remunerat",
+"8": "Està de baixa (maternitat, accident laboral, malaltia)",
+"98": "No sap",
+"99": "No contesta"
+},
+"P39": {
+"1": "Assalariat/da fix/a",
+"2": "Assalariat/da eventual o interí/ina",
+"3": "Empresari/ària o professional amb assalariats/ades",
+"4": "Ajuda familiar (sense remuneració reglamentada en empresa/ne",
+"5": "Membre de cooperativa",
+"6": "Altres situacions",
+"98": "No sap",
+"99": "No contesta"
+},
+"P40": {
+"1": "Administració pública",
+"2": "Empresa pública",
+"3": "Empresa privada",
+"4": "Organització sense ànim de lucre",
+"5": "Servei domèstic",
+"6": "Altres situacions",
+"98": "No sap",
+"99": "No contesta"
+},
+"P41": {
+"1": "Comerç",
+"2": "Serveis",
+"3": "Construcció",
+"4": "Hosteleria/Restauració",
+"5": "Indústria",
+"6": "Agricultura",
+"98": "No sap",
+"99": "No contesta"
+},
+"P42": {
+"1": "Catalunya",
+"2": "Altres comunitats autònomes",
+"3": "Unió Europea",
+"4": "Resta del món",
+"98": "No sap",
+"99": "No contesta"
+},
+"P42A": {
+"1": "Alemanya",
+"2": "Itàlia",
+"3": "França",
+"4": "Romania",
+"5": "Bèlgica",
+"6": "Portugal",
+"7": "Holanda",
+"8": "Suècia",
+"9": "Regne Unit",
+"10": "Dinamarca",
+"11": "Luxemburg",
+"12": "Bulgària",
+"14": "Lituania",
+"15": "Irlanda",
+"95": "Altres",
+"97": "Especificar",
+"98": "No sap",
+"99": "No contesta"
+},
+"P42B": {
+"1": "Marroc",
+"2": "Argentina",
+"3": "Mali",
+"4": "Perú",
+"5": "Uruguai",
+"6": "Cuba",
+"7": "Equador",
+"8": "Bolívia",
+"9": "EUA",
+"10": "Paquistan",
+"11": "Suïssa",
+"12": "Gàmbia",
+"13": "Xile",
+"14": "Brasil",
+"15": "Nigèria",
+"16": "Hondures",
+"17": "Guinea Equatorial",
+"18": "Macedònia",
+"19": "Colòmbia",
+"20": "Austràlia",
+"21": "Andorra",
+"22": "Repúbl.Dominicana",
+"23": "Algèria",
+"24": "Filipines",
+"25": "Paraguai",
+"26": "Veneçuela",
+"27": "Mèxic",
+"28": "Armènia",
+"29": "Senegal",
+"95": "Altres",
+"97": "Especificar",
+"98": "No sap",
+"99": "No contesta"
+},
+"P43": {
+"1": "Sense estudis",
+"2": "Estudis primaris no acabats",
+"3": "ESO, EGB, FP-1, Batxiller elemental",
+"4": "Batxillerat, BUP, FP-2, COU, Mòdul Professional 2 i 3, Batxi",
+"5": "Universitari grau mig",
+"6": "Universitari grau superior",
+"98": "No sap",
+"99": "No contesta"
+},
+"P44": {
+"1": "Fins a 1.000 euros",
+"2": "Entre 1.001 euros i 2.000 euros",
+"3": "Entre 2.001 euros i 3.000 euros",
+"4": "Entre 3.001 euros i 4.000 euros",
+"5": "Entre 4.001 euros i 5.000 euros",
+"6": "Més de 5.000 euros",
+"98": "No sap",
+"99": "No contesta"
+}
+}
+}
