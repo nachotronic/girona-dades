@@ -2180,6 +2180,19 @@
     });
   }
 
+  // Territorios desplazados para que quepan en el encuadre (Canarias en la web de España)
+  function desplaca(g) {
+    const ds = (window.TERR && TERR.desplaca) || [];
+    if (!ds.length) return g;
+    g.features.forEach((f) => {
+      const d = ds.find((x) => x.prov.includes(String(f.properties.ine || "").slice(0, 2)));
+      if (!d) return;
+      const mou = (c) => (typeof c[0] === "number" ? [c[0] + d.d[0], c[1] + d.d[1]] : c.map(mou));
+      f.geometry.coordinates = mou(f.geometry.coordinates);
+    });
+    return g;
+  }
+
   let promSeccions = null;
   function carregaSeccions() {
     if (!promSeccions) {
@@ -2188,7 +2201,7 @@
         fetch("datos/seccions.geojson").then((r) => r.json()),
         fetch("datos/seccions.json").then((r) => r.json()),
       ]).then(([gs, sec]) => {
-        geoSec = gs; SEC = sec;
+        geoSec = desplaca(gs); SEC = sec;
         geoSec.features.forEach((f, i) => { f.id = i; });
         document.getElementById("mapa").classList.remove("carregant");
       });
@@ -2433,7 +2446,7 @@
     ind = IND.find((i) => i.id === "renda");
     if (buitI(ind)) { ind = ["renda", "pob", "estrangers", "atur"].map((id) => IND.find((i) => i.id === id)).find((i) => i && !buitI(i)) || IND.find((i) => !buitI(i) && i.v && !i.el && !i.cat) || ind; tema = ind.tema; }
     D.municipios.forEach((m) => { munPerIne[m.ine] = m; });
-    geoMun = await fetch("datos/municipis.geojson").then((r) => r.json());
+    geoMun = desplaca(await fetch("datos/municipis.geojson").then((r) => r.json()));
     geoMun.features.forEach((f, i) => { f.id = i; });
 
     // Sin mapa base: solo el territorio, sobre el color del papel
@@ -2454,6 +2467,11 @@
       mapa.addSource("seleccio", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       mapa.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": ["get", "c"] } });
       mapa.addLayer({ id: "zones-line", type: "line", source: "zones", filter: ["!", ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], paint: { "line-color": "#fffefb", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 12, 1.2] } });
+      const caixes = ((window.TERR && TERR.desplaca) || []).filter((d) => d.caixa).map(({ caixa: [[x0, y0], [x1, y1]] }) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]] } }));
+      if (caixes.length) {
+        mapa.addSource("caixes", { type: "geojson", data: { type: "FeatureCollection", features: caixes } });
+        mapa.addLayer({ id: "caixes", type: "line", source: "caixes", paint: { "line-color": "#13233f", "line-opacity": 0.5, "line-width": 1 } });
+      }
       mapa.addLayer({ id: "limits-mun", type: "line", source: "municipis", layout: { visibility: "none" }, paint: { "line-color": "#13233f", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 12, 1.2] } });
       mapa.addLayer({ id: "hover", type: "line", source: "zones", paint: { "line-color": "#13233f", "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.8, 0] } });
       mapa.addLayer({ id: "seleccio", type: "line", source: "seleccio", paint: { "line-color": "#c8553d", "line-width": 2.5 } });

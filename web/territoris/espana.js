@@ -5,7 +5,9 @@ window.TERR = {
   id: "esp",
   lang: "es",
   // Península y Baleares; Canarias, Ceuta y Melilla se ven moviendo el mapa
-  bbox: [[-9.4, 35.9], [4.4, 43.8]],
+  bbox: [[-10.8, 33.85], [4.4, 43.8]],
+  // Canarias, desplazada al suroeste de la Península dentro de un recuadro
+  desplaca: [{ prov: ["35", "38"], d: [7.6, 6.4], caixa: [[-10.75, 33.88], [-5.55, 35.95]] }],
   centre: [-3.7, 40.2],
   zoom: 5.2,
   minZoom: 3.5,
