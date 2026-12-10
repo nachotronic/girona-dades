@@ -1,0 +1,897 @@
+{
+"vars": {
+"IDENTIFICADOR": "Identificador empresa (variable anonimitzada)",
+"ORDRE_REVISADA": "Número d'ordre",
+"PONDERA": "Ponderació",
+"F1": "Està vostè empadronat/ada a Catalunya?",
+"F2": "Té vostè la ciutadania (nacionalitat) espanyola?",
+"PROVINCIA": "Província de residència  ",
+"HABITAT": "Nombre d'habitants del municipi (variable anonimitzada)",
+"DATA_HORA_INICI": "Dia i hora d'inici (variable anonimitzada)",
+"DATA_HORA_FINAL": "Dia i hora de finalització de l'entrevista (variable anonimitzada)",
+"DURACIO_SEG": "Durada en segons",
+"Q1": "Q1. Quin és el seu sexe? Indiqui el que consta en els seus documents oficials",
+"Q2": "Q2. Digui'm la seva edat, si us plau",
+"Q2_AGR": "Q2. Digui'm la seva edat, si us plau. Agrupació",
+"Q3": "Q3. Quin és el nivell màxim de formació que ha assolit?",
+"Q3_AGR": "Q3. Quin és el nivell màxim de formació que ha assolit? Agrupació",
+"P1_1": "1.a) A continuació llegirà diferents situacions. Em podria dir si vostè les considera molt, bastant, poc o gens acceptables? Que un/a funcionari/ària accepti diners per tal d’agilitzar un tràmit",
+"P1_2": "1.b)  A continuació llegirà diferents situacions. Em podria dir si vostè les considera molt, bastant, poc o gens acceptables? Que un/a polític/a doni el seu suport a un projecte per beneficiar un grup econòmic en atenció al suport que aquest ha donat al s",
+"P1_3": "1.c)  A continuació llegirà diferents situacions. Em podria dir si vostè les considera molt, bastant, poc o gens acceptables? Que un/a funcionari/ària faci servir un bé públic (cotxe, telèfon...) per a una finalitat privada",
+"P1_4": "1.d)  A continuació llegirà diferents situacions. Em podria dir si vostè les considera molt, bastant, poc o gens acceptables? Que un/a policia no apliqui una multa a un/a amic/amiga seu/seva",
+"P1_5": "1.e) A continuació llegirà diferents situacions. Em podria dir si vostè les considera molt, bastant, poc o gens acceptables? Que un càrrec polític contracti un/a amic/amiga íntim/a per un càrrec de confiança",
+"P1_6": "1.f) A continuació llegirà diferents situacions. Em podria dir si vostè les considera molt, bastant, poc o gens acceptables? Que una persona que treballa al sistema sanitari públic ajudi un/a familiar a saltar-se la llista d’espera",
+"P1_7": "1.g) A continuació llegirà diferents situacions. Em podria dir si vostè les considera molt, bastant, poc o gens acceptables? Que un/a alt càrrec accepti una caixa de vi d’una empresa",
+"P2_1": "2.a) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Empadronar un/a fill/a a casa dels avis/àvies per tal que l’acceptin a l’escola desitjada",
+"P2_2": "2.b) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Quedar-se una cartera amb 200€, on hi ha les dades de qui l’ha perduda",
+"P2_3": "2.c) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Després de cometre una infracció de trànsit i per evitar perdre punts del carnet de conduir, acordar amb un/a familiar que digués que conduïa ell/a",
+"P2_4": "2.d) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Passar factures personals fent veure que són despeses de la feina",
+"P2_5": "2.e) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Colar-se al metro",
+"P2_6": "2.f) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Ocultar ingressos per pagar menys impostos sobre la renda",
+"P2_7": "2.g) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Copiar en un exàmen",
+"P2_8": "2.h) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Contractar un/a parent/amistat per ocupar un lloc en un organisme públic",
+"P2_9": "2.i) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Contractar un un servei sense factura per estalviar-se l’IVA",
+"P2_10": "2.j) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Inflar un currículum",
+"P2_11": "2.k) Vostè considera que les següents accions són molt, bastant, poc o gens justificables: Trucar a un/a metge/essa amic/amiga per evitar la llista  d’espera",
+"P3_1": "3.a) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que un/a polític/a voti un projecte per afavorir l’empresa del seu/seva fill/a",
+"P3_2": "3.b) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que un/a empresari/ària pagui per obtenir un contracte públic",
+"P3_3": "3.c) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que una persona aprofiti el seu càrrec públic per a beneficiar-se’n personalment",
+"P3_4": "3.d) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que un/a ex-alt càrrec utilitzi els seus contactes per influir en decisions polítiques",
+"P3_5": "3.e) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que un/a càrrec públic accepti regals d’una empresa proveïdora",
+"P3_6": "3.f) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que un/a funcionari/ària realitzi activitats electorals durant el seu temps de treball",
+"P3_7": "3.g) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que un/a metge/essa de la sanitat pública faci un viatge pagat per un laboratori farmacèutic",
+"P3_8": "3.h) Considera vostè que les conductes que llegirà a continuació es podrien considerar corruptes: Que un/a directiu/va d’una empresa privada accepti regals d’una empresa proveïdora",
+"P4": "4. Actualment vostè considera que a Catalunya hi ha molta, bastanta, poca o gens de corrupció?",
+"P5": "5. Per a vostè, la corrupció a Catalunya és un problema molt, bastant, poc o gens greu?",
+"P6": "6. Vostè considera que en els últims anys la corrupció ha augmentat, s’ha mantingut o ha disminuït a Catalunya?",
+"P7": "7. En general, creu que els/les catalans/es som molt, bastant, poc o gens honestos?",
+"P8": "8. En una escala de 0 a 10, en la qual 0 significa que mai s’és suficientment prudent amb el tracte amb els altres i 10 que es pot confiar en la majoria de la gent, on es situaria vostè?",
+"P9_1": "9.a) Si volgués obtenir alguna cosa de l’administració pública o d’un servei públic, en quina mesura consideraria acceptable fer el següent: Fer un regal",
+"P9_2": "9.b) Si volgués obtenir alguna cosa de l’administració pública o d’un servei públic, en quina mesura consideraria acceptable fer el següent: Donar diners",
+"P9_3": "9.c) Si volgués obtenir alguna cosa de l’administració pública o d’un servei públic, en quina mesura consideraria acceptable fer el següent: Fer un favor",
+"P10_1": "10.a) Digui’m, si us plau, si està molt, bastant, poc o gens d’acord amb les següents afirmacions: Els polítics fan el que toca per lluitar contra la corrupció",
+"P10_2": "10.b) Digui’m, si us plau, si està molt, bastant, poc o gens d’acord amb les següents afirmacions: Els nomenaments a l’Administració pública es basen en el mèrit i la capacitat",
+"P10_3": "10.c) Digui’m, si us plau, si està molt, bastant, poc o gens d’acord amb les següents afirmacions: Hi ha manca de transparència en les decisions públiques",
+"P10_4": "10.d) Digui’m, si us plau, si està molt, bastant, poc o gens d’acord amb les següents afirmacions: Hi ha uns vincles massa estrets entre negocis i política",
+"P10_5": "10.e) Digui’m, si us plau, si està molt, bastant, poc o gens d’acord amb les següents afirmacions: Els polítics donen prou explicacions sobre la seva gestió",
+"P10_6": "10.f) Digui’m, si us plau, si està molt, bastant, poc o gens d’acord amb les següents afirmacions: En situacions d’emergència (com ara pandèmies, desastres naturals o accidents catastròfics) augmenta el risc de corrupció",
+"P11": "11. Vostè creu que a Catalunya els partits polítics es financen il·legalment?",
+"P12": "12. Quina hauria de ser la reacció d’institucions i de partits quan hi hagi indicis de corrupció que afectin un dels seus càrrecs públics?",
+"P13": "13. Creu que, en general, a Catalunya els càrrecs polítics són molt, bastant, poc o gens honestos?",
+"P14": "14. I el personal de l’Administració?",
+"P15_1": "15.a) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Urbanisme",
+"P15_2": "15.b) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Obres públiques",
+"P15_3": "15.c) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Justícia",
+"P15_4": "15.d) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Habitatge de protecció oficial",
+"P15_5": "15.e) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Cossos Policials",
+"P15_6": "15.f) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Serveis socials",
+"P15_7": "15.g) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Sanitat",
+"P15_8": "15.h) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Cultura",
+"P15_9": "15.i) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Ensenyament",
+"P16_1": "16.a) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Partits polítics",
+"P16_2": "16.b) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Entitats financeres",
+"P16_3": "16.c) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Sindicats",
+"P16_4": "16.d) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Ajuntaments de Catalunya",
+"P16_5": "16.e) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Parlament de Catalunya",
+"P16_6": "16.f) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Mitjans de comunicació",
+"P16_7": "16.g) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Administració de la Generalitat",
+"P16_8": "16.h) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Clubs esportius",
+"P16_9": "16.i) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Fundacions i associacions",
+"P16_10": "16.j) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Universitats",
+"P16_11": "16.k) En els següents serveis públics vostè considera que la corrupció està molt, bastant, poc o gens estesa: Empreses privades",
+"P17_1": "17.a) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Contractes públics",
+"P17_2": "17.b) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Concessió de llicències i autoritzacions",
+"P17_3": "17.c) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Subvencions a entitats",
+"P17_4": "17.d) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Ajuts a empreses",
+"P17_5": "17.e) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Fons de la Unió Europea",
+"P17_6": "17.f) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Selecció de personal",
+"P17_7": "17.g) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Control i inspecció",
+"P17_8": "17.h) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Elaboració de lleis i reglaments",
+"P17_9": "17.i) En les següents activitats públiques, considera que la corrupció està molt, bastant, poc o gens estesa: Multes i sancions",
+"P18": "18. Considera que les relacions entre els càrrecs públics i els grups d’interès són molt, bastant, poc o gens transparents?",
+"P19": "19. Creu que la informació que ofereixen els mitjans de comunicació sobre els casos de corrupció és molt, bastant, poc o gens objectiva?",
+"P20": "20. Creu que una persona com vostè pot fer alguna cosa per ajudar a combatre la corrupció a Catalunya?",
+"P21": "21. Què seria el més efectiu que podria fer?",
+"P22_1": "22. Per quin o quins dels següents motius vostè no denunciaria un cas de corrupció del qual en té coneixement? Per por a represàlies",
+"P22_2": "22. Per quin o quins dels següents motius vostè no denunciaria un cas de corrupció del qual en té coneixement? Per la dificultat de reunir proves",
+"P22_3": "22. Per quin o quins dels següents motius vostè no denunciaria un cas de corrupció del qual en té coneixement? Perquè el responsable no serà castigat",
+"P22_4": "22. Per quin o quins dels següents motius vostè no denunciaria un cas de corrupció del qual en té coneixement? Perquè no sé on denunciar-ho",
+"P22_5": "22. Per quin o quins dels següents motius vostè no denunciaria un cas de corrupció del qual en té coneixement? Altres",
+"P23_1": "23. Per quin o quins motius vostè no demanaria informació que es troba en poder de l’Administració? No sabia que es pot demanar",
+"P23_2": "23. Per quin o quins motius vostè no demanaria informació que es troba en poder de l’Administració? Perquè és molt complicat",
+"P23_3": "23. Per quin o quins motius vostè no demanaria informació que es troba en poder de l’Administració? Perquè l’Administració no respon",
+"P23_4": "23. Per quin o quins motius vostè no demanaria informació que es troba en poder de l’Administració? Perquè no tinc temps",
+"P23_5": "23. Per quin o quins motius vostè no demanaria informació que es troba en poder de l’Administració? Altres",
+"P24_1": "24. Quan una institució no dona la informació que se li demana per quina o quines de les següents raons creu vostè que no ho fa? Perquè tenen alguna cosa a amagar",
+"P24_2": "24. Quan una institució no dona la informació que se li demana per quina o quines de les següents raons creu vostè que no ho fa? Perquè la gent demana coses absurdes",
+"P24_3": "24. Quan una institució no dona la informació que se li demana per quina o quines de les següents raons creu vostè que no ho fa? Perquè sap que no serà sancionada si se li nega",
+"P24_4": "24. Quan una institució no dona la informació que se li demana per quina o quines de les següents raons creu vostè que no ho fa? Perquè és costós i complicat",
+"P24_5": "24. Quan una institució no dona la informació que se li demana per quina o quines de les següents raons creu vostè que no ho fa? Altres",
+"P24_6": "24. Quan una institució no dona la informació que se li demana per quina o quines de les següents raons creu vostè que no ho fa? No ho sé",
+"P25": "25. Creu que les Administracions públiques catalanes són molt, bastant, poc o gens transparents?",
+"P26": "26. A Catalunya fins a quin punt creu que les Administracions públiques tracten de forma privilegiada les persones i entitats afins al govern?",
+"P27": "27. Creu vostè que el patrimoni i l’activitat econòmica dels càrrecs públics haurien d’estar controlats per un organisme independent?",
+"P28": "28. I el de la família del polític?",
+"P29": "29. Imagini que el partit que voldria votar es veu afectat en casos de corrupció, però durant el seu mandat ha aconseguit disminuir l’atur i ha millorat la situació econòmica. Vostè...",
+"P30": "30. Vostè coneix o ha sentit a parlar de l’Oficina Antifrau de Catalunya?",
+"P31_1": "31.a) En una escala de 0 a 10, on 0 és cap confiança i 10 total confiança, en quin grau confia vostè en les següents institucions per lluitar contra la corrupció: La policia",
+"P31_2": "31.b) En una escala de 0 a 10, on 0 és cap confiança i 10 total confiança, en quin grau confia vostè en les següents institucions per lluitar contra la corrupció: La justícia (jutjats, tribunals, fiscalia)",
+"P31_3": "31.c) En una escala de 0 a 10, on 0 és cap confiança i 10 total confiança, en quin grau confia vostè en les següents institucions per lluitar contra la corrupció: Els mitjans, la premsa, els periodistes",
+"P31_4": "31.d) En una escala de 0 a 10, on 0 és cap confiança i 10 total confiança, en quin grau confia vostè en les següents institucions per lluitar contra la corrupció: L'Oficina Antifrau de Catalunya",
+"P31_5": "31.e) En una escala de 0 a 10, on 0 és cap confiança i 10 total confiança, en quin grau confia vostè en les següents institucions per lluitar contra la corrupció: ONGs i altres associacions",
+"P32": "32. Em podria dir on va  néixer?",
+"P33": "32. En una escala de 0 a 10, on 0 significa extrema esquerra i 10 extrema dreta. Vostè com es defineix?",
+"P34": "34. Em podria dir a quin partit o coalició va votar a les darreres eleccions al Parlament de Catalunya, que es van celebrar el 12 de maig?",
+"P34_ALTRES": "34. Em podria dir a quin partit o coalició va votar a les darreres eleccions al Parlament de Catalunya, que es van celebrar el 12 de maig? Altres",
+"P35": "35. Amb quina de les següents frases se sent més identificat/ada? Em sento...",
+"P36": "36. Recorda quina llengua va parlar primer vostè, a casa, quan era petit ?",
+"P37": "37. Concretament, quina llengua o llengües va parlar primer vostè a casa quan era petit/a?",
+"P37_ALTRES": "37. Concretament, quina llengua o llengües va parlar primer vostè a casa quan era petit/a? Altres",
+"P38": "38. En quina de les següents situacions laborals es troba vostè actualment ?",
+"P39": "39. Ha indicat que no treballa. Quina és la seva situació principal actualment?",
+"P40": "40. Ha indicat que treballa o que està temporalment de baixa. Vostè és?"
+},
+"valors": {
+"F1": {
+"1": "Sí",
+"2": "No"
+},
+"F2": {
+"1": "Sí, tinc la ciutadania (espanyola)",
+"2": "Sí, tinc la ciutadania i una altra",
+"3": "No tinc la ciutadania espanyola (soc estranger)"
+},
+"PROVINCIA": {
+"1": "Barcelona",
+"2": "Girona",
+"3": "Lleida",
+"4": "Tarragona"
+},
+"HABITAT": {
+"1": "2000 o menys habitants",
+"2": "De 2.001 a 10.000 habitants",
+"3": "De 10.001 a 50.000 habitants",
+"4": "De 50.001 a 150.000 habitants",
+"5": "De 150.001 a 1.000.000 habitants",
+"6": "Més d'1 milió d'habitants"
+},
+"Q1": {
+"1": "Home",
+"2": "Dona"
+},
+"Q2_AGR": {
+"1": "De 16 a 24 anys",
+"2": "De 25 a 34 anys",
+"3": "De 35 a 54 anys",
+"4": "De 55 a 64 anys",
+"5": "65 anys o més"
+},
+"Q3": {
+"1": "No vaig finalitzar els estudis obligatoris (EGB o ESO)",
+"2": "Vaig finalitzar els estudis obligatoris (EGB o ESO)",
+"3": "Estudis secundaris post obligatoris (Batxillerat, BUP/COU, etc.)",
+"4": "Formació professional de grau mig (FP1, CFGM i equivalents)",
+"5": "Formació professional de grau superior (FP2, CFGS i equivalents)",
+"6": "Estudis universitaris (grau, màster i/o doctorat)"
+},
+"Q3_AGR": {
+"1": "Educació primària o inferior",
+"2": "Primera etapa d’educació secundària i similar",
+"3": "Segona etapa d’educació secundària i similar",
+"4": "Educació superior"
+},
+"P1_1": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P1_2": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P1_3": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P1_4": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P1_5": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P1_6": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P1_7": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P2_1": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_2": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_3": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_4": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_5": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_6": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_7": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_8": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_9": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_10": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P2_11": {
+"1": "Molt justificable",
+"2": "Bastant justificable",
+"3": "Poc justificable",
+"4": "Gens justificable"
+},
+"P3_1": {
+"1": "Sí",
+"2": "No"
+},
+"P3_2": {
+"1": "Sí",
+"2": "No"
+},
+"P3_3": {
+"1": "Sí",
+"2": "No"
+},
+"P3_4": {
+"1": "Sí",
+"2": "No"
+},
+"P3_5": {
+"1": "Sí",
+"2": "No"
+},
+"P3_6": {
+"1": "Sí",
+"2": "No"
+},
+"P3_7": {
+"1": "Sí",
+"2": "No"
+},
+"P3_8": {
+"1": "Sí",
+"2": "No"
+},
+"P4": {
+"1": "Molta corrupció  ",
+"2": "Bastanta corrupció",
+"3": "Poca corrupció",
+"4": "Gens de corrupció"
+},
+"P5": {
+"1": "Molt greu",
+"2": "Bastant greu",
+"3": "Poc greu",
+"4": "Gens greu"
+},
+"P6": {
+"1": "Ha augmentat",
+"2": "S’ha mantingut",
+"3": "Ha disminuït"
+},
+"P7": {
+"1": "Molt honestos",
+"2": "Bastant honestos",
+"3": "Poc honestos",
+"4": "Gens honestos"
+},
+"P8": {
+"0": "0 Mai s'és suficientment prudent amb el tracte amb els altres",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "4",
+"5": "5",
+"6": "6",
+"7": "7",
+"8": "8",
+"9": "9",
+"10": "10 Es pot confiar en la majoria de la gent"
+},
+"P9_1": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P9_2": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P9_3": {
+"1": "Molt acceptable",
+"2": "Bastant acceptable",
+"3": "Poc acceptable",
+"4": "Gens acceptable"
+},
+"P10_1": {
+"1": "Molt d’acord",
+"2": "Bastant d’acord",
+"3": "Poc d’acord",
+"4": "Gens d’acord"
+},
+"P10_2": {
+"1": "Molt d’acord",
+"2": "Bastant d’acord",
+"3": "Poc d’acord",
+"4": "Gens d’acord"
+},
+"P10_3": {
+"1": "Molt d’acord",
+"2": "Bastant d’acord",
+"3": "Poc d’acord",
+"4": "Gens d’acord"
+},
+"P10_4": {
+"1": "Molt d’acord",
+"2": "Bastant d’acord",
+"3": "Poc d’acord",
+"4": "Gens d’acord"
+},
+"P10_5": {
+"1": "Molt d’acord",
+"2": "Bastant d’acord",
+"3": "Poc d’acord",
+"4": "Gens d’acord"
+},
+"P10_6": {
+"1": "Molt d’acord",
+"2": "Bastant d’acord",
+"3": "Poc d’acord",
+"4": "Gens d’acord"
+},
+"P11": {
+"1": "Sí",
+"2": "No",
+"98": "No ho sé"
+},
+"P12": {
+"1": "Apartar-lo de les seves funcions fins que hi hagi sentència",
+"2": "Mantenir-lo fins que hi hagi sentència",
+"3": "Deixar que l’interessat decideixi",
+"4": "Altres  "
+},
+"P13": {
+"1": "Molt honestos",
+"2": "Bastant honestos",
+"3": "Poc honestos",
+"4": "Gens honestos"
+},
+"P14": {
+"1": "Molt honestos",
+"2": "Bastant honestos",
+"3": "Poc honestos",
+"4": "Gens honestos"
+},
+"P15_1": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_2": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_3": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_4": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_5": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_6": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_7": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_8": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P15_9": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_1": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_2": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_3": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_4": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_5": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_6": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_7": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_8": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_9": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_10": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P16_11": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_1": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_2": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_3": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_4": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_5": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_6": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_7": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_8": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P17_9": {
+"1": "Molt estesa",
+"2": "Bastant estesa",
+"3": "Poc estesa",
+"4": "Gens estesa",
+"5": "No ho sé"
+},
+"P18": {
+"1": "Molt transparents",
+"2": "Bastant transparents",
+"3": "Poc transparents",
+"4": "Gens transparents",
+"5": "No ho sé"
+},
+"P19": {
+"1": "Molt objectiva",
+"2": "Bastant objectiva",
+"3": "Poc objectiva",
+"4": "Gens objectiva"
+},
+"P20": {
+"1": "Sí",
+"2": "No"
+},
+"P21": {
+"1": "Associar-se o recolzar organitzacions que estan lluitant contra la corrupció",
+"2": "Fer difusió pública del problema, per exemple, a les xarxes socials",
+"3": "Votar per candidats nets o partits que prometin una lluita eficaç contra la corrupció",
+"4": "Denunciar la corrupció quan la veu o l’experimenta",
+"5": "Altres "
+},
+"P22_1": {
+"1": "Sí",
+"2": "No"
+},
+"P22_2": {
+"1": "Sí",
+"2": "No"
+},
+"P22_3": {
+"1": "Sí",
+"2": "No"
+},
+"P22_4": {
+"1": "Sí",
+"2": "No"
+},
+"P22_5": {
+"1": "Sí",
+"2": "No"
+},
+"P23_1": {
+"1": "Sí",
+"2": "No"
+},
+"P23_2": {
+"1": "Sí",
+"2": "No"
+},
+"P23_3": {
+"1": "Sí",
+"2": "No"
+},
+"P23_4": {
+"1": "Sí",
+"2": "No"
+},
+"P23_5": {
+"1": "Sí",
+"2": "No"
+},
+"P24_1": {
+"1": "Sí",
+"2": "No"
+},
+"P24_2": {
+"1": "Sí",
+"2": "No"
+},
+"P24_3": {
+"1": "Sí",
+"2": "No"
+},
+"P24_4": {
+"1": "Sí",
+"2": "No"
+},
+"P24_5": {
+"1": "Sí",
+"2": "No"
+},
+"P24_6": {
+"1": "Sí",
+"2": "No"
+},
+"P25": {
+"1": "Molt transparents",
+"2": "Bastant transparents",
+"3": "Poc transparents",
+"4": "Gens transparents"
+},
+"P26": {
+"1": "Molt",
+"2": "Bastant",
+"3": "Poc",
+"4": "Gens",
+"5": "No ho sé"
+},
+"P27": {
+"1": "Sí",
+"2": "No"
+},
+"P28": {
+"1": "Sí",
+"2": "No"
+},
+"P29": {
+"1": "El continuaria votant",
+"2": "Votaria un altre partit",
+"3": "S’abstindria",
+"4": "Votaria en blanc"
+},
+"P30": {
+"1": "Sí",
+"2": "No"
+},
+"P31_1": {
+"0": "0 Cap confiança",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "4",
+"5": "5",
+"6": "6",
+"7": "7",
+"8": "8",
+"9": "9",
+"10": "10 Total confiança"
+},
+"P31_2": {
+"0": "0 Cap confiança",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "4",
+"5": "5",
+"6": "6",
+"7": "7",
+"8": "8",
+"9": "9",
+"10": "10 Total confiança"
+},
+"P31_3": {
+"0": "0 Cap confiança",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "4",
+"5": "5",
+"6": "6",
+"7": "7",
+"8": "8",
+"9": "9",
+"10": "10 Total confiança"
+},
+"P31_4": {
+"0": "0 Cap confiança",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "4",
+"5": "5",
+"6": "6",
+"7": "7",
+"8": "8",
+"9": "9",
+"10": "10 Total confiança"
+},
+"P31_5": {
+"0": "0 Cap confiança",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "4",
+"5": "5",
+"6": "6",
+"7": "7",
+"8": "8",
+"9": "9",
+"10": "10 Total confiança"
+},
+"P32": {
+"1": "Catalunya",
+"2": "Altres Comunitats Autònomes",
+"5": "Fora d'Espanya"
+},
+"P33": {
+"0": "0 Extrema esquerra",
+"1": "1",
+"2": "2",
+"3": "3",
+"4": "4",
+"5": "5",
+"6": "6",
+"7": "7",
+"8": "8",
+"9": "9",
+"10": "10 Extrema dreta"
+},
+"P34": {
+"1": "PSC Partit dels Socialistes de Catalunya",
+"2": "Junts + Junts per Catalunya",
+"3": "ERC Esquerra Republicana de Catalunya",
+"4": "PP Partit Popular",
+"5": "Vox",
+"6": "Comuns Sumar",
+"7": "CUP (Candidatura d’Unitat Popular)",
+"8": "Aliança Catalana",
+"80": "Altres partits (Pot especificar)",
+"93": "Nul",
+"94": "En blanc",
+"97": "No va votar",
+"98": "No ho recorda",
+"99": "No contesta"
+},
+"P35": {
+"1": "Només espanyol/a",
+"2": "Més espanyola/a que català/ana",
+"3": "Tan espanyol/a com català/ana",
+"4": "Més català/ana que espanyol/a",
+"5": "Només català/ana"
+},
+"P36": {
+"1": "Català",
+"2": "Castellà",
+"80": "Altres opcions"
+},
+"P37": {
+"1": "Català i castellà per igual",
+"2": "Aranès",
+"3": "Àrab",
+"4": "Romanès",
+"80": "Altres llengües o combinacions (Pot especificar)"
+},
+"P38": {
+"1": "Treballo o estic temporalment de baixa",
+"2": "No treballo"
+},
+"P39": {
+"1": "Jubilat/ada o pensionista (abans he treballat)",
+"2": "Aturat/ada i he treballat abans",
+"3": "Pensionista (abans no he treballat)",
+"4": "Aturat/ada i busco la primera feina",
+"5": "Estudiant",
+"6": "Treball domèstic no remunerat"
+},
+"P40": {
+"1": "Empresari/ària o professional amb assalariats/ades",
+"2": "Professional o treballador/a autònom/a (sense assalariats/ades)",
+"3": "Assalariat/ada indefinit/ida",
+"4": "Assalariat/ada eventual o interí/ina",
+"5": "Membre de cooperativa",
+"6": "Sense remuneració reglamentada en empresa o negoci familiar"
+}
+}
+}
