@@ -142,10 +142,40 @@
       zona: { gi: "Cataluña", cat: "Cataluña", esp: "España" },
     },
   };
-  const tx = (k, ...a) => { const v = TERR && TXT[LANG][k] !== undefined ? TXT[LANG][k] : TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+  // Web de toda España: «gi» es España y en el ranking de provincias no se resalta ninguna
+  const ESP = TERR && window.TERR.id === "esp";
+  const TXT_ESP = {
+    ca: {
+      xn_hab: () => "", xn_ue: () => "",
+      m_mon: ["On venen els productes espanyols", "milions d'euros"], m_mon_i: ["D'on compra Espanya", "milions d'euros"],
+      h_mon: (p, v, s, n) => `<b>${p}</b> s'emporta ${v} de les vendes a l'estranger; entre els cinc primers països sumen ${s}. Espanya ven a ${n} països.`,
+      h_mon_i: (p, v, n) => `El primer proveïdor és <b>${p}</b> (${v} de les compres a l'estranger). Espanya compra a ${n} països.`,
+      m_esp: ["Les províncies", ""],
+      h_evol: (a0, v0, a1, v1, s) => `De ${fmtM(v0)} M€ el ${a0} a ${fmtM(v1)} M€ el ${a1}. Espanya ${s}.`,
+      h_idx: (g, c, e, a) => `Des del ${a}, les exportacions espanyoles han crescut un ${g}.`,
+      g_caps: (a) => ["Què ven Espanya", `milions d'euros exportats el ${a} · % del total`],
+      g_imp: (a) => ["Què compra Espanya", `milions d'euros importats el ${a}`],
+      h_ue: (g) => `El ${g} de les vendes d'Espanya a l'estranger van a la Unió Europea.`,
+      zona: { gi: "Espanya", cat: "Catalunya", esp: "Espanya" },
+    },
+    es: {
+      xn_hab: () => "", xn_ue: () => "",
+      m_mon: ["Adónde van los productos españoles", "millones de euros"], m_mon_i: ["De dónde compra España", "millones de euros"],
+      h_mon: (p, v, s, n) => `<b>${p}</b> se lleva ${v} de las ventas al extranjero; entre los cinco primeros países suman ${s}. España vende a ${n} países.`,
+      h_mon_i: (p, v, n) => `El primer proveedor es <b>${p}</b> (${v} de las compras al extranjero). España compra a ${n} países.`,
+      m_esp: ["Las provincias", ""],
+      h_evol: (a0, v0, a1, v1, s) => `De ${fmtM(v0)} M€ en ${a0} a ${fmtM(v1)} M€ en ${a1}. España ${s}.`,
+      h_idx: (g, c, e, a) => `Desde ${a}, las exportaciones españolas han crecido un ${g}.`,
+      g_caps: (a) => ["Qué vende España", `millones de euros exportados en ${a} · % del total`],
+      g_imp: (a) => ["Qué compra España", `millones de euros importados en ${a}`],
+      h_ue: (g) => `El ${g} de las ventas de España al extranjero van a la Unión Europea.`,
+      zona: { gi: "España", cat: "Cataluña", esp: "España" },
+    },
+  };
+  const tx = (k, ...a) => { const v = ESP && TXT_ESP[LANG][k] !== undefined ? TXT_ESP[LANG][k] : TERR && TXT[LANG][k] !== undefined ? TXT[LANG][k] : TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   const GI = () => (X && X.gi_provs) || ["17"];
   const esGi = (c) => GI().includes(c);
-  const ZONES = () => (TERR ? ["gi", "esp"] : ["gi", "cat", "esp"]);
+  const ZONES = () => (ESP ? ["gi"] : TERR ? ["gi", "esp"] : ["gi", "cat", "esp"]);
   const L = () => (LANG === "ca" ? 0 : 1);
   const nomCap = (c) => (CAP[c] || CAP[+c] || [c, c])[L()];
   const nomP = (c) => { try { const n = new Intl.DisplayNames([LANG === "ca" ? "ca" : "es"], { type: "region" }).of(c); return n && n !== c ? n : nomPais(c); } catch (e) { return nomPais(c); } };
@@ -321,7 +351,7 @@
     const nom = (c) => (X.geo_prov.features.find((x) => x.properties.c === c) || { properties: {} }).properties.n || c;
     document.getElementById("exp-esp-u").textContent = est.ind === "var" ? tx("u_var", a0, X.ult) : tx("u_" + est.ind);
     document.getElementById("exp-esp-h").innerHTML = TERR
-      ? tx("h_rang", tx("ind_txt")[est.ind], ord.map(([c], k) => [c, k + 1]).filter(([c]) => esGi(c)).map(([c, k]) => tx("rang_i", nom(c), k, n)).join("; "))
+      ? tx("h_rang", tx("ind_txt")[est.ind], ord.map(([c], k) => [c, k + 1]).filter(([c], k) => (ESP ? k < 3 : esGi(c))).map(([c, k]) => tx("rang_i", nom(c), k, n)).join("; "))
       : est.ind === "hab" ? tx("h_esp", r, n, fmt(out["17"])) : est.ind === "tot" ? tx("h_esp_tot", r, n) : est.ind === "var" ? tx("h_esp_var", r, n, pct(out["17"], 0)) : tx("h_esp_saldo", r, n, fmt(out["17"]));
     const rq = ord.slice(0, 10).map((x, k) => [...x, k + 1]);
     ord.forEach((x, k) => { if (k >= 10 && esGi(x[0])) rq.push([...x, k + 1]); });

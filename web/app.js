@@ -697,6 +697,8 @@ function pintaFonts() {
   document.querySelectorAll(".fonts li[data-font]").forEach((li) => {
     const f = F[li.dataset.font];
     let el = li.querySelector(".font-act");
+    // Web de España: fuera las fuentes que no se descargan para toda España (autonómicas, de Girona…)
+    if (window.TERR && TERR.id === "esp" && !f) { li.hidden = true; li.style.display = "none"; return; }
     if (!f || !f.ok) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("span"); el.className = "font-act"; li.appendChild(el); }
     const dia = new Date(f.ok).toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" });

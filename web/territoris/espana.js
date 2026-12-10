@@ -19,9 +19,10 @@ window.TERR = {
     "Vitoria-Gasteiz", "Huesca", "Teruel", "Soria", "Segovia", "Ávila", "Cuenca", "Guadalajara", "Ciudad Real", "Zamora", "Palencia", "Castelló de la Plana", "Ceuta", "Melilla"],
   rotuls_mobil: ["Madrid", "Barcelona", "València", "Sevilla", "Zaragoza", "Bilbao", "Coruña, A", "Valladolid", "Palma", "Málaga", "Murcia", "Badajoz"],
   // Secciones de Girona en xifres que se nutren de fuentes catalanas
-  amaga: [".sec-xifres", "#s-tre", "#s-tur", "#s-exp", "#s-mob", "#s-salut", "#s-amb", "#s-ene", "#s-dp", "#s-soc", "#s-eu", "#s-not", "#proposa"],
+  amaga: [".sec-xifres", "#s-tre", "#s-tur", "#s-mob", "#s-salut", "#s-amb", "#s-ene", "#s-dp", "#s-soc", "#proposa"],
   t: {
     ca: {
+      f_urbans: "indicadors anuals dels municipis de més de 20.000 habitants, des del 2010",
       marca: "Espanya en xifres",
       meta_mun: "8.132 municipis",
       titol: "Com és cada poble d'Espanya",
@@ -51,6 +52,7 @@ window.TERR = {
       lead_not: "Quantes herències, testaments, donacions, poders, hipoteques i societats noves passen per les notaries de cada província. El Notariat només dona aquestes dades per província.",
     },
     es: {
+      f_urbans: "indicadores anuales de los municipios de más de 20.000 habitantes, desde 2010",
       marca: "España en cifras",
       meta_mun: "8.132 municipios",
       titol: "Cómo es cada pueblo de España",

@@ -739,7 +739,11 @@
     const r = terrText1(t, "(?:Catalunya|Cataluña)", LANG !== "es" ? "Catalunya" : "Cataluña");
     if (TERR.id !== "esp") return r;
     // Web de España: lo que ahora dice Cataluña es España, y la comparación con España sobra
-    return terrText1(r.replace(/Catalunya/g, "Espanya").replace(/Cataluña/g, "España"), "(?:Espanya|España)", LANG !== "es" ? "Espanya" : "España");
+    const CE = "(?:Espanya|España)", N = "(?:[^.,;<]|[.,](?=\\d))";
+    return terrText1(r.replace(/Catalunya/g, "Espanya").replace(/Cataluña/g, "España"), CE, LANG !== "es" ? "Espanya" : "España")
+      // «… (2024). España, un 32 % más.» y «… y en España (21 %)»: la comparación consigo misma
+      .replace(new RegExp(`([.;])\\s*${CE}, ${N}*\\.`, "g"), "$1")
+      .replace(new RegExp(` (?:y|i) (?:en|a) ${CE} \\([^)]*\\)`, "g"), "");
   };
   const terrText1 = (t, CC, C) => {
     const N = "(?:[^.,;<]|[.,](?=\\d))";

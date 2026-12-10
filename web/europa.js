@@ -21,6 +21,11 @@
       mil: "mil €",
     },
   };
+  if (window.TERR && TERR.id === "esp") {
+    // Web de toda España: sin la comparación de España consigo misma
+    Object.assign(TX.ca, { xn_pib: () => "mitjana de la UE = 100", xn_prod: () => "milers d'euros l'any" });
+    Object.assign(TX.es, { xn_pib: () => "media de la UE = 100", xn_prod: () => "miles de euros al año" });
+  }
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
 
   const ca = {
@@ -67,13 +72,24 @@
     font_eu: "Fuente: Eurostat, cuentas regionales, empleo, turismo y demografía por regiones NUTS 3. Paridad de poder de compra: corrige las diferencias de precios entre países",
     mes_q: (v) => `un ${v} más`, menys_q: (v) => `un ${v} menos`,
   };
+  if (window.TERR && TERR.id === "esp") {
+    // Web de toda España: España frente a la UE y sus provincias más ricas y más pobres
+    Object.assign(ca, {
+      eu_regions: ["Les províncies més riques i més pobres", "PIB per habitant en paritat de poder de compra (mitjana de la UE = 100)"],
+      h_eu_regions: (v, a, fr, mx, vmx) => `El ${a}, el PIB per habitant d'Espanya era <b>${v}</b> (UE = 100). La primera de la llista és ${mx} (${vmx}).`,
+    });
+    Object.assign(es, {
+      eu_regions: ["Las provincias más ricas y más pobres", "PIB por habitante en paridad de poder de compra (media de la UE = 100)"],
+      h_eu_regions: (v, a, fr, mx, vmx) => `En ${a}, el PIB por habitante de España era <b>${v}</b> (UE = 100). La primera de la lista es ${mx} (${vmx}).`,
+    });
+  }
   window.PG.textos(ca, es);
   const T = () => (LANG === "es" ? es : ca);
   const tp = (k, ...a) => { const v = T()[k]; return typeof v === "function" ? v(...a) : v; };
   const nomEu = (c) => { const n = D.eu && D.eu.noms && D.eu.noms[c]; return n ? n[LANG === "es" ? 1 : 0] : c; };
   window.PG.grup((g, c) => (c && c.startsWith("eu:") ? nomEu(c.slice(3)) : c && c.startsWith("nace:") ? T().eu_nace[c.slice(5)] : c && c.startsWith("dem:") ? T().eu_dem[c.slice(4)] : null));
   const ul = (s) => (s && s.length ? s[s.length - 1] : null);
-  const terrC = () => (window.TERR ? "ES51" : "ES512");
+  const terrC = () => (window.TERR ? (TERR.id === "esp" ? "ES" : "ES51") : "ES512");
   const tt = (x) => (window.TERR && window.terrText ? window.terrText(x) : x);
   const delta = (v) => (v >= 100 ? tp("mes_q", pct(v - 100, 0)) : tp("menys_q", pct(100 - v, 0)));
   const sg = (v) => (v > 0 ? "+" : "") + fmt(v, 1);

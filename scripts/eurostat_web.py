@@ -19,7 +19,7 @@ import pandas as pd
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from fuentes.ambito import AMBITO  # noqa: E402
+from fuentes.ambito import AMBITO, ESPANA  # noqa: E402
 
 D = RAIZ / "data" / "processed" / "eurostat"
 UE = {"BE", "BG", "CZ", "DK", "DE", "EE", "IE", "EL", "ES", "FR", "HR", "IT", "CY", "LV", "LT", "LU", "HU", "MT", "NL", "AT", "PL", "PT", "RO", "SI", "SK", "FI", "SE"}
@@ -48,10 +48,11 @@ def construir() -> dict:
     if not (D / "nama_10r_3gdp.csv").exists():
         return res
     multi = len(AMBITO) > 1
-    terr = "ES51" if multi else "ES512"
+    # Web de toda España: «gi» es España (ES) y se compara con las provincias españolas y la UE
+    terr = "ES" if ESPANA else "ES51" if multi else "ES512"
     noms_eu = pd.read_csv(D / "noms.csv").set_index("geo")["nom"].to_dict()
     nom = lambda g: NOMS.get(g, [noms_eu.get(g, g)] * 2)  # noqa: E731
-    zones = ({"gi": "ES51", "bcn": "ES511", "lle": "ES513", "tar": "ES514", "esp": "ES"} if multi
+    zones = {"gi": "ES"} if ESPANA else ({"gi": "ES51", "bcn": "ES511", "lle": "ES513", "tar": "ES514", "esp": "ES"} if multi
              else {"gi": "ES512", "cat": "ES51", "esp": "ES"})
     P, X = res["prov"], res["x"]
 
@@ -73,12 +74,16 @@ def construir() -> dict:
     pos = int(cand.index[cand["geo"] == terr][0]) + 1 if not multi else None
     v = lambda g, t=any_, u="PPS_HAB_EU27_2020": pib[(pib["geo"] == g) & (pib["time"] == t) & (pib["unit"] == u)]["value"]  # noqa: E731
     grups = []
-    for g in VEINES:
+    veines = VEINES
+    if ESPANA:  # las cinco provincias más ricas y las cinco más pobres
+        es3 = cand[cand["geo"].str.startswith("ES")]["geo"].tolist()
+        veines = es3[:5] + es3[-5:]
+    for g in veines:
         s = v(g)
         if len(s):
             grups.append({"g": nom(g)[0], "c": f"eu:{g}", "gi": _r(s.iloc[0], 0)})
     grups.sort(key=lambda x: -x["gi"])
-    for g in ("ES51", "ES", "EU27_2020"):
+    for g in (("ES", "EU27_2020") if ESPANA else ("ES51", "ES", "EU27_2020")):
         s = v(g)
         if len(s):
             grups.append({"g": nom(g)[0], "c": f"eu:{g}", "gi": _r(s.iloc[0], 0)})
@@ -87,7 +92,7 @@ def construir() -> dict:
     X["pib"] = {"any": any_, "pps": _r(v(terr).iloc[0], 0), "eur": _r(eur.iloc[0], 0) if len(eur) else None,
                 "pos": pos, "n": len(cand), "esp": _r(v("ES").iloc[0], 0) if len(v("ES")) else None,
                 "pps0": _r(v(terr, 2008).iloc[0], 0) if len(v(terr, 2008)) else None}
-    for c in VEINES + ["ES51", "ES", "EU27_2020"]:
+    for c in veines + ["ES51", "ES", "EU27_2020"]:
         res["noms"][c] = nom(c)
 
     # 2. Valor añadido por sector y productividad
@@ -97,7 +102,7 @@ def construir() -> dict:
         emp = pd.read_csv(D / "nama_10r_3empers.csv")
         emp = emp[emp["wstatus"] == "EMP"]
         av = int(vab[(vab["geo"] == terr) & (vab["nace_r2"] == "TOTAL")]["time"].max())
-        claus = ["gi", "esp"] if multi else ["gi", "cat", "esp"]
+        claus = ["gi"] if ESPANA else ["gi", "esp"] if multi else ["gi", "cat", "esp"]
         grups = []
         for codi, k in SECTORS:
             fila = {"g": k, "c": f"nace:{k}"}
@@ -136,19 +141,19 @@ def construir() -> dict:
         top = c.head(10)
         grups = [{"g": noms_eu.get(g, g), "c": f"eu:{g}", "gi": _r(val / 1000, 1), "pos": i + 1} for i, (g, val) in enumerate(zip(top["geo"], top["value"]))]
         for k, g in PROVS.items():
-            if g not in set(top["geo"]) and (g == "ES512" or multi):
+            if not ESPANA and g not in set(top["geo"]) and (g == "ES512" or multi):
                 s = c[c["geo"] == g]
                 if len(s):
                     grups.append({"g": nom(g)[0], "c": f"eu:{g}", "gi": _r(s["value"].iloc[0] / 1000, 1), "pos": int(s.index[0]) + 1})
                     res["noms"][g] = nom(g)
-        for g in ("ES51", "ES", "EU27_2020"):
+        for g in (("ES", "EU27_2020") if ESPANA else ("ES51", "ES", "EU27_2020")):
             s = tt[(tt["geo"] == g) & (tt["time"] == at)]
             if len(s):
                 grups.append({"g": nom(g)[0], "c": f"eu:{g}", "gi": _r(s["value"].iloc[0] / 1000, 1)})
         P["eu_tur"] = {"tipus": "barres", "u": "", "dec": 1, "claus": ["gi"], "noms": "eu_tur", "any": at, "grups": grups}
         for g in top["geo"]:
             res["noms"].setdefault(g, [noms_eu.get(g, g)] * 2)
-        geos = list(PROVS.values()) if multi else [terr]
+        geos = list(PROVS.values()) if multi and not ESPANA else [terr]
         sel = t[(t["unit"] == "NR") & (t["nace_r2"] == "I551-I553") & t["geo"].isin(geos) & (t["time"] == at)]
         nr, fo = sel[sel["c_resid"] == "TOTAL"]["value"].sum(), sel[sel["c_resid"] == "FOR"]["value"].sum()
         ph = tt[tt["geo"].isin(geos) & (tt["time"] == at)].set_index("geo")["value"]
@@ -162,7 +167,7 @@ def construir() -> dict:
     if (D / "demo_r_gind3.csv").exists():
         dm = pd.read_csv(D / "demo_r_gind3.csv")
         ad = int(dm[(dm["geo"] == terr) & (dm["indic_de"] == "GROWRT")]["time"].max())
-        claus = ["gi", "esp"] if multi else ["gi", "cat", "esp"]
+        claus = ["gi"] if ESPANA else ["gi", "esp"] if multi else ["gi", "cat", "esp"]
         z = dict(zones)
         grups = []
         for ind, k in (("NATGROWRT", "nat"), ("CNMIGRATRT", "mig"), ("GROWRT", "tot")):

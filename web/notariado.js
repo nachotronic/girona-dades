@@ -140,7 +140,25 @@
       h_hc: (q, a, b) => `${q}, en Cataluña se firmaron <b>${a} hipotecas</b> y se cancelaron <b>${b}</b>.`,
     },
   };
-  const tx = (k, ...a) => { const v = TERR && TXT[LANG][k] !== undefined ? TXT[LANG][k] : TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+  // Web de toda España: las cifras son de España y en el ranking no se resalta ninguna provincia
+  const ESP = TERR && window.TERR.id === "esp";
+  const TXT_ESP = {
+    ca: {
+      xn_her: (v) => `per 1.000 habitants en 12 mesos (${v})`, xn_test: (v) => `per 1.000 habitants en 4 trimestres (${v})`, xn_don: (v) => `per 1.000 habitants en 4 trimestres (${v})`,
+      m_tit: "Les províncies",
+      h: (t, v, q) => `${q}, a Espanya hi va haver <b>${v} ${t} per cada 1.000 habitants</b>.`,
+      h_imp: (t, v, q) => `${q}, ${t} a Espanya era de <b>${v}</b>.`,
+      h_hc: (q, a, b) => `${q}, a Espanya es van signar <b>${a} hipoteques</b> i se'n van cancel·lar <b>${b}</b>.`,
+    },
+    es: {
+      xn_her: (v) => `por 1.000 habitantes en 12 meses (${v})`, xn_test: (v) => `por 1.000 habitantes en 4 trimestres (${v})`, xn_don: (v) => `por 1.000 habitantes en 4 trimestres (${v})`,
+      m_tit: "Las provincias",
+      h: (t, v, q) => `${q}, en España hubo <b>${v} ${t} por cada 1.000 habitantes</b>.`,
+      h_imp: (t, v, q) => `${q}, ${t} en España era de <b>${v}</b>.`,
+      h_hc: (q, a, b) => `${q}, en España se firmaron <b>${a} hipotecas</b> y se cancelaron <b>${b}</b>.`,
+    },
+  };
+  const tx = (k, ...a) => { const v = ESP && TXT_ESP[LANG][k] !== undefined ? TXT_ESP[LANG][k] : TERR && TXT[LANG][k] !== undefined ? TXT[LANG][k] : TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   const GI = () => (X && X.gi_provs) || ["17"];
   const esGi = (c) => GI().includes(c);
   const MAPA = ["her", "test", "abint", "don", "pod", "hipv", "hipv_imp", "canc", "soc", "soc_cap", "pol", "seg", "sub"];
@@ -225,7 +243,7 @@
     document.getElementById("not-esp-u").textContent = `${u} · ${tx(I.freq === "t" ? "quatre" : "dotze")}`;
     const fv = (v) => (esImp(k) ? eur(v) : `${f1(v)} ${tx("per_mil")}`);
     document.getElementById("not-esp-h").innerHTML = TERR
-      ? tx("h_rang", ord.map(([c, v], i) => [c, v, i + 1]).filter(([c]) => esGi(c)).map(([c, v, i]) => tx("rang_i", nomProv(c), i, n, fv(v))).join("; ")) + ` ${tx("ult", periode(I.ult))}`
+      ? tx("h_rang", ord.map(([c, v], i) => [c, v, i + 1]).filter(([c], i) => (ESP ? i < 3 : esGi(c))).map(([c, v, i]) => tx("rang_i", nomProv(c), i, n, fv(v))).join("; ")) + ` ${tx("ult", periode(I.ult))}`
       : r ? (esImp(k) ? tx("h_map_imp", r, n, eur(vals["17"])) : tx("h_map", r, n, f1(vals["17"]), tx("per_mil"))) + ` ${tx("ult", periode(I.ult))}` : "";
     const rq = ord.slice(0, 10).map(([c, v], i) => [`${i + 1}. ${esGi(c) ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, v, esGi(c) ? "ex-gi" : "pg-bg-esp"]);
     ord.forEach(([c, v], i) => { if (i >= 10 && esGi(c)) rq.push([`${i + 1}. <b>${nomProv(c)}</b>`, v, "ex-gi"]); });
