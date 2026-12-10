@@ -373,7 +373,20 @@
     const fora = (n, nom) => { const tk = toks(n); if (!tk.length || jaMun.has(clau(tk))) return; const m = curt(tk); add(n, m ? { tipus: "mun", m } : { tipus: "fora", nom }); };
     foraN.forEach((n) => fora(n, n.replace(/\b\w/g, (c) => c.toUpperCase())));
     (DIC.FORA || []).forEach((f) => fora(f, f));
-    ENT = ent;
+    // Homònims (a la web d'Espanya n'hi ha molts: «Mieres», «Castejón»…): un sol nom porta al més poblat i ofereix
+    // els altres; amb la província o la comarca al costat («Mieres Girona», «Mieres (Asturias)») es tria aquell
+    const perK = {};
+    ent.forEach((e, k) => { if (e.tipus === "mun" && !e.nucli) (perK[e.k] = perK[e.k] || []).push(k); });
+    const fora_ = new Set();
+    Object.values(perK).forEach((ks) => {
+      const ms = [...new Set(ks.map((k) => ent[k].m))];
+      if (ms.length < 2) return;
+      ms.sort((x, y) => pobM(y) - pobM(x));
+      ks.forEach((k) => fora_.add(k));
+      ent.push({ ...ent[ks[0]], m: ms[0], parcial: true, homo: true, altres: ms.slice(1) });
+      ms.forEach((m) => add(`${ent[ks[0]].tk.join(" ")} ${m.comarca}`, { tipus: "mun", m }));
+    });
+    ENT = ent.filter((_, k) => !fora_.has(k));
 
     // Indicadors: municipals numèrics, per àrea (salut, policia, jutjats), virtuals i especials
     const base = IND.filter((i) => !i.cat && !i.el && (i.v || zonaDe(i)) && window.mapaApi.ok(i) && !(i.buit && i.buit()) && !(window.TERR && window.indBuit && window.indBuit(i)));
@@ -583,7 +596,7 @@
     const muns = [], coms = [], fora = [], nuclis = [], parcials = [];
     let prov = false;
     res.forEach((c) => {
-      if (c.e.tipus === "mun") { if (!muns.includes(c.e.m)) muns.push(c.e.m); if (c.e.nucli) nuclis.push([c.e.nucli, c.e.m]); if (c.e.parcial && c.e.altres.length) parcials.push({ s: c.s, n: c.n, m: c.e.m, altres: c.e.altres }); }
+      if (c.e.tipus === "mun") { if (!muns.includes(c.e.m)) muns.push(c.e.m); if (c.e.nucli) nuclis.push([c.e.nucli, c.e.m]); if (c.e.parcial && c.e.altres.length) parcials.push({ s: c.s, n: c.n, m: c.e.m, altres: c.e.altres, homo: c.e.homo }); }
       else if (c.e.tipus === "com") { if (!coms.includes(c.e.c)) coms.push(c.e.c); }
       else if (c.e.tipus === "prov") prov = true;
       else if (c.e.tipus === "fora") fora.push(c.e.nom);
@@ -1359,7 +1372,7 @@
     }
     if (nuclis) html = html.replace(/(<\/h3>)/, `$1${nuclis}`) || nuclis;
     // Nom parcial de més d'un municipi («Feliu»): s'agafa el més poblat i s'ofereixen els altres
-    const parc = q.parcials.map((p) => `<div class="pq-alt pq-parcial"><p>${tx("parcial", esc(q.tk.slice(p.s, p.s + p.n).join(" ")), esc(nomMun(p.m)))}</p>${p.altres.slice(0, 5).map((m) => `<button type="button" class="pq-xip" data-q="${esc([...q.tk.slice(0, p.s), nomMun(m), ...q.tk.slice(p.s + p.n)].join(" "))}">${esc(nomMun(m))}</button>`).join("")}</div>`).join("");
+    const parc = q.parcials.map((p) => `<div class="pq-alt pq-parcial"><p>${tx("parcial", esc(q.tk.slice(p.s, p.s + p.n).join(" ")), esc(p.homo ? `${nomMun(p.m)} (${p.m.comarca})` : nomMun(p.m)))}</p>${p.altres.slice(0, 5).map((m) => { const n = p.homo ? `${nomMun(m)} (${m.comarca})` : nomMun(m); return `<button type="button" class="pq-xip" data-q="${esc([...q.tk.slice(0, p.s), n, ...q.tk.slice(p.s + p.n)].join(" "))}">${esc(n)}</button>`; }).join("")}</div>`).join("");
     if (parc) html = /<\/h3>/.test(html) ? html.replace(/(<\/h3>)/, `$1${parc}`) : parc + html;
     if (i && !forcat && q.ignora.length && !i.especial && !["resum", "no", "fora", "elec"].includes(tipus)) html = html.replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("no_tinc", esc(q.ignora.join(" ")))}</p>`);
     if (q.perque && i) html = html.replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("perque")}</p>`);
