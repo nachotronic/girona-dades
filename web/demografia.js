@@ -115,7 +115,7 @@
   };
   // Catalunya en xifres: l'àmbit són les quatre províncies. Els textos escrits per a la província es reescriuen
   // (terrText de provincia.js) i el mapa d'Espanya ressalta les províncies catalanes.
-  const PROVS = window.TERR ? ["08", "17", "25", "43"] : ["17"];
+  const PROVS = window.TERR ? (TERR.id === "esp" ? [] : ["08", "17", "25", "43"]) : ["17"];
   if (window.TERR) {
     const terr = (t) => (window.terrText ? window.terrText(t) : t).replace(/(de la |la )?província de Girona/g, "Catalunya").replace(/(de la |la )?provincia de Girona/g, "Cataluña")
       .replace(/regió sanitària de Girona/g, "Catalunya").replace(/región sanitaria de Girona/g, "Cataluña");

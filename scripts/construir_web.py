@@ -1499,6 +1499,12 @@ def prov_territori(prov: dict) -> dict:
         AMBITO = ["17"]
     if len(AMBITO) <= 1:
         return prov
+    try:
+        from fuentes.ambito import ESPANA
+    except ImportError:
+        ESPANA = False
+    if ESPANA:
+        return prov_espanya(prov)
     res = {}
     for k, sp in prov.items():
         if k in PROV_NOMES_GIRONA or not isinstance(sp, dict):
@@ -1533,6 +1539,43 @@ def prov_territori(prov: dict) -> dict:
     # Infraccions per municipi (Interior): la barra de Catalunya ja és la de «gi»
     if "int_munis" in res:
         res["int_munis"] = {**res["int_munis"], "grups": [g for g in res["int_munis"].get("grups", []) if g.get("c") != "z:cat"]}
+    return res
+
+
+def prov_espanya(prov: dict) -> dict:
+    """Web de toda España: la serie «gi» de los gráficos pasa a ser la de España («esp»), sin Cataluña.
+
+    Los gráficos sin serie de España (solo Girona o Cataluña) se quitan, y las cifras absolutas (abs) se quedan
+    solo si tienen la de España.
+    """
+    res = {}
+    for k, sp in prov.items():
+        if k in PROV_NOMES_GIRONA or not isinstance(sp, dict) or sp.get("noms"):
+            continue
+        sp = dict(sp)
+        if sp.get("tipus") == "barres":
+            claus = sp.get("claus") or ["gi", "esp"]
+            gr = sp.get("grups") or []
+            if "esp" not in claus or not any(g.get("esp") is not None for g in gr):
+                continue
+            sp["grups"] = [{**{x: y for x, y in g.items() if x not in ("cat", "esp")}, "gi": g.get("esp")} for g in gr]
+            sp["claus"] = [c for c in claus if c not in ("cat", "esp")] or ["gi"]
+            if "gi" not in sp["claus"]:
+                sp["claus"] = ["gi"] + sp["claus"]
+        else:
+            ser = sp.get("series") or {}
+            if not ser.get("esp"):
+                continue
+            sp["series"] = {**{x: y for x, y in ser.items() if x not in ("gi", "cat", "esp")}, "gi": ser["esp"]}
+        a = sp.get("abs")
+        if a is not None:
+            if isinstance(a, dict) and a.get("esp") is not None:
+                sp["abs"] = {"gi": a["esp"]}
+            else:
+                del sp["abs"]
+        res[k] = sp
+    if "int_munis" in res:
+        res["int_munis"] = {**res["int_munis"], "grups": [g for g in res["int_munis"].get("grups", []) if g.get("c") not in ("z:cat", "z:esp")]}
     return res
 
 

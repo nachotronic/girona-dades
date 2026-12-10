@@ -550,7 +550,7 @@
   const nomGrup = (g, c) => EXT.grup.reduce((r, f) => r || f(g, c), null) || nomGrup0(g, c);
   const nomGrup0 = (g, c) => (c && /^a[sn]:/.test(c) ? tp("ag")[c.slice(3)] || g : c && c.startsWith("ae:") ? `${c.slice(3)} ${tp("anys_edat")}` : c && c.startsWith("cu:") ? tp("cu")[c.slice(3)] || g : c && c.startsWith("hu:") ? tp("hu")[c.slice(3)] || g : c && c.startsWith("esca:") ? (ESCA[c.slice(5)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("sem:") ? (SEM[c.slice(4)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("tt:") ? tp("tt")[c.slice(3)] || g : c && c.startsWith("cti:") ? tp("ct")[c.slice(4)] || g : c && c.startsWith("mes:") ? tp("mesos_c")[+c.slice(4) - 1] : c && c.startsWith("or:") ? (ORIG[c.slice(3)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("atc:") ? (ATC[c.slice(4)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("mo:") ? (MO[c.slice(3)] || [g, g])[LANG === "ca" ? 0 : 1] : c && c.startsWith("z:") ? tp("z_" + c.slice(2)) : c && c.startsWith("pais:") ? nomPais(c.slice(5)) : c && MATERIES[c] ? MATERIES[c][LANG === "ca" ? 0 : 1] : c && CAUSES[c] ? CAUSES[c][LANG === "ca" ? 0 : 1] : LANG === "ca" ? GRUPS_CA[g] || g : GRUPS_ES[g] || g);
   const PROVS_CAT = { bcn: "Barcelona", lle: "Lleida", tar: "Tarragona" };
-  const nomSerie = (sp, k) => (sp.noms ? tp(sp.noms + "_noms")[k] : window.TERR && k === "gi" ? (LANG === "es" ? "Cataluña" : "Catalunya") : tp(k) || PROVS_CAT[k] || k);
+  const nomSerie = (sp, k) => (sp.noms ? tp(sp.noms + "_noms")[k] : window.TERR && k === "gi" ? (TERR.id === "esp" ? (LANG === "es" ? "España" : "Espanya") : LANG === "es" ? "Cataluña" : "Catalunya") : tp(k) || PROVS_CAT[k] || k);
   const unitat = (sp) => (sp.u === "%" ? " %" : sp.u === "€" ? " €" : sp.u === "M" ? " M" : sp.u === "dies" ? " " + tp("dies") : sp.u === "W" ? " W" : sp.u === "m²" ? " m²" : "");
   const etiqueta = (e) => {
     const m = /^(\d{4})-(\d{2})$/.exec(e); if (m) return `${tp("mesos")[+m[2] - 1]} ${m[1]}`;
@@ -736,8 +736,13 @@
   // i es treu la comparació amb Catalunya, que seria la mateixa xifra.
   const terrText = (t) => {
     if (!window.TERR || !t) return t;
-    const ca = LANG !== "es", C = ca ? "Catalunya" : "Cataluña";
-    const CC = "(?:Catalunya|Cataluña)", N = "(?:[^.,;<]|[.,](?=\\d))";
+    const r = terrText1(t, "(?:Catalunya|Cataluña)", LANG !== "es" ? "Catalunya" : "Cataluña");
+    if (TERR.id !== "esp") return r;
+    // Web de España: lo que ahora dice Cataluña es España, y la comparación con España sobra
+    return terrText1(r.replace(/Catalunya/g, "Espanya").replace(/Cataluña/g, "España"), "(?:Espanya|España)", LANG !== "es" ? "Espanya" : "España");
+  };
+  const terrText1 = (t, CC, C) => {
+    const N = "(?:[^.,;<]|[.,](?=\\d))";
     const re = (x, f = "g") => new RegExp(x, f);
     return String(t)
       // «… frente al 4,8 % en Cataluña y el 4,1 % en España» → «… frente al 4,1 % en España»
@@ -774,6 +779,12 @@
       if (!nn || !/Prov[ií]ncia de Girona/.test(nn.gi || "")) return sp;
       sp = { ...sp };
       delete sp.noms;
+    }
+    if (TERR.id === "esp") {
+      // «gi» ya es España (prov_espanya en construir_web.py)
+      if (sp.tipus === "barres") return { ...sp, claus: (sp.claus || ["gi", "esp"]).filter((k) => k !== "cat" && k !== "esp") };
+      if (sp.series) { const series = { ...sp.series }; delete series.cat; delete series.esp; return { ...sp, series }; }
+      return sp;
     }
     if (sp.tipus === "barres") return sp.claus && sp.claus.includes("gi") && sp.claus.includes("cat") ? { ...sp, claus: sp.claus.filter((k) => k !== "cat") } : sp;
     if (sp.series && sp.series.gi && sp.series.cat) { const series = { ...sp.series }; delete series.cat; return { ...sp, series }; }
