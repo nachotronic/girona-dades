@@ -40,9 +40,12 @@ def ca_aia(host: str) -> str:
 
 
 def get(url: str, *, reintentos: int = 3, pausa: float = 0.0, **kw) -> requests.Response:
-    """GET con reintentos y espera exponencial. Si falla el certificado por falta del intermedio, se completa (ca_aia)."""
+    """GET con reintentos y espera exponencial. Si falla el certificado por falta del intermedio, se completa (ca_aia).
+    El INE (servicios.ine.es) responde 503 cuando se le piden muchas tablas seguidas: entonces se espera más y se
+    insiste hasta 6 veces."""
     kw.setdefault("timeout", 120)
-    for intento in range(reintentos):
+    intento = 0
+    while True:
         try:
             try:
                 r = _sesion.get(url, **kw)
@@ -56,11 +59,12 @@ def get(url: str, *, reintentos: int = 3, pausa: float = 0.0, **kw) -> requests.
             if pausa:
                 time.sleep(pausa)
             return r
-        except requests.RequestException:
-            if intento == reintentos - 1:
+        except requests.RequestException as e:
+            satur = getattr(getattr(e, "response", None), "status_code", None) in (429, 503)
+            intento += 1
+            if intento >= (max(reintentos, 6) if satur else reintentos):
                 raise
-            time.sleep(2 ** (intento + 1))
-    raise RuntimeError("inalcanzable")
+            time.sleep(30 * intento if satur else 2 ** intento)
 
 
 def fi_font(segons: float) -> float:
@@ -82,7 +86,15 @@ def post(url: str, data: dict, **kw) -> requests.Response:
 
 def descargar(url: str, destino: pathlib.Path, **kw) -> pathlib.Path:
     destino.parent.mkdir(parents=True, exist_ok=True)
-    with _sesion.get(url, stream=True, timeout=kw.pop("timeout", 300), **kw) as r:
+    timeout = kw.pop("timeout", 300)
+    try:
+        r = _sesion.get(url, stream=True, timeout=timeout, **kw)
+    except requests.exceptions.SSLError:
+        if "verify" in kw:
+            raise
+        from urllib.parse import urlparse
+        r = _sesion.get(url, stream=True, timeout=timeout, verify=ca_aia(urlparse(url).hostname), **kw)
+    with r:
         r.raise_for_status()
         with open(destino, "wb") as f:
             for trozo in r.iter_content(1 << 20):
