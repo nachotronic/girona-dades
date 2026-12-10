@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import glob
+import functools
 import json
 import os
 import math
@@ -120,8 +121,25 @@ def compraventas(codigo="34010210"):
     return res
 
 
+@functools.lru_cache(maxsize=4)
+def lee_atlas(fichero):
+    """Tabla del Atlas de renta: un fichero o, en la web de España, uno por provincia (<id>_<PP>.csv.gz)."""
+    ruta = P / "ine" / "atlas_renta" / fichero
+    if ruta.exists():
+        return pd.read_csv(ruta, dtype=str)
+    trozos = sorted(ruta.parent.glob(fichero.replace(".csv.gz", "_*.csv.gz")))
+    if not trozos:
+        raise FileNotFoundError(ruta)
+    return pd.concat([pd.read_csv(f, dtype=str) for f in trozos], ignore_index=True)
+
+
+def hay_atlas(fichero):
+    ruta = P / "ine" / "atlas_renta" / fichero
+    return ruta.exists() or any(ruta.parent.glob(fichero.replace(".csv.gz", "_*.csv.gz")))
+
+
 def atlas(fichero, indicador):
-    d = pd.read_csv(P / "ine" / "atlas_renta" / fichero, dtype=str)
+    d = lee_atlas(fichero)
     col = d.columns[3]
     d = d[d["Distritos"].isna() & d["Secciones"].isna() & (d[col] == indicador)]
     res = {}
@@ -146,9 +164,9 @@ def catastro():
 
 
 def atlas_secciones(fichero, indicador, anyo="2024"):
-    if not (P / "ine" / "atlas_renta" / fichero).exists():
+    if not hay_atlas(fichero):
         return {}
-    d = pd.read_csv(P / "ine" / "atlas_renta" / fichero, dtype=str)
+    d = lee_atlas(fichero)
     col = d.columns[3]
     d = d[d["Secciones"].notna() & (d[col] == indicador) & (d["Periodo"] == anyo)]
     return {f["Secciones"][:10]: num(f["Total"]) for _, f in d.iterrows()}
@@ -230,12 +248,11 @@ def atlas_extra():
     """Devuelve ({ine: {clave: v}}, {cusec: {clave: v}}, {clave: año})."""
     mun, sec, anys = {}, {}, {}
     for clave, (fichero, filtros, dec) in ATLAS_EXTRA.items():
-        ruta = P / "ine" / "atlas_renta" / fichero
-        if not ruta.exists():
-            print(f"AVISO: falta {ruta}")
+        if not hay_atlas(fichero):
+            print(f"AVISO: falta {fichero}")
             continue
         if fichero not in _CACHE_ATLAS:
-            _CACHE_ATLAS[fichero] = pd.read_csv(ruta, dtype=str)
+            _CACHE_ATLAS[fichero] = lee_atlas(fichero)
         d = _CACHE_ATLAS[fichero]
         for i, v in filtros.items():
             d = d[d[d.columns[i]] == v]
@@ -3767,7 +3784,9 @@ def main():
     print(f"seccions.json: {len(sec)} secciones")
     # Coyuntura (mensual y trimestral), en un fichero aparte
     import conjuntura_web
-    emex = pd.read_csv(P / "emex" / "emex_municipis.csv.gz", dtype=str)
+    fe = P / "emex" / "emex_municipis.csv.gz"
+    # Sin EMEX (Idescat; web de España) no hay población de 15 a 64 años por municipio
+    emex = pd.read_csv(fe, dtype=str) if fe.exists() else pd.DataFrame(columns=["id", "ine", "mun", "cat"])
     e27 = emex[emex["id"] == "f27"]
     pob1564 = dict(zip(e27["ine"].str.zfill(5), pd.to_numeric(e27["mun"], errors="coerce")))
     cj = conjuntura_web.construir(municipios, pob1564)
