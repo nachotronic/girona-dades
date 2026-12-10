@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-09 21:03 UTC
+Última ejecución: 2026-12-10 08:13 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -75,24 +75,20 @@
 | comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-08 07:35 | 2026-12-08 07:35 | mensual/trimestral/semestral |
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-04 21:30 | 2026-12-04 21:30 | setmanal |
 | placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-06 21:17 | 2026-12-06 21:17 | setmanal |
+| antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-10 08:12 | 2026-12-10 08:12 | biennal |
 
 ## Detalle de la última ejecución
 
-### carburants: error (566 s)
+### antifrau: ok (51 s)
 
 ```
-Traceback (most recent call last):
-  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 286, in main
-    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
-    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
-    return _json_sede(url, intents)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
-curl: (22) The requested URL returned error: 503
-curl: (22) Th
-
+Antifrau (REO del CEO): 9 estudios de corrupción, 1 con microdatos por provincia: 1116
+REO620: sin microdatos (HTTPError)
+REO708: sin microdatos (HTTPError)
+REO759: sin microdatos (HTTPError)
+REO837: sin microdatos (HTTPError)
+REO909: microdatos sin PROVINCIA
+REO1042: sin microdatos (HTTPError)
+REO1043: sin microdatos (HTTPError)
+REO1175: sin microdatos (HTTPError)
 ```

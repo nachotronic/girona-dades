@@ -34,6 +34,15 @@
   "durada": 186,
   "resum": "253 zones de bany a Catalunya, 83 a Girona (3 interiors); classificació 2007-2025 (4368 files); 4199 mostres a Girona"
  },
+ "antifrau": {
+  "estat": "ok",
+  "intent": "2026-12-10T08:12:17Z",
+  "ok": "2026-12-10T08:12:17Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 51,
+  "resum": "Antifrau (REO del CEO): 9 estudios de corrupción, 1 con microdatos por provincia: 1116\nREO620: sin microdatos (HTTPError)\nREO708: sin microdatos (HTTPError)\nREO759: sin microdatos (HTTPError)\nREO837: sin microdatos (HTTPError)\nREO909: microdatos sin PROVINCIA\nREO1042: sin microdatos (HTTPError)\nREO1043: sin microdatos (HTTPError)\nREO1175: sin microdatos (HTTPError)"
+ },
  "anuari_aeat": {
   "estat": "ok",
   "intent": "2026-11-30T15:30:27Z",
