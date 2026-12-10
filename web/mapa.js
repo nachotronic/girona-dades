@@ -2478,7 +2478,7 @@
       (estret ? ROTULS_MOBIL : ROTULS).forEach((nom) => {
         const m = D.municipios.find((x) => x.nom === nom); if (!m) return;
         const f = geoMun.features.find((x) => x.properties.ine === m.ine); if (!f) return;
-        const e = document.createElement("div"); e.className = "etiq-mapa"; e.textContent = nom;
+        const e = document.createElement("div"); e.className = "etiq-mapa"; e.textContent = nom.replace(/^(.+), (\S+)$/, (_, a, b) => b.endsWith("'") ? b + a : b + " " + a);
         new maplibregl.Marker({ element: e }).setLngLat(centre(f)).addTo(mapa);
       });
     });
