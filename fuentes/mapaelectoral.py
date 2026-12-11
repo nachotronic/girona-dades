@@ -95,8 +95,33 @@ def _bloc(fam: str, tipus: str) -> str:
     return "Locals" if tipus == "M" and fam == "OTROS" else "Altres"
 
 
+_ENLLACOS: dict = {}
+
+
+def _url(nom: str) -> str:
+    """La carpeta de descargas cambia con cada elección (generales-2026/descargas/...): se buscan los enlaces .csv
+    en la página de metodología y en la portada; si no aparece, la dirección de siempre."""
+    if not _ENLLACOS:
+        import urllib.parse
+        for pag in ("https://mapaelectoral.es/generales-2026/metodologia.html", "https://mapaelectoral.es/", "https://mapaelectoral.es/descargas/"):
+            try:
+                html = get(pag, timeout=60, reintentos=1).text
+            except Exception:  # noqa: BLE001
+                continue
+            for h in re.findall(r'href="([^"]+\.csv(?:\.gz)?)"', html):
+                u = urllib.parse.urljoin(pag, h)
+                _ENLLACOS.setdefault(u.rsplit("/", 1)[-1], u)
+        _ENLLACOS.setdefault("_", "")
+    return _ENLLACOS.get(nom) or BASE + nom
+
+
 def _llegeix(nom: str) -> pd.DataFrame:
-    df = pd.read_csv(io.BytesIO(get(BASE + nom, timeout=600).content), dtype={"mun_code": str, "tract_code": str}, low_memory=False)
+    url = _url(nom)
+    try:
+        r = get(url, timeout=600)
+    except Exception as e:
+        raise RuntimeError(f"{nom}: {e}; enlaces .csv encontrados: {sorted(k for k in _ENLLACOS if k != '_')[:30]}") from e
+    df = pd.read_csv(io.BytesIO(r.content), dtype={"mun_code": str, "tract_code": str}, low_memory=False)
     df["mun_code"] = df["mun_code"].str.zfill(5)
     return df[df["mun_code"].str[:2].isin(AMBITO if ESPANA else CATALUNYA)].copy()
 

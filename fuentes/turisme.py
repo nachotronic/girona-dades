@@ -287,7 +287,8 @@ def movils_csv() -> tuple[pd.DataFrame, list[str]]:
     for clau, (taula, gorig_nom) in MOVILS.items():
         try:
             grups = get(f"{INE}/GRUPOS_TABLA/{taula}").json()
-            gorig = next(g for g in grups if g["Nombre"] == gorig_nom)
+            lin.append(f"Telefonía móvil {clau} ({taula}): grupos {[(g.get('Id'), g.get('Nombre')) for g in grups] if isinstance(grups, list) else str(grups)[:200]}")
+            gorig = next(g for g in grups if g["Nombre"] == gorig_nom or ("origen" in gorig_nom and "origen" in g["Nombre"].lower()) or ("residencia" in gorig_nom and "residencia" in g["Nombre"].lower()))
             gprov = next(g for g in grups if "rovincia" in g["Nombre"] and g["Id"] != gorig["Id"] and "origen" not in g["Nombre"].lower())
             vprov = [v for v in get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gprov['Id']}").json() if str(v.get("Codigo", "")).zfill(2) in AMBITO]
             vorig = [v for v in get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gorig['Id']}").json() if v.get("Nombre") in ORIGENS]
