@@ -16,7 +16,7 @@ import urllib.parse
 
 import pandas as pd
 
-from .ambito import AMBITO, PROVINCIAS
+from .ambito import AMBITO, ESPANA, PROVINCIAS
 from .comun import PROC, RAW, carpeta, descargar, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -128,7 +128,8 @@ def _cobertura(d) -> str:
 def ejecutar() -> str:
     d = carpeta("energia")
     lineas = []
-    for f in (_certificats, _recarrega, _cobertura):
+    # Certificados y puntos de recarga son de la Generalitat: en la web de España solo saldría Cataluña
+    for f in ((_cobertura,) if ESPANA else (_certificats, _recarrega, _cobertura)):
         try:
             lineas.append(f(d))
         except Exception as e:  # noqa: BLE001
