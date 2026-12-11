@@ -1741,6 +1741,8 @@
   const zonaEl = (props) => { const d = elDades(); return !d ? null : nivell === "mun" ? d.mun[props.ine] : d.sec[props.cusec]; };
   // Una candidatura o bloque que no se presentó en la convocatoria elegida
   const absent = (i) => i.bloc && elInfo() && !elInfo().b.includes(i.bloc);
+  // Otras webs (España): partidos que no salen en ninguna convocatoria (Lliga, Dretes... de la República en Cataluña), fuera del menú
+  const maiBloc = (i) => !!(window.TERR && i.bloc && EL && !EL.conv.some((c) => (c.b || []).includes(i.bloc)));
 
   // Cortes por cuantiles, redondeados a una cifra "limpia" para que la leyenda se lea bien
   function quantils(valors) {
@@ -2054,8 +2056,8 @@
     if (temaBuit(tema)) { const tm = TEMES.find((x) => !temaBuit(x.id)); if (tm) tema = tm.id; }
     const temes = TEMES.filter((tm) => !temaBuit(tm.id)).map((tm) => `<button type="button" class="tema" data-tema="${tm.id}" aria-pressed="${!q && tm.id === tema}">${tm[LANG]}</button>`).join("");
     const llista = q
-      ? IND.filter((i) => !buitI(i) && normal([...i.ca, ...i.es].join(" ")).includes(q))
-      : IND.filter((i) => !buitI(i) && i.tema === tema);
+      ? IND.filter((i) => !buitI(i) && !maiBloc(i) && normal([...i.ca, ...i.es].join(" ")).includes(q))
+      : IND.filter((i) => !buitI(i) && !maiBloc(i) && i.tema === tema);
     const xips = llista.map((i) => {
       const ok = NIVELLS.some((n) => disponible(i, n)) && !absent(i);
       const pref = q ? `<span class="xip-tema">${TEMES.find((tm) => tm.id === i.tema)[LANG]}</span>` : "";
@@ -2434,7 +2436,8 @@
     ok: (i) => NIVELLS.some((n) => disponible(i, n)) && !absent(i),
     llegenda: () => { if (ind) llegenda(); },
     get ind() { return ind; }, get nivell() { return nivell; }, get any() { return anySel; }, get fixat() { return fixat; }, get mapa() { return mapa; },
-    tria(id) { const i = IND.find((x) => x.id === id); if (!i) return; consulta = ""; const c = document.getElementById("cerca-ind"); if (c) c.value = ""; return tria(i); },
+    // Si el mapa aún no ha cargado (en España, el contorno de los municipios tarda), se espera
+    async tria(id) { const i = IND.find((x) => x.id === id); if (!i) return; consulta = ""; const c = document.getElementById("cerca-ind"); if (c) c.value = ""; if (!geoMun && typeof maplibregl !== "undefined") await window.mapaLlest; return tria(i); },
     // Para pregunta.js: área (de salud, policial, judicial, de Agents Rurals) de un municipio y nombres de las áreas
     // Comarca: la del municipio. Estaciones de aire y meteorológicas: la que lo cubre o, si no, la más cercana con dato (hasta `max` km)
     async area(n, ine, te) {

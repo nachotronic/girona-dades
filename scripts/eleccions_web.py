@@ -20,6 +20,17 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 P = RAIZ / "data" / "processed" / "eleccions"
 PME = RAIZ / "data" / "processed" / "mapaelectoral"
 
+# Web de España (en castellano): siglas y nombres que Mapa Electoral guarda en catalán
+try:
+    import sys
+    sys.path.insert(0, str(RAIZ))
+    from fuentes.ambito import ESPANA
+except Exception:  # noqa: BLE001
+    ESPANA = False
+SIGLES_ES = {"Altres": "Otros", "Locals i altres": "Locales y otros"}
+DENOM_ES = {"Partit Popular": "Partido Popular", "Alianza Popular i coalicions": "Alianza Popular y coaliciones",
+            "Altres candidatures": "Otras candidaturas", "Llistes locals i altres candidatures": "Listas locales y otras candidaturas"}
+
 TIPUS = {
     "A": {"ca": "Parlament", "es": "Parlament"},
     "G": {"ca": "Congrés", "es": "Congreso"},
@@ -107,7 +118,10 @@ def convocatoria(ident: str, P: pathlib.Path = P) -> dict | None:
     idx = {k: i for i, k in enumerate(cands)}
     v["denominacio"] = v["denominacio"].fillna("")
     denom = v.drop_duplicates(["sigles", "bloc"]).set_index(["sigles", "bloc"])["denominacio"].to_dict()
-    c = [[s, b] + ([str(denom.get((s, b)) or "")] if tipus != "M" else []) for s, b in cands]
+    if ESPANA:
+        c = [[SIGLES_ES.get(s, s), b] + ([DENOM_ES.get(str(denom.get((s, b)) or ""), str(denom.get((s, b)) or ""))] if tipus != "M" else []) for s, b in cands]
+    else:
+        c = [[s, b] + ([str(denom.get((s, b)) or "")] if tipus != "M" else []) for s, b in cands]
 
     # Vectorizado: con toda España son ~45.000 zonas por convocatoria
     pz = p.drop_duplicates("z").set_index("z")
