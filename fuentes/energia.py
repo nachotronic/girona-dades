@@ -16,7 +16,7 @@ import urllib.parse
 
 import pandas as pd
 
-from .ambito import AMBITO
+from .ambito import AMBITO, PROVINCIAS
 from .comun import PROC, RAW, carpeta, descargar, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -95,10 +95,16 @@ def _cobertura(d) -> str:
                 ine = cm.str.zfill(5)
             else:
                 # Sense codi de província: es dedueix del nom de la província
-                pv = t["Provincia"].astype(str)
-                cp = pd.Series(None, index=t.index, dtype=object)
-                for codi, rx in (("08", r"(?i)barcelona"), ("17", r"(?i)girona|gerona"), ("25", r"(?i)lleida|l[eé]rida"), ("43", r"(?i)tarragona")):
-                    cp[pv.str.contains(rx)] = codi
+                from .comun import normaliza
+                noms_p = {}
+                for codi, o in PROVINCIAS.items():
+                    for n_ in [o["nom"], *o.get("alt", []), *o["nom"].split("/")]:
+                        noms_p[normaliza(n_)] = codi
+                    if ", " in o["nom"]:
+                        a, b = o["nom"].split(", ", 1)
+                        noms_p[normaliza(f"{b} {a}")] = codi
+                noms_p.update({normaliza("Gerona"): "17", normaliza("Lérida"): "25", normaliza("Orense"): "32", normaliza("La Coruña"): "15"})
+                cp = t["Provincia"].astype(str).map(lambda x: noms_p.get(normaliza(x.strip())))
                 ine = cp + cm.str.zfill(3)
             t["ine"] = ine
             t = t[t["ine"].fillna("").str[:2].isin(AMBITO) & t["ine"].fillna("").str.match(r"^\d{5}$")]
