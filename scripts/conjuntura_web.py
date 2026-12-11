@@ -502,8 +502,20 @@ def construir(municipios: list[dict], pob1564: dict) -> dict:
         for c in ("contrib", "subsidi", "rai"):
             if c in tp:
                 prov["prest_" + c] = {"per": "m", "gi": arr(tp[c].dropna().to_dict(), M)}
-    from fuentes.ambito import AMBITO
-    if len(AMBITO) > 1:
+    from fuentes.ambito import AMBITO, ESPANA
+    if ESPANA:
+        # Web de España: el territorio es España (la serie «esp»); «gi» sería toda España por
+        # fuentes provinciales o solo Girona por las del INE, y «cat» no toca.
+        for k in ("hip", "hip_imp", "aena", "extra"):
+            prov.pop(k, None)
+        for k in list(prov):
+            esp = prov[k].pop("esp", None)
+            prov[k].pop("cat", None)
+            if esp and any(v is not None for v in esp):
+                prov[k]["gi"] = esp
+            elif k not in ("atur", "contr", "dtes", "indef"):
+                prov.pop(k)  # series del INE con la etiqueta de Girona
+    elif len(AMBITO) > 1:
         # Web de Catalunya: el territorio es Catalunya. Donde hay serie de Catalunya, esa es la buena
         # (las de «gi» de fuentes provinciales serían Girona); se quita la comparación consigo misma.
         for k in ("hip", "hip_imp", "aena", "extra"):  # solo existen para la provincia de Girona

@@ -14,10 +14,53 @@ import pandas as pd
 
 from .comun import RAW, carpeta, get, normaliza
 from .territorio import municipios
-from .ambito import AMBITO
+from .ambito import AMBITO, ESPANA
 
 API = "https://servicios.ine.es/wstempus/js/ES"
 CSV = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{id}.csv"
+
+
+# Nombre de cada tabla del Atlas -> id de la de Girona, que da nombre al fichero
+CANON = {
+    "Indicadores de renta media y mediana": 31016,
+    "Distribución por fuente de ingresos": 31017,
+    "Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo": 31018,
+    "Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad": 31019,
+    "Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad": 31020,
+    "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo": 31021,
+    "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad": 31022,
+    "Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad": 31023,
+    "Índice de Gini y Distribución de la renta P80/P20": 37697,
+    "Indicadores demográficos": 31024,
+}
+
+
+def _ejecutar_espana(salida) -> str:
+    """Toda España: se bajan todas las tablas del Atlas (una por provincia y tema) y la provincia se lee de los
+    códigos de municipio de cada fichero. Una sola consulta a la API del INE (que corta con 503 si se le piden
+    muchas); los ficheros vienen de www.ine.es. Se guarda un fichero por provincia: <id de Girona>_<PP>.csv.gz."""
+    tablas = sorted((t for t in get(f"{API}/TABLAS_OPERACION/ADRH").json() if t["Nombre"].strip() in CANON), key=lambda t: t["Id"])
+    lineas, n = [f"{len(tablas)} tablas del Atlas"], {}
+    for t in tablas:
+        canon = CANON[t["Nombre"].strip()]
+        try:
+            r = get(CSV.format(id=t["Id"]), timeout=900)
+            d = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig")
+            cod = d["Municipios"].dropna().str[:2]
+            cod = cod[cod.str.isdigit()]
+            if cod.empty:
+                continue
+            prov = cod.mode().iloc[0]
+            if prov not in AMBITO:
+                continue
+            d.to_csv(salida / f"{canon}_{prov}.csv.gz", index=False, compression="gzip")
+            n.setdefault(canon, set()).add(prov)
+        except Exception as e:  # noqa: BLE001
+            lineas.append(f"{t['Id']}: ERROR {type(e).__name__}: {str(e)[:120]}")
+    for canon, ps in sorted(n.items()):
+        falten = sorted(set(AMBITO) - ps)
+        lineas.append(f"{canon}: {len(ps)} provincias" + (f" (sin {', '.join(falten)})" if falten else ""))
+    return "\n".join(lineas)
 
 
 def _tablas(salida) -> list[dict]:
@@ -72,6 +115,8 @@ def _completa(tablas: list[dict], salida) -> list[dict]:
 
 def ejecutar() -> str:
     salida = carpeta("ine", "atlas_renta")
+    if ESPANA:
+        return _ejecutar_espana(salida)
     tablas = _tablas(salida)
     for t in tablas:
         t.setdefault("prov", "17")
@@ -90,7 +135,8 @@ def ejecutar() -> str:
                 r = get(CSV.format(id=t["id"]), timeout=900)
                 (RAW / "ine").mkdir(parents=True, exist_ok=True)
                 (RAW / "ine" / f"{t['id']}.csv").write_bytes(r.content)
-                trozos.append(pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig"))
+                d = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig")
+                trozos.append(d)
             except Exception as e:  # noqa: BLE001
                 lineas.append(f"{t['id']} ({t['prov']}): ERROR {type(e).__name__}: {str(e)[:120]}")
         if trozos:

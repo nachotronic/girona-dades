@@ -4,6 +4,7 @@ Se elige con la variable de entorno AMBITO (códigos INE de provincia separados 
 Por defecto es Girona ("17"), así que sin la variable todo se comporta como hasta ahora.
   AMBITO=17               Girona
   AMBITO=08,17,25,43      Cataluña
+  AMBITO=todas            España (las 52 provincias)
 
 La clave "gi" de los ficheros de agregados sigue significando «el total del ámbito» para
 no romper construir_web.py; se renombrará cuando la web sepa trabajar con varias provincias.
@@ -15,19 +16,80 @@ import os
 import pandas as pd
 
 PROVINCIAS = {
+    "01": {"nom": "Araba/Álava", "ccaa": "16", "dgt": "VI", "alt": ["Álava", "Araba", "Alava"]},
+    "02": {"nom": "Albacete", "ccaa": "08", "dgt": "AB"},
+    "03": {"nom": "Alicante/Alacant", "ccaa": "10", "dgt": "A", "alt": ["Alicante", "Alacant"]},
+    "04": {"nom": "Almería", "ccaa": "01", "dgt": "AL", "alt": ["Almeria"]},
+    "05": {"nom": "Ávila", "ccaa": "07", "dgt": "AV", "alt": ["Avila"]},
+    "06": {"nom": "Badajoz", "ccaa": "11", "dgt": "BA"},
+    "07": {"nom": "Balears, Illes", "ccaa": "04", "dgt": "IB", "alt": ["Illes Balears", "Islas Baleares", "Baleares", "Balears"], "dgt_alt": ["PM"]},
     "08": {"nom": "Barcelona", "ccaa": "09", "dgt": "B"},
+    "09": {"nom": "Burgos", "ccaa": "07", "dgt": "BU"},
+    "10": {"nom": "Cáceres", "ccaa": "11", "dgt": "CC", "alt": ["Caceres"]},
+    "11": {"nom": "Cádiz", "ccaa": "01", "dgt": "CA", "alt": ["Cadiz"]},
+    "12": {"nom": "Castellón/Castelló", "ccaa": "10", "dgt": "CS", "alt": ["Castellón", "Castelló", "Castellon"]},
+    "13": {"nom": "Ciudad Real", "ccaa": "08", "dgt": "CR"},
+    "14": {"nom": "Córdoba", "ccaa": "01", "dgt": "CO", "alt": ["Cordoba"]},
+    "15": {"nom": "Coruña, A", "ccaa": "12", "dgt": "C", "alt": ["A Coruña", "La Coruña", "Coruña"]},
+    "16": {"nom": "Cuenca", "ccaa": "08", "dgt": "CU"},
     "17": {"nom": "Girona", "ccaa": "09", "dgt": "GI", "alt": ["Gerona"]},
+    "18": {"nom": "Granada", "ccaa": "01", "dgt": "GR"},
+    "19": {"nom": "Guadalajara", "ccaa": "08", "dgt": "GU"},
+    "20": {"nom": "Gipuzkoa", "ccaa": "16", "dgt": "SS", "alt": ["Guipúzcoa", "Guipuzcoa"]},
+    "21": {"nom": "Huelva", "ccaa": "01", "dgt": "H"},
+    "22": {"nom": "Huesca", "ccaa": "02", "dgt": "HU"},
+    "23": {"nom": "Jaén", "ccaa": "01", "dgt": "J", "alt": ["Jaen"]},
+    "24": {"nom": "León", "ccaa": "07", "dgt": "LE", "alt": ["Leon"]},
     "25": {"nom": "Lleida", "ccaa": "09", "dgt": "L", "alt": ["Lérida"]},
+    "26": {"nom": "Rioja, La", "ccaa": "17", "dgt": "LO", "alt": ["La Rioja", "Rioja"]},
+    "27": {"nom": "Lugo", "ccaa": "12", "dgt": "LU"},
+    "28": {"nom": "Madrid", "ccaa": "13", "dgt": "M"},
+    "29": {"nom": "Málaga", "ccaa": "01", "dgt": "MA", "alt": ["Malaga"]},
+    "30": {"nom": "Murcia", "ccaa": "14", "dgt": "MU"},
+    "31": {"nom": "Navarra", "ccaa": "15", "dgt": "NA", "alt": ["Nafarroa"]},
+    "32": {"nom": "Ourense", "ccaa": "12", "dgt": "OU", "alt": ["Orense"], "dgt_alt": ["OR"]},
+    "33": {"nom": "Asturias", "ccaa": "03", "dgt": "O"},
+    "34": {"nom": "Palencia", "ccaa": "07", "dgt": "P"},
+    "35": {"nom": "Palmas, Las", "ccaa": "05", "dgt": "GC", "alt": ["Las Palmas"]},
+    "36": {"nom": "Pontevedra", "ccaa": "12", "dgt": "PO"},
+    "37": {"nom": "Salamanca", "ccaa": "07", "dgt": "SA"},
+    "38": {"nom": "Santa Cruz de Tenerife", "ccaa": "05", "dgt": "TF", "alt": ["S.C. Tenerife", "Tenerife"]},
+    "39": {"nom": "Cantabria", "ccaa": "06", "dgt": "S"},
+    "40": {"nom": "Segovia", "ccaa": "07", "dgt": "SG"},
+    "41": {"nom": "Sevilla", "ccaa": "01", "dgt": "SE"},
+    "42": {"nom": "Soria", "ccaa": "07", "dgt": "SO"},
     "43": {"nom": "Tarragona", "ccaa": "09", "dgt": "T"},
+    "44": {"nom": "Teruel", "ccaa": "02", "dgt": "TE"},
+    "45": {"nom": "Toledo", "ccaa": "08", "dgt": "TO"},
+    "46": {"nom": "Valencia/València", "ccaa": "10", "dgt": "V", "alt": ["Valencia", "València"]},
+    "47": {"nom": "Valladolid", "ccaa": "07", "dgt": "VA"},
+    "48": {"nom": "Bizkaia", "ccaa": "16", "dgt": "BI", "alt": ["Vizcaya"]},
+    "49": {"nom": "Zamora", "ccaa": "07", "dgt": "ZA"},
+    "50": {"nom": "Zaragoza", "ccaa": "02", "dgt": "Z"},
+    "51": {"nom": "Ceuta", "ccaa": "18", "dgt": "CE"},
+    "52": {"nom": "Melilla", "ccaa": "19", "dgt": "ML"},
 }
 
-AMBITO: list[str] = [p.strip().zfill(2) for p in os.environ.get("AMBITO", "17").split(",") if p.strip()]
+_amb = os.environ.get("AMBITO", "17").strip()
+AMBITO: list[str] = sorted(PROVINCIAS) if _amb.lower() in ("todas", "es", "espana", "españa") else [p.strip().zfill(2) for p in _amb.split(",") if p.strip()]
 desconocidas = [p for p in AMBITO if p not in PROVINCIAS]
 if desconocidas:
     raise ValueError(f"AMBITO con provincias no configuradas: {desconocidas}")
 
 CCAA = sorted({PROVINCIAS[p]["ccaa"] for p in AMBITO})
-NOMBRE = "Girona" if AMBITO == ["17"] else ("Catalunya" if sorted(AMBITO) == ["08", "17", "25", "43"] else ", ".join(PROVINCIAS[p]["nom"] for p in AMBITO))
+NOMBRE = ("Girona" if AMBITO == ["17"] else "Catalunya" if sorted(AMBITO) == ["08", "17", "25", "43"]
+          else "España" if len(AMBITO) == len(PROVINCIAS) else ", ".join(PROVINCIAS[p]["nom"] for p in AMBITO))
+# Web de toda España (AMBITO=todas): fuentes y textos estatales
+ESPANA = len(AMBITO) == len(PROVINCIAS)
+
+
+def nom_provincia(p: str) -> str:
+    """Nombre de la provincia para mostrar: «Coruña, A» -> «A Coruña», «Balears, Illes» -> «Illes Balears»."""
+    n = PROVINCIAS[str(p).zfill(2)]["nom"]
+    if ", " in n:
+        a, b = n.split(", ", 1)
+        return f"{b} {a}"
+    return n
 
 
 def en_ambito(codigos: pd.Series) -> pd.Series:

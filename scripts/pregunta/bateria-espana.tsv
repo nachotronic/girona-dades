@@ -1,0 +1,60 @@
+# Web de toda España (España en cifras): node scripts/pregunta/prova.mjs <web de España> scripts/pregunta/bateria-espana.tsv
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+Renta en Getafe	renda	Getafe	mun
+Renta por persona en Sevilla	renda	Sevilla	mun
+Paro en Vigo	cj_atur|atur	Vigo	mun
+Habitantes de Soria	pob	Soria	mun
+¿Cuántos habitantes tiene Madrid?	pob	Madrid	mun
+Población de A Coruña	pob	Coruña, A	mun
+Población de La Coruña	pob	Coruña, A	mun
+Renta en Las Rozas	renda	Rozas de Madrid, Las	mun
+Renta en Las Palmas de Gran Canaria	renda	Palmas de Gran Canaria, Las	mun
+Paro en L'Hospitalet de Llobregat	cj_atur|atur	Hospitalet de Llobregat, L'	mun
+Renta en Donostia	renda	Donostia/San Sebastián	mun
+Renta en San Sebastián	renda	Donostia/San Sebastián	mun
+Población de Vitoria	pob	Vitoria-Gasteiz	mun
+Habitantes de Pamplona	pob	Pamplona/Iruña	mun
+Población de Alicante	pob	Alacant/Alicante	mun
+Población de Valencia	pob	València	mun
+Población de Castellón	pob	Castelló de la Plana/Castellón de la Plana	mun
+Datos de Benidorm	-	Benidorm	resum
+Datos de Mieres	-	Mieres	resum
+Renta en Mieres	renda	Mieres	mun
+Sevilla vs Málaga	-	Sevilla;Málaga	comp
+Renta en Madrid y Barcelona	renda	Madrid;Barcelona	comp
+¿Qué municipio tiene más paro?	cj_atur|atur		rank
+Municipios más ricos	renda		rank
+Pueblos más pobres de España	renda		rank
+Municipios con más habitantes	pob		rank
+Municipios más ricos de Sevilla	renda		rank
+¿Cómo ha cambiado la población de Soria?	pob	Soria	evol
+Evolución del paro en Cádiz	cj_atur|atur	Cádiz	evol
+Valor catastral de la vivienda en Marbella	cad_vviv	Marbella	mun
+Valor catastral en Pozuelo de Alarcón	cad_vviv|cad_vm	Pozuelo de Alarcón	mun
+Recibo del IBI en Bilbao	cad_ibi_rec	Bilbao	mun
+Coches por habitante en Valladolid	veh_tur_h	Valladolid	mun
+Coches eléctricos en Zaragoza	veh_elec|veh_elec_p	Zaragoza	mun
+Edad de los coches en Teruel	veh_antig_tur	Teruel	mun
+Criminalidad en Marbella	int_total	Marbella	mun
+Delitos en Madrid	int_total	Madrid	mun
+Robos en Barcelona	int_domicilis|int_violencia	Barcelona	mun
+Desahucios en Sevilla	pj_llanc	Sevilla	area
+Violencia de género en Murcia	pj_vdg_den|pj_vdg_vict	Murcia	area
+Extranjeros en Torrevieja	estrangers	Torrevieja	mun
+Marroquíes en El Ejido	nac_MA|nac_ma	Ejido, El	mun
+Rumanos en Castellón	nac_RO	Castelló de la Plana/Castellón de la Plana	mun
+Personas mayores de 65 años en Ourense	majors65	Ourense	mun
+Compraventas de viviendas en Málaga	compra|cj_cvq	Málaga	mun
+Plazas turísticas en Málaga	tur_pl_h|places_tur	Málaga	mun
+Desigualdad en Madrid	gini	Madrid	mun
+IRPF en Pozuelo de Alarcón	aeat_bruta	Pozuelo de Alarcón	mun
+Pensiones en Gijón	pensio	Gijón	mun
+Pobreza en Jerez de la Frontera	pobresa	Jerez de la Frontera	mun
+Tipo del IBI en Toledo	trib_ibi_u	Toledo	mun
+Precio de la vivienda en Madrid	-	Madrid	mun|resum|no
+Renta en Narnia	renda		fora|no|prov
+Paro en Perpiñán	-		fora
+Herencias en Lugo	graf:not_her|graf:not_esp	Lugo	graf
+Exportaciones de España	graf:mon|graf:evol		graf
+PIB por habitante de España frente a Europa	graf:eu_pib		graf
+Inflación	graf:ipc		graf

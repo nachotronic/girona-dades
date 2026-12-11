@@ -1532,6 +1532,33 @@
     const p = window.TERR.parcial.find((x) => i.id.startsWith(x.prefix));
     if (p) i.nota = { ca: (i.nota ? i.nota.ca + " " : "") + p.nota.ca, es: (i.nota ? i.nota.es + " " : "") + p.nota.es };
   });
+  // Web de España (D.lazy, scripts/partir/compila.js): los valores de cada indicador están en datos/ind/<id>.json
+  // y se bajan al elegirlo; sin bajar, el valor sale del municipio solo si ya tiene sus datos enteros (ficha)
+  const COL = {}, COLP = {};
+  const POS = {};
+  function carregaInd(i) {
+    if (!D.lazy || !i || COL[i.id] || !D.lazy.fitxer[i.id]) return Promise.resolve();
+    if (!COLP[i.id]) COLP[i.id] = fetch(`datos/ind/${D.lazy.fitxer[i.id]}.json`).then((r) => r.json()).then((o) => {
+      const c = {}; o.a.forEach((a, k) => { c[a] = o.v[k]; }); if (o.u) c[""] = o.u; COL[i.id] = c;
+    }).catch(() => { delete COLP[i.id]; });
+    return COLP[i.id];
+  }
+  function lazyInd(i) {
+    if (i.el || !(i.t || i.v) || i._lazy) return i;
+    const t0 = i.t, v0 = i.v, as = D.lazy.anys[i.id] || [];
+    const col = (m, a) => { const c = COL[i.id]; if (!c) return undefined; const x = c[a]; return x ? x[POS[m.ine]] : null; };
+    if (t0) i.t = (m, a) => { const v = col(m, String(a)); return v !== undefined ? v : m._full ? t0(m, a) : null; };
+    const v = (m) => { const c = COL[i.id]; if (!c) return m._full && v0 ? v0(m) : null; const x = c[""] || c[as[as.length - 1]]; return x ? x[POS[m.ine]] : null; };
+    Object.defineProperty(i, "v", { value: v, writable: true, configurable: true, enumerable: true });
+    i._lazy = true;
+    return i;
+  }
+  function preparaLazy() {
+    if (!D.lazy || preparaLazy.fet) return;
+    preparaLazy.fet = true;
+    D.municipios.forEach((m, k) => { POS[m.ine] = k; });
+    IND.forEach(lazyInd);
+  }
   const nomInd = (i, curt) => {
     const txt = i[LANG][curt ? 0 : 1];
     if (curt) return txt;
@@ -1559,6 +1586,7 @@
   const cacheAnys = {};
   function anysDe(i) {
     if (!i.t) return [];
+    if (D && D.lazy) return D.lazy.anys[i.id] || [];
     if (i.per) {
       if (!D.cj) return [];
       if (!cacheAnys[i.id]) cacheAnys[i.id] = D.cj.per[i.per].filter((a) => D.municipios.filter((m) => { const v = i.t(m, a); return v != null && isFinite(v); }).length >= D.municipios.length * (i.cob || 0.3));
@@ -1756,6 +1784,7 @@
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : !disponible(ind, "sec") && !esArea(nivell) ? t("nomes_mun") : "";
+    if (nivell === "sec" && SECP() && secRetall) document.getElementById("mapa-desc").textContent += (LANG === "es" ? " Acerca el mapa para ver las secciones de otras provincias." : " Apropa el mapa per veure les seccions d'altres províncies.");
     controlAnys(); llegenda(); referencies(); ranquing(); info(fixat); capaInu();
     avisa("pinta");
   }
@@ -1838,6 +1867,7 @@
 
   // Comparación con la provincia, Cataluña y España
   function valorProvincia(i = ind) {
+    if (D.lazy && !i.el) return D.lazy.vp ? (D.lazy.vp[i.id] ?? null) : null;
     if (i.el) { const d = elDades(); return d && d.prov && !i.cat && !absent(i) ? i.ez(d.prov) : null; }
     if (i.pv) { const u = anysDe(i).slice(-1)[0]; return u ? i.pv(u) : null; }
     if (i.ref && !i.t) { const g = i.ref().gi; if (g != null) return g; }
@@ -1855,7 +1885,9 @@
     const files = [[t("ref_gi"), valorProvincia(), "gi"], [t("ref_cat"), r.cat, "cat"], [t("ref_esp"), r.esp, "esp"]]
       .filter((x) => x[1] != null && isFinite(x[1]))
       // En la web de toda Cataluña el «ámbito» y Cataluña son lo mismo: vale la cifra oficial de Cataluña
-      .filter((x, _, a) => !(window.TERR && x[2] === "gi" && t("ref_gi") === t("ref_cat") && a.some((y) => y[2] === "cat")));
+      .filter((x, _, a) => !(window.TERR && x[2] === "gi" && t("ref_gi") === t("ref_cat") && a.some((y) => y[2] === "cat")))
+      // En la de España, igual con España; y Cataluña no es una referencia
+      .filter((x, _, a) => !(window.TERR && TERR.id === "esp" && (x[2] === "cat" || (x[2] === "gi" && a.some((y) => y[2] === "esp")))));
     const ult = anysDe(ind).slice(-1)[0];
     if (ind.cat || files.length < 2 || (ambSerie() && anyActiu() !== ult)) { el.innerHTML = ""; return; }
     const max = Math.max(...files.map((x) => Math.abs(x[1]))) || 1;
@@ -1976,6 +2008,7 @@
   const cacheBuit = {};
   function buitI(i) {
     if (i.buit && i.buit()) return true;
+    if (D && D.lazy && !i.el && (i.t || i.v)) return !(i.id in D.lazy.fitxer) || (D.lazy.buit || []).includes(i.id);
     if (!window.TERR || i.el) return false;
     // Categóricos solo por zonas (playas, etc.): no se pueden comprobar por municipio
     if (i.cat && !i.v) return false;
@@ -1991,7 +2024,8 @@
       try {
         const amb = new Set(D.municipios.map((m) => m.ine.slice(0, 2))), amb_d = new Set();
         D.municipios.forEach((m) => { const x = i.v(m); if (x != null && x === x) amb_d.add(m.ine.slice(0, 2)); });
-        cacheBuit[i.id] = parcial(i) ? amb_d.size === 0 : amb_d.size < amb.size;
+        // Web de España: muchas fuentes no llegan a todas partes (País Vasco y Navarra, por ejemplo); basta con que haya algo
+        cacheBuit[i.id] = parcial(i) || (window.TERR && TERR.tot_parcial) ? amb_d.size === 0 : amb_d.size < amb.size;
       } catch (e) { cacheBuit[i.id] = true; }
     }
     return cacheBuit[i.id];
@@ -2122,7 +2156,7 @@
     if (focus && disponible(i, "sec") && nivell === "mun") { nivell = "sec"; fixat = null; baixat = true; }
     if (focus) { mapa.fitBounds(focus, { padding: 40, maxZoom: 12.5, duration: 800 }); enfocat = true; }
     else if (nou && enfocat && mapa) { enfocat = false; mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: 24, duration: 800 }); }
-    await carregaNivell(nivell);
+    await Promise.all([carregaNivell(nivell), carregaInd(i)]);
     if (i.el) await carregaConv(elConv);
     omplirSelector(); botonsNivell(); pinta();
   }
@@ -2149,20 +2183,70 @@
     });
   }
 
+  // Territorios desplazados para que quepan en el encuadre (Canarias en la web de España)
+  function desplaca(g) {
+    const ds = (window.TERR && TERR.desplaca) || [];
+    if (!ds.length) return g;
+    g.features.forEach((f) => {
+      const d = ds.find((x) => x.prov.includes(String(f.properties.ine || "").slice(0, 2)));
+      if (!d) return;
+      const mou = (c) => (typeof c[0] === "number" ? [c[0] + d.d[0], c[1] + d.d[1]] : c.map(mou));
+      f.geometry.coordinates = mou(f.geometry.coordinates);
+    });
+    return g;
+  }
+
   let promSeccions = null;
-  function carregaSeccions() {
+  // Web de España: las secciones están partidas por provincia (D.lazy.secp) y se bajan las que se ven en el mapa
+  const SECP = () => (D && D.lazy && D.lazy.secp) || null;
+  const MAX_SECP = 6;
+  const secProm = {};
+  let caixesProv = null, secRetall = false;
+  function provsVisibles() {
+    if (!caixesProv) {
+      caixesProv = {};
+      geoMun.features.forEach((f) => { const pp = f.properties.ine.slice(0, 2), [[a, b], [c, d]] = caixa(f.geometry.coordinates), x = caixesProv[pp]; caixesProv[pp] = x ? [Math.min(x[0], a), Math.min(x[1], b), Math.max(x[2], c), Math.max(x[3], d)] : [a, b, c, d]; });
+    }
+    const bb = mapa.getBounds(), [cx, cy] = mapa.getCenter().toArray();
+    const vis = SECP().filter((pp) => { const x = caixesProv[pp]; return x && x[0] <= bb.getEast() && x[2] >= bb.getWest() && x[1] <= bb.getNorth() && x[3] >= bb.getSouth(); });
+    secRetall = vis.length > MAX_SECP;
+    return vis.map((pp) => { const x = caixesProv[pp], dx = Math.max(x[0] - cx, 0, cx - x[2]), dy = Math.max(x[1] - cy, 0, cy - x[3]); return [pp, dx * dx + dy * dy]; })
+      .sort((a, b) => a[1] - b[1]).slice(0, MAX_SECP).map((x) => x[0]);
+  }
+  function carregaSecProv(pp) {
+    if (!secProm[pp]) secProm[pp] = Promise.all([fetch(`datos/sec/${pp}.geojson`).then((r) => r.json()), fetch(`datos/sec/${pp}.json`).then((r) => r.json())]).then(([gs, sec]) => {
+      Object.assign(SEC, sec);
+      desplaca(gs).features.forEach((f) => { f.id = geoSec.features.length; geoSec.features.push(f); });
+    }).catch(() => { delete secProm[pp]; });
+    return secProm[pp];
+  }
+  const secPendents = () => SECP() && SECP().some((pp) => !secProm[pp]);
+  function carregaSeccions(pps) {
+    if (SECP()) {
+      if (!geoSec) geoSec = { type: "FeatureCollection", features: [] };
+      const l = (pps || (mapa ? provsVisibles() : [])).filter((pp) => SECP().includes(pp));
+      if (l.every((pp) => secProm[pp])) return Promise.all(l.map((pp) => secProm[pp]));
+      document.getElementById("mapa").classList.add("carregant");
+      return Promise.all(l.map(carregaSecProv)).then(() => document.getElementById("mapa").classList.remove("carregant"));
+    }
     if (!promSeccions) {
       document.getElementById("mapa").classList.add("carregant");
       promSeccions = Promise.all([
         fetch("datos/seccions.geojson").then((r) => r.json()),
         fetch("datos/seccions.json").then((r) => r.json()),
       ]).then(([gs, sec]) => {
-        geoSec = gs; SEC = sec;
+        geoSec = desplaca(gs); SEC = sec;
         geoSec.features.forEach((f, i) => { f.id = i; });
         document.getElementById("mapa").classList.remove("carregant");
       });
     }
     return promSeccions;
+  }
+  // Al mover el mapa por secciones se bajan las provincias que entran en la vista
+  function seccionsVisibles() {
+    if (nivell !== "sec" || !SECP()) return;
+    const nous = provsVisibles().filter((pp) => !secProm[pp]);
+    if (nous.length) carregaSeccions(nous).then(() => { if (nivell === "sec") pinta(); });
   }
 
   const promZona = {};
@@ -2217,7 +2301,7 @@
   window.mapaMunicipi = async (ine) => {
     if (!mapa) return;
     if (!disponible(ind, "sec")) { ind = IND.find((i) => i.id === "renda"); tema = "ren"; if (buitI(ind)) { ind = IND.find((i) => !buitI(i) && disponible(i, "sec")) || ind; tema = ind.tema; } }
-    await carregaSeccions();
+    await carregaSeccions(SECP() ? [ine.slice(0, 2)] : undefined);
     nivell = "sec"; omplirSelector(); botonsNivell(); pinta();
     document.getElementById("s-mapa").scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(() => encaixa(ine), 400);
@@ -2296,16 +2380,19 @@
         const gi = valorProvincia(i), cat = r.cat, esp = r.esp;
         // Escala: todos los municipios (o áreas) y las referencias
         const zk = i.abs ? "abs" : i.abp ? "abp" : "pj";
-        const tots = i.v ? D.municipios.map((x) => i.v(x)) : Object.values(AR[zk] || {}).map((x) => i[zk](x));
-        const vs = tots.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
+        // Web de España (datos partidos): mínimo, máximo y posición vienen calculados
+        const lz = D.lazy && i.v ? [(D.lazy.mm || {})[i.id], (m._pos || {})[i.id]] : null;
+        const tots = lz ? [] : i.v ? D.municipios.map((x) => i.v(x)) : Object.values(AR[zk] || {}).map((x) => i[zk](x));
+        const vs = lz ? (lz[0] || [v, v]) : tots.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
         const mn = Math.min(vs[0], ...[gi, cat, esp].filter((x) => x != null)), mx = Math.max(vs[vs.length - 1], ...[gi, cat, esp].filter((x) => x != null));
         const X = (x) => (mx > mn ? 3 + ((x - mn) / (mx - mn)) * 94 : 50);
-        const pos = vs.length - vs.filter((x) => x <= v).length + 1;
+        const pos = lz ? (lz[1] ? lz[1][0] : 1) : vs.length - vs.filter((x) => x <= v).length + 1;
+        const nv = lz ? (lz[1] ? lz[1][2] : 1) : vs.length;
         const marca = (x, cls, tit) => (x != null && isFinite(x) ? `<i class="${cls}" style="left:${X(x).toFixed(1)}%" title="${tit}: ${i.f(x)}"></i>` : "");
         const area = !i.v ? `<span class="fi-area">${(i.abs ? abs : i.abp ? abp : pj).nom}</span>` : "";
         return `<div class="fi-fila"><span class="fi-nom">${nomInd(i, true)}<small>${i[LANG][1]}${area ? " · " : ""}${area}</small></span>
           <span class="fi-strip" aria-hidden="true"><b></b>${marca(esp, "m-esp", t("ref_esp"))}${marca(cat, "m-cat", t("ref_cat"))}${marca(gi, "m-gi", t("ref_gi"))}${marca(v, "m-mun", m.nom)}</span>
-          <span class="fi-v">${i.f(v)}${i.v && !i.cat ? `<small>${t("posicio_curt", pos, vs.length)}</small>` : ""}</span>
+          <span class="fi-v">${i.f(v)}${i.v && !i.cat ? `<small>${t("posicio_curt", pos, nv)}</small>` : ""}</span>
           <span class="fi-r fi-gi">${gi != null ? i.f(gi) : "–"}</span><span class="fi-r">${cat != null ? i.f(cat) : "–"}</span><span class="fi-r">${esp != null ? i.f(esp) : "–"}</span></div>`;
       }).join("");
       const zones = tm.id === "eme" && m.x && m.x.aar ? `<p class="fi-zones">${t("area_aar")}: <b>${m.x.aar}</b> · ${t("reb_info", `<b>${m.x.reb}</b>`)}</p>` : "";
@@ -2325,7 +2412,10 @@
   };
   // Para mapamobil.js
   window.mapaApi = {
-    IND, TEMES, nomInd,
+    IND, TEMES, nomInd, anysDe,
+    carrega: (id) => carregaInd({ id }),
+    // Para pregunta.js: sus indicadores propios (afiliados, asalariados...) también salen de datos/ind
+    lazyInd: (i) => (D.lazy ? lazyInd(i) : i),
     nacs: Object.fromEntries(NACS.map((n) => [n[0], [n[3], n[4]]])), nacCens: NAC_CENS,
     ok: (i) => NIVELLS.some((n) => disponible(i, n)) && !absent(i),
     llegenda: () => { if (ind) llegenda(); },
@@ -2391,20 +2481,22 @@
   }
 
   window.iniciaMapa = async () => {
+    preparaLazy();
     if (typeof maplibregl === "undefined") return;
     ind = IND.find((i) => i.id === "renda");
     if (buitI(ind)) { ind = ["renda", "pob", "estrangers", "atur"].map((id) => IND.find((i) => i.id === id)).find((i) => i && !buitI(i)) || IND.find((i) => !buitI(i) && i.v && !i.el && !i.cat) || ind; tema = ind.tema; }
     D.municipios.forEach((m) => { munPerIne[m.ine] = m; });
-    geoMun = await fetch("datos/municipis.geojson").then((r) => r.json());
+    geoMun = desplaca(await fetch("datos/municipis.geojson").then((r) => r.json()));
     geoMun.features.forEach((f, i) => { f.id = i; });
 
     // Sin mapa base: solo el territorio, sobre el color del papel
     const estil = { version: 8, sources: {}, layers: [{ id: "fons", type: "background", paint: { "background-color": css("--paper") || "#fffefb" } }] };
     const estret = innerWidth < 640;
-    const encaixaProv = () => mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: innerWidth < 640 ? { top: 56, bottom: 10, left: 10, right: 14 } : { top: 64, bottom: 24, left: 24, right: 24 }, duration: 0 });
+    let enProv = false;
+    const encaixaProv = () => { enProv = true; mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: innerWidth < 640 ? { top: 56, bottom: 10, left: 10, right: 14 } : { top: 64, bottom: 24, left: 24, right: 24 }, duration: 0 }); enProv = false; };
     mapa = new maplibregl.Map({
       container: "mapa", style: estil, center: (window.TERR && TERR.centre) || [2.6, 42.05], zoom: (window.TERR && TERR.zoom) || 8,
-      minZoom: 6, maxZoom: 14, cooperativeGestures: !!window.EMB || matchMedia("(pointer: coarse)").matches,
+      minZoom: (window.TERR && TERR.minZoom) || 6, maxZoom: 14, cooperativeGestures: !!window.EMB || matchMedia("(pointer: coarse)").matches,
       attributionControl: false, dragRotate: false, pitchWithRotate: false,
     });
     mapa.touchZoomRotate.disableRotation();
@@ -2416,6 +2508,11 @@
       mapa.addSource("seleccio", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       mapa.addLayer({ id: "zones-fill", type: "fill", source: "zones", paint: { "fill-color": ["get", "c"] } });
       mapa.addLayer({ id: "zones-line", type: "line", source: "zones", filter: ["!", ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]]], paint: { "line-color": "#fffefb", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.35, 12, 1.2] } });
+      const caixes = ((window.TERR && TERR.desplaca) || []).filter((d) => d.caixa).map(({ caixa: [[x0, y0], [x1, y1]] }) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]] } }));
+      if (caixes.length) {
+        mapa.addSource("caixes", { type: "geojson", data: { type: "FeatureCollection", features: caixes } });
+        mapa.addLayer({ id: "caixes", type: "line", source: "caixes", paint: { "line-color": "#13233f", "line-opacity": 0.5, "line-width": 1 } });
+      }
       mapa.addLayer({ id: "limits-mun", type: "line", source: "municipis", layout: { visibility: "none" }, paint: { "line-color": "#13233f", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 12, 1.2] } });
       mapa.addLayer({ id: "hover", type: "line", source: "zones", paint: { "line-color": "#13233f", "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.8, 0] } });
       mapa.addLayer({ id: "seleccio", type: "line", source: "seleccio", paint: { "line-color": "#c8553d", "line-width": 2.5 } });
@@ -2429,17 +2526,21 @@
       mapa.addLayer({ id: "seleccio-pt", type: "circle", source: "seleccio", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-color": "rgba(0,0,0,0)", "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 6.5, 10, 9, 14, 13], "circle-stroke-color": "#c8553d", "circle-stroke-width": 2.5 } });
       colorsBase();
       pinta();
+      if (D.lazy) carregaInd(ind).then(() => { omplirSelector(); pinta(); });
       encaixaProv();
       llest();
       // Si cambia el tamaño del contenedor (giro del móvil, barra lateral) y nadie ha movido el mapa, se vuelve a encuadrar
       let mogut = false;
+      mapa.on("moveend", seccionsVisibles);
       mapa.on("dragstart", () => { mogut = true; }); mapa.on("zoomstart", (e) => { if (e.originalEvent) mogut = true; });
+      // Un encuadre del código (ficha → secciones, indicador con foco) también cuenta: si no, al cambiar el panel se vuelve a toda la vista
+      mapa.on("movestart", () => { if (!enProv) mogut = true; });
       new ResizeObserver(() => { mapa.resize(); if (!mogut) encaixaProv(); }).observe(document.getElementById("mapa"));
       // Rótulos de las poblaciones principales, para orientarse sin mapa base
       (estret ? ROTULS_MOBIL : ROTULS).forEach((nom) => {
         const m = D.municipios.find((x) => x.nom === nom); if (!m) return;
         const f = geoMun.features.find((x) => x.properties.ine === m.ine); if (!f) return;
-        const e = document.createElement("div"); e.className = "etiq-mapa"; e.textContent = nom;
+        const e = document.createElement("div"); e.className = "etiq-mapa"; e.textContent = nom.replace(/^(.+), (\S+)$/, (_, a, b) => b.endsWith("'") ? b + a : b + " " + a);
         new maplibregl.Marker({ element: e }).setLngLat(centre(f)).addTo(mapa);
       });
     });

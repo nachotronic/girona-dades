@@ -35,7 +35,7 @@ def _tipus(c: str) -> str:
 
 
 # Código de provincia de la DGT (matrícula) -> código INE
-DGT_PROV = {PROVINCIAS[p]["dgt"].ljust(2): p for p in AMBITO}
+DGT_PROV = {d.ljust(2): p for p in AMBITO for d in [PROVINCIAS[p]["dgt"], *PROVINCIAS[p].get("dgt_alt", [])]}
 
 
 def _mes(a: int, m: int) -> pd.DataFrame:

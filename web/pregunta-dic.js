@@ -357,7 +357,7 @@ window.PREGUNTA_DIC = {
     trib_max: "impuestos al maximo, impostos al maxim, impuestos altos, impostos alts",
     // ---------------------------------------------------------------- Cadastre i territori
     cad_vm: "valor catastral, valor cadastral, catastro, cadastre",
-    cad_vviv: "valor catastral de la vivienda, valor cadastral de l habitatge, valor catastral de los pisos",
+    cad_vviv: "valor catastral de la vivienda, valor cadastral de l habitatge, valor catastral de los pisos, valor catastral vivienda, valor catastral viviendas, valor cadastral habitatge",
     cad_vm2: "valor catastral por metro, valor cadastral per metre, euros por metro cuadrado, euros per metre quadrat, precio por metro",
     cad_sm2: "metros cuadrados, metres quadrats, tamano de las viviendas, mida dels habitatges, superficie de la vivienda, superficie de l habitatge, cuantos metros",
     cad_solar: "solares, solars, parcelas sin edificar, parcel les sense edificar",

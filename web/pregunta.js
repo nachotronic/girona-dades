@@ -15,6 +15,7 @@
   const out = document.getElementById("pregunta-resposta");
   const exEl = document.getElementById("pregunta-exemples");
   const DIC = window.PREGUNTA_DIC || { SIN: {}, ALIES: {}, NUCLIS: {}, COM_ALIES: {}, FORA: [], TEMES: {} };
+  const ESP = !!(window.TERR && window.TERR.id === "esp"); // regles de noms per a tot Espanya (homònims, noms que són paraules)
 
   // ---------------------------------------------------------------- Textos
   const X = {
@@ -326,6 +327,9 @@
   }
   const zonaDe = (i) => (i.v ? null : i.abs ? "abs" : i.abp ? "abp" : i.pj ? "pj" : i.aar ? "aar" : i.com ? "com" : i.aire ? "aire" : i.met ? "met" : null);
 
+  // Artículos pospuestos en los nombres oficiales: «Bisbal d'Empordà, la» (Idescat), «Rozas de Madrid, Las», «Coruña, A» (INE)
+  const ARTS = "el|la|l'|els|les|s'|lo|los|las|a|o|os|as|es|sa|ses";
+  const ART_RE = new RegExp(`^(.*), (${ARTS})$`, "i"), ART_FI = new RegExp(`, (${ARTS})$`, "i");
   function prepara() {
     if (LISTO) return true;
     if (typeof D === "undefined" || !D || !D.municipios || !window.indMapa || !window.mapaApi) return false;
@@ -336,13 +340,13 @@
     const perNom = {}, foraN = [];
     D.municipios.forEach((m) => { perNom[m.nom] = m; });
     D.municipios.forEach((m) => {
-      const mm = /^(.*), (el|la|l'|els|les|s')$/.exec(m.nom);
+      const mm = ART_RE.exec(m.nom);
       const base = mm ? mm[1] : m.nom;
       add(base, { tipus: "mun", m });
       if (mm) add(`${mm[2]} ${base}`, { tipus: "mun", m });
-      const parts = base.split(/, | i /);
+      const parts = base.split(/, | i |\//);
       if (parts.length > 1) parts.forEach((p, k) => { if (k === 0 || !/^Sant[a]? /.test(p)) add(p, { tipus: "mun", m }); });
-      (DIC.ALIES[m.nom] || "").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "mun", m }));
+      [DIC.ALIES[m.nom], window.TERR && TERR.pregunta && TERR.pregunta.alies && TERR.pregunta.alies[m.nom]].filter(Boolean).join("|").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "mun", m }));
     });
     Object.entries(DIC.NUCLIS || {}).forEach(([n, mun]) => { if (mun && perNom[mun]) add(n, { tipus: "mun", m: perNom[mun], nucli: n }); else if (!mun) foraN.push(n); });
     const coms = [...new Set(D.municipios.map((m) => m.comarca))];
@@ -362,15 +366,28 @@
     if (window.TERR) {
       const curts = {};
       D.municipios.forEach((m) => {
-        const mm = /^(.*?) (de|del|d') ?\S.*$/.exec(m.nom.replace(/, (el|la|l'|els|les)$/, ""));
+        const mm = /^(.*?) (de|del|d') ?\S.*$/.exec(m.nom.replace(ART_FI, ""));
         if (mm && mm[1].length > 3) { const k = clau(toks(mm[1])); if (!jaMun.has(k) && (!curts[k] || pobM(m) > pobM(curts[k][1]))) curts[k] = [mm[1], m]; }
       });
-      Object.values(curts).forEach(([n, m]) => add(n, { tipus: "mun", m }));
+      Object.values(curts).forEach(([n, m]) => add(n, { tipus: "mun", m, curt: ESP }));
     }
     const fora = (n, nom) => { const tk = toks(n); if (!tk.length || jaMun.has(clau(tk))) return; const m = curt(tk); add(n, m ? { tipus: "mun", m } : { tipus: "fora", nom }); };
     foraN.forEach((n) => fora(n, n.replace(/\b\w/g, (c) => c.toUpperCase())));
     (DIC.FORA || []).forEach((f) => fora(f, f));
-    ENT = ent;
+    // Homònims (a la web d'Espanya n'hi ha molts: «Mieres», «Castejón»…): un sol nom porta al més poblat i ofereix
+    // els altres; amb la província o la comarca al costat («Mieres Girona», «Mieres (Asturias)») es tria aquell
+    const perK = {};
+    ent.forEach((e, k) => { if (e.tipus === "mun" && !e.nucli) (perK[e.k] = perK[e.k] || []).push(k); });
+    const fora_ = new Set();
+    Object.values(perK).forEach((ks) => {
+      const ms = [...new Set(ks.map((k) => ent[k].m))];
+      if (ms.length < 2) return;
+      ms.sort((x, y) => pobM(y) - pobM(x));
+      ks.forEach((k) => fora_.add(k));
+      ent.push({ ...ent[ks[0]], m: ms[0], parcial: true, homo: true, altres: ms.slice(1) });
+      ms.forEach((m) => add(`${ent[ks[0]].tk.join(" ")} ${m.comarca}`, { tipus: "mun", m }));
+    });
+    ENT = ent.filter((_, k) => !fora_.has(k));
 
     // Indicadors: municipals numèrics, per àrea (salut, policia, jutjats), virtuals i especials
     const base = IND.filter((i) => !i.cat && !i.el && (i.v || zonaDe(i)) && window.mapaApi.ok(i) && !(i.buit && i.buit()) && !(window.TERR && window.indBuit && window.indBuit(i)));
@@ -379,7 +396,7 @@
       { id: "comarca", especial: true, ca: ["Comarca", "Comarca"], es: ["Comarca", "Comarca"] },
       ...(D.amb && D.amb.zqa ? [{ id: "zqa", especial: true, ca: ["Zona de qualitat de l'aire", "Zona de qualitat de l'aire (ZQA)"], es: ["Zona de calidad del aire", "Zona de calidad del aire (ZQA)"] }] : []),
     ];
-    INDS = [...virtuals(IND), ...base, ...especials].map((i) => {
+    INDS = [...virtuals(IND).map((i) => window.mapaApi.lazyInd(i)), ...base, ...especials].map((i) => {
       const sh = new Set(), lg = new Set();
       ["ca", "es"].forEach((l) => {
         toks(i[l][0]).filter((w) => !STOP.has(w)).forEach((w) => { sh.add(stem(w)); VOCAB.add(w); });
@@ -408,7 +425,7 @@
     const jaK = new Set(ENT.map((e) => e.k));
     const parc = {};
     D.municipios.forEach((m) => {
-      const tk = toks(m.nom.replace(/, (el|la|l'|els|les|s')$/, ""));
+      const tk = toks(m.nom.replace(ART_FI, ""));
       for (let a = 0; a < tk.length; a++) for (let b = a; b < Math.min(tk.length, a + 3); b++) {
         if (a === 0 && b === tk.length - 1) continue;
         const sub = tk.slice(a, b + 1);
@@ -423,6 +440,14 @@
       const ms = [...p.ms].sort((x, y) => (y.poblacion || 0) - (x.poblacion || 0));
       ENT.push({ tk: p.tk, k, tipus: "mun", m: ms[0], parcial: true, altres: ms.slice(1) });
     });
+    // Noms que són paraules de les dades («Población de Campos» → «Población», Válor, Ibi, Las Herencias): el nom curt
+    // fora, i el sencer només després de «de», «en»… i si no hi ha cap altre municipi a la pregunta (vegeu entitats i analitza)
+    ENT = ENT.filter((e) => !(e.curt && e.tk.length === 1 && (VOCAB.has(e.tk[0]) || STOP.has(e.tk[0]))));
+    if (ESP) {
+      const comT = new Set(D.municipios.flatMap((m) => toks(m.comarca)));
+      const VG = new Set(toks(Object.values(DIC.GRAFICS || {}).join(", ")).filter((w) => !comT.has(w)));
+      ENT.forEach((e) => { if (e.tipus === "mun") { const pl = e.tk.filter((w) => !ART.has(w) && !STOP.has(w)); if (pl.length && pl.every((w) => (VOCAB.has(w) || VG.has(w)) && !comT.has(w))) e.vocab = true; } });
+    }
     LISTO = true;
     return true;
   }
@@ -468,6 +493,7 @@
             const r = rawTk[s] || "";
             if (!(r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase()) || s === 0) return;
           }
+          if (e.vocab && !(s > 0 && PREP.has(tk[s - 1]))) return;
           if (e.tipus === "mun" && (RISC.has(sencer) || (e.parcial && n === 1 && tk.length > 2))) {
             const r = rawTk[s] || "";
             const majus = r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase();
@@ -573,14 +599,19 @@
     const tk = toks(String(raw).replace(/,/g, " y "));
     // Primer els gràfics: les seves paraules entren al vocabulari i no es confonen amb municipis («bebés» ≠ Begues)
     grafics();
-    const { res, usat } = entitats(raw, tk);
+    let { res, usat } = entitats(raw, tk);
     const txt = " " + tk.join(" ") + " ";
     const has = (...w) => w.some((x) => tk.includes(x));
     const hasF = (re) => re.test(txt);
     const muns = [], coms = [], fora = [], nuclis = [], parcials = [];
     let prov = false;
+    // Un municipi amb nom de paraula de les dades no compta si n'hi ha un altre («Recibo del IBI en Bilbao»)
+    if (res.some((c) => c.e.tipus === "mun" && !c.e.vocab)) res = res.filter((c) => { if (!c.e.vocab) return true; for (let k = c.s; k < c.s + c.n; k++) usat[k] = false; return false; });
+    // «Municipios más ricos de Sevilla»: amb «municipios», «pueblos»… el nom de la capital és la província (o la comarca)
+    if (ESP && /\b(municipios|pueblos|ciudades|localidades|municipis|pobles|ciutats)\b/.test(tk.join(" ")))
+      res = res.map((c) => { const m = c.e.tipus === "mun" && !c.e.vocab ? c.e.m : null; return m && clau(toks(m.comarca)) === c.e.k ? { ...c, e: { tipus: "com", c: m.comarca, k: c.e.k } } : c; });
     res.forEach((c) => {
-      if (c.e.tipus === "mun") { if (!muns.includes(c.e.m)) muns.push(c.e.m); if (c.e.nucli) nuclis.push([c.e.nucli, c.e.m]); if (c.e.parcial && c.e.altres.length) parcials.push({ s: c.s, n: c.n, m: c.e.m, altres: c.e.altres }); }
+      if (c.e.tipus === "mun") { if (!muns.includes(c.e.m)) muns.push(c.e.m); if (c.e.nucli) nuclis.push([c.e.nucli, c.e.m]); if (c.e.parcial && c.e.altres.length) parcials.push({ s: c.s, n: c.n, m: c.e.m, altres: c.e.altres, homo: c.e.homo }); }
       else if (c.e.tipus === "com") { if (!coms.includes(c.e.c)) coms.push(c.e.c); }
       else if (c.e.tipus === "prov") prov = true;
       else if (c.e.tipus === "fora") fora.push(c.e.nom);
@@ -769,7 +800,7 @@
   }
 
   // ---------------------------------------------------------------- Peces de la resposta
-  const nomMun = (m) => { const mm = /^(.*), (el|la|l'|els|les|s')$/.exec(m.nom); return mm ? (mm[2].endsWith("'") ? mm[2] + mm[1] : `${mm[2]} ${mm[1]}`).replace(/^./, (c) => c.toUpperCase()) : m.nom; };
+  const nomMun = (m) => { const mm = ART_RE.exec(m.nom); return mm ? (mm[2].endsWith("'") ? mm[2] + mm[1] : `${mm[2]} ${mm[1]}`).replace(/^./, (c) => c.toUpperCase()) : m.nom; };
   function botons(i, m, extra) {
     const id = i && (i.mapa || i.id);
     return `<p class="pq-accions">${id && !i.especial ? `<button type="button" class="pq-btn" data-mapa="${esc(id)}"${m ? ` data-ine="${m.ine}"` : ""}>${tx("mapa")} →</button>` : ""}${extra || ""}${m ? `<button type="button" class="pq-btn pq-btn-2" data-fitxa="${m.ine}">${esc(tx("fitxa", nomMun(m)))} →</button>` : ""}</p>`;
@@ -1123,10 +1154,17 @@
   }
 
   // Seccions censals: rànquing de les seccions d'un municipi (o de tota la província)
-  let SEC = null;
+  let SEC = null, SECP_FET = null;
   async function respSeccions(q, i, m) {
     if (!i.s) return cap(m ? esc(nomMun(m)) : tx("prov"), nomCurt(i)) + `<p class="pq-frase">${tx("sec_no", esc(nomCurt(i)))}</p>` + (m ? respMun(q, i, m).replace(/^[\s\S]*?<\/h3>/, "") : "");
-    if (!SEC) SEC = await fetch("datos/seccions.json").then((r) => r.json());
+    // Web de España: secciones partidas por provincia (las del municipio, o todas si la pregunta es de todo el territorio)
+    const secp = D.lazy && D.lazy.secp;
+    if (secp) {
+      SEC = SEC || {}; SECP_FET = SECP_FET || {};
+      const l = m ? [m.ine.slice(0, 2)].filter((pp) => secp.includes(pp)) : secp;
+      await Promise.all(l.filter((pp) => !SECP_FET[pp]).map((pp) => (SECP_FET[pp] = fetch(`datos/sec/${pp}.json`).then((r) => r.json()).then((x) => Object.assign(SEC, x)))));
+      await Promise.all(l.map((pp) => SECP_FET[pp]));
+    } else if (!SEC) SEC = await fetch("datos/seccions.json").then((r) => r.json());
     const asc = q.dir === "asc";
     let vals = Object.entries(SEC).filter(([k]) => !m || k.slice(0, 5) === m.ine).map(([k, x]) => { let v = null; try { v = i.s(x); } catch (e) { /* */ } return { k, v }; }).filter((o) => num(o.v));
     if (!vals.length) return cap(m ? esc(nomMun(m)) : tx("prov"), nomCurt(i)) + `<p class="pq-frase">${tx("sec_no", esc(nomCurt(i)))}</p>`;
@@ -1319,6 +1357,14 @@
     const { tipus } = planifica(q, forcat);
     const i = q.ind;
     const pinta = (html) => { if (meu !== torn) return; out.innerHTML = `<div class="pq-cos">${html}</div>`; out.hidden = false; out.dataset.tipus = tipus; out.dataset.indicador = q.inds.map((x) => x.id).join("+"); };
+    // Web de España (datos partidos): se bajan los indicadores y los municipios de la pregunta
+    if (D.lazy) {
+      const ids = new Set([...q.inds, i].filter(Boolean).map((x) => x.id));
+      if (tipus === "tema" && q.tema) window.mapaApi.IND.forEach((x) => { if (x.tema === q.tema) ids.add(x.id); });
+      if (tipus === "comp" && !i) ["pob", "renda", "lloguer", "cj_atur"].forEach((x) => ids.add(x));
+      await Promise.all([...[...ids].map((x) => window.mapaApi.carrega(x)), ...q.muns.map((m) => window.carregaMun(m.ine))]);
+      if (meu !== torn) return;
+    }
     let html = "";
     const capM = (x) => x.charAt(0).toUpperCase() + x.slice(1);
     const bonic = (n) => n.replace(/\b([lsd]) (?=[aeiouh])/g, "$1'").split(" ").map((w, k) => { const a = /^([lsd]')(.+)$/.exec(w); if (a) return (k ? a[1] : a[1].toUpperCase()) + capM(a[2]); return k && /^(de|del|la|les|el|els|i)$/.test(w) ? w : capM(w); }).join(" ");
@@ -1352,7 +1398,7 @@
     }
     if (nuclis) html = html.replace(/(<\/h3>)/, `$1${nuclis}`) || nuclis;
     // Nom parcial de més d'un municipi («Feliu»): s'agafa el més poblat i s'ofereixen els altres
-    const parc = q.parcials.map((p) => `<div class="pq-alt pq-parcial"><p>${tx("parcial", esc(q.tk.slice(p.s, p.s + p.n).join(" ")), esc(nomMun(p.m)))}</p>${p.altres.slice(0, 5).map((m) => `<button type="button" class="pq-xip" data-q="${esc([...q.tk.slice(0, p.s), nomMun(m), ...q.tk.slice(p.s + p.n)].join(" "))}">${esc(nomMun(m))}</button>`).join("")}</div>`).join("");
+    const parc = q.parcials.map((p) => `<div class="pq-alt pq-parcial"><p>${tx("parcial", esc(q.tk.slice(p.s, p.s + p.n).join(" ")), esc(p.homo ? `${nomMun(p.m)} (${p.m.comarca})` : nomMun(p.m)))}</p>${p.altres.slice(0, 5).map((m) => { const n = p.homo ? `${nomMun(m)} (${m.comarca})` : nomMun(m); return `<button type="button" class="pq-xip" data-q="${esc([...q.tk.slice(0, p.s), n, ...q.tk.slice(p.s + p.n)].join(" "))}">${esc(n)}</button>`; }).join("")}</div>`).join("");
     if (parc) html = /<\/h3>/.test(html) ? html.replace(/(<\/h3>)/, `$1${parc}`) : parc + html;
     if (i && !forcat && q.ignora.length && !i.especial && !["resum", "no", "fora", "elec"].includes(tipus)) html = html.replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("no_tinc", esc(q.ignora.join(" ")))}</p>`);
     if (q.perque && i) html = html.replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("perque")}</p>`);
@@ -1512,6 +1558,8 @@
   // Per a les proves (scripts/pregunta/prova.mjs)
   window.preguntaDades = {
     respon,
+    // Para scripts/partir/compila.js: indicadores propios del buscador, que también se parten
+    virtuals: () => virtuals(window.mapaApi.IND),
     analitza: (s) => (prepara() ? analitza(s) : null),
     pla: async (s) => {
       prepara(); const q = analitza(s); const p = planifica(q);

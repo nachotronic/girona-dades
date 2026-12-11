@@ -31,6 +31,14 @@ def _gi() -> list[str]:
     return CAT if len(AMBITO) > 1 else ["17"]
 
 
+def _espana() -> bool:
+    try:
+        from fuentes.ambito import ESPANA
+    except ImportError:
+        return False
+    return bool(ESPANA)
+
+
 def _r(v, d=1):
     return None if v is None or pd.isna(v) else round(float(v), d)
 
@@ -42,8 +50,13 @@ def construir(salida: pathlib.Path) -> dict | None:
     a = pd.read_csv(fa, dtype={"per": str, "zona": str, "clau": str, "flux": str, "nivell": str})
     a["mes"] = a["per"].str.len() == 7
     a["any"] = a["per"].str[:4].astype(int)
-    GI = _gi()
-    if len(GI) > 1:
+    ESP = _espana()
+    GI = None if ESP else _gi()
+    if ESP:
+        # Web de España: «gi» es España (países, capítulos y transporte)
+        no_gi = ~((a["zona"] == "gi") & (a["nivell"] != "prov"))
+        a = pd.concat([a[no_gi], a[(a["zona"] == "esp") & (a["nivell"] != "prov")].assign(zona="gi")], ignore_index=True)
+    elif len(GI) > 1:
         # Web de Catalunya: «gi» es Cataluña (países, capítulos y transporte); el detalle solo de Girona no sirve
         no_gi = ~((a["zona"] == "gi") & (a["nivell"] != "prov"))
         a = pd.concat([a[no_gi], a[(a["zona"] == "cat") & (a["nivell"] != "prov")].assign(zona="gi")], ignore_index=True)
@@ -146,7 +159,7 @@ def construir(salida: pathlib.Path) -> dict | None:
         p = pd.read_csv(fp, dtype={"prov": str})
         p = p[p["any"] == p["any"].max()]
         pob = {r.prov: int(r.poblacio) for r in p.itertuples()}
-        for z, cs in (("gi", GI), ("cat", CAT)):
+        for z, cs in (("gi", GI or [c for c in pob if c.isdigit()]), ("cat", CAT)):
             pob[z] = sum(pob.get(c, 0) for c in cs)
         pob["any"] = int(p["any"].max())
 
@@ -156,7 +169,7 @@ def construir(salida: pathlib.Path) -> dict | None:
             shutil.copy(DIR / g, salida / g)
     D = {"anys": anys, "prov_anys": prov_anys, "ult": ult, "tot": tot, "mes": mes, "u12": u12, "paisos": paisos,
          "cat_paisos": {c: _r(v / M) for c, v in cat_p.items() if v >= 1e5}, "ue": ue, "caps": caps, "caps_ref": caps_ref,
-         "cap_pais": cap_pais, "mode": mode, "eur_kg": pes, "provs": provs, "pob": pob, "gi_provs": GI}
+         "cap_pais": cap_pais, "mode": mode, "eur_kg": pes, "provs": provs, "pob": pob, "gi_provs": GI or []}
     (salida / "exportacions.json").write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return {"ult": ult, "anys": anys}
 

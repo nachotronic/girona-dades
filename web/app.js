@@ -220,7 +220,10 @@ let LANG = "ca";
 try {
   const q = new URLSearchParams(location.search).get("lang");
   const guardat = localStorage.getItem("lang");
-  LANG = ["ca", "es"].includes(q) ? q : ["ca", "es"].includes(guardat) ? guardat : ((navigator.language || "").startsWith("es") ? "es" : "ca");
+  LANG = ["ca", "es"].includes(q) ? q : ["ca", "es"].includes(guardat) ? guardat
+    // Web de España: en castellano salvo que el navegador esté en catalán
+    : window.TERR && TERR.lang === "es" ? ((navigator.language || "").startsWith("ca") ? "ca" : "es")
+    : ((navigator.language || "").startsWith("es") ? "es" : "ca");
 } catch (e) { /* sin almacenamiento */ }
 const t = (k, ...a) => { const v = T[LANG][k]; return typeof v === "function" ? v(...a) : v; };
 
@@ -525,9 +528,24 @@ function pintaTaula() {
 }
 
 // ---------- Ficha ----------
+// Web de España (D.lazy): cada municipio entero está en datos/mun/<provincia>/<ine>.json
+const munP = {};
+function carregaMun(ine) {
+  const m = D.municipios.find((x) => x.ine === ine);
+  if (!m || !D.lazy || m._full) return Promise.resolve(m);
+  if (!munP[ine]) munP[ine] = fetch(`datos/mun/${ine.slice(0, 2)}/${ine}.json`).then((r) => r.json()).then((r) => {
+    if (D.cj && r._cj) D.cj.mun[ine] = r._cj;
+    if (D.cj && D.cj.xt && r._xt) D.cj.xt.mun[ine] = r._xt;
+    delete r._cj; delete r._xt;
+    Object.assign(m, r); m._full = true; return m;
+  }).catch(() => { delete munP[ine]; return m; });
+  return munP[ine];
+}
+window.carregaMun = carregaMun;
 function obreFitxa(ine, desplaca) {
   const m = D.municipios.find((x) => x.ine === ine);
   if (!m) return;
+  if (D.lazy && !m._full) { carregaMun(ine).then(() => obreFitxa(ine, desplaca)); return; }
   seleccionat = ine;
   if (!window.EMB) try { history.replaceState(history.state, "", `#${ine}`); } catch (e) { /* */ }
   const f = document.getElementById("fitxa");
@@ -679,6 +697,8 @@ function pintaFonts() {
   document.querySelectorAll(".fonts li[data-font]").forEach((li) => {
     const f = F[li.dataset.font];
     let el = li.querySelector(".font-act");
+    // Web de España: fuera las fuentes que no se descargan para toda España (autonómicas, de Girona…)
+    if (window.TERR && TERR.id === "esp" && !f) { li.hidden = true; li.style.display = "none"; return; }
     if (!f || !f.ok) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("span"); el.className = "font-act"; li.appendChild(el); }
     const dia = new Date(f.ok).toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" });

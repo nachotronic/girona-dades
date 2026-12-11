@@ -88,7 +88,9 @@
   });
 
   // ---------- Sección «Ciutats» ----------
-  let indSel = "u438466", sel = "17079";
+  let indSel = "u438466", sel = window.TERR && TERR.id === "esp" ? "28079" : "17079";
+  // En la web de España, el área urbana y la conurbación de Girona no son referencia
+  const AMB_AUF = !(window.TERR && TERR.id === "esp");
 
   function xifres() {
     const x = document.getElementById("urb-xifres");
@@ -120,7 +122,7 @@
 
   function barres(cont, k, a) {
     const f = F(k).f, cs = ciutats().filter((m) => m.ua[k] && m.ua[k][a] != null).sort((p, q) => q.ua[k][a] - p.ua[k][a]);
-    const refs = [["auf", tx("auf")], ["kernel", tx("kernel")], ["esp", tx("esp")]].filter(([z]) => !(ABS.has(k) && z === "esp")).map(([z, n]) => [z, n, (zona(z, k) || {})[a]]).filter((x) => x[2] != null);
+    const refs = [["auf", tx("auf")], ["kernel", tx("kernel")], ["esp", tx("esp")]].filter(([z]) => !(ABS.has(k) && z === "esp") && (AMB_AUF || z === "esp")).map(([z, n]) => [z, n, (zona(z, k) || {})[a]]).filter((x) => x[2] != null);
     const mx = Math.max(...cs.map((m) => Math.abs(m.ua[k][a])), ...refs.map((x) => Math.abs(x[2]))) || 1;
     const fila = (cls, n, v, extra, ine) => `<li class="${cls}"${ine ? ` data-ine="${ine}" tabindex="0" role="button" aria-pressed="${ine === sel}"` : ""}><span class="uc-n">${n}</span><span class="uc-b"><b style="width:${(Math.abs(v) / mx) * 100}%"></b></span><span class="uc-v">${f(v)}</span><span class="uc-r">${extra}</span></li>`;
     cont.innerHTML = `<ol class="uc">${cs.map((m) => { const r = (m.ua_r || {})[k]; return fila(m.ine === sel ? "uc-sel" : "", esc(m.nom), m.ua[k][a], r && String(r[2]) === a ? tx("pos", r[0], r[1]) : "", m.ine); }).join("")}</ol>
@@ -211,7 +213,7 @@
         <h3 class="urb-tit" id="urb-tit"></h3>
         <div class="urb-dues"><div><p class="fx-sub2" id="urb-bar-tit"></p><div id="urb-barres"></div></div>
         <div><p class="fx-sub2" id="urb-evol-tit"></p><div id="urb-linies" class="urb-linies"></div><p class="lleg-ul"><span class="ul-sel"><i></i><span id="urb-lleg-sel"></span></span><span class="ul-esp"><i></i><span id="urb-lleg-esp"></span></span><span class="ul-alt"><i></i><span id="urb-lleg-alt"></span></span></p></div></div>
-        <p class="ref-nota">${D.ua && D.ua.z && D.ua.z.auf ? tx("nota_auf") : ""}</p><p class="pg-font">${tx("font")}</p>`;
+        <p class="ref-nota">${AMB_AUF && D.ua && D.ua.z && D.ua.z.auf ? tx("nota_auf") : ""}</p><p class="pg-font">${tx("font")}</p>`;
       let w = c.clientWidth;
       addEventListener("resize", () => { if (Math.abs(c.clientWidth - w) > 40) { w = c.clientWidth; pintaComp(); } });
     }
@@ -219,7 +221,7 @@
     c.querySelector(".urb-ctl .sobre").textContent = tx("ind");
     document.getElementById("urb-pista").textContent = tx("pista");
     document.getElementById("urb-bar-tit").textContent = tx("barres", ciutats().length);
-    c.querySelector(".ref-nota").textContent = D.ua && D.ua.z && D.ua.z.auf ? tx("nota_auf") : "";
+    c.querySelector(".ref-nota").textContent = AMB_AUF && D.ua && D.ua.z && D.ua.z.auf ? tx("nota_auf") : "";
     c.querySelector(".pg-font").textContent = tx("font");
     document.getElementById("urb-lleg-esp").textContent = tx("esp");
     document.getElementById("urb-lleg-alt").textContent = LANG === "es" ? "Las demás" : "Les altres";

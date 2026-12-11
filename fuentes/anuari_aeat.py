@@ -116,8 +116,10 @@ def _municipal(raw, out, lineas):
     prov = prov.where(~codi.str.contains(r"resto:(?:Barcelona|Lleida|Tarragona)"), "cat")
     sin = int((codi == "").sum())
     t = d[["EJER"] + list(MUNI.values())].rename(columns={v: k for k, v in MUNI.items()}).rename(columns={"EJER": "any"})
-    files = [t[codi.str.match(r"^17\d{3}$")].assign(ine=codi)]
-    files.append(t[prov == "17"].groupby("any", as_index=False).sum(numeric_only=True).assign(ine="gi"))
+    # Municipios del ámbito (Girona, Cataluña o España); «gi» = el total del ámbito
+    from .ambito import AMBITO, ESPANA
+    files = [t[codi.str.match(r"^\d{5}$") & codi.str[:2].isin(AMBITO)].assign(ine=codi)]
+    files.append((t if ESPANA else t[prov.isin(AMBITO)]).groupby("any", as_index=False).sum(numeric_only=True).assign(ine="gi"))
     files.append(t[prov.isin(CAT) | (prov == "cat")].groupby("any", as_index=False).sum(numeric_only=True).assign(ine="cat"))
     files.append(t.groupby("any", as_index=False).sum(numeric_only=True).assign(ine="esp"))
     res = pd.concat(files, ignore_index=True)

@@ -99,7 +99,11 @@ def _multi() -> bool:
 
 def construir(salida: pathlib.Path) -> dict:
     multi = _multi()
-    GI = "CAT" if multi else "17"
+    try:
+        from fuentes.ambito import ESPANA
+    except ImportError:
+        ESPANA = False
+    GI = "ES" if ESPANA else "CAT" if multi else "17"
     fa = DIR / "actes.csv.gz"
     if not fa.exists():
         return {"resum": "sin datos"}
@@ -184,7 +188,8 @@ def construir(salida: pathlib.Path) -> dict:
     # Girona: hipotecas nuevas frente a cancelaciones (suma de 12 meses, número de actos)
     if "hipv" in ind and "canc" in ind:
         def abs12(clau):
-            d = a[(a["clau"] == clau) & (a["zona"].isin(CAT if multi else ["17"])) & (a["var"] == "n")]
+            zs = (["ES"] if (a["zona"] == "ES").any() else [z for z in a["zona"].unique() if str(z).isdigit()]) if ESPANA else CAT if multi else ["17"]
+            d = a[(a["clau"] == clau) & (a["zona"].isin(zs)) & (a["var"] == "n")]
             d = d.groupby(["any", "per"], as_index=False)["valor"].sum().sort_values(["any", "per"])
             r = d["valor"].rolling(12, min_periods=12).sum()
             return [[round(y + (q - 0.5) / 12, 4), f"{y}-{q:02d}", int(v)] for y, q, v in zip(d["any"], d["per"], r) if not math.isnan(v) and y >= DES_DE]
@@ -208,7 +213,7 @@ def construir(salida: pathlib.Path) -> dict:
     if multi:  # el mapa y el ranking son de provincias: Cataluña solo en las cifras de cabecera
         for o in prov.values():
             o.pop("CAT", None)
-    D = {"ind": ind, "prov": prov, "x": x, "pob_any": pob_ult, "gi_provs": CAT if multi else ["17"]}
+    D = {"ind": ind, "prov": prov, "x": x, "pob_any": pob_ult, "gi_provs": [] if ESPANA else CAT if multi else ["17"]}
     salida.mkdir(parents=True, exist_ok=True)
     (salida / "notariado.json").write_text(json.dumps(D, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return {"resum": ", ".join(resum)}

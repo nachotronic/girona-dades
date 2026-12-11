@@ -61,6 +61,9 @@
       sect: { alim: "Alimentación", qna: "Cotidiano no alimentario", pers: "Ropa y complementos", llar: "Equipamiento del hogar", lleure: "Ocio y cultura", auto: "Automoción y carburantes", mixt: "Comercio mixto", altres: "Otros" },
     },
   };
+  // Webs de Cataluña y España: los textos que hablan de «la provincia» (territoris/*.js, resum)
+  window.resumOrd = (n) => ord(n);
+  if (window.TERR && TERR.resum) ["ca", "es"].forEach((l) => Object.assign(TX[l], TERR.resum[l] || {}));
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   function ord(n) {
     if (LANG === "es") return `${n}.º`;
@@ -82,6 +85,8 @@
 
   const vals = (i) => D.municipios.map((x) => [x, i.v(x)]).filter(([, v]) => v != null && isFinite(v));
   function posicio(i, m) {
+    // Web de España (datos partidos): las posiciones vienen calculadas en el fichero del municipio
+    if (D.lazy) { const p = (m._pos || {})[i.id]; return p ? { alt: p[0], baix: p[1], n: p[2], iguals: p[3] } : null; }
     const l = vals(i), v = i.v(m);
     if (v == null || !isFinite(v)) return null;
     const alts = l.filter(([, x]) => x > v).length, baixos = l.filter(([, x]) => x < v).length;

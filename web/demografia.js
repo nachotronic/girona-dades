@@ -115,7 +115,7 @@
   };
   // Catalunya en xifres: l'àmbit són les quatre províncies. Els textos escrits per a la província es reescriuen
   // (terrText de provincia.js) i el mapa d'Espanya ressalta les províncies catalanes.
-  const PROVS = window.TERR ? ["08", "17", "25", "43"] : ["17"];
+  const PROVS = window.TERR ? (TERR.id === "esp" ? [] : ["08", "17", "25", "43"]) : ["17"];
   if (window.TERR) {
     const terr = (t) => (window.terrText ? window.terrText(t) : t).replace(/(de la |la )?província de Girona/g, "Catalunya").replace(/(de la |la )?provincia de Girona/g, "Cataluña")
       .replace(/regió sanitària de Girona/g, "Catalunya").replace(/región sanitaria de Girona/g, "Cataluña");
@@ -385,7 +385,7 @@
     if (!mapes.com) {
       const bb = X.geo_com.features.flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).flat(1)).flat(1);
       const xs = bb.map((p) => p[0]), ys = bb.map((p) => p[1]);
-      mapes.com = creaMapa("dem-com", X.geo_com, { clau: "id", bounds: [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]],
+      mapes.com = creaMapa("dem-com", X.geo_com, { clau: "id", bounds: [[xs.reduce((a, b) => Math.min(a, b)), ys.reduce((a, b) => Math.min(a, b))], [xs.reduce((a, b) => Math.max(a, b)), ys.reduce((a, b) => Math.max(a, b))]],
         tip: (c) => { const o = (X.noms.com[c] || {})[est.sexe]; return `<b>${c}</b><br>${o && o.length ? o.map((x, i) => `${i + 1}. ${x[0]} (${fmt(x[1])})`).join("<br>") : tx("com_sense")}`; } });
     }
     if (mapes.com) {

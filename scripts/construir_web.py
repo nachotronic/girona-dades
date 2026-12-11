@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import glob
+import functools
 import json
 import os
 import math
@@ -120,8 +121,25 @@ def compraventas(codigo="34010210"):
     return res
 
 
+@functools.lru_cache(maxsize=4)
+def lee_atlas(fichero):
+    """Tabla del Atlas de renta: un fichero o, en la web de España, uno por provincia (<id>_<PP>.csv.gz)."""
+    ruta = P / "ine" / "atlas_renta" / fichero
+    if ruta.exists():
+        return pd.read_csv(ruta, dtype=str)
+    trozos = sorted(ruta.parent.glob(fichero.replace(".csv.gz", "_*.csv.gz")))
+    if not trozos:
+        raise FileNotFoundError(ruta)
+    return pd.concat([pd.read_csv(f, dtype=str) for f in trozos], ignore_index=True)
+
+
+def hay_atlas(fichero):
+    ruta = P / "ine" / "atlas_renta" / fichero
+    return ruta.exists() or any(ruta.parent.glob(fichero.replace(".csv.gz", "_*.csv.gz")))
+
+
 def atlas(fichero, indicador):
-    d = pd.read_csv(P / "ine" / "atlas_renta" / fichero, dtype=str)
+    d = lee_atlas(fichero)
     col = d.columns[3]
     d = d[d["Distritos"].isna() & d["Secciones"].isna() & (d[col] == indicador)]
     res = {}
@@ -146,9 +164,9 @@ def catastro():
 
 
 def atlas_secciones(fichero, indicador, anyo="2024"):
-    if not (P / "ine" / "atlas_renta" / fichero).exists():
+    if not hay_atlas(fichero):
         return {}
-    d = pd.read_csv(P / "ine" / "atlas_renta" / fichero, dtype=str)
+    d = lee_atlas(fichero)
     col = d.columns[3]
     d = d[d["Secciones"].notna() & (d[col] == indicador) & (d["Periodo"] == anyo)]
     return {f["Secciones"][:10]: num(f["Total"]) for _, f in d.iterrows()}
@@ -230,12 +248,11 @@ def atlas_extra():
     """Devuelve ({ine: {clave: v}}, {cusec: {clave: v}}, {clave: año})."""
     mun, sec, anys = {}, {}, {}
     for clave, (fichero, filtros, dec) in ATLAS_EXTRA.items():
-        ruta = P / "ine" / "atlas_renta" / fichero
-        if not ruta.exists():
-            print(f"AVISO: falta {ruta}")
+        if not hay_atlas(fichero):
+            print(f"AVISO: falta {fichero}")
             continue
         if fichero not in _CACHE_ATLAS:
-            _CACHE_ATLAS[fichero] = pd.read_csv(ruta, dtype=str)
+            _CACHE_ATLAS[fichero] = lee_atlas(fichero)
         d = _CACHE_ATLAS[fichero]
         for i, v in filtros.items():
             d = d[d[d.columns[i]] == v]
@@ -1482,6 +1499,12 @@ def prov_territori(prov: dict) -> dict:
         AMBITO = ["17"]
     if len(AMBITO) <= 1:
         return prov
+    try:
+        from fuentes.ambito import ESPANA
+    except ImportError:
+        ESPANA = False
+    if ESPANA:
+        return prov_espanya(prov)
     res = {}
     for k, sp in prov.items():
         if k in PROV_NOMES_GIRONA or not isinstance(sp, dict):
@@ -1516,6 +1539,43 @@ def prov_territori(prov: dict) -> dict:
     # Infraccions per municipi (Interior): la barra de Catalunya ja és la de «gi»
     if "int_munis" in res:
         res["int_munis"] = {**res["int_munis"], "grups": [g for g in res["int_munis"].get("grups", []) if g.get("c") != "z:cat"]}
+    return res
+
+
+def prov_espanya(prov: dict) -> dict:
+    """Web de toda España: la serie «gi» de los gráficos pasa a ser la de España («esp»), sin Cataluña.
+
+    Los gráficos sin serie de España (solo Girona o Cataluña) se quitan, y las cifras absolutas (abs) se quedan
+    solo si tienen la de España.
+    """
+    res = {}
+    for k, sp in prov.items():
+        if k in PROV_NOMES_GIRONA or not isinstance(sp, dict) or sp.get("noms"):
+            continue
+        sp = dict(sp)
+        if sp.get("tipus") == "barres":
+            claus = sp.get("claus") or ["gi", "esp"]
+            gr = sp.get("grups") or []
+            if "esp" not in claus or not any(g.get("esp") is not None for g in gr):
+                continue
+            sp["grups"] = [{**{x: y for x, y in g.items() if x not in ("cat", "esp")}, "gi": g.get("esp")} for g in gr]
+            sp["claus"] = [c for c in claus if c not in ("cat", "esp")] or ["gi"]
+            if "gi" not in sp["claus"]:
+                sp["claus"] = ["gi"] + sp["claus"]
+        else:
+            ser = sp.get("series") or {}
+            if not ser.get("esp"):
+                continue
+            sp["series"] = {**{x: y for x, y in ser.items() if x not in ("gi", "cat", "esp")}, "gi": ser["esp"]}
+        a = sp.get("abs")
+        if a is not None:
+            if isinstance(a, dict) and a.get("esp") is not None:
+                sp["abs"] = {"gi": a["esp"]}
+            else:
+                del sp["abs"]
+        res[k] = sp
+    if "int_munis" in res:
+        res["int_munis"] = {**res["int_munis"], "grups": [g for g in res["int_munis"].get("grups", []) if g.get("c") not in ("z:cat", "z:esp")]}
     return res
 
 
@@ -3770,10 +3830,21 @@ def main():
     print(f"seccions.json: {len(sec)} secciones")
     # Coyuntura (mensual y trimestral), en un fichero aparte
     import conjuntura_web
-    emex = pd.read_csv(P / "emex" / "emex_municipis.csv.gz", dtype=str)
+    fe = P / "emex" / "emex_municipis.csv.gz"
+    # Sin EMEX (Idescat; web de España) no hay población de 15 a 64 años por municipio
+    emex = pd.read_csv(fe, dtype=str) if fe.exists() else pd.DataFrame(columns=["id", "ine", "mun", "cat"])
     e27 = emex[emex["id"] == "f27"]
     pob1564 = dict(zip(e27["ine"].str.zfill(5), pd.to_numeric(e27["mun"], errors="coerce")))
-    cj = conjuntura_web.construir(municipios, pob1564)
+    if not pob1564:
+        # Estimación con el Atlas de renta del INE: población menos <18 y ≥65, más 3/18 de los <18
+        # (de 15 a 17 años, suponiendo un reparto uniforme de edades bajo los 18)
+        for m in municipios:
+            x, pob = m.get("x") or {}, m.get("poblacion")
+            u = lambda v: (v[max(v)] if v else None) if isinstance(v, dict) else v
+            m18, m65 = u(x.get("menors18")), u(x.get("majors65"))
+            if pob and m18 is not None and m65 is not None:
+                pob1564[m["ine"]] = round(pob * (100 - m65 - m18 * 15 / 18) / 100)
+    cj =conjuntura_web.construir(municipios, pob1564)
     cj["generado"] = datos["generado"]
     # Mercado de trabajo de Xifra: series trimestrales largas por municipio
     import treball_web
