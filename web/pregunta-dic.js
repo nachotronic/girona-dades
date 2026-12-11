@@ -189,6 +189,7 @@ window.PREGUNTA_DIC = {
     buits: "pisos vacios, pisos buits, viviendas vacias, habitatges buits, casas vacias, cases buides, vacios, buits",
     visats: "visados, visats, pisos en proyecto, pisos en projecte, licencias, llicencies",
     preu_m2: "precio de la vivienda, preu de l habitatge, precio vivienda, preu habitatge, cuanto cuesta un piso, quant costa un pis, precio de los pisos, preu dels pisos, precio de compraventa, preu de compravenda, precio de venta, preu de venda, precio por metro cuadrado, preu per metre quadrat, euros por metro, euros el metro, metro cuadrado, m2, precio m2, preu m2, cuanto cuesta comprar, quant costa comprar, comprar un piso, comprar un pis, precio de compra, preu de compra, vivienda cara, habitatge car, donde es mas cara la vivienda, on es mes car l habitatge",
+    cj_vt: "valor tasado, valor taxat, tasacion, tasaciones, taxacio, taxacions, precio de tasacion, preu de taxacio, valor de tasacion, valor de taxacio",
     preu_m2_usat: "precio de la vivienda usada, preu de l habitatge usat, segunda mano, segona ma, pisos de segunda mano, pisos de segona ma, vivienda usada, habitatge usat",
     preu_m2_nou: "precio de la obra nueva, preu de l obra nova, vivienda nueva, habitatge nou, pisos nuevos, pisos nous, precio obra nueva, preu obra nova",
     valor_cad: "valor catastral de la vivienda, valor cadastral de l habitatge",
@@ -812,7 +813,8 @@ window.PREGUNTA_DIC = {
   // Llocs de fora de la província pels quals es pregunta sovint
   // Si un indicador queda buit al web d'un territori (fonts només de Girona), les seves frases passen a aquest altre
   SUBST: { int_total: "fets", int_conv: "fets", int_domicilis: "mo_robatori_forca", int_violencia: "mo_robatori_violencia", int_sexual: "mo_agressions_sexuals", int_drogues: "mo_drogues", int_ciber: "mo_estafes",
-    catala: "parlar_cat", llocs: "llocs_treball", empreses: "comptes_cot", xt_auton: "llocs_autonoms", sector_agri: "llocs_agri", sector_ind: "llocs_ind", sector_const: "llocs_const", sector_serveis: "llocs_serv" },
+    catala: "parlar_cat", llocs: "llocs_treball", empreses: "comptes_cot", xt_auton: "llocs_autonoms", sector_agri: "llocs_agri", sector_ind: "llocs_ind", sector_const: "llocs_const", sector_serveis: "llocs_serv",
+    preu_m2: "cj_vt", preu_m2_usat: "cj_vt" },
   FORA: ["Barcelona", "Mataró", "Badalona", "Sabadell", "Terrassa", "L'Hospitalet", "Hospitalet", "Tarragona", "Lleida", "Lérida", "Reus", "Manresa", "Vic", "Granollers",
     "Calella", "Malgrat de Mar", "Pineda de Mar", "Arenys de Mar", "Canet de Mar", "Sitges", "Madrid", "Perpinyà", "Perpiñán", "Perpignan", "Andorra", "Tordera", "Santa Susanna",
     "Palafolls", "Sant Cugat", "Sant Cugat del Vallès", "Cornellà", "Castelldefels", "Vilanova i la Geltrú", "Igualada", "Berga", "Solsona", "La Seu d'Urgell", "Tortosa",

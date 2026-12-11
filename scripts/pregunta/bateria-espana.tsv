@@ -29,7 +29,7 @@ Municipios con más habitantes	pob		rank
 Municipios más ricos de Sevilla	renda		rank
 ¿Cómo ha cambiado la población de Soria?	pob	Soria	evol
 Evolución del paro en Cádiz	cj_atur|atur	Cádiz	evol
-Valor catastral de la vivienda en Marbella	cad_vviv	Marbella	mun
+Valor catastral de la vivienda en Marbella	cad_vviv|valor_cad	Marbella	mun
 Valor catastral en Pozuelo de Alarcón	cad_vviv|cad_vm	Pozuelo de Alarcón	mun
 Recibo del IBI en Bilbao	cad_ibi_rec	Bilbao	mun
 Coches por habitante en Valladolid	veh_tur_h	Valladolid	mun
@@ -51,10 +51,12 @@ IRPF en Pozuelo de Alarcón	aeat_bruta	Pozuelo de Alarcón	mun
 Pensiones en Gijón	pensio	Gijón	mun
 Pobreza en Jerez de la Frontera	pobresa	Jerez de la Frontera	mun
 Tipo del IBI en Toledo	trib_ibi_u	Toledo	mun
-Precio de la vivienda en Madrid	-	Madrid	mun|resum|no
+Precio de la vivienda en Madrid	cj_vt	Madrid	mun
 Renta en Narnia	renda		fora|no|prov
 Paro en Perpiñán	-		fora
 Herencias en Lugo	graf:not_her|graf:not_esp	Lugo	graf
 Exportaciones de España	graf:mon|graf:evol		graf
 PIB por habitante de España frente a Europa	graf:eu_pib		graf
 Inflación	graf:ipc		graf
+Valor tasado en Málaga	cj_vt	Málaga	mun
+Dónde es más cara la vivienda	cj_vt		rank
