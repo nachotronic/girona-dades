@@ -41,7 +41,7 @@ BLOCS = [
     ("Vox", {"VOX"}),
 ]
 ORDRE_BLOCS = ["Junts", "JxSí", "ERC", "PSC", "CUP", "Comuns", "Cs", "PP", "Vox", "Aliança", "UCD",
-               "FEsq", "Lliga", "Dretes", "Centre", "Locals", "Altres"]
+               "FEsq", "Lliga", "Dretes", "Centre", "PSOE", "Sumar", "PNV", "Bildu", "BNG", "CDS", "UPyD", "Locals", "Altres"]
 
 
 def bloc(sigles: str, agrupacio: str, tipus: str) -> str:
@@ -140,9 +140,10 @@ def convocatoria(ident: str, P: pathlib.Path = P) -> dict | None:
 
 
 def construir(salida: pathlib.Path) -> str:
-    if not (P / "convocatories.csv").exists():
+    # Fuera de Cataluña no hay datos de la Generalitat: solo Mapa Electoral
+    if not (P / "convocatories.csv").exists() and not (PME / "convocatories.csv").exists():
         return "AVISO: sin datos electorales"
-    conv = pd.read_csv(P / "convocatories.csv", dtype=str).set_index("id_eleccio")
+    conv = pd.read_csv(P / "convocatories.csv", dtype=str).set_index("id_eleccio") if (P / "convocatories.csv").exists() else pd.DataFrame(columns=["data_eleccio"])
     conv_me = pd.read_csv(PME / "convocatories.csv", dtype=str).set_index("id_eleccio") if (PME / "convocatories.csv").exists() else None
     (salida / "eleccions").mkdir(parents=True, exist_ok=True)
     index, lineas = [], []

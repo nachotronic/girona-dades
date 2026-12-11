@@ -27,6 +27,7 @@ import pandas as pd
 
 from .comun import carpeta, get
 from .eleccions import CONVOCATORIES
+from .ambito import AMBITO, ESPANA
 
 BASE = "https://mapaelectoral.es/generales-2026/descargas/"
 CATALUNYA = ("08", "17", "25", "43")
@@ -48,7 +49,32 @@ DESC = {  # por siglas
 }
 
 
+# Toda España: los bloques son los partidos de ámbito estatal y los grandes nacionalistas, no los catalanes
+BLOC_FAM_ES = {"PP": "PP", "PSOE": "PSOE", "VOX": "Vox", "SUMAR": "Sumar", "CS": "Cs", "ERC": "ERC", "JUNTS": "Junts", "CUP": "CUP",
+               "UCD": "UCD", "AA": "Aliança", "PNV": "PNV", "BILDU": "Bildu", "BNG": "BNG", "CDS": "CDS", "UPYD": "UPyD"}
+DESC_ES = {"PSOE": "Partido Socialista Obrero Español (con el PSC en Cataluña)", "PCE": "Partido Comunista de España (con el PSUC en Cataluña)",
+           "IU": "Izquierda Unida y coaliciones", "Podemos": "Podemos, Unidos Podemos y Unidas Podemos, con sus confluencias",
+           "Sumar": "Sumar y coaliciones", "PNV": "Partido Nacionalista Vasco", "Bildu": "EH Bildu (antes Herri Batasuna, Euskal Herritarrok, Amaiur)",
+           "BNG": "Bloque Nacionalista Galego", "CDS": "Centro Democrático y Social", "UPyD": "Unión Progreso y Democracia"}
+
+
+def _sigles_es(fam: str, tipus: str, any_: int) -> str:
+    if fam == "SUMAR":
+        return "PCE" if any_ < 1986 else "IU" if any_ < 2015 else "Podemos" if any_ < 2023 else "Sumar"
+    if fam == "PSOE":
+        return "PSOE"
+    return {"PNV": "PNV", "BILDU": "Bildu", "BNG": "BNG", "CDS": "CDS", "UPYD": "UPyD"}.get(fam) or _sigles_cat(fam, tipus, any_)
+
+
 def _sigles(fam: str, tipus: str, any_: int) -> str:
+    return _sigles_es(fam, tipus, any_) if ESPANA else _sigles_cat(fam, tipus, any_)
+
+
+def _desc(sigles: str) -> str:
+    return (DESC_ES.get(sigles) if ESPANA else None) or DESC.get(sigles, "")
+
+
+def _sigles_cat(fam: str, tipus: str, any_: int) -> str:
     if fam == "JUNTS":
         return "PDC" if any_ == 1977 else "CiU" if any_ < 2015 else "DL" if any_ == 2015 else "CDC" if any_ == 2016 else "Junts"
     if fam == "SUMAR":
@@ -63,15 +89,16 @@ def _sigles(fam: str, tipus: str, any_: int) -> str:
 
 
 def _bloc(fam: str, tipus: str) -> str:
-    if fam in BLOC_FAM:
-        return BLOC_FAM[fam]
+    bf = BLOC_FAM_ES if ESPANA else BLOC_FAM
+    if fam in bf:
+        return bf[fam]
     return "Locals" if tipus == "M" and fam == "OTROS" else "Altres"
 
 
 def _llegeix(nom: str) -> pd.DataFrame:
     df = pd.read_csv(io.BytesIO(get(BASE + nom, timeout=600).content), dtype={"mun_code": str, "tract_code": str}, low_memory=False)
     df["mun_code"] = df["mun_code"].str.zfill(5)
-    return df[df["mun_code"].str[:2].isin(CATALUNYA)].copy()
+    return df[df["mun_code"].str[:2].isin(AMBITO if ESPANA else CATALUNYA)].copy()
 
 
 def _ident(clau: str, keys_any: list[str]) -> str:
@@ -87,13 +114,18 @@ def _claus(cols, patro: str) -> list[str]:
     return sorted({m.group(1) for c in cols if (m := re.match(patro, c))})
 
 
+def _nivells(d: pd.DataFrame):
+    """Girona (MU) y la suma de Cataluña (CA); en España, todos los municipios y sin CA (la referencia es el total)."""
+    return (("MU", d),) if ESPANA else (("MU", d[d["mun_code"].str[:2] == "17"]), ("CA", d))
+
+
 def _municipis(df: pd.DataFrame, clau: str, tipus: str) -> tuple[list, list]:
     """Filas MU (Girona) y CA (suma de Cataluña) a partir de un CSV ancho con <clau>_v<FAM>."""
     fams = [c[len(clau) + 2:] for c in df.columns if c.startswith(clau + "_v") and c != clau + "_votantes"]
     any_ = int(re.search(r"\d{4}", clau).group())
     d = df[df[clau + "_censo"].notna()]
     vots, part = [], []
-    for nivell, g in (("MU", d[d["mun_code"].str[:2] == "17"]), ("CA", d)):
+    for nivell, g in _nivells(d):
         grups = g.groupby("mun_code") if nivell == "MU" else [("cat", g)]
         for ine, x in grups:
             tot = 0
@@ -102,7 +134,7 @@ def _municipis(df: pd.DataFrame, clau: str, tipus: str) -> tuple[list, list]:
                 if n > 0:
                     tot += n
                     vots.append({"nivell": nivell, "ine": ine if nivell == "MU" else "", "candidatura": fam,
-                                 "sigles": _sigles(fam, tipus, any_), "denominacio": DESC.get(_sigles(fam, tipus, any_), ""), "vots": n,
+                                 "sigles": _sigles(fam, tipus, any_), "denominacio": _desc(_sigles(fam, tipus, any_)), "vots": n,
                                  "bloc": _bloc(fam, tipus)})
             cens = int(pd.to_numeric(x[clau + "_censo"], errors="coerce").fillna(0).sum())
             votants = int(pd.to_numeric(x[clau + "_votantes"], errors="coerce").fillna(0).sum())
@@ -115,7 +147,7 @@ def _municipis(df: pd.DataFrame, clau: str, tipus: str) -> tuple[list, list]:
 def _seccions(df: pd.DataFrame, clau: str, tipus: str) -> tuple[list, list]:
     """Filas SE (Girona) del CSV largo por sección."""
     any_ = int(re.search(r"\d{4}", clau).group())
-    d = df[(df["eleccion"] == clau) & (df["mun_code"].str[:2] == "17")]
+    d = df[(df["eleccion"] == clau) & (ESPANA | (df["mun_code"].str[:2] == "17"))]
     fixes = {"tract_code", "mun_code", "censo", "blancos", "nulos", "candidaturas", "votantes", "eleccion"}
     fams = [c for c in d.columns if c not in fixes]
     vots, part = [], []
@@ -125,7 +157,7 @@ def _seccions(df: pd.DataFrame, clau: str, tipus: str) -> tuple[list, list]:
         for fam in fams:
             n = f[fam]
             if pd.notna(n) and n > 0:
-                vots.append({**loc, "candidatura": fam, "sigles": _sigles(fam, tipus, any_), "denominacio": DESC.get(_sigles(fam, tipus, any_), ""),
+                vots.append({**loc, "candidatura": fam, "sigles": _sigles(fam, tipus, any_), "denominacio": _desc(_sigles(fam, tipus, any_)),
                              "vots": int(n), "bloc": _bloc(fam, tipus)})
         part.append({**loc, **{k: int(f[c]) if pd.notna(f[c]) else 0 for k, c in
                                (("cens", "censo"), ("votants", "votantes"), ("nuls", "nulos"), ("blancs", "blancos"),
@@ -139,7 +171,7 @@ def _republica(df: pd.DataFrame, clau: str) -> tuple[list, list]:
             and c[len(clau) + 1:] not in ("part", "censo", "votantes", "gana", "municipios_epoca")]
     d = df[df[clau + "_censo"].notna()]
     vots, part = [], []
-    for nivell, g in (("MU", d[d["mun_code"].str[:2] == "17"]), ("CA", d)):
+    for nivell, g in _nivells(d):
         grups = g.groupby("mun_code") if nivell == "MU" else [("cat", g)]
         for ine, x in grups:
             votants = pd.to_numeric(x[clau + "_votantes"], errors="coerce").fillna(0)
@@ -172,7 +204,7 @@ def ejecutar() -> str:
     lineas, conv = [], []
 
     def afegeix(ident, data, vots, part):
-        if ident in CONVOCATORIES:  # ya la publica la Generalitat, con las candidaturas una a una
+        if ident in CONVOCATORIES and not ESPANA:  # ya la publica la Generalitat, con las candidaturas una a una
             return
         lineas.append(_desa(salida, ident, vots, part))
         conv.append({"id_eleccio": ident, "data_eleccio": DATES.get(ident, data), "font": "rep" if ident[0] == "R" else "me"})
@@ -202,8 +234,8 @@ def ejecutar() -> str:
         v, p = _municipis(his, clau, clau[0])
         afegeix(_ident(clau, []), f"{clau[1:5]}-01-01", v, p)
 
-    # Segunda República
-    rep = _llegeix("municipios_republica.csv")
+    # Segunda República (solo municipios catalanes: Atlas Electoral de la UPF)
+    rep = _llegeix("municipios_republica.csv") if not ESPANA else pd.DataFrame()
     for clau in _claus(rep.columns, r"^(\d{4}_\d{2})_censo$"):
         v, p = _republica(rep, clau)
         afegeix(f"R{clau[:4]}1", f"{clau[:4]}-{clau[5:7]}-01", v, p)

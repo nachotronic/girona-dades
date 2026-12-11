@@ -929,6 +929,9 @@
     FEsq: { ca: "Front d'Esquerres de Catalunya, la versió catalana del Front Popular a les eleccions del 1936 (ERC, socialistes, comunistes i altres).", es: "Front d'Esquerres de Catalunya, la versión catalana del Frente Popular en las elecciones de 1936 (ERC, socialistas, comunistas y otros)." },
     Lliga: { ca: "Lliga Catalana (abans Lliga Regionalista), de Francesc Cambó. El 1936 va anar dins del Front Català d'Ordre (Dretes).", es: "Lliga Catalana (antes Lliga Regionalista), de Francesc Cambó. En 1936 fue dentro del Front Català d'Ordre (Derechas)." },
     Dretes: { ca: "Candidatures de dretes de la Segona República; el 1936, el Front Català d'Ordre (Lliga, CEDA i altres).", es: "Candidaturas de derechas de la Segunda República; en 1936, el Front Català d'Ordre (Lliga, CEDA y otros)." },
+    PSOE: { ca: "Inclou el PSC a Catalunya.", es: "Incluye el PSC en Cataluña." },
+    Sumar: { ca: "PCE (fins al 1982), Izquierda Unida (1986-2011), Podem i les seves confluències (2015-2019) i Sumar (2023-).", es: "PCE (hasta 1982), Izquierda Unida (1986-2011), Podemos y sus confluencias (2015-2019) y Sumar (2023-)." },
+    Bildu: { ca: "Inclou Herri Batasuna, Euskal Herritarrok, Amaiur i EH Bildu.", es: "Incluye Herri Batasuna, Euskal Herritarrok, Amaiur y EH Bildu." },
     Locals: { ca: "Candidatures municipals que no pertanyen a cap dels blocs anteriors.", es: "Candidaturas municipales que no pertenecen a ninguno de los bloques anteriores." },
   };
   // La fuente depende de la convocatoria: Generalitat (gen) o Mapa Electoral (me, rep)
@@ -1345,6 +1348,14 @@
     indBloc("FEsq", "el Front d'Esquerres", "el Front d'Esquerres"),
     indBloc("Lliga", "la Lliga", "la Lliga"),
     indBloc("Dretes", "les dretes", "las derechas"),
+    // Toda España (Mapa Electoral): partidos estatales y nacionalistas
+    indBloc("PSOE", "PSOE", "PSOE"),
+    indBloc("Sumar", "l'esquerra del PSOE (IU, Podem, Sumar)", "la izquierda del PSOE (IU, Podemos, Sumar)"),
+    indBloc("PNV", "PNB", "PNV"),
+    indBloc("Bildu", "EH Bildu", "EH Bildu"),
+    indBloc("BNG", "BNG", "BNG"),
+    indBloc("UPyD", "UPyD", "UPyD"),
+    indBloc("CDS", "CDS", "CDS"),
     { id: "densitat", sumable: false, tema: "ter", ca: ["Densitat", "Habitants per km²"], es: ["Densidad", "Habitantes por km²"], a: "densitat", v: X("densitat"), ...N0 },
     { id: "sau", sumable: false, tema: "ter", ca: ["Superfície agrícola", "Superfície agrícola utilitzada (% del terme)"], es: ["Superficie agrícola", "Superficie agrícola utilizada (% del término)"], a: "sau", v: X("sau"), ...P0 },
     { id: "esports", tema: "ter", ca: ["Espais esportius", "Espais esportius per 1.000 habitants"], es: ["Espacios deportivos", "Espacios deportivos por 1.000 habitantes"], a: "esports", v: X("esports"), ...N1 },

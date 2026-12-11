@@ -299,6 +299,14 @@
     Comuns: "comuns, comunes, en comu, en comu podem, podemos, podem, icv, sumar, catalunya en comu, iniciativa", Cs: "ciudadanos, ciutadans, cs", "Aliança": "alianca, alianca catalana, orriols",
     "JxSí": "junts pel si, jxsi", Locals: "listas locales, llistes locals, independientes, independents, candidaturas locales", UCD: "ucd",
   };
+  // Toda España: PSOE y la izquierda del PSOE son bloques propios (en Cataluña, PSC y Comuns), y los nacionalistas
+  if (ESP) {
+    delete BLOCS.PSC; delete BLOCS.Comuns;
+    Object.assign(BLOCS, { PSOE: "psoe, psc, socialistas, socialistes, socialista, partido socialista",
+      Sumar: "sumar, podemos, podem, unidas podemos, unidos podemos, izquierda unida, iu, pce, comunistas, en comu podem",
+      PNV: "pnv, pnb, partido nacionalista vasco", Bildu: "bildu, eh bildu, herri batasuna, amaiur", BNG: "bng, bloque nacionalista galego",
+      UPyD: "upyd, union progreso y democracia", CDS: "cds, centro democratico y social" });
+  }
   const EL_TIPUS = { A: "parlament parlamento autonomicas autonomiques catalanas catalanes parlament de catalunya", G: "generales generals congreso congres cortes corts", M: "municipales municipals locales locals ayuntamiento ajuntament alcaldia", E: "europeas europees europeo europeu", R: "republica republicanas 1933 1936" };
   const EL_PARAULES = new Set("elecciones eleccions eleccion eleccio votos vots voto vot votado votat votaron votar gano guanya guanyar guanyo ganador guanyador ganaron candidatura candidatures partido partit participacion participacio abstencion abstencio electoral electorales electorals comicios urnas".split(" "));
 
