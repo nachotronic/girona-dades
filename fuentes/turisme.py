@@ -360,6 +360,8 @@ def vte_csv() -> tuple[pd.DataFrame, list[str]]:
                     continue
                 n_ = " ".join(dims)
                 k = "pct" if "Porcentaje" in n_ else "places_viv" if "por vivienda" in n_ else "places" if "Plazas" in n_ else "viv" if "Viviendas turísticas" in n_ else None
+                if not k and taula == "39366":  # la tabla del porcentaje no tiene más dimensiones
+                    k = "pct"
                 if not k:
                     continue
                 # El INE publica los datos de febrero y agosto: con semestres, el mes es el del dato
