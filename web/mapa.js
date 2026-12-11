@@ -1812,7 +1812,7 @@
     const src = mapa.getSource("zones");
     if (!src) return;
     src.setData(geo);
-    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
+    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" && !(nivell === "com" && window.TERR && TERR.id === "esp") ? "visible" : "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : !disponible(ind, "sec") && !esArea(nivell) ? t("nomes_mun") : "";
     if (nivell === "sec" && SECP() && secRetall) document.getElementById("mapa-desc").textContent += (LANG === "es" ? " Acerca el mapa para ver las secciones de otras provincias." : " Apropa el mapa per veure les seccions d'altres províncies.");
@@ -1853,7 +1853,7 @@
     const n = {}; valorsActuals.forEach((x) => { n[x.v] = (n[x.v] || 0) + 1; });
     recompte = Object.entries(n).sort((a, b) => b[1] - a[1]);
     mapa.getSource("zones").setData(geo);
-    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
+    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" && !(nivell === "com" && window.TERR && TERR.id === "esp") ? "visible" : "none");
     if (mapa.getLayer("inu-fill")) mapa.setLayoutProperty("inu-fill", "visibility", "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : t("nomes_mun");
@@ -2214,12 +2214,16 @@
     });
   }
 
+  let comProvs = null;
+  const comProv = () => { if (!comProvs) { comProvs = {}; (D.municipios || []).forEach((m) => { if (m.comarca && !comProvs[m.comarca]) comProvs[m.comarca] = m.ine.slice(0, 2); }); } return comProvs; };
   // Territorios desplazados para que quepan en el encuadre (Canarias en la web de España)
   function desplaca(g) {
     const ds = (window.TERR && TERR.desplaca) || [];
     if (!ds.length) return g;
     g.features.forEach((f) => {
-      const d = ds.find((x) => x.prov.includes(String(f.properties.ine || "").slice(0, 2)));
+      // Las zonas «com» (en España, las provincias) no llevan código: se saca de un municipio de la provincia
+      const pp = f.properties.ine ? String(f.properties.ine).slice(0, 2) : (comProv()[f.properties.id] || "");
+      const d = ds.find((x) => x.prov.includes(pp));
       if (!d) return;
       const mou = (c) => (typeof c[0] === "number" ? [c[0] + d.d[0], c[1] + d.d[1]] : c.map(mou));
       f.geometry.coordinates = mou(f.geometry.coordinates);
@@ -2285,6 +2289,7 @@
     if (!promZona[n]) {
       document.getElementById("mapa").classList.add("carregant");
       promZona[n] = fetch(`datos/${n}.geojson`).then((r) => r.json()).then((g) => {
+        if (n === "com") desplaca(g);
         g.features.forEach((f, i) => { f.id = i; });
         ZONA[n].geo = g; ZONA[n].d = (D.arees && D.arees[n]) || {};
         document.getElementById("mapa").classList.remove("carregant");

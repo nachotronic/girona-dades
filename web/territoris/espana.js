@@ -24,6 +24,7 @@ window.TERR = {
     ca: {
       f_urbans: "indicadors anuals dels municipis de més de 20.000 habitants, des del 2010",
       marca: "Espanya en xifres",
+      nivell_com: "Províncies", area_com: "Província",
       meta_mun: "8.132 municipis",
       titol: "Com és cada poble d'Espanya",
       entradeta: "Habitatge, renda, feina i població dels municipis d'Espanya, en mapes i fitxes comparades amb la província i el conjunt del país. Dades oficials que s'actualitzen cada setmana.",
@@ -54,6 +55,7 @@ window.TERR = {
     es: {
       f_urbans: "indicadores anuales de los municipios de más de 20.000 habitantes, desde 2010",
       marca: "España en cifras",
+      nivell_com: "Provincias", area_com: "Provincia",
       meta_mun: "8.132 municipios",
       titol: "Cómo es cada pueblo de España",
       entradeta: "Vivienda, renta, empleo y población de los municipios de España, en mapas y fichas comparadas con la provincia y el conjunto del país. Datos oficiales que se actualizan cada semana.",
@@ -126,6 +128,7 @@ window.TERR = {
       graf_prov: (m) => `Aquesta dada no es publica per municipis: el gràfic és d'Espanya, no de ${m}.`,
       tema_prov: (tm) => `${tm} a Espanya`, sec_prov: "Seccions censals d'Espanya",
       el_bloc_prov: (b, v) => `${b}: <b>${v}</b> a Espanya.`,
+      arees: { abs: "àrees de salut", abp: "àrees policials", pj: "partits judicials", aar: "àrees", com: "províncies", aire: "estacions", met: "estacions" },
       el_font: "Resultats oficials del Ministeri de l'Interior, recopilats per Mapa Electoral. Percentatges sobre els vots vàlids (candidatures i en blanc).",
       a_comarca: (c) => `municipis de la província de ${c}`, area_nota_com: (n) => `Dada de la província de <b>${n}</b>: la font no la publica per municipis.`,
     },
@@ -137,6 +140,7 @@ window.TERR = {
       graf_prov: (m) => `Este dato no se publica por municipios: el gráfico es de España, no de ${m}.`,
       tema_prov: (tm) => `${tm} en España`, sec_prov: "Secciones censales de España",
       el_bloc_prov: (b, v) => `${b}: <b>${v}</b> en España.`,
+      arees: { abs: "áreas de salud", abp: "áreas policiales", pj: "partidos judiciales", aar: "áreas", com: "provincias", aire: "estaciones", met: "estaciones" },
       el_font: "Resultados oficiales del Ministerio del Interior, recopilados por Mapa Electoral. Porcentajes sobre los votos válidos (candidaturas y en blanco).",
       a_comarca: (c) => `municipios de la provincia de ${c}`, area_nota_com: (n) => `Dato de la provincia de <b>${n}</b>: la fuente no lo publica por municipios.`,
     },
