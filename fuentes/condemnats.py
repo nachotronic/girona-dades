@@ -10,7 +10,8 @@ Interior, Portal Estadístico de Criminalidad, series anuales de detenciones e i
   por provincia (2010-): 03002 todos, 03006 extranjeros (tipología y sexo), 03008 extranjeros
   por nacionalidad. Hasta 2019 no incluyen los Mossos d'Esquadra en los extranjeros.
 
-Se guardan Girona, las otras tres provincias catalanas y el total nacional.
+Se guardan Girona, las otras tres provincias catalanas y el total nacional. En la web de España
+(ESPANA), todas las provincias con su código INE como zona («08», «17»…) y el total nacional («esp»).
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ import re
 
 import pandas as pd
 
+from .ambito import ESPANA, PROVINCIAS
 from .comun import carpeta, get, normaliza
 
 INE = "https://servicios.ine.es/wstempus/js/ES"
@@ -28,8 +30,27 @@ MIR = "https://estadisticasdecriminalidad.ses.mir.es/sec/jaxiPx/files/_px/es/csv
 ZONES = {"girona": "gi", "barcelona": "bcn", "lleida": "lle", "tarragona": "tar", "nacional total": "esp"}
 
 
+def _art(n: str) -> str:
+    """«Coruña, A» -> «A Coruña»; «Palmas, Las» -> «Las Palmas»."""
+    m = re.match(r"^(.*), (a|la|las|los|el|les|illes|l')$", n.strip(), re.I)
+    return f"{m.group(2)} {m.group(1)}" if m else n
+
+
+ZONES_ES = {"nacional total": "esp", "total nacional": "esp"}
+for _c, _p in PROVINCIAS.items():
+    for _n in [_p["nom"], *_p["nom"].split("/"), *_p.get("alt", [])]:
+        ZONES_ES[normaliza(_n)] = _c
+
+
 def _zona(nom: str) -> str | None:
-    n = normaliza(re.sub(r"^\d+\s+", "", str(nom)))
+    txt = str(nom).strip()
+    if ESPANA:
+        m = re.match(r"^(\d{2})\s", txt)
+        if m and m.group(1) in PROVINCIAS:
+            return m.group(1)
+        t = re.sub(r"^\d+\s+", "", txt)
+        return ZONES_ES.get(normaliza(t)) or ZONES_ES.get(normaliza(_art(t)))
+    n = normaliza(re.sub(r"^\d+\s+", "", txt))
     return ZONES.get(n)
 
 
@@ -52,6 +73,8 @@ def _condemnats(sal) -> str:
         if z:
             files.append({"zona": z, "sexe": parts[0], "nac": parts[3], "any": a, "n": v})
     d = pd.DataFrame(files)
+    if ESPANA:
+        d = d.drop_duplicates()
     d.to_csv(sal / "condemnats.csv", index=False)
     files = []
     for parts, a, v in _ine_taula(76641):  # Provincia. Dato base. Delitos. Nacionalidad.
@@ -59,6 +82,8 @@ def _condemnats(sal) -> str:
         if z:
             files.append({"zona": z, "nac": parts[-1], "any": a, "n": v})
     o = pd.DataFrame(files)
+    if ESPANA:
+        o = o.drop_duplicates()
     o.to_csv(sal / "delictes_origen.csv", index=False)
     files = []
     for parts, a, v in _ine_taula(49050):  # Total Nacional. Dato base. Tipo de delito. Nacionalidad.
@@ -101,13 +126,15 @@ def _poblacio_ine(sal) -> str:
             continue
         z = _zona(c[0])
         m = re.match(r"1 de (enero|julio) de (\d{4})", c[4])
-        if not z or not m:
+        if not z or not m or (ESPANA and m[1] != "julio"):
             continue
         v = c[5].strip().strip('"').replace(".", "").replace(",", ".")
         if not v:
             continue
         files.append({"zona": z, "edat": c[1], "nac": c[2], "sexe": c[3], "data": f"{m[2]}-{'01' if m[1] == 'enero' else '07'}", "n": float(v)})
     p = pd.DataFrame(files)
+    if ESPANA:
+        p = p.drop_duplicates()
     p.to_csv(sal / "poblacio.csv.gz", index=False, compression="gzip")
     return f"INE población 56947: {len(p)} filas, {p['data'].min()}-{p['data'].max()}"
 
@@ -123,6 +150,8 @@ def _mir(fitxer: str) -> pd.DataFrame:
     d = pd.DataFrame(rows, columns=cap[: len(rows[0])] if rows else cap)
     d["zona"] = d.iloc[:, 0].map(_zona)
     d = d[d["zona"].notna()].copy()
+    if ESPANA:  # comunidades uniprovinciales: la misma fila como comunidad y como provincia
+        d = d.drop_duplicates(subset=[c for c in d.columns if c != d.columns[0]])
     d["valor"] = pd.to_numeric(d.iloc[:, -2].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
     d["any"] = pd.to_numeric(d["periodo"] if "periodo" in d else d.iloc[:, -3], errors="coerce")
     return d.dropna(subset=["any"])
@@ -136,11 +165,16 @@ def _detinguts(sal) -> str:
     ext = ext.rename(columns={ext.columns[1]: "tipologia", ext.columns[2]: "sexe"})[["zona", "tipologia", "sexe", "any", "valor"]]
     ext["nac"] = "Extranjera"
     d = pd.concat([tot, ext], ignore_index=True)
+    if ESPANA:  # 52 provincias: solo el total o el primer nivel de la tipología (el que usa la web)
+        tp = d["tipologia"].astype(str)
+        d = d[tp.str.match(r"^\d+\.\s") | tp.str.contains("total", case=False)]
     d["any"] = d["any"].astype(int)
     d.to_csv(sal / "detinguts.csv", index=False)
     pa = _mir("03008")
     pa = pa.rename(columns={pa.columns[1]: "pais", pa.columns[2]: "sexe"})
     pa = pa[pa["sexe"].str.contains("Ambos", case=False)][["zona", "pais", "any", "valor"]]
+    if ESPANA:
+        pa = pa[pa["zona"] == "esp"]
     pa["any"] = pa["any"].astype(int)
     pa.to_csv(sal / "detinguts_pais.csv", index=False)
     return f"Interior detenciones: {len(d)} filas ({d['any'].min()}-{d['any'].max()}), países {pa['pais'].nunique()}"

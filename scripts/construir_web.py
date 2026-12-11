@@ -3402,6 +3402,18 @@ def main():
     for m in municipios:
         m["x"].update(jw["x"].get(m["ine"], {}))
     anys_extra.update(jw["anys"])
+    # Web de España: condenados y detenidos por provincia (nivel «com», que en España son las provincias)
+    try:
+        import condemnats_web
+        nom_com = {m["ine"][:2]: m["comarca"] for m in municipios if m.get("comarca")}
+        for pp, o in condemnats_web.provincies().items():
+            if pp in nom_com:
+                zones.setdefault("com", {}).setdefault(nom_com[pp], {}).update(o)
+                for k, pre in (("cn_t", "cn"), ("dn_t", "dn")):
+                    if o.get(k):
+                        anys_extra[pre] = max(int(max(o[k])), anys_extra.get(pre) or 0)
+    except Exception as e:  # noqa: BLE001
+        print("AVISO condemnats provincias:", e)
     # Turismo: tema «tur» del mapa, sección Turisme y bloque de la ficha
     import turisme_web
     tw = turisme_web.construir(municipios)
