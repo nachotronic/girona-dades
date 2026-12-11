@@ -126,6 +126,7 @@ window.TERR = {
       graf_prov: (m) => `Aquesta dada no es publica per municipis: el gràfic és d'Espanya, no de ${m}.`,
       tema_prov: (tm) => `${tm} a Espanya`, sec_prov: "Seccions censals d'Espanya",
       el_bloc_prov: (b, v) => `${b}: <b>${v}</b> a Espanya.`,
+      el_font: "Resultats oficials del Ministeri de l'Interior, recopilats per Mapa Electoral. Percentatges sobre els vots vàlids (candidatures i en blanc).",
       a_comarca: (c) => `municipis de la província de ${c}`, area_nota_com: (n) => `Dada de la província de <b>${n}</b>: la font no la publica per municipis.`,
     },
     es: {
@@ -136,6 +137,7 @@ window.TERR = {
       graf_prov: (m) => `Este dato no se publica por municipios: el gráfico es de España, no de ${m}.`,
       tema_prov: (tm) => `${tm} en España`, sec_prov: "Secciones censales de España",
       el_bloc_prov: (b, v) => `${b}: <b>${v}</b> en España.`,
+      el_font: "Resultados oficiales del Ministerio del Interior, recopilados por Mapa Electoral. Porcentajes sobre los votos válidos (candidaturas y en blanco).",
       a_comarca: (c) => `municipios de la provincia de ${c}`, area_nota_com: (n) => `Dato de la provincia de <b>${n}</b>: la fuente no lo publica por municipios.`,
     },
   },

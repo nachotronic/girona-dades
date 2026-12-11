@@ -20,6 +20,17 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 P = RAIZ / "data" / "processed" / "eleccions"
 PME = RAIZ / "data" / "processed" / "mapaelectoral"
 
+# Web de España (en castellano): siglas y nombres que Mapa Electoral guarda en catalán
+try:
+    import sys
+    sys.path.insert(0, str(RAIZ))
+    from fuentes.ambito import ESPANA
+except Exception:  # noqa: BLE001
+    ESPANA = False
+SIGLES_ES = {"Altres": "Otros", "Locals i altres": "Locales y otros"}
+DENOM_ES = {"Partit Popular": "Partido Popular", "Alianza Popular i coalicions": "Alianza Popular y coaliciones",
+            "Altres candidatures": "Otras candidaturas", "Llistes locals i altres candidatures": "Listas locales y otras candidaturas"}
+
 TIPUS = {
     "A": {"ca": "Parlament", "es": "Parlament"},
     "G": {"ca": "Congrés", "es": "Congreso"},
@@ -41,7 +52,7 @@ BLOCS = [
     ("Vox", {"VOX"}),
 ]
 ORDRE_BLOCS = ["Junts", "JxSí", "ERC", "PSC", "CUP", "Comuns", "Cs", "PP", "Vox", "Aliança", "UCD",
-               "FEsq", "Lliga", "Dretes", "Centre", "Locals", "Altres"]
+               "FEsq", "Lliga", "Dretes", "Centre", "PSOE", "Sumar", "PNV", "Bildu", "BNG", "CDS", "UPyD", "Locals", "Altres"]
 
 
 def bloc(sigles: str, agrupacio: str, tipus: str) -> str:
@@ -107,21 +118,25 @@ def convocatoria(ident: str, P: pathlib.Path = P) -> dict | None:
     idx = {k: i for i, k in enumerate(cands)}
     v["denominacio"] = v["denominacio"].fillna("")
     denom = v.drop_duplicates(["sigles", "bloc"]).set_index(["sigles", "bloc"])["denominacio"].to_dict()
-    c = [[s, b] + ([str(denom.get((s, b)) or "")] if tipus != "M" else []) for s, b in cands]
+    if ESPANA:
+        c = [[SIGLES_ES.get(s, s), b] + ([DENOM_ES.get(str(denom.get((s, b)) or ""), str(denom.get((s, b)) or ""))] if tipus != "M" else []) for s, b in cands]
+    else:
+        c = [[s, b] + ([str(denom.get((s, b)) or "")] if tipus != "M" else []) for s, b in cands]
 
+    # Vectorizado: con toda España son ~45.000 zonas por convocatoria
+    pz = p.drop_duplicates("z").set_index("z")
+    nums = {x: _n(pz[x]).astype("int64") for x in ("cens", "votants", "nuls", "blancs")}
+    g = v[v["nivell"] != "CA"].groupby(["z", "sigles", "bloc"], sort=True)["vots"].sum().reset_index()
+    g = g[g["z"].isin(pz.index)]
+    g["i"] = [idx[k] for k in zip(g["sigles"], g["bloc"])]
+    # empates: por orden de siglas (antes quedaban en un orden arbitrario)
+    g = g.sort_values(["z", "vots"], ascending=[True, False], kind="stable")
     zones = {}
-    pz = p.set_index("z")
-    for z, g in v[v["nivell"] != "CA"].groupby("z"):
-        if z not in pz.index:
-            continue
-        f = pz.loc[z]
-        if isinstance(f, pd.DataFrame):
-            f = f.iloc[0]
-        g = g.groupby(["sigles", "bloc"])["vots"].sum().sort_values(ascending=False)
+    for z, gi in g.groupby("z", sort=False):
         res = []
-        for k, n in g.items():
-            res += [idx[k], int(n)]
-        zones[z] = [int(_n(pd.Series([f[x]]))[0]) for x in ("cens", "votants", "nuls", "blancs")] + [res]
+        for i, n in zip(gi["i"], gi["vots"]):
+            res += [int(i), int(n)]
+        zones[z] = [int(nums[x][z]) for x in ("cens", "votants", "nuls", "blancs")] + [res]
 
     def total(mask_p, mask_v) -> list:
         pp, vv = p[mask_p], v[mask_v]
@@ -140,9 +155,10 @@ def convocatoria(ident: str, P: pathlib.Path = P) -> dict | None:
 
 
 def construir(salida: pathlib.Path) -> str:
-    if not (P / "convocatories.csv").exists():
+    # Fuera de Cataluña no hay datos de la Generalitat: solo Mapa Electoral
+    if not (P / "convocatories.csv").exists() and not (PME / "convocatories.csv").exists():
         return "AVISO: sin datos electorales"
-    conv = pd.read_csv(P / "convocatories.csv", dtype=str).set_index("id_eleccio")
+    conv = pd.read_csv(P / "convocatories.csv", dtype=str).set_index("id_eleccio") if (P / "convocatories.csv").exists() else pd.DataFrame(columns=["data_eleccio"])
     conv_me = pd.read_csv(PME / "convocatories.csv", dtype=str).set_index("id_eleccio") if (PME / "convocatories.csv").exists() else None
     (salida / "eleccions").mkdir(parents=True, exist_ok=True)
     index, lineas = [], []

@@ -17,7 +17,7 @@ import time
 
 import pandas as pd
 
-from .ambito import AMBITO, en_ambito, es_del_ambito
+from .ambito import AMBITO, ESPANA, en_ambito, es_del_ambito
 from .comun import carpeta, get, post
 from .xifra import _formulario, _html, _tablas
 
@@ -231,6 +231,147 @@ def _per_municipi(taula: str, nult: int):
     return res, errors, len(vals)
 
 
+# ---------------------------------------------------------------------------
+# Toda España: municipio a municipio serían ~8.000 consultas por tabla. Se lee el CSV completo del INE
+# (separado por «;», municipio como «28079 Madrid», columnas Periodo y Total) en streaming.
+CSV_INE = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{}.csv"
+_MUN = re.compile(r"^(\d{5}) ")
+
+
+def _num(x: str):
+    x = (x or "").strip()
+    if not x or x.startswith(".."):
+        return None
+    try:
+        return float(x.replace(".", "").replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _csv_sencer(taula: str):
+    """Filas (ine, dimensiones, periodo, valor) del CSV completo de una tabla del INE, y una línea de resumen."""
+    import requests
+    from .comun import ca_aia
+    with requests.get(CSV_INE.format(taula), stream=True, timeout=3600, verify=ca_aia("www.ine.es")) as r:
+        r.raise_for_status()
+        it = r.iter_lines(decode_unicode=False)
+        cap = next(it).decode("utf-8-sig").split(";")
+        ip, iv = cap.index("Periodo"), cap.index("Total")
+        im, files, pers = None, [], set()
+        for l in it:
+            c = l.decode("utf-8", "replace").split(";")
+            if len(c) != len(cap):
+                continue
+            if im is None:
+                im = next((k for k, x in enumerate(c) if _MUN.match(x)), None)
+                if im is None:
+                    continue
+            m = _MUN.match(c[im])
+            if not m or not es_del_ambito(m.group(1)):
+                continue
+            pers.add(c[ip])
+            files.append((m.group(1), [x for k, x in enumerate(c) if k not in (im, ip, iv)], c[ip], _num(c[iv])))
+    return files, f"CSV {taula}: columnas {cap}, {len(files)} filas, periodos {sorted(pers)[:3]}…{sorted(pers)[-3:]}"
+
+
+def _periode(p: str):
+    """«2024M08» → (2024, 8); «2024S1» → (2024, 1) (semestre); otro formato → None."""
+    m = re.match(r"^(\d{4})([MST])(\d{1,2})$", p.strip())
+    return (int(m.group(1)), int(m.group(3)), m.group(2)) if m else None
+
+
+def movils_csv() -> tuple[pd.DataFrame, list[str]]:
+    """Toda España: el CSV completo de las tablas de móviles da 500 y no hay variable de provincia de destino.
+    Se piden grupos de municipios de destino (tv repetido = varios valores) por origen, con metadatos (tip=AM)."""
+    files, lin = [], []
+    for clau, (taula, gorig_nom) in MOVILS.items():
+        try:
+            grups = get(f"{INE}/GRUPOS_TABLA/{taula}").json()
+            gorig = next(g for g in grups if g["Nombre"] == gorig_nom or ("origen" in gorig_nom and "origen" in g["Nombre"].lower())
+                         or ("residencia" in gorig_nom and "residencia" in g["Nombre"].lower()))
+            vmun = _valors_municipis(taula)
+            vorig = [v for v in get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gorig['Id']}").json() if v.get("Nombre") in ORIGENS]
+            n_ok = n_err = 0
+            muns = set()
+
+            def llegeix(d, vo):
+                for sr in d:
+                    md = sr.get("MetaData", [])
+                    if any(re.search(r"(?i)variaci|tasa|porcentaje|acumulad", m.get("Nombre", "")) for m in md):
+                        continue
+                    ine_ = next((str(m.get("Codigo", "")) for m in md if re.match(r"^\d{5}$", str(m.get("Codigo", "")))), None)
+                    if not ine_:
+                        continue
+                    muns.add(ine_)
+                    for pt in sr.get("Data", []):
+                        if pt.get("Valor") is not None and 1 <= pt.get("FK_Periodo", 0) <= 12:
+                            files.append({"t": clau, "ine": ine_, "orig": vo["Nombre"], "mes": f"{pt['Anyo']}-{pt['FK_Periodo']:02d}", "turistes": pt["Valor"]})
+
+            def demana(grup, vo):
+                tv = "&".join(f"tv={v['FK_Variable']}:{v['Id']}" for v in grup)
+                d = get(f"{INE}/DATOS_TABLA/{taula}?{tv}&tv={vo['FK_Variable']}:{vo['Id']}&nult=120&tip=AM", timeout=300, pausa=0.2).json()
+                if not isinstance(d, list):
+                    _ERR_INE.setdefault(taula, str(d)[:150])
+                    return None
+                return d
+
+            MIDA = 25
+            for i in range(0, len(vmun), MIDA):
+                grup = vmun[i:i + MIDA]
+                for vo in vorig:
+                    try:
+                        d = demana(grup, vo)
+                    except Exception:  # noqa: BLE001
+                        d = None
+                    if d is None and len(grup) > 1:
+                        # el grupo es demasiado grande: municipio a municipio
+                        for v in grup:
+                            try:
+                                d1 = demana([v], vo)
+                            except Exception:  # noqa: BLE001
+                                d1 = None
+                            if d1 is None:
+                                n_err += 1
+                            else:
+                                n_ok += 1
+                                llegeix(d1, vo)
+                        continue
+                    if d is None:
+                        n_err += 1
+                        continue
+                    n_ok += 1
+                    llegeix(d, vo)
+            lin.append(f"Telefonía móvil {clau} ({taula}): {len(vmun)} municipios en grupos de {MIDA} × {len(vorig)} orígenes, {n_ok} consultas bien, {n_err} con error, {len(muns)} municipios con datos"
+                       + (f" (INE: {_ERR_INE[taula]})" if taula in _ERR_INE else ""))
+        except Exception as e:  # noqa: BLE001
+            lin.append(f"Telefonía móvil {clau} ({taula}): ERROR {type(e).__name__}: {str(e)[:160]}")
+    return pd.DataFrame(files), lin
+
+
+def vte_csv() -> tuple[pd.DataFrame, list[str]]:
+    files, lin = [], []
+    for taula, nom in VTE.items():
+        try:
+            dades, l = _csv_sencer(taula)
+            lin.append(f"Viviendas turísticas {nom}: {l}")
+            for ine_, dims, per, v in dades:
+                pp = _periode(per)
+                if v is None or not pp:
+                    continue
+                n_ = " ".join(dims)
+                k = "pct" if "Porcentaje" in n_ else "places_viv" if "por vivienda" in n_ else "places" if "Plazas" in n_ else "viv" if "Viviendas turísticas" in n_ else None
+                if not k and taula == "39366":  # la tabla del porcentaje no tiene más dimensiones
+                    k = "pct"
+                if not k:
+                    continue
+                # El INE publica los datos de febrero y agosto: con semestres, el mes es el del dato
+                mes = pp[1] if pp[2] == "M" else {1: 2, 2: 8}.get(pp[1], pp[1])
+                files.append({"ine": ine_, "clau": k, "any": pp[0], "mes": mes, "valor": v})
+        except Exception as e:  # noqa: BLE001
+            lin.append(f"Viviendas turísticas INE {taula}: ERROR {type(e).__name__}: {str(e)[:160]}")
+    return pd.DataFrame(files), lin
+
+
 def movils() -> tuple[pd.DataFrame, list[str]]:
     files, lin = [], []
     for clau, (taula, _) in sorted(MOVILS.items(), key=lambda kv: kv[0] != "int"):
@@ -308,7 +449,7 @@ def ejecutar() -> str:
     lineas += l
     if len(x):
         x.to_csv(sal / "xifra_oferta.csv", index=False)
-    m, l = movils()
+    m, l = movils_csv() if ESPANA else movils()
     lineas += l
     if len(m):
         # Si una de las dos tablas falla, se conserva la que había
@@ -317,7 +458,7 @@ def ejecutar() -> str:
             ant = pd.read_csv(f, dtype={"ine": str})
             m = pd.concat([ant[~ant["t"].isin(set(m["t"]))], m])
         m.to_csv(f, index=False)
-    v, l = vte()
+    v, l = vte_csv() if ESPANA else vte()
     lineas += l
     if len(v):
         v.to_csv(sal / "viviendas_turisticas.csv", index=False)

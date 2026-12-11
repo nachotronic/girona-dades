@@ -228,7 +228,8 @@ try {
 const t = (k, ...a) => { const v = T[LANG][k]; return typeof v === "function" ? v(...a) : v; };
 
 // ---------- Bloques políticos ----------
-const BLOC_COLOR = { Junts: "#23a99c", "JxSí": "#1f6f8b", ERC: "#ef8f2a", PSC: "#d2453a", CUP: "#e9cf3a", PP: "#2f6fc0", Vox: "#62a43c", Cs: "#c2577f", "Aliança": "#3b4a63", Comuns: "#8a4fa8", Locals: "#a5abb5", Altres: "#d3d6db", UCD: "#3d8b4f", FEsq: "#9b2335", Lliga: "#1d3f6e", Dretes: "#6d6a8f", Centre: "#b8a36a" };
+const BLOC_COLOR = { Junts: "#23a99c", "JxSí": "#1f6f8b", ERC: "#ef8f2a", PSC: "#d2453a", CUP: "#e9cf3a", PP: "#2f6fc0", Vox: "#62a43c", Cs: "#c2577f", "Aliança": "#3b4a63", Comuns: "#8a4fa8", Locals: "#a5abb5", Altres: "#d3d6db", UCD: "#3d8b4f", FEsq: "#9b2335", Lliga: "#1d3f6e", Dretes: "#6d6a8f", Centre: "#b8a36a",
+  PSOE: "#d2453a", Sumar: "#8a4fa8", PNV: "#2e7d4f", Bildu: "#9cc44a", BNG: "#5aa9d6", CDS: "#7a9a3a", UPyD: "#d1478b" };
 const colorBloc = (b) => BLOC_COLOR[b] || BLOC_COLOR.Locals;
 const nomBloc = (b) => (b === "Locals" ? t("locals") : b === "Aliança" ? "Aliança Catalana" : b === "JxSí" ? "Junts pel Sí" : b === "Cs" ? (LANG === "es" ? "Ciudadanos" : "Ciutadans") : b === "Altres" ? (LANG === "es" ? "Otros" : "Altres") : b === "FEsq" ? "Front d'Esquerres" : b === "Lliga" ? "Lliga Catalana" : b === "Dretes" ? (LANG === "es" ? "Derechas" : "Dretes") : b === "Centre" ? (LANG === "es" ? "Centro" : "Centre") : b);
 

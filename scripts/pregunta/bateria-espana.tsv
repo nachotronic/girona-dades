@@ -45,7 +45,7 @@ Marroquíes en El Ejido	nac_MA|nac_ma	Ejido, El	mun
 Rumanos en Castellón	nac_RO	Castelló de la Plana/Castellón de la Plana	mun
 Personas mayores de 65 años en Ourense	majors65	Ourense	mun
 Compraventas de viviendas en Málaga	compra|cj_cvq	Málaga	mun
-Plazas turísticas en Málaga	tur_pl_h|places_tur	Málaga	mun
+Plazas turísticas en Málaga	tur_pl_h|places_tur|tur_vte_pl_h	Málaga	mun
 Desigualdad en Madrid	gini	Madrid	mun
 IRPF en Pozuelo de Alarcón	aeat_bruta	Pozuelo de Alarcón	mun
 Pensiones en Gijón	pensio	Gijón	mun
@@ -60,3 +60,12 @@ PIB por habitante de España frente a Europa	graf:eu_pib		graf
 Inflación	graf:ipc		graf
 Valor tasado en Málaga	cj_vt	Málaga	mun
 Dónde es más cara la vivienda	cj_vt		rank
+Pisos turísticos en Marbella	tur_vte_pct|tur_hut_viv|tur_vte_pl_h|hut	Marbella	mun
+Pueblos con más pisos turísticos	tur_vte_pct|tur_hut_viv|tur_vte_pl_h|hut		rank
+Fibra óptica en Soria	en_cob_ftth	Soria	mun
+Cobertura 5G en Teruel	en_cob_5g	Teruel	mun
+Quién ganó las elecciones en Sevilla	el_guany	Sevilla	elec
+Voto al PSOE en Jaén	el_psoe	Jaén	elec
+Voto a Vox en El Ejido	el_vox	Ejido, El	elec
+Dónde se vota más al PNV	el_pnv		elec
+Votos a Bildu en Donostia	el_bildu	Donostia/San Sebastián	elec

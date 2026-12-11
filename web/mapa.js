@@ -929,6 +929,9 @@
     FEsq: { ca: "Front d'Esquerres de Catalunya, la versió catalana del Front Popular a les eleccions del 1936 (ERC, socialistes, comunistes i altres).", es: "Front d'Esquerres de Catalunya, la versión catalana del Frente Popular en las elecciones de 1936 (ERC, socialistas, comunistas y otros)." },
     Lliga: { ca: "Lliga Catalana (abans Lliga Regionalista), de Francesc Cambó. El 1936 va anar dins del Front Català d'Ordre (Dretes).", es: "Lliga Catalana (antes Lliga Regionalista), de Francesc Cambó. En 1936 fue dentro del Front Català d'Ordre (Derechas)." },
     Dretes: { ca: "Candidatures de dretes de la Segona República; el 1936, el Front Català d'Ordre (Lliga, CEDA i altres).", es: "Candidaturas de derechas de la Segunda República; en 1936, el Front Català d'Ordre (Lliga, CEDA y otros)." },
+    PSOE: { ca: "Inclou el PSC a Catalunya.", es: "Incluye el PSC en Cataluña." },
+    Sumar: { ca: "PCE (fins al 1982), Izquierda Unida (1986-2011), Podem i les seves confluències (2015-2019) i Sumar (2023-).", es: "PCE (hasta 1982), Izquierda Unida (1986-2011), Podemos y sus confluencias (2015-2019) y Sumar (2023-)." },
+    Bildu: { ca: "Inclou Herri Batasuna, Euskal Herritarrok, Amaiur i EH Bildu.", es: "Incluye Herri Batasuna, Euskal Herritarrok, Amaiur y EH Bildu." },
     Locals: { ca: "Candidatures municipals que no pertanyen a cap dels blocs anteriors.", es: "Candidaturas municipales que no pertenecen a ninguno de los bloques anteriores." },
   };
   // La fuente depende de la convocatoria: Generalitat (gen) o Mapa Electoral (me, rep)
@@ -1345,6 +1348,14 @@
     indBloc("FEsq", "el Front d'Esquerres", "el Front d'Esquerres"),
     indBloc("Lliga", "la Lliga", "la Lliga"),
     indBloc("Dretes", "les dretes", "las derechas"),
+    // Toda España (Mapa Electoral): partidos estatales y nacionalistas
+    indBloc("PSOE", "PSOE", "PSOE"),
+    indBloc("Sumar", "l'esquerra del PSOE (IU, Podem, Sumar)", "la izquierda del PSOE (IU, Podemos, Sumar)"),
+    indBloc("PNV", "PNB", "PNV"),
+    indBloc("Bildu", "EH Bildu", "EH Bildu"),
+    indBloc("BNG", "BNG", "BNG"),
+    indBloc("UPyD", "UPyD", "UPyD"),
+    indBloc("CDS", "CDS", "CDS"),
     { id: "densitat", sumable: false, tema: "ter", ca: ["Densitat", "Habitants per km²"], es: ["Densidad", "Habitantes por km²"], a: "densitat", v: X("densitat"), ...N0 },
     { id: "sau", sumable: false, tema: "ter", ca: ["Superfície agrícola", "Superfície agrícola utilitzada (% del terme)"], es: ["Superficie agrícola", "Superficie agrícola utilizada (% del término)"], a: "sau", v: X("sau"), ...P0 },
     { id: "esports", tema: "ter", ca: ["Espais esportius", "Espais esportius per 1.000 habitants"], es: ["Espacios deportivos", "Espacios deportivos por 1.000 habitantes"], a: "esports", v: X("esports"), ...N1 },
@@ -1730,6 +1741,8 @@
   const zonaEl = (props) => { const d = elDades(); return !d ? null : nivell === "mun" ? d.mun[props.ine] : d.sec[props.cusec]; };
   // Una candidatura o bloque que no se presentó en la convocatoria elegida
   const absent = (i) => i.bloc && elInfo() && !elInfo().b.includes(i.bloc);
+  // Otras webs (España): partidos que no salen en ninguna convocatoria (Lliga, Dretes... de la República en Cataluña), fuera del menú
+  const maiBloc = (i) => !!(window.TERR && i.bloc && EL && !EL.conv.some((c) => (c.b || []).includes(i.bloc)));
 
   // Cortes por cuantiles, redondeados a una cifra "limpia" para que la leyenda se lea bien
   function quantils(valors) {
@@ -2043,8 +2056,8 @@
     if (temaBuit(tema)) { const tm = TEMES.find((x) => !temaBuit(x.id)); if (tm) tema = tm.id; }
     const temes = TEMES.filter((tm) => !temaBuit(tm.id)).map((tm) => `<button type="button" class="tema" data-tema="${tm.id}" aria-pressed="${!q && tm.id === tema}">${tm[LANG]}</button>`).join("");
     const llista = q
-      ? IND.filter((i) => !buitI(i) && normal([...i.ca, ...i.es].join(" ")).includes(q))
-      : IND.filter((i) => !buitI(i) && i.tema === tema);
+      ? IND.filter((i) => !buitI(i) && !maiBloc(i) && normal([...i.ca, ...i.es].join(" ")).includes(q))
+      : IND.filter((i) => !buitI(i) && !maiBloc(i) && i.tema === tema);
     const xips = llista.map((i) => {
       const ok = NIVELLS.some((n) => disponible(i, n)) && !absent(i);
       const pref = q ? `<span class="xip-tema">${TEMES.find((tm) => tm.id === i.tema)[LANG]}</span>` : "";
@@ -2423,7 +2436,8 @@
     ok: (i) => NIVELLS.some((n) => disponible(i, n)) && !absent(i),
     llegenda: () => { if (ind) llegenda(); },
     get ind() { return ind; }, get nivell() { return nivell; }, get any() { return anySel; }, get fixat() { return fixat; }, get mapa() { return mapa; },
-    tria(id) { const i = IND.find((x) => x.id === id); if (!i) return; consulta = ""; const c = document.getElementById("cerca-ind"); if (c) c.value = ""; return tria(i); },
+    // Si el mapa aún no ha cargado (en España, el contorno de los municipios tarda), se espera
+    async tria(id) { const i = IND.find((x) => x.id === id); if (!i) return; consulta = ""; const c = document.getElementById("cerca-ind"); if (c) c.value = ""; if (!geoMun && typeof maplibregl !== "undefined") await window.mapaLlest; return tria(i); },
     // Para pregunta.js: área (de salud, policial, judicial, de Agents Rurals) de un municipio y nombres de las áreas
     // Comarca: la del municipio. Estaciones de aire y meteorológicas: la que lo cubre o, si no, la más cercana con dato (hasta `max` km)
     async area(n, ine, te) {

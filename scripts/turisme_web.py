@@ -436,7 +436,8 @@ def punts_de_pas(d, reg):
     donde duerme: un camionero francés que duerme en La Jonquera, o un móvil de Le Perthús que se conecta a una
     antena española, cuentan. Criterio: más turistas extranjeros al año que la mitad de las plazas-noche de
     alojamiento registradas (plazas × 365) y casi sin temporada (julio y agosto < 26 % del año)."""
-    if d is None or not len(d):
+    # Sin plazas registradas (fuera de Cataluña) no se puede comparar: Madrid saldría como punto de paso
+    if d is None or not len(d) or not reg:
         return set()
     x = d[(d["t"] == "rec") & (d["orig"] == "Total")]
     comp = _anys_complets(x)
@@ -603,7 +604,8 @@ def construir(municipios):
         for k in ("hotel", "camp", "rural", "hut"):
             posa(ine, f"pl_{k}_h", any_reg, r(o.get(f"{k}_pl", 0) / p * 100, 1))
         fitxa[ine] = {"reg": {k: v for k, v in o.items()}, "pl": tot}
-    for m in municipios:
+    # Sin Registre de Turisme (fuera de Cataluña) no hay ceros: no se sabe
+    for m in municipios if reg else []:
         if m["ine"] not in reg and pob.get(m["ine"]):
             posa(m["ine"], "pl_h", any_reg, 0.0)
     # Xifra: establecimientos por año
