@@ -59,7 +59,7 @@ class Pob:
     """Población residente a 1 de julio por zona, nacionalidad, sexo y edad mínima."""
 
     def __init__(self):
-        p = pd.read_csv(P / "poblacio.csv.gz")
+        p = pd.read_csv(P / "poblacio.csv.gz", dtype={"zona": str})
         p = p[p["data"].str.endswith("-07")].copy()
         p["any"] = p["data"].str[:4].astype(int)
         p["e0"] = p["edat"].map(_edat_min)
@@ -68,11 +68,14 @@ class Pob:
         cat["zona"] = "cat"
         self.p = pd.concat([p, cat], ignore_index=True)
         self.anys = sorted(self.p["any"].unique())
+        # Índice por (zona, nacionalidad, sexo, año): con 52 provincias, filtrar la tabla entera en cada llamada es lento
+        self.g = {k: g[["e0", "n"]] for k, g in self.p.groupby(["zona", "nac", "sexe", "any"])}
 
     def __call__(self, zona, nacs, any_, edat=18, sexe="Total"):
-        q = self.p[(self.p["zona"] == zona) & (self.p["nac"].isin(nacs)) & (self.p["sexe"] == sexe) & (self.p["any"] == any_)]
-        if q.empty:
+        parts = [self.g[k] for k in ((zona, n, sexe, any_) for n in nacs) if k in self.g]
+        if not parts:
             return None
+        q = pd.concat(parts) if len(parts) > 1 else parts[0]
         n = q[q["e0"] >= max(edat, 20) if edat >= 18 else q["e0"] >= edat]["n"].sum()
         if edat == 18:
             n += 0.4 * q[q["e0"] == 15]["n"].sum()
@@ -93,7 +96,7 @@ def _taxa(n, p, per=1000, dec=1):
 
 
 def _condemnats(pob: Pob) -> dict:
-    d = pd.read_csv(P / "condemnats.csv")
+    d = pd.read_csv(P / "condemnats.csv", dtype={"zona": str})
     d = _zones(d, ["sexe", "nac", "any"])
     anys = sorted(set(d["any"]) & set(pob.anys))
     if not anys:
@@ -138,7 +141,7 @@ def _condemnats(pob: Pob) -> dict:
     # Delitos por origen: por 1.000 residentes adultos de cada origen
     f = P / "delictes_origen.csv"
     if f.exists():
-        o = _zones(pd.read_csv(f), ["nac", "any"])
+        o = _zones(pd.read_csv(f, dtype={"zona": str}), ["nac", "any"])
         ao = min(int(o["any"].max()), int(a))
         go = []
         for k, nc, npob in ORIGENS:
@@ -170,7 +173,7 @@ def _detinguts(pob: Pob) -> dict:
     f = P / "detinguts.csv"
     if not f.exists():
         return {}
-    d = pd.read_csv(f)
+    d = pd.read_csv(f, dtype={"zona": str})
     d = d[d["sexe"].str.contains("Ambos", case=False, na=False)]
     tip = d["tipologia"].astype(str)
     tot_k = next((t for t in tip.unique() if re.search(r"total", t, re.I)), None)
@@ -199,7 +202,7 @@ def _detinguts(pob: Pob) -> dict:
     out["dn_pes"] = {"tipus": "linia", "u": "%", "dec": 1, "noms": "cnz", "series": series}
     f = P / "detinguts_pais.csv"
     if f.exists():
-        pa = pd.read_csv(f)
+        pa = pd.read_csv(f, dtype={"zona": str})
         pa = pa[(pa["zona"] == GI) & (pa["any"] == a)]
         paisos = pa[pa["pais"].astype(str).str.match(r"^\d+\.\d+\.-")].copy()
         paisos = paisos[~paisos["pais"].str.contains("Otros|Resto|Apátrida|No consta", case=False)]
