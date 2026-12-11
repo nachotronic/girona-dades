@@ -1784,6 +1784,7 @@
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : !disponible(ind, "sec") && !esArea(nivell) ? t("nomes_mun") : "";
+    if (nivell === "sec" && SECP() && secRetall) document.getElementById("mapa-desc").textContent += (LANG === "es" ? " Acerca el mapa para ver las secciones de otras provincias." : " Apropa el mapa per veure les seccions d'altres províncies.");
     controlAnys(); llegenda(); referencies(); ranquing(); info(fixat); capaInu();
     avisa("pinta");
   }
@@ -2196,7 +2197,38 @@
   }
 
   let promSeccions = null;
-  function carregaSeccions() {
+  // Web de España: las secciones están partidas por provincia (D.lazy.secp) y se bajan las que se ven en el mapa
+  const SECP = () => (D && D.lazy && D.lazy.secp) || null;
+  const MAX_SECP = 6;
+  const secProm = {};
+  let caixesProv = null, secRetall = false;
+  function provsVisibles() {
+    if (!caixesProv) {
+      caixesProv = {};
+      geoMun.features.forEach((f) => { const pp = f.properties.ine.slice(0, 2), [[a, b], [c, d]] = caixa(f.geometry.coordinates), x = caixesProv[pp]; caixesProv[pp] = x ? [Math.min(x[0], a), Math.min(x[1], b), Math.max(x[2], c), Math.max(x[3], d)] : [a, b, c, d]; });
+    }
+    const bb = mapa.getBounds(), [cx, cy] = mapa.getCenter().toArray();
+    const vis = SECP().filter((pp) => { const x = caixesProv[pp]; return x && x[0] <= bb.getEast() && x[2] >= bb.getWest() && x[1] <= bb.getNorth() && x[3] >= bb.getSouth(); });
+    secRetall = vis.length > MAX_SECP;
+    return vis.map((pp) => { const x = caixesProv[pp], dx = Math.max(x[0] - cx, 0, cx - x[2]), dy = Math.max(x[1] - cy, 0, cy - x[3]); return [pp, dx * dx + dy * dy]; })
+      .sort((a, b) => a[1] - b[1]).slice(0, MAX_SECP).map((x) => x[0]);
+  }
+  function carregaSecProv(pp) {
+    if (!secProm[pp]) secProm[pp] = Promise.all([fetch(`datos/sec/${pp}.geojson`).then((r) => r.json()), fetch(`datos/sec/${pp}.json`).then((r) => r.json())]).then(([gs, sec]) => {
+      Object.assign(SEC, sec);
+      desplaca(gs).features.forEach((f) => { f.id = geoSec.features.length; geoSec.features.push(f); });
+    }).catch(() => { delete secProm[pp]; });
+    return secProm[pp];
+  }
+  const secPendents = () => SECP() && SECP().some((pp) => !secProm[pp]);
+  function carregaSeccions(pps) {
+    if (SECP()) {
+      if (!geoSec) geoSec = { type: "FeatureCollection", features: [] };
+      const l = (pps || (mapa ? provsVisibles() : [])).filter((pp) => SECP().includes(pp));
+      if (l.every((pp) => secProm[pp])) return Promise.all(l.map((pp) => secProm[pp]));
+      document.getElementById("mapa").classList.add("carregant");
+      return Promise.all(l.map(carregaSecProv)).then(() => document.getElementById("mapa").classList.remove("carregant"));
+    }
     if (!promSeccions) {
       document.getElementById("mapa").classList.add("carregant");
       promSeccions = Promise.all([
@@ -2209,6 +2241,12 @@
       });
     }
     return promSeccions;
+  }
+  // Al mover el mapa por secciones se bajan las provincias que entran en la vista
+  function seccionsVisibles() {
+    if (nivell !== "sec" || !SECP()) return;
+    const nous = provsVisibles().filter((pp) => !secProm[pp]);
+    if (nous.length) carregaSeccions(nous).then(() => { if (nivell === "sec") pinta(); });
   }
 
   const promZona = {};
@@ -2263,7 +2301,7 @@
   window.mapaMunicipi = async (ine) => {
     if (!mapa) return;
     if (!disponible(ind, "sec")) { ind = IND.find((i) => i.id === "renda"); tema = "ren"; if (buitI(ind)) { ind = IND.find((i) => !buitI(i) && disponible(i, "sec")) || ind; tema = ind.tema; } }
-    await carregaSeccions();
+    await carregaSeccions(SECP() ? [ine.slice(0, 2)] : undefined);
     nivell = "sec"; omplirSelector(); botonsNivell(); pinta();
     document.getElementById("s-mapa").scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(() => encaixa(ine), 400);
@@ -2454,7 +2492,8 @@
     // Sin mapa base: solo el territorio, sobre el color del papel
     const estil = { version: 8, sources: {}, layers: [{ id: "fons", type: "background", paint: { "background-color": css("--paper") || "#fffefb" } }] };
     const estret = innerWidth < 640;
-    const encaixaProv = () => mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: innerWidth < 640 ? { top: 56, bottom: 10, left: 10, right: 14 } : { top: 64, bottom: 24, left: 24, right: 24 }, duration: 0 });
+    let enProv = false;
+    const encaixaProv = () => { enProv = true; mapa.fitBounds((window.TERR && TERR.bbox) || [[1.72, 41.64], [3.33, 42.5]], { padding: innerWidth < 640 ? { top: 56, bottom: 10, left: 10, right: 14 } : { top: 64, bottom: 24, left: 24, right: 24 }, duration: 0 }); enProv = false; };
     mapa = new maplibregl.Map({
       container: "mapa", style: estil, center: (window.TERR && TERR.centre) || [2.6, 42.05], zoom: (window.TERR && TERR.zoom) || 8,
       minZoom: (window.TERR && TERR.minZoom) || 6, maxZoom: 14, cooperativeGestures: !!window.EMB || matchMedia("(pointer: coarse)").matches,
@@ -2492,7 +2531,10 @@
       llest();
       // Si cambia el tamaño del contenedor (giro del móvil, barra lateral) y nadie ha movido el mapa, se vuelve a encuadrar
       let mogut = false;
+      mapa.on("moveend", seccionsVisibles);
       mapa.on("dragstart", () => { mogut = true; }); mapa.on("zoomstart", (e) => { if (e.originalEvent) mogut = true; });
+      // Un encuadre del código (ficha → secciones, indicador con foco) también cuenta: si no, al cambiar el panel se vuelve a toda la vista
+      mapa.on("movestart", () => { if (!enProv) mogut = true; });
       new ResizeObserver(() => { mapa.resize(); if (!mogut) encaixaProv(); }).observe(document.getElementById("mapa"));
       // Rótulos de las poblaciones principales, para orientarse sin mapa base
       (estret ? ROTULS_MOBIL : ROTULS).forEach((nom) => {

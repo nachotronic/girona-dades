@@ -105,24 +105,38 @@ window.TERR = {
   },
   // Buscador «Pregunta a los datos»
   pregunta: {
+    // Nombres en castellano, antiguos o abreviados de municipios con nombre oficial en otra lengua o con artículo
+    alies: {
+      "Castelló de la Plana/Castellón de la Plana": "castellon|castello de la plana|castellon de la plana|castello",
+      "Ourense": "orense", "Lleida": "lerida", "Gijón": "xixon", "Coruña, A": "la coruna|coruna", "Palma": "palma de mallorca",
+      "Eivissa": "ibiza", "Maó": "mahon", "Getxo": "guecho", "Hondarribia": "fuenterrabia", "Errenteria": "renteria", "Sanxenxo": "sangenjo",
+      "Calp": "calpe", "Vila-real": "villarreal", "Ciutadella de Menorca": "ciudadela|ciutadella", "Santiago de Compostela": "santiago",
+      "Elx/Elche": "elche|elx", "Vila Joiosa, la/Villajoyosa": "villajoyosa|la vila joiosa", "Línea de la Concepción, La": "la linea",
+      "Puerto de Santa María, El": "el puerto|el puerto de santa maria", "Palmas de Gran Canaria, Las": "las palmas|las palmas de gran canaria",
+      "San Cristóbal de La Laguna": "la laguna", "Hospitalet de Llobregat, L'": "hospitalet|l hospitalet|la hospitalet",
+      "Prat de Llobregat, El": "el prat", "Rozas de Madrid, Las": "las rozas", "Sant Boi de Llobregat": "san baudilio", "Girona": "gerona",
+      "Donostia/San Sebastián": "donosti|san sebastian|donostia", "Vitoria-Gasteiz": "vitoria|gasteiz", "Pamplona/Iruña": "pamplona|iruna",
+    },
     ambit: ["espana", "espanya", "toda espana", "tot espanya", "el conjunt d'espanya", "el conjunto de espana", "el pais", "el pais entero"],
     ca: {
-      exemples: ["Quin municipi té més atur?", "Lloguer a Sevilla vs Málaga", "Renda a Getafe", "Pobles amb el lloguer per sota de 600 €", "Com ha canviat la població de Soria?", "Dades d'habitatge de Benidorm"],
+      exemples: ["Quin municipi té més atur?", "Renda a Sevilla vs Málaga", "Renda a Getafe", "Pobles amb la renda per sobre de 20.000 €", "Com ha canviat la població de Soria?", "Valor cadastral a Marbella"],
       prov: "Espanya", gi: "Espanya", la_prov: "Espanya", el_prov: "Espanya",
       fora: (n) => `${n} no és un municipi d'Espanya.`,
       sense_prov: "Aquest indicador no té un valor per al conjunt d'Espanya.",
       graf_prov: (m) => `Aquesta dada no es publica per municipis: el gràfic és d'Espanya, no de ${m}.`,
       tema_prov: (tm) => `${tm} a Espanya`, sec_prov: "Seccions censals d'Espanya",
       el_bloc_prov: (b, v) => `${b}: <b>${v}</b> a Espanya.`,
+      a_comarca: (c) => `municipis de la província de ${c}`, area_nota_com: (n) => `Dada de la província de <b>${n}</b>: la font no la publica per municipis.`,
     },
     es: {
-      exemples: ["¿Qué municipio tiene más paro?", "Alquiler en Sevilla vs Málaga", "Renta en Getafe", "Pueblos con el alquiler por debajo de 600 €", "¿Cómo ha cambiado la población de Soria?", "Datos de vivienda de Benidorm"],
+      exemples: ["¿Qué municipio tiene más paro?", "Renta en Sevilla vs Málaga", "Renta en Getafe", "Pueblos con la renta por encima de 20.000 €", "¿Cómo ha cambiado la población de Soria?", "Valor catastral en Marbella"],
       prov: "España", gi: "España", la_prov: "España", el_prov: "España",
       fora: (n) => `${n} no es un municipio de España.`,
       sense_prov: "Este indicador no tiene un valor para el conjunto de España.",
       graf_prov: (m) => `Este dato no se publica por municipios: el gráfico es de España, no de ${m}.`,
       tema_prov: (tm) => `${tm} en España`, sec_prov: "Secciones censales de España",
       el_bloc_prov: (b, v) => `${b}: <b>${v}</b> en España.`,
+      a_comarca: (c) => `municipios de la provincia de ${c}`, area_nota_com: (n) => `Dato de la provincia de <b>${n}</b>: la fuente no lo publica por municipios.`,
     },
   },
 };

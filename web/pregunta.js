@@ -15,6 +15,7 @@
   const out = document.getElementById("pregunta-resposta");
   const exEl = document.getElementById("pregunta-exemples");
   const DIC = window.PREGUNTA_DIC || { SIN: {}, ALIES: {}, NUCLIS: {}, COM_ALIES: {}, FORA: [], TEMES: {} };
+  const ESP = !!(window.TERR && window.TERR.id === "esp"); // regles de noms per a tot Espanya (homònims, noms que són paraules)
 
   // ---------------------------------------------------------------- Textos
   const X = {
@@ -345,7 +346,7 @@
       if (mm) add(`${mm[2]} ${base}`, { tipus: "mun", m });
       const parts = base.split(/, | i |\//);
       if (parts.length > 1) parts.forEach((p, k) => { if (k === 0 || !/^Sant[a]? /.test(p)) add(p, { tipus: "mun", m }); });
-      (DIC.ALIES[m.nom] || "").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "mun", m }));
+      [DIC.ALIES[m.nom], window.TERR && TERR.pregunta && TERR.pregunta.alies && TERR.pregunta.alies[m.nom]].filter(Boolean).join("|").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "mun", m }));
     });
     Object.entries(DIC.NUCLIS || {}).forEach(([n, mun]) => { if (mun && perNom[mun]) add(n, { tipus: "mun", m: perNom[mun], nucli: n }); else if (!mun) foraN.push(n); });
     const coms = [...new Set(D.municipios.map((m) => m.comarca))];
@@ -368,7 +369,7 @@
         const mm = /^(.*?) (de|del|d') ?\S.*$/.exec(m.nom.replace(ART_FI, ""));
         if (mm && mm[1].length > 3) { const k = clau(toks(mm[1])); if (!jaMun.has(k) && (!curts[k] || pobM(m) > pobM(curts[k][1]))) curts[k] = [mm[1], m]; }
       });
-      Object.values(curts).forEach(([n, m]) => add(n, { tipus: "mun", m }));
+      Object.values(curts).forEach(([n, m]) => add(n, { tipus: "mun", m, curt: ESP }));
     }
     const fora = (n, nom) => { const tk = toks(n); if (!tk.length || jaMun.has(clau(tk))) return; const m = curt(tk); add(n, m ? { tipus: "mun", m } : { tipus: "fora", nom }); };
     foraN.forEach((n) => fora(n, n.replace(/\b\w/g, (c) => c.toUpperCase())));
@@ -439,6 +440,14 @@
       const ms = [...p.ms].sort((x, y) => (y.poblacion || 0) - (x.poblacion || 0));
       ENT.push({ tk: p.tk, k, tipus: "mun", m: ms[0], parcial: true, altres: ms.slice(1) });
     });
+    // Noms que són paraules de les dades («Población de Campos» → «Población», Válor, Ibi, Las Herencias): el nom curt
+    // fora, i el sencer només després de «de», «en»… i si no hi ha cap altre municipi a la pregunta (vegeu entitats i analitza)
+    ENT = ENT.filter((e) => !(e.curt && e.tk.length === 1 && (VOCAB.has(e.tk[0]) || STOP.has(e.tk[0]))));
+    if (ESP) {
+      const comT = new Set(D.municipios.flatMap((m) => toks(m.comarca)));
+      const VG = new Set(toks(Object.values(DIC.GRAFICS || {}).join(", ")).filter((w) => !comT.has(w)));
+      ENT.forEach((e) => { if (e.tipus === "mun") { const pl = e.tk.filter((w) => !ART.has(w) && !STOP.has(w)); if (pl.length && pl.every((w) => (VOCAB.has(w) || VG.has(w)) && !comT.has(w))) e.vocab = true; } });
+    }
     LISTO = true;
     return true;
   }
@@ -484,6 +493,7 @@
             const r = rawTk[s] || "";
             if (!(r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase()) || s === 0) return;
           }
+          if (e.vocab && !(s > 0 && PREP.has(tk[s - 1]))) return;
           if (e.tipus === "mun" && (RISC.has(sencer) || (e.parcial && n === 1 && tk.length > 2))) {
             const r = rawTk[s] || "";
             const majus = r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase();
@@ -589,12 +599,17 @@
     const tk = toks(String(raw).replace(/,/g, " y "));
     // Primer els gràfics: les seves paraules entren al vocabulari i no es confonen amb municipis («bebés» ≠ Begues)
     grafics();
-    const { res, usat } = entitats(raw, tk);
+    let { res, usat } = entitats(raw, tk);
     const txt = " " + tk.join(" ") + " ";
     const has = (...w) => w.some((x) => tk.includes(x));
     const hasF = (re) => re.test(txt);
     const muns = [], coms = [], fora = [], nuclis = [], parcials = [];
     let prov = false;
+    // Un municipi amb nom de paraula de les dades no compta si n'hi ha un altre («Recibo del IBI en Bilbao»)
+    if (res.some((c) => c.e.tipus === "mun" && !c.e.vocab)) res = res.filter((c) => { if (!c.e.vocab) return true; for (let k = c.s; k < c.s + c.n; k++) usat[k] = false; return false; });
+    // «Municipios más ricos de Sevilla»: amb «municipios», «pueblos»… el nom de la capital és la província (o la comarca)
+    if (ESP && /\b(municipios|pueblos|ciudades|localidades|municipis|pobles|ciutats)\b/.test(tk.join(" ")))
+      res = res.map((c) => { const m = c.e.tipus === "mun" && !c.e.vocab ? c.e.m : null; return m && clau(toks(m.comarca)) === c.e.k ? { ...c, e: { tipus: "com", c: m.comarca, k: c.e.k } } : c; });
     res.forEach((c) => {
       if (c.e.tipus === "mun") { if (!muns.includes(c.e.m)) muns.push(c.e.m); if (c.e.nucli) nuclis.push([c.e.nucli, c.e.m]); if (c.e.parcial && c.e.altres.length) parcials.push({ s: c.s, n: c.n, m: c.e.m, altres: c.e.altres, homo: c.e.homo }); }
       else if (c.e.tipus === "com") { if (!coms.includes(c.e.c)) coms.push(c.e.c); }
@@ -1137,10 +1152,17 @@
   }
 
   // Seccions censals: rànquing de les seccions d'un municipi (o de tota la província)
-  let SEC = null;
+  let SEC = null, SECP_FET = null;
   async function respSeccions(q, i, m) {
     if (!i.s) return cap(m ? esc(nomMun(m)) : tx("prov"), nomCurt(i)) + `<p class="pq-frase">${tx("sec_no", esc(nomCurt(i)))}</p>` + (m ? respMun(q, i, m).replace(/^[\s\S]*?<\/h3>/, "") : "");
-    if (!SEC) SEC = await fetch("datos/seccions.json").then((r) => r.json());
+    // Web de España: secciones partidas por provincia (las del municipio, o todas si la pregunta es de todo el territorio)
+    const secp = D.lazy && D.lazy.secp;
+    if (secp) {
+      SEC = SEC || {}; SECP_FET = SECP_FET || {};
+      const l = m ? [m.ine.slice(0, 2)].filter((pp) => secp.includes(pp)) : secp;
+      await Promise.all(l.filter((pp) => !SECP_FET[pp]).map((pp) => (SECP_FET[pp] = fetch(`datos/sec/${pp}.json`).then((r) => r.json()).then((x) => Object.assign(SEC, x)))));
+      await Promise.all(l.map((pp) => SECP_FET[pp]));
+    } else if (!SEC) SEC = await fetch("datos/seccions.json").then((r) => r.json());
     const asc = q.dir === "asc";
     let vals = Object.entries(SEC).filter(([k]) => !m || k.slice(0, 5) === m.ine).map(([k, x]) => { let v = null; try { v = i.s(x); } catch (e) { /* */ } return { k, v }; }).filter((o) => num(o.v));
     if (!vals.length) return cap(m ? esc(nomMun(m)) : tx("prov"), nomCurt(i)) + `<p class="pq-frase">${tx("sec_no", esc(nomCurt(i)))}</p>`;

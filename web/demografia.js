@@ -385,7 +385,7 @@
     if (!mapes.com) {
       const bb = X.geo_com.features.flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).flat(1)).flat(1);
       const xs = bb.map((p) => p[0]), ys = bb.map((p) => p[1]);
-      mapes.com = creaMapa("dem-com", X.geo_com, { clau: "id", bounds: [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]],
+      mapes.com = creaMapa("dem-com", X.geo_com, { clau: "id", bounds: [[xs.reduce((a, b) => Math.min(a, b)), ys.reduce((a, b) => Math.min(a, b))], [xs.reduce((a, b) => Math.max(a, b)), ys.reduce((a, b) => Math.max(a, b))]],
         tip: (c) => { const o = (X.noms.com[c] || {})[est.sexe]; return `<b>${c}</b><br>${o && o.length ? o.map((x, i) => `${i + 1}. ${x[0]} (${fmt(x[1])})`).join("<br>") : tx("com_sense")}`; } });
     }
     if (mapes.com) {

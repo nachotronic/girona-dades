@@ -7,6 +7,7 @@
  *   datos/municipios.json      lo mismo de antes, pero cada municipio solo con los campos pequeños
  *                              y D.lazy = {anys: {id: [años]}} para saber qué hay sin bajarlo
  *   datos/conjuntura.json      sin las series de cada municipio
+ *   datos/sec/<PP>.geojson|json las secciones censales de cada provincia (con más de 8 provincias)
  *
  * Uso: node scripts/partir/compila.js <carpeta web> [puerto]
  * Necesita playwright (NODE_PATH) y maplibre: lo sirve de MAPLIBRE_DIST si está definido.
@@ -128,7 +129,26 @@ function servidor() {
     for (const [k, ks] of Object.entries(CORE_SUB)) if (m[k]) { const x = sub(m[k], ks); if (x) r[k] = x; }
     return r;
   });
-  D.lazy = { anys: r.anys, buit: r.buit, vp: r.vp, mm, fitxer: Object.fromEntries(Object.keys(r.ind).map((id) => [id, id.replace(/[^\w-]/g, "_")])) };
+  // Secciones censales por provincia (solo con muchas provincias: en España son 49 + 25 MB): datos/sec/<PP>.geojson y .json
+  let secp = null;
+  const provs = new Set(D.municipios.map((m) => m.ine.slice(0, 2)));
+  const gsF = path.join(DATOS, "seccions.geojson"), sjF = path.join(DATOS, "seccions.json"), secD = path.join(DATOS, "sec");
+  if (provs.size > 8 && fs.existsSync(gsF) && fs.existsSync(sjF)) {
+    const gs = JSON.parse(fs.readFileSync(gsF, "utf8")), sj = JSON.parse(fs.readFileSync(sjF, "utf8"));
+    const g = {}, j = {};
+    gs.features.forEach((f) => { const pp = f.properties.cusec.slice(0, 2); (g[pp] = g[pp] || []).push(f); });
+    Object.entries(sj).forEach(([k, x]) => { const pp = k.slice(0, 2); (j[pp] = j[pp] || {})[k] = x; });
+    fs.rmSync(secD, { recursive: true, force: true });
+    fs.mkdirSync(secD, { recursive: true });
+    secp = Object.keys(g).sort();
+    secp.forEach((pp) => {
+      fs.writeFileSync(path.join(secD, pp + ".geojson"), JSON.stringify({ ...gs, features: g[pp] }));
+      fs.writeFileSync(path.join(secD, pp + ".json"), JSON.stringify(j[pp] || {}));
+    });
+    fs.rmSync(gsF); fs.rmSync(sjF);
+    log(`secciones partidas en ${secp.length} provincias`);
+  } else if (fs.existsSync(secD)) secp = fs.readdirSync(secD).filter((f) => f.endsWith(".geojson")).map((f) => f.slice(0, 2)).sort();
+  D.lazy = { anys: r.anys, buit: r.buit, vp: r.vp, mm, fitxer: Object.fromEntries(Object.keys(r.ind).map((id) => [id, id.replace(/[^\w-]/g, "_")])), ...(secp ? { secp } : {}) };
   fs.writeFileSync(path.join(DATOS, "municipios.json"), JSON.stringify(D));
   if (cj) {
     cj.mun = Object.fromEntries(Object.entries(cj.mun || {}).map(([k, o]) => [k, sub(o, CJ_CORE)]).filter(([, o]) => o));
