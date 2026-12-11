@@ -13,12 +13,19 @@ import math
 import pathlib
 import re
 
+import sys
+
 import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+from fuentes.ambito import ESPANA  # noqa: E402
+
 P = RAIZ / "data" / "processed" / "condemnats"
 CAT = ["bcn", "gi", "lle", "tar"]
-Z = ["gi", "cat", "esp"]
+# Web de España: los gráficos son del conjunto de España y el mapa, por provincias (zona = código INE)
+GI = "esp" if ESPANA else "gi"
+Z = ["esp"] if ESPANA else ["gi", "cat", "esp"]
 # Agrupaciones de nacionalidad: INE condenados (76641) -> población (56947)
 ORIGENS = [("es", ["Española"], ["Española"]),
            ("ue", ["País de la UE27_2020 sin España"], ["País de la UE27_2020 sin España"]),
@@ -52,7 +59,7 @@ class Pob:
     """Población residente a 1 de julio por zona, nacionalidad, sexo y edad mínima."""
 
     def __init__(self):
-        p = pd.read_csv(P / "poblacio.csv.gz")
+        p = pd.read_csv(P / "poblacio.csv.gz", dtype={"zona": str})
         p = p[p["data"].str.endswith("-07")].copy()
         p["any"] = p["data"].str[:4].astype(int)
         p["e0"] = p["edat"].map(_edat_min)
@@ -61,11 +68,14 @@ class Pob:
         cat["zona"] = "cat"
         self.p = pd.concat([p, cat], ignore_index=True)
         self.anys = sorted(self.p["any"].unique())
+        # Índice por (zona, nacionalidad, sexo, año): con 52 provincias, filtrar la tabla entera en cada llamada es lento
+        self.g = {k: g[["e0", "n"]] for k, g in self.p.groupby(["zona", "nac", "sexe", "any"])}
 
     def __call__(self, zona, nacs, any_, edat=18, sexe="Total"):
-        q = self.p[(self.p["zona"] == zona) & (self.p["nac"].isin(nacs)) & (self.p["sexe"] == sexe) & (self.p["any"] == any_)]
-        if q.empty:
+        parts = [self.g[k] for k in ((zona, n, sexe, any_) for n in nacs) if k in self.g]
+        if not parts:
             return None
+        q = pd.concat(parts) if len(parts) > 1 else parts[0]
         n = q[q["e0"] >= max(edat, 20) if edat >= 18 else q["e0"] >= edat]["n"].sum()
         if edat == 18:
             n += 0.4 * q[q["e0"] == 15]["n"].sum()
@@ -74,6 +84,8 @@ class Pob:
 
 def _zones(d: pd.DataFrame, claus: list[str]) -> pd.DataFrame:
     """Añade Cataluña (suma de las cuatro provincias)."""
+    if ESPANA:
+        return d
     c = d[d["zona"].isin(CAT)].groupby(claus, as_index=False)["n"].sum()
     c["zona"] = "cat"
     return pd.concat([d[d["zona"].isin(["gi", "esp"])], c], ignore_index=True)
@@ -84,7 +96,7 @@ def _taxa(n, p, per=1000, dec=1):
 
 
 def _condemnats(pob: Pob) -> dict:
-    d = pd.read_csv(P / "condemnats.csv")
+    d = pd.read_csv(P / "condemnats.csv", dtype={"zona": str})
     d = _zones(d, ["sexe", "nac", "any"])
     anys = sorted(set(d["any"]) & set(pob.anys))
     if not anys:
@@ -96,7 +108,7 @@ def _condemnats(pob: Pob) -> dict:
     t = {z: {k: _taxa(v(z, "Total", n, a), pob(z, [n], a)) for k, n in (("es", "Española"), ("ex", "Extranjera"))} for z in Z}
     out["cn_taxa"] = {"tipus": "barres", "u": "", "dec": 1, "claus": Z, "noms": "cnz", "any": int(a),
                       "grups": [{"g": k, "c": "cn:" + k, **{z: t[z][k] for z in Z}} for k in ("es", "ex")],
-                      "abs": {"any": int(a), "n_es": int(v("gi", "Total", "Española", a)), "n_ex": int(v("gi", "Total", "Extranjera", a)),
+                      "abs": {"any": int(a), "n_es": int(v(GI, "Total", "Española", a)), "n_ex": int(v(GI, "Total", "Extranjera", a)),
                               "rt": {z: r(t[z]["ex"] / t[z]["es"], 1) if t[z]["es"] and t[z]["ex"] else None for z in Z}}}
     # Evolución de la razón entre tasas
     series = {}
@@ -129,7 +141,7 @@ def _condemnats(pob: Pob) -> dict:
     # Delitos por origen: por 1.000 residentes adultos de cada origen
     f = P / "delictes_origen.csv"
     if f.exists():
-        o = _zones(pd.read_csv(f), ["nac", "any"])
+        o = _zones(pd.read_csv(f, dtype={"zona": str}), ["nac", "any"])
         ao = min(int(o["any"].max()), int(a))
         go = []
         for k, nc, npob in ORIGENS:
@@ -138,7 +150,7 @@ def _condemnats(pob: Pob) -> dict:
                 n = o[(o["zona"] == z) & (o["nac"].isin(nc)) & (o["any"] == ao)]["n"].sum()
                 row[z] = _taxa(n, pob(z, npob, ao))
             go.append(row)
-        tot = o[(o["zona"] == "gi") & (o["nac"] == "Total") & (o["any"] == ao)]["n"].sum()
+        tot = o[(o["zona"] == GI) & (o["nac"] == "Total") & (o["any"] == ao)]["n"].sum()
         out["cn_origen"] = {"tipus": "barres", "u": "", "dec": 1, "claus": Z, "noms": "cnz", "any": ao, "grups": go, "abs": {"n": int(tot), "any": ao}}
     # Tipos de delito (solo España)
     f = P / "delictes_tipus_esp.csv"
@@ -161,7 +173,7 @@ def _detinguts(pob: Pob) -> dict:
     f = P / "detinguts.csv"
     if not f.exists():
         return {}
-    d = pd.read_csv(f)
+    d = pd.read_csv(f, dtype={"zona": str})
     d = d[d["sexe"].str.contains("Ambos", case=False, na=False)]
     tip = d["tipologia"].astype(str)
     tot_k = next((t for t in tip.unique() if re.search(r"total", t, re.I)), None)
@@ -183,24 +195,67 @@ def _detinguts(pob: Pob) -> dict:
         t[z] = {"es": _taxa(tt - ex, pob(z, ["Española"], a, edat=15)), "ex": _taxa(ex, pob(z, ["Extranjera"], a, edat=15))}
     out["dn_taxa"] = {"tipus": "barres", "u": "", "dec": 1, "claus": Z, "noms": "cnz", "any": int(a),
                       "grups": [{"g": k, "c": "dn:" + k, **{z: t[z][k] for z in Z}} for k in ("es", "ex")],
-                      "abs": {"any": int(a), "n": int(v("gi", "Total", a)), "ex": int(v("gi", "Extranjera", a)),
-                              "pct": r(v("gi", "Extranjera", a) / v("gi", "Total", a) * 100, 0) if v("gi", "Total", a) else None,
+                      "abs": {"any": int(a), "n": int(v(GI, "Total", a)), "ex": int(v(GI, "Extranjera", a)),
+                              "pct": r(v(GI, "Extranjera", a) / v(GI, "Total", a) * 100, 0) if v(GI, "Total", a) else None,
                               "rt": {z: r(t[z]["ex"] / t[z]["es"], 1) if t[z]["es"] and t[z]["ex"] else None for z in Z}}}
     series = {z: [[int(y), str(y), r(v(z, "Extranjera", y) / v(z, "Total", y) * 100, 1)] for y in anys if v(z, "Total", y)] for z in Z}
     out["dn_pes"] = {"tipus": "linia", "u": "%", "dec": 1, "noms": "cnz", "series": series}
     f = P / "detinguts_pais.csv"
     if f.exists():
-        pa = pd.read_csv(f)
-        pa = pa[(pa["zona"] == "gi") & (pa["any"] == a)]
+        pa = pd.read_csv(f, dtype={"zona": str})
+        pa = pa[(pa["zona"] == GI) & (pa["any"] == a)]
         paisos = pa[pa["pais"].astype(str).str.match(r"^\d+\.\d+\.-")].copy()
         paisos = paisos[~paisos["pais"].str.contains("Otros|Resto|Apátrida|No consta", case=False)]
         paisos["nom"] = paisos["pais"].str.replace(r"^\d+\.\d+\.-", "", regex=True).str.strip()
-        tot = v("gi", "Extranjera", a)
+        tot = v(GI, "Extranjera", a)
         if tot:
             top = paisos.sort_values("valor", ascending=False).head(10)
-            out["dn_pais"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi"], "noms": "cnz", "any": int(a), "nu": "dn_pers",
-                              "grups": [{"g": f_["nom"], "c": "dnp:" + f_["nom"], "gi": r(f_["valor"] / tot * 100, 1), "n": int(f_["valor"])} for _, f_ in top.iterrows()],
+            out["dn_pais"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": [GI], "noms": "cnz", "any": int(a), "nu": "dn_pers",
+                              "grups": [{"g": f_["nom"], "c": "dnp:" + f_["nom"], GI: r(f_["valor"] / tot * 100, 1), "n": int(f_["valor"])} for _, f_ in top.iterrows()],
                               "abs": {"any": int(a), "tot": int(tot)}}
+    return out
+
+
+def provincies() -> dict:
+    """Web de España: valores por provincia para el mapa (nivel «com» = provincias), {código: {clave: {año: valor}}}.
+    cn_t condenados por 1.000 adultos, cn_tes/cn_tex españoles/extranjeros, cn_rt razón, cn_pex % de extranjeros;
+    dn_t detenidos e investigados por 1.000 residentes de 15 años o más, dn_pex % de extranjeros (desde 2020)."""
+    if not ESPANA or not (P / "poblacio.csv.gz").exists():
+        return {}
+    pob = Pob()
+    out = {}
+
+    def posa(z, k, a, x):
+        if x is not None:
+            out.setdefault(z, {}).setdefault(k, {})[str(int(a))] = x
+    d = pd.read_csv(P / "condemnats.csv", dtype={"zona": str})
+    d = d[(d["sexe"] == "Total") & (d["zona"] != "esp")]
+    piv = d.pivot_table(index=["zona", "any"], columns="nac", values="n", aggfunc="sum")
+    for (z, a), f in piv.iterrows():
+        if a not in pob.anys:
+            continue
+        tot, es, ex = f.get("Total"), f.get("Española"), f.get("Extranjera")
+        pt, pes, pex = pob(z, ["Total"], a), pob(z, ["Española"], a), pob(z, ["Extranjera"], a)
+        tes, tex = _taxa(es, pes), _taxa(ex, pex)
+        posa(z, "cn_t", a, _taxa(tot, pt))
+        posa(z, "cn_tes", a, tes)
+        posa(z, "cn_tex", a, tex)
+        posa(z, "cn_rt", a, r(tex / tes, 1) if tes and tex else None)
+        posa(z, "cn_pex", a, r(ex / tot * 100, 1) if tot else None)
+    f = P / "detinguts.csv"
+    if f.exists():
+        dd = pd.read_csv(f, dtype={"zona": str})
+        dd = dd[dd["sexe"].str.contains("Ambos", case=False, na=False) & (dd["zona"] != "esp") & (dd["any"] >= 2020)]
+        tip = dd["tipologia"].astype(str)
+        tot_k = next((t for t in tip.unique() if re.search(r"total", t, re.I)), None)
+        dd = dd[tip == tot_k] if tot_k else dd[tip.str.match(r"^\d+\.\s")]
+        g = dd.groupby(["zona", "any", "nac"])["valor"].sum()
+        for (z, a, n), v in g.items():
+            if n != "Total" or a not in pob.anys:
+                continue
+            ex = g.get((z, a, "Extranjera"))
+            posa(z, "dn_t", a, _taxa(v, pob(z, ["Total"], a, edat=15)))
+            posa(z, "dn_pex", a, r(ex / v * 100, 1) if ex is not None and v else None)
     return out
 
 

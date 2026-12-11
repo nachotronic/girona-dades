@@ -280,17 +280,23 @@ def _periode(p: str):
     return (int(m.group(1)), int(m.group(3)), m.group(2)) if m else None
 
 
+ORIGENS_ES = {"Total", "Total Nacional", "Francia"}
+LIMIT_MOVILS = 80 * 60  # segundos para las dos tablas
+
+
 def movils_csv() -> tuple[pd.DataFrame, list[str]]:
     """Toda España: el CSV completo de las tablas de móviles da 500 y no hay variable de provincia de destino.
     Se piden grupos de municipios de destino (tv repetido = varios valores) por origen, con metadatos (tip=AM)."""
     files, lin = [], []
+    T0 = time.time()
     for clau, (taula, gorig_nom) in MOVILS.items():
         try:
             grups = get(f"{INE}/GRUPOS_TABLA/{taula}").json()
             gorig = next(g for g in grups if g["Nombre"] == gorig_nom or ("origen" in gorig_nom and "origen" in g["Nombre"].lower())
                          or ("residencia" in gorig_nom and "residencia" in g["Nombre"].lower()))
             vmun = _valors_municipis(taula)
-            vorig = [v for v in get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gorig['Id']}").json() if v.get("Nombre") in ORIGENS]
+            # Toda España: solo los orígenes que usa la web (total y franceses), o no acaba en el tiempo del runner
+            vorig = [v for v in get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gorig['Id']}").json() if v.get("Nombre") in ORIGENS_ES]
             n_ok = n_err = 0
             muns = set()
 
@@ -315,15 +321,19 @@ def movils_csv() -> tuple[pd.DataFrame, list[str]]:
                     return None
                 return d
 
-            MIDA = 25
+            MIDA = 50
             for i in range(0, len(vmun), MIDA):
+                if time.time() - T0 > LIMIT_MOVILS:
+                    n_err += 1
+                    _ERR_INE.setdefault(taula, f"tiempo agotado tras {i} municipios")
+                    break
                 grup = vmun[i:i + MIDA]
                 for vo in vorig:
                     try:
                         d = demana(grup, vo)
                     except Exception:  # noqa: BLE001
                         d = None
-                    if d is None and len(grup) > 1:
+                    if d is None and len(grup) > 1 and time.time() - T0 < LIMIT_MOVILS:
                         # el grupo es demasiado grande: municipio a municipio
                         for v in grup:
                             try:
@@ -449,6 +459,10 @@ def ejecutar() -> str:
     lineas += l
     if len(x):
         x.to_csv(sal / "xifra_oferta.csv", index=False)
+    v, l = vte_csv() if ESPANA else vte()
+    lineas += l
+    if len(v):
+        v.to_csv(sal / "viviendas_turisticas.csv", index=False)
     m, l = movils_csv() if ESPANA else movils()
     lineas += l
     if len(m):
@@ -458,9 +472,5 @@ def ejecutar() -> str:
             ant = pd.read_csv(f, dtype={"ine": str})
             m = pd.concat([ant[~ant["t"].isin(set(m["t"]))], m])
         m.to_csv(f, index=False)
-    v, l = vte_csv() if ESPANA else vte()
-    lineas += l
-    if len(v):
-        v.to_csv(sal / "viviendas_turisticas.csv", index=False)
     lineas += socrata()
     return "\n".join(lineas)

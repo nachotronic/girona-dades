@@ -367,6 +367,20 @@
   ];
   // Anàlisi de la mortalitat (Departament de Salut): solo comarcas, D.arees.com[c]["mc_" + clave] = {año: valor}; D.mc_ref; D.anys.mc
   const MCZ = (k) => (x) => CUL_DARRER(x && x["mc_" + k]);
+  // Web de España: condenados (INE) y detenidos (Interior) por provincia, en el nivel «com» (allí son las provincias)
+  const CNZ = (k) => (x) => CUL_DARRER(x && x[k]);
+  const cnBuit = (k) => () => !Object.values((D && D.arees && D.arees.com) || {}).some((x) => x && x[k]);
+  const NOTA_CN = { ca: "INE, Estadística de condemnats adults, per província on es dicta la condemna. Taxes per 1.000 residents de 18 anys o més de cada nacionalitat (INE, Estadística contínua de població, 1 de juliol; els de 18 i 19 anys s'estimen com 2/5 del grup de 15 a 19). Una condemna no vol dir que el condemnat visqui a la província.", es: "INE, Estadística de condenados adultos, por provincia donde se dicta la condena. Tasas por 1.000 residentes de 18 años o más de cada nacionalidad (INE, Estadística continua de población, 1 de julio; los de 18 y 19 años se estiman como 2/5 del grupo de 15 a 19). Una condena no significa que el condenado viva en la provincia." };
+  const NOTA_DN = { ca: "Ministeri de l'Interior, detencions i investigats per província (inclou menors de 14 a 17 anys). Per 1.000 residents de 15 anys o més (INE, 1 de juliol). Una persona pot comptar més d'un cop si se la deté diverses vegades. Des del 2020, amb els Mossos d'Esquadra.", es: "Ministerio del Interior, detenciones e investigados por provincia (incluye menores de 14 a 17 años). Por 1.000 residentes de 15 años o más (INE, 1 de julio). Una persona puede contar más de una vez si se la detiene varias veces. Desde 2020, con los Mossos d'Esquadra." };
+  const CN = [
+    ["cn_t", "cn", ["Condemnats", "Condemnats adults per 1.000 residents de 18 anys o més"], ["Condenados", "Condenados adultos por 1.000 residentes de 18 años o más"], NOTA_CN, N1],
+    ["cn_tes", "cn", ["Condemnats espanyols", "Condemnats de nacionalitat espanyola per 1.000 residents espanyols de 18 anys o més"], ["Condenados españoles", "Condenados de nacionalidad española por 1.000 residentes españoles de 18 años o más"], NOTA_CN, N1],
+    ["cn_tex", "cn", ["Condemnats estrangers", "Condemnats de nacionalitat estrangera per 1.000 residents estrangers de 18 anys o més"], ["Condenados extranjeros", "Condenados de nacionalidad extranjera por 1.000 residentes extranjeros de 18 años o más"], NOTA_CN, N1],
+    ["cn_rt", "cn", ["Condemnats: estrangers vs. espanyols", "Quantes vegades és més alta la taxa de condemnats estrangers que la d'espanyols"], ["Condenados: extranjeros vs. españoles", "Cuántas veces es más alta la tasa de condenados extranjeros que la de españoles"], NOTA_CN, { ...N1, f: (v) => `${fmt(v, 1)}×` }],
+    ["cn_pex", "cn", ["Estrangers entre els condemnats", "Condemnats de nacionalitat estrangera sobre el total (%)"], ["Extranjeros entre los condenados", "Condenados de nacionalidad extranjera sobre el total (%)"], NOTA_CN, P1],
+    ["dn_t", "dn", ["Detinguts i investigats", "Detencions i investigats per 1.000 residents de 15 anys o més"], ["Detenidos e investigados", "Detenciones e investigados por 1.000 residentes de 15 años o más"], NOTA_DN, N1],
+    ["dn_pex", "dn", ["Estrangers entre els detinguts", "Detencions i investigats de nacionalitat estrangera sobre el total (%)"], ["Extranjeros entre los detenidos", "Detenciones e investigados de nacionalidad extranjera sobre el total (%)"], NOTA_DN, P1],
+  ];
   const NOTA_MC = { ca: "Departament de Salut, Anàlisi de la mortalitat a Catalunya (registre de mortalitat), per comarca de residència. La Cerdanya i Osona hi són senceres. La comparació «Província» és la regió sanitària de Girona (sense la Cerdanya i amb el nord del Maresme). Taxa estandarditzada: defuncions per 100.000 habitants amb la població europea del 2013, per poder comparar comarques més velles i més joves. Índex de mortalitat estàndard: Catalunya = 100. A les comarques petites (la Cerdanya, el Ripollès, el Pla de l'Estany) un any pot variar molt.", es: "Departament de Salut, Anàlisi de la mortalitat a Catalunya (registro de mortalidad), por comarca de residencia. La Cerdanya y Osona están enteras. La comparación «Provincia» es la región sanitaria de Girona (sin la Cerdanya y con el norte del Maresme). Tasa estandarizada: defunciones por 100.000 habitantes con la población europea de 2013, para poder comparar comarcas más viejas y más jóvenes. Índice de mortalidad estándar: Cataluña = 100. En las comarcas pequeñas (la Cerdanya, el Ripollès, el Pla de l'Estany) un año puede variar mucho." };
   const NOTA_MC_CALC = { ca: " Les taxes per causa i la mortalitat prematura les calcula Girona en xifres amb les defuncions i la població per edat de l'informe (mateix mètode; surten fins a un 2 % per sobre de les oficials de Catalunya).", es: " Las tasas por causa y la mortalidad prematura las calcula Girona en xifres con las defunciones y la población por edad del informe (mismo método; salen hasta un 2 % por encima de las oficiales de Cataluña)." };
   const NOTA_MCE = { ca: "Departament de Salut, Anàlisi de la mortalitat a Catalunya, evolució 1983-2024: per a cada any, si l'índex de mortalitat estàndard de la comarca (mortalitat ajustada per edat, Catalunya = 100) és superior o inferior al de Catalunya amb significació estadística. L'informe no dona el valor de cada any, només aquesta classificació. La Cerdanya i Osona hi són senceres.", es: "Departament de Salut, Anàlisi de la mortalitat a Catalunya, evolución 1983-2024: para cada año, si el índice de mortalidad estándar de la comarca (mortalidad ajustada por edad, Cataluña = 100) es superior o inferior al de Cataluña con significación estadística. El informe no da el valor de cada año, solo esta clasificación. La Cerdanya y Osona están enteras." };
@@ -1283,6 +1297,7 @@
     ...(window.UA_CAT || []).filter((x) => x[5]).map(([k, , ca, es, fk]) => ({ id: "ua_" + k.slice(1).replace(/^_/, ""), uk: k, tema: "urb", ca, es, a: "ua", sumable: false, cob: 0.004,
       v: (m) => UAV(k)(m, anysDe(IND.find((i) => i.uk === k)).slice(-1)[0]), t: UAV(k),
       ref: () => { const i = IND.find((x) => x.uk === k), a = anyActiu() || anysDe(i).slice(-1)[0]; return { esp: window.UA_ABS.has(k) ? null : UAE(k, a) }; }, nota: window.UA_NOTA, ...window.UA_FMT(fk) })),
+    ...CN.map(([k, a, ca, es, nota, fmtk]) => ({ id: k, tema: "jus", ca, es, a, sumable: false, com: CNZ(k), nota, buit: cnBuit(k), ...fmtk })),
     ...MC.map(([k, ca, es, nota, fmtk]) => ({ id: "mc_" + k, tema: "sal", ca, es, a: "mc", sumable: false, com: MCZ(k), nota, ...fmtk,
       ref: () => { const r = D.mc_ref && D.mc_ref["mc_" + k]; const o = r ? r[D.anys && D.anys.mc] || CUL_DARRER(r) : null; return o ? { gi: o.gi, cat: o.cat, nota: o.gi != null ? NOTA_MC_RS : null } : {}; } })),
     ...SOM.map(([k, a, ca, es, nota, fmtk]) => ({ id: "soc_" + k, tema: "soc", ca, es, a, sumable: false, v: (m) => SO("soc_" + k)(m, D.anys && D.anys[a]), nota, ...fmtk })),
@@ -1797,7 +1812,7 @@
     const src = mapa.getSource("zones");
     if (!src) return;
     src.setData(geo);
-    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
+    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" && !(nivell === "com" && window.TERR && TERR.id === "esp") ? "visible" : "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : !disponible(ind, "sec") && !esArea(nivell) ? t("nomes_mun") : "";
     if (nivell === "sec" && SECP() && secRetall) document.getElementById("mapa-desc").textContent += (LANG === "es" ? " Acerca el mapa para ver las secciones de otras provincias." : " Apropa el mapa per veure les seccions d'altres províncies.");
@@ -1838,7 +1853,7 @@
     const n = {}; valorsActuals.forEach((x) => { n[x.v] = (n[x.v] || 0) + 1; });
     recompte = Object.entries(n).sort((a, b) => b[1] - a[1]);
     mapa.getSource("zones").setData(geo);
-    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" ? "visible" : "none");
+    mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" && !(nivell === "com" && window.TERR && TERR.id === "esp") ? "visible" : "none");
     if (mapa.getLayer("inu-fill")) mapa.setLayoutProperty("inu-fill", "visibility", "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : t("nomes_mun");
@@ -2199,12 +2214,16 @@
     });
   }
 
+  let comProvs = null;
+  const comProv = () => { if (!comProvs) { comProvs = {}; (D.municipios || []).forEach((m) => { if (m.comarca && !comProvs[m.comarca]) comProvs[m.comarca] = m.ine.slice(0, 2); }); } return comProvs; };
   // Territorios desplazados para que quepan en el encuadre (Canarias en la web de España)
   function desplaca(g) {
     const ds = (window.TERR && TERR.desplaca) || [];
     if (!ds.length) return g;
     g.features.forEach((f) => {
-      const d = ds.find((x) => x.prov.includes(String(f.properties.ine || "").slice(0, 2)));
+      // Las zonas «com» (en España, las provincias) no llevan código: se saca de un municipio de la provincia
+      const pp = f.properties.ine ? String(f.properties.ine).slice(0, 2) : (comProv()[f.properties.id] || "");
+      const d = ds.find((x) => x.prov.includes(pp));
       if (!d) return;
       const mou = (c) => (typeof c[0] === "number" ? [c[0] + d.d[0], c[1] + d.d[1]] : c.map(mou));
       f.geometry.coordinates = mou(f.geometry.coordinates);
@@ -2270,6 +2289,7 @@
     if (!promZona[n]) {
       document.getElementById("mapa").classList.add("carregant");
       promZona[n] = fetch(`datos/${n}.geojson`).then((r) => r.json()).then((g) => {
+        if (n === "com") desplaca(g);
         g.features.forEach((f, i) => { f.id = i; });
         ZONA[n].geo = g; ZONA[n].d = (D.arees && D.arees[n]) || {};
         document.getElementById("mapa").classList.remove("carregant");
