@@ -281,21 +281,42 @@ def _periode(p: str):
 
 
 def movils_csv() -> tuple[pd.DataFrame, list[str]]:
+    """Toda España: el CSV completo de las tablas de móviles da 500. Se pide por provincia de destino y origen
+    (tv=provincia&tv=origen), con metadatos (tip=AM) para saber el código de cada municipio."""
     files, lin = [], []
-    for clau, (taula, _) in MOVILS.items():
+    for clau, (taula, gorig_nom) in MOVILS.items():
         try:
-            dades, l = _csv_sencer(taula)
-            lin.append(f"Telefonía móvil {clau}: {l}")
-            for ine_, dims, per, v in dades:
-                pp = _periode(per)
-                if v is None or not pp or pp[2] != "M":
-                    continue
-                if any(re.search(r"(?i)variaci|tasa|porcentaje|acumulad", d) for d in dims):
-                    continue
-                orig = next((d.strip() for d in dims if d.strip() in ORIGENS), None)
-                if not orig:
-                    continue
-                files.append({"t": clau, "ine": ine_, "orig": orig, "mes": f"{pp[0]}-{pp[1]:02d}", "turistes": v})
+            grups = get(f"{INE}/GRUPOS_TABLA/{taula}").json()
+            gorig = next(g for g in grups if g["Nombre"] == gorig_nom)
+            gprov = next(g for g in grups if "rovincia" in g["Nombre"] and g["Id"] != gorig["Id"] and "origen" not in g["Nombre"].lower())
+            vprov = [v for v in get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gprov['Id']}").json() if str(v.get("Codigo", "")).zfill(2) in AMBITO]
+            vorig = [v for v in get(f"{INE}/VALORES_GRUPOSTABLA/{taula}/{gorig['Id']}").json() if v.get("Nombre") in ORIGENS]
+            n_ok = n_err = 0
+            muns = set()
+            for vp in vprov:
+                for vo in vorig:
+                    try:
+                        d = get(f"{INE}/DATOS_TABLA/{taula}?tv={vp['FK_Variable']}:{vp['Id']}&tv={vo['FK_Variable']}:{vo['Id']}&nult=120&tip=AM", timeout=300, pausa=0.2).json()
+                        if not isinstance(d, list):
+                            n_err += 1
+                            _ERR_INE.setdefault(taula, str(d)[:150])
+                            continue
+                        n_ok += 1
+                        for sr in d:
+                            md = sr.get("MetaData", [])
+                            if any(re.search(r"(?i)variaci|tasa|porcentaje|acumulad", m.get("Nombre", "")) for m in md):
+                                continue
+                            ine_ = next((str(m.get("Codigo", "")) for m in md if re.match(r"^\d{5}$", str(m.get("Codigo", "")))), None)
+                            if not ine_:
+                                continue
+                            muns.add(ine_)
+                            for pt in sr.get("Data", []):
+                                if pt.get("Valor") is not None and 1 <= pt.get("FK_Periodo", 0) <= 12:
+                                    files.append({"t": clau, "ine": ine_, "orig": vo["Nombre"], "mes": f"{pt['Anyo']}-{pt['FK_Periodo']:02d}", "turistes": pt["Valor"]})
+                    except Exception:  # noqa: BLE001
+                        n_err += 1
+            lin.append(f"Telefonía móvil {clau} ({taula}): {len(vprov)} provincias × {len(vorig)} orígenes, {n_ok} consultas bien, {n_err} con error, {len(muns)} municipios"
+                       + (f" (INE: {_ERR_INE[taula]})" if taula in _ERR_INE else ""))
         except Exception as e:  # noqa: BLE001
             lin.append(f"Telefonía móvil {clau} ({taula}): ERROR {type(e).__name__}: {str(e)[:160]}")
     return pd.DataFrame(files), lin
