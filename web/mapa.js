@@ -1023,6 +1023,9 @@
     { id: "cj_ini", per: "t", tema: "con", ca: ["Habitatges iniciats", "Habitatges iniciats al trimestre per 1.000 habitants"], es: ["Viviendas iniciadas", "Viviendas iniciadas en el trimestre por 1.000 habitantes"],
       t: (m, a) => { const v = ini(m, a); return v != null && m.poblacion ? (v / m.poblacion) * 1000 : null; }, pv: (a) => { const v = CJP("ini", "t")(a); return v != null ? (v / sumaPob()) * 1000 : null; },
       nota: { ca: "Secretaria d'Habitatge, a partir dels visats dels aparelladors.", es: "Secretaria d'Habitatge, a partir de los visados de los aparejadores." }, ...N1 },
+    { id: "cj_vt", per: "t", cob: 0.015, sumable: false, tema: "con", ca: ["Valor taxat de l'habitatge", "Valor taxat de l'habitatge lliure al trimestre (€/m²)"], es: ["Valor tasado de la vivienda", "Valor tasado de la vivienda libre en el trimestre (€/m²)"],
+      t: CJ("vt", "t"), pv: CJP("vt", "t"), nota: { ca: "Ministeri d'Habitatge, valor mitjà de les taxacions d'habitatge lliure. Només municipis de més de 25.000 habitants.", es: "Ministerio de Vivienda, valor medio de las tasaciones de vivienda libre. Solo municipios de más de 25.000 habitantes." },
+      f: (v) => `${fmt(v)} €/m²`, c: (v) => fmt(v) },
     // Vivienda
     { id: "lloguer", tema: "hab", ca: ["Lloguer", "Lloguer mitjà (€/mes)"], es: ["Alquiler", "Alquiler medio (€/mes)"], a: 2025, v: (m) => val(m.alquiler, "2025"), t: (m, a) => val(m.alquiler, a), ...EU },
     { id: "var5", sumable: false, tema: "hab", ca: ["Pujada del lloguer", "Variació del lloguer 2020-2025"], es: ["Subida del alquiler", "Variación del alquiler 2020-2025"], v: (m) => { const a = val(m.alquiler, "2025"), b = val(m.alquiler, "2020"); return a && b ? (a / b - 1) * 100 : null; }, f: (v) => pct(v, 0, true), c: (v) => pct(v, 0, true) },

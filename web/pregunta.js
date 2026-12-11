@@ -520,6 +520,19 @@
     return llista.map((x) => {
       let sc = 0;
       const vist = new Set();
+      // Les paraules d'una frase sinònima ja compten a la frase: no es tornen a sumar soles («valor catastral» + «catastro»)
+      // A la web d'Espanya, només la millor frase: «valor catastral» i «valor cadastral» són la mateixa
+      let frMax = 0;
+      x.synFr.forEach((f) => {
+        for (let k = 0; k + f.length <= qall.length; k++) {
+          if (f.every((w, j) => eqTok(qall[k + j], w))) {
+            const v = 2 + f.reduce((t, w) => t + (STOP.has(w) ? 0 : 4 * (IDF[w] || 1)), 0);
+            if (ESP) { frMax = Math.max(frMax, v); f.forEach((w, j) => vist.add(qall[k + j])); } else sc += v;
+            return;
+          }
+        }
+      });
+      sc += frMax;
       qs.forEach(({ s }) => {
         if (vist.has(s)) return; vist.add(s);
         let best = 0;
@@ -527,11 +540,6 @@
         x.sh.forEach((k) => { if (s === k) best = Math.max(best, 2.2 * (IDF[k] || 1)); else if (eqTok(s, k)) best = Math.max(best, 1.8 * (IDF[k] || 1)); });
         if (!best) x.lg.forEach((k) => { if (eqTok(s, k)) best = Math.max(best, 1 * (IDF[k] || 1)); });
         sc += best;
-      });
-      x.synFr.forEach((f) => {
-        for (let k = 0; k + f.length <= qall.length; k++) {
-          if (f.every((w, j) => eqTok(qall[k + j], w))) { sc += 2 + f.reduce((t, w) => t + (STOP.has(w) ? 0 : 4 * (IDF[w] || 1)), 0); return; }
-        }
       });
       // Indicadors urbans de l'INE (només deu ciutats): cedeixen davant la dada municipal si la pregunta no parla de l'INE o d'altres ciutats
       if (x.i.tema === "urb" && !qall.some((w) => URB_MARCA.has(w))) sc *= 0.5;
