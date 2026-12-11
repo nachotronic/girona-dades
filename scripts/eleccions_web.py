@@ -109,19 +109,20 @@ def convocatoria(ident: str, P: pathlib.Path = P) -> dict | None:
     denom = v.drop_duplicates(["sigles", "bloc"]).set_index(["sigles", "bloc"])["denominacio"].to_dict()
     c = [[s, b] + ([str(denom.get((s, b)) or "")] if tipus != "M" else []) for s, b in cands]
 
+    # Vectorizado: con toda España son ~45.000 zonas por convocatoria
+    pz = p.drop_duplicates("z").set_index("z")
+    nums = {x: _n(pz[x]).astype("int64") for x in ("cens", "votants", "nuls", "blancs")}
+    g = v[v["nivell"] != "CA"].groupby(["z", "sigles", "bloc"], sort=True)["vots"].sum().reset_index()
+    g = g[g["z"].isin(pz.index)]
+    g["i"] = [idx[k] for k in zip(g["sigles"], g["bloc"])]
+    # empates: por orden de siglas (antes quedaban en un orden arbitrario)
+    g = g.sort_values(["z", "vots"], ascending=[True, False], kind="stable")
     zones = {}
-    pz = p.set_index("z")
-    for z, g in v[v["nivell"] != "CA"].groupby("z"):
-        if z not in pz.index:
-            continue
-        f = pz.loc[z]
-        if isinstance(f, pd.DataFrame):
-            f = f.iloc[0]
-        g = g.groupby(["sigles", "bloc"])["vots"].sum().sort_values(ascending=False)
+    for z, gi in g.groupby("z", sort=False):
         res = []
-        for k, n in g.items():
-            res += [idx[k], int(n)]
-        zones[z] = [int(_n(pd.Series([f[x]]))[0]) for x in ("cens", "votants", "nuls", "blancs")] + [res]
+        for i, n in zip(gi["i"], gi["vots"]):
+            res += [int(i), int(n)]
+        zones[z] = [int(nums[x][z]) for x in ("cens", "votants", "nuls", "blancs")] + [res]
 
     def total(mask_p, mask_v) -> list:
         pp, vv = p[mask_p], v[mask_v]
