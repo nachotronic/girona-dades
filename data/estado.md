@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-10 22:46 UTC
+Última ejecución: 2026-12-12 00:05 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-11-30 17:03 | 2026-11-30 17:03 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-01 10:13 | 2026-12-01 10:13 | anual |
 | energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital) | avís | 2026-11-23 20:40 | 2026-11-30 17:07 | setmanal/anual |
-| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-10 22:37 | diari |
+| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-11 23:26 | diari |
 | diners_publics — Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública) | ok | 2026-11-30 17:08 | 2026-11-30 17:08 | setmanal/anual |
 | culte — Centres de culte: llocs de culte per municipi i confessió (Afers Religiosos, Generalitat) i edificis religiosos per secció (OpenStreetMap) | ok | 2026-11-30 17:10 | 2026-11-30 17:10 | anual |
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-11-30 17:11 | 2026-11-30 17:11 | setmanal/anual |
@@ -79,7 +79,7 @@
 
 ## Detalle de la última ejecución
 
-### carburants: error (568 s)
+### carburants: error (2381 s)
 
 ```
 Traceback (most recent call last):
