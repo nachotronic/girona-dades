@@ -3576,6 +3576,47 @@ def main():
             print(f"aeat_vivienda: {len(per_ine)} municipios, {sorted(av['any'].unique())}")
     except Exception as e:  # noqa: BLE001
         print("AVISO aeat_vivienda:", e)
+    # Seguridad Social: afiliados por municipio (cuenta de cotización), diciembres y último mes; sectores del último mes
+    try:
+        fss = P / "afiliats_ss" / "municipis.csv"
+        if fss.exists():
+            ss = pd.read_csv(fss, dtype={"ine": str, "mes": str})
+            ultim = ss["mes"].max()
+            any_u = int(ultim[:4])
+            mesos = {m: int(m[:4]) for m in ss["mes"].unique() if m.endswith("-12") and int(m[:4]) < any_u}
+            mesos[ultim] = any_u
+            prev = f"{any_u - 1}-{ultim[5:]}"
+            idx = ss.set_index(["mes", "ine"])
+            per_ine = {}
+            for (mes, ine), f in idx.iterrows():
+                if mes not in mesos or not f["total"] or f["total"] != f["total"]:
+                    continue
+                a, o = str(mesos[mes]), per_ine.setdefault(ine, {})
+                o.setdefault("n", {})[a] = int(f["total"])
+                if f["reta"] == f["reta"]:
+                    o.setdefault("aut", {})[a] = round(float(f["reta"]) / f["total"] * 100, 1)
+            if prev in set(ss["mes"]):
+                pv = idx.loc[prev]["total"]
+                for ine, f in idx.loc[ultim].iterrows():
+                    b = pv.get(ine)
+                    if ine in per_ine and b and b == b and b >= 500:
+                        per_ine[ine].setdefault("var", {})[str(any_u)] = round((f["total"] / b - 1) * 100, 1)
+            fse = P / "afiliats_ss" / "sectors.csv"
+            if fse.exists():
+                se = pd.read_csv(fse, dtype={"ine": str, "mes": str})
+                a = se["mes"].max()[:4]
+                for f in se.itertuples():
+                    if f.ine in per_ine and f.total >= 20:
+                        for k in ("agri", "ind", "cons", "com", "hos", "pub"):
+                            per_ine[f.ine].setdefault(k, {})[a] = round(getattr(f, k) / f.total * 100, 1)
+            for m in municipios:
+                if m["ine"] in per_ine:
+                    m["ss"] = per_ine[m["ine"]]
+            anys_extra["ss"] = any_u
+            anys_extra["ss_mes"] = ultim
+            print(f"afiliats_ss: {len(per_ine)} municipios, último mes {ultim}, años {sorted(set(mesos.values()))}")
+    except Exception as e:  # noqa: BLE001
+        print("AVISO afiliats_ss:", e)
     # Sol y potencial fotovoltaico (PVGIS por sección censal): tema «ene», bloque de la ficha y gráficos en la sección Energia
     import insolacio_web
     try:
