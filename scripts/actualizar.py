@@ -56,7 +56,7 @@ MARGE_S = 5 * 60  # lo que se deja al final de cada tramo para escribir ficheros
 DIES_CADUCAT = 15  # fuentes que se ejecutan cada semana: dos semanas sin éxito es un problema
 DIES_CADUCAT_MENSUAL = 40  # las del grupo mensual: un mes y pico sin éxito
 
-TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp", "antifrau"]
+TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp", "antifrau", "aeat_vivienda"]
 
 # Nombre de cada fuente (para estado.md, la issue y la web) y cada cuánto publica el organismo
 FONTS = {
@@ -88,6 +88,7 @@ FONTS = {
     "mapaelectoral": ("Mapa Electoral, resultats històrics (1933-2009)", "per elecció"),
     "aeat": ("Agencia Tributaria, IRPF per municipis", "anual"),
     "anuari_aeat": ("Agencia Tributaria, anuari estadístic: IRPF, salaris i pensions", "anual"),
+    "aeat_vivienda": ("Agencia Tributaria, habitatges declarats a l'IRPF: lloguer als municipis de més de 20.000 habitants", "anual"),
     "padro": ("INE, padró i empreses (DIRCE)", "anual"),
     "pressupostos": ("Generalitat, liquidació dels pressupostos municipals", "anual"),
     "tributs": ("Ministerio de Hacienda, tipus impositius municipals", "anual"),
@@ -150,7 +151,7 @@ MENSUAL = ["territorio", "geometria", "ine", "xifra", "catastro", "referencies",
            "universitaris", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs",
            "condemnats", "comerc", "cadastre", "emq", "cultura", "zqa", "culte", "urbans", "insolacio", "inundacio",
            "risc_incendi", "soroll", "aigua", "liquidacions", "ine_cens", "gbif", "eurostat", "hospitals", "sinistralitat",
-           "xifra_treball", "antifrau"]  # trimestral, pero tarda de 30 min a 2 h: basta con mirar una vez al mes
+           "xifra_treball", "antifrau", "aeat_vivienda"]  # trimestral, pero tarda de 30 min a 2 h: basta con mirar una vez al mes
 
 
 def grup(g: str) -> list[str]:

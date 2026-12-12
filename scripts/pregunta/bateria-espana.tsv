@@ -72,3 +72,7 @@ Votos a Bildu en Donostia	el_bildu	Donostia/San Sebastián	elec
 Condenados extranjeros en Almería	cn_tex	Almería	area
 Detenidos en Málaga	dn_t	Málaga	area
 Provincias con más condenados	cn_t		rank|area
+Alquiler en Sevilla	av_alq|ua_417726	Sevilla	mun
+Alquiler por metro cuadrado en Madrid	av_m2|ua_417725	Madrid	mun
+Rentabilidad del alquiler en Valencia	av_rent	València	mun
+Dónde es más caro el alquiler	av_alq|av_m2|ua_417726|ua_417725		rank
