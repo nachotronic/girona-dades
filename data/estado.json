@@ -6,6 +6,15 @@
   "durada": 3,
   "resum": "2022: ya guardado\n2023: ya guardado\n2024: ya guardado"
  },
+ "aeat_vivienda": {
+  "estat": "ok",
+  "intent": "2026-12-12T10:30:33Z",
+  "ok": "2026-12-12T10:30:33Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 17,
+  "resum": "2023: 405 municipios (jrubik398550fc8595f66d9764a92a177519b0c947b77.html); cabecera: Número viviendas arrendadas | Alquiler medio mensual | Alquiler m2 mensual | m2 medios | Días alquiler medios | Valor referencia medio | Rentabilidad bruta %\n2024: 408 municipios (jrubikf51e805519b77c14638914bf8be47b12345122c36.html); cabecera: Número viviendas arrendadas | Alquiler medio mensual | Alquiler m2 mensual | m2 medios | Días alquiler medios | Valor referencia medio | Rentabilidad bruta %\n2025: sin publicar (HTTPError: 404 Client Error: Not Found for url: https://sede.agenciatributaria.gob.es/AEAT/)\n20 filas en el ámbito"
+ },
  "aena": {
   "estat": "ok",
   "intent": "2026-12-08T07:24:00Z",

@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-12 00:05 UTC
+Última ejecución: 2026-12-12 10:30 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -76,24 +76,15 @@
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-04 21:30 | 2026-12-04 21:30 | setmanal |
 | placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-06 21:17 | 2026-12-06 21:17 | setmanal |
 | antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-10 08:14 | 2026-12-10 08:14 | biennal |
+| aeat_vivienda — Agencia Tributaria, habitatges declarats a l'IRPF: lloguer als municipis de més de 20.000 habitants | ok | 2026-12-12 10:30 | 2026-12-12 10:30 | anual |
 
 ## Detalle de la última ejecución
 
-### carburants: error (2381 s)
+### aeat_vivienda: ok (17 s)
 
 ```
-Traceback (most recent call last):
-  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 287, in main
-    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
-    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
-    return _json_sede(url, intents)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
-curl: (22) The requested URL returned error: 503
-curl: (22) Th
-
+2023: 405 municipios (jrubik398550fc8595f66d9764a92a177519b0c947b77.html); cabecera: Número viviendas arrendadas | Alquiler medio mensual | Alquiler m2 mensual | m2 medios | Días alquiler medios | Valor referencia medio | Rentabilidad bruta %
+2024: 408 municipios (jrubikf51e805519b77c14638914bf8be47b12345122c36.html); cabecera: Número viviendas arrendadas | Alquiler medio mensual | Alquiler m2 mensual | m2 medios | Días alquiler medios | Valor referencia medio | Rentabilidad bruta %
+2025: sin publicar (HTTPError: 404 Client Error: Not Found for url: https://sede.agenciatributaria.gob.es/AEAT/)
+20 filas en el ámbito
 ```
