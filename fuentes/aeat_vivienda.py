@@ -20,7 +20,7 @@ from .comun import carpeta, get
 BASE = "https://sede.agenciatributaria.gob.es/AEAT/Contenidos_Comunes/La_Agencia_Tributaria/Estadisticas/Publicaciones/sites/irpfvivienda/"
 DESDE = 2023
 COLS = ["viv", "arr", "alq_mes", "alq_m2", "m2", "dies", "vref", "rent"]
-TAULA = re.compile(r"(?i)^rentabilidad y precios de alquiler como vivienda habitual para municipios")
+TAULA = re.compile(r"(?i)precios? (medios? )?de(l)? alquiler.*municipios")
 
 
 def _sopa(url: str) -> BeautifulSoup:
@@ -77,25 +77,24 @@ def ejecutar() -> str:
     f = sal / "alquiler_mun.csv"
     previ = pd.read_csv(f, dtype={"ine": str}) if f.exists() else pd.DataFrame(columns=["any"])
     lineas, nous = [], []
-    any_ = DESDE
-    while True:
+    import datetime
+    for any_ in range(DESDE, datetime.date.today().year):
         if (previ["any"] == any_).sum() > 50:
             lineas.append(f"{any_}: ya guardado")
-            any_ += 1
             continue
         try:
             u = _taula(any_)
         except Exception as e:  # noqa: BLE001
-            u = None
-            lineas.append(f"{any_}: sin publicar o ERROR {type(e).__name__}: {str(e)[:100]}")
+            lineas.append(f"{any_}: sin publicar ({type(e).__name__}: {str(e)[:80]})")
+            continue
         if not u:
-            if any_ == DESDE:
-                lineas.append(f"{any_}: ERROR sin enlace a la tabla municipal")
-            break
+            lineas.append(f"{any_}: sin tabla municipal de alquiler")
+            continue
         files, cap = _files(u, any_)
         lineas.append(f"{any_}: {len(files)} municipios ({u.rsplit('/', 1)[-1]}); cabecera: {cap}")
         nous += files
-        any_ += 1
+    if not nous and not len(previ):
+        lineas.append("ERROR: ningún año con datos")
     if nous:
         d = pd.DataFrame(nous)
         d = d[d["ine"].map(es_del_ambito)]
