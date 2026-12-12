@@ -3556,6 +3556,26 @@ def main():
     anys_extra.update(enw["anys"])
     if enw.get("gas"):
         zones["gas"] = enw["gas"]
+    # Agencia Tributaria, viviendas declaradas en el IRPF: alquiler de los municipios de más de 20.000 habitantes
+    try:
+        fav = P / "aeat_vivienda" / "alquiler_mun.csv"
+        if fav.exists():
+            av = pd.read_csv(fav, dtype={"ine": str})
+            per_ine = {}
+            for f in av.itertuples():
+                o = per_ine.setdefault(f.ine, {})
+                a = str(int(f.any))
+                for k, v in (("alq", f.alq_mes), ("m2", f.alq_m2), ("rent", f.rent),
+                             ("arr", f.arr / f.viv * 100 if f.viv and f.arr == f.arr else None)):
+                    if v is not None and v == v:
+                        o.setdefault(k, {})[a] = round(float(v), 1) if k != "alq" else int(round(float(v)))
+            for m in municipios:
+                if m["ine"] in per_ine:
+                    m["av"] = per_ine[m["ine"]]
+            anys_extra["av"] = int(av["any"].max())
+            print(f"aeat_vivienda: {len(per_ine)} municipios, {sorted(av['any'].unique())}")
+    except Exception as e:  # noqa: BLE001
+        print("AVISO aeat_vivienda:", e)
     # Sol y potencial fotovoltaico (PVGIS por sección censal): tema «ene», bloque de la ficha y gráficos en la sección Energia
     import insolacio_web
     try:
