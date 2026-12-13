@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-13 16:46 UTC
+Última ejecución: 2026-12-13 22:09 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-11-30 17:03 | 2026-11-30 17:03 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-01 10:13 | 2026-12-01 10:13 | anual |
 | energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital) | avís | 2026-11-23 20:40 | 2026-11-30 17:07 | setmanal/anual |
-| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-12 22:07 | diari |
+| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-13 21:29 | diari |
 | diners_publics — Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública) | ok | 2026-11-30 17:08 | 2026-11-30 17:08 | setmanal/anual |
 | culte — Centres de culte: llocs de culte per municipi i confessió (Afers Religiosos, Generalitat) i edificis religiosos per secció (OpenStreetMap) | ok | 2026-11-30 17:10 | 2026-11-30 17:10 | anual |
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-11-30 17:11 | 2026-11-30 17:11 | setmanal/anual |
@@ -81,24 +81,21 @@
 
 ## Detalle de la última ejecución
 
-### afiliats_ss: ok (71 s)
+### carburants: error (2380 s)
 
 ```
-34 ficheros municipales en la web
-2026-10: 8125 municipios
-2026-09: 8126 municipios
-2026-08: 8124 municipios
-2026-07: 8125 municipios
-2026-06: 8120 municipios
-2026-05: 8113 municipios
-2026-04: 8111 municipios
-2026-03: 8107 municipios
-2026-02: 8110 municipios
-2026-01: 8109 municipios
-2025-12: 8112 municipios
-2025-11: 8114 municipios
-2025-10: 8116 municipios
-2024-12: 8111 municipios
-14 meses guardados (2024-12 a 2026-10), 3094 filas
-sectores 2026-10: 222 municipios
+Traceback (most recent call last):
+  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 289, in main
+    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
+    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
+    return _json_sede(url, intents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) Th
+
 ```
