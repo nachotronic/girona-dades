@@ -29,6 +29,15 @@
   "durada": 286,
   "resum": "223 ámbitos, meses 2012-03-2026-10, 0 errores"
  },
+ "afiliats_ss": {
+  "estat": "ok",
+  "intent": "2026-12-13T16:45:28Z",
+  "ok": "2026-12-13T16:45:28Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 71,
+  "resum": "34 ficheros municipales en la web\n2026-10: 8125 municipios\n2026-09: 8126 municipios\n2026-08: 8124 municipios\n2026-07: 8125 municipios\n2026-06: 8120 municipios\n2026-05: 8113 municipios\n2026-04: 8111 municipios\n2026-03: 8107 municipios\n2026-02: 8110 municipios\n2026-01: 8109 municipios\n2025-12: 8112 municipios\n2025-11: 8114 municipios\n2025-10: 8116 municipios\n2024-12: 8111 municipios\n14 meses guardados (2024-12 a 2026-10), 3094 filas\nsectores 2026-10: 222 municipios"
+ },
  "aigua": {
   "estat": "ok",
   "intent": "2026-12-01T14:46:58Z",
