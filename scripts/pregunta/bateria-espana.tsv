@@ -76,3 +76,8 @@ Alquiler en Sevilla	av_alq|ua_417726	Sevilla	mun
 Alquiler por metro cuadrado en Madrid	av_m2|ua_417725	Madrid	mun
 Rentabilidad del alquiler en Valencia	av_rent	València	mun
 Dónde es más caro el alquiler	av_alq|av_m2|ua_417726|ua_417725		rank
+Cuánta gente trabaja en Vitoria	ss_n|q_afil|llocs|llocs_treball	Vitoria-Gasteiz	mun
+Peso de la hostelería en Benidorm	ss_hos	Benidorm	mun
+Empleo industrial en Elche	ss_ind	Elx/Elche	mun
+Dónde se crea más empleo	ss_var		rank
+Autónomos en Cuenca	ss_aut|q_reta|cj_reta|llocs_autonoms	Cuenca	mun
