@@ -7,7 +7,7 @@ id,codi,nom,municipi,ine,tipus,costa,lat,lon,des_de,risc_pluja
 5,17092C,Platja de la Farella,Llançà,17092,mar,Costa Brava nord,42.3662285518,3.16508308913,1992,Baix
 6,17092D,Platja del Cau del Llop,Llançà,17092,mar,Costa Brava nord,42.3608331558,3.162647698,1993,Mitjà
 7,17140D,Platja del Port de la Vall,El Port de la Selva,17140,mar,Costa Brava nord,42.3430286621,3.18586340966,1997,Baix
-8,17140A,Platja del Port de la Selva,El Port de la Selva,17140,mar,Costa Brava nord,42.3351293592,3.20035421166,1990,Mitjà
+8,17140A,Platja del Port de la Selva,El Port de la Selva,17140,mar,Costa Brava nord,42.3351293592,3.20035421166,2004,Mitjà
 9,17140B,Platja del Pas,El Port de la Selva,17140,mar,Costa Brava nord,42.3436416275,3.20173076664,1994,Molt baix
 10,17140C,Platja de Tamariua,El Port de la Selva,17140,mar,Costa Brava nord,42.3436201397,3.20962789763,1994,Molt baix
 11,17032C,Platja d'en Ros,Cadaqués,17032,mar,Costa Brava nord,42.2845765553,3.28781791842,1997,Baix
@@ -234,7 +234,7 @@ id,codi,nom,municipi,ine,tipus,costa,lat,lon,des_de,risc_pluja
 267,43136A,Platja del Trabucador,la Ràpita,,mar,Costa Terres de l'Ebre,40.6299246561,0.74378314265,1994,Molt baix
 268,43136B,Platja de l'Aluet,la Ràpita,,mar,Costa Terres de l'Ebre,40.6274101839,0.74042059133,1992,Molt baix
 269,43136C,Platja del Parc de Garbí,la Ràpita,,mar,Costa Terres de l'Ebre,40.6138976631,0.59299237025,1990,Baix
-591,43136E,Platja dels Hortets,la Ràpita,,mar,Costa Terres de l'Ebre,40.61201633,0.589844358,,Mitjà
+591,43136E,Platja dels Hortets,la Ràpita,,mar,Costa Terres de l'Ebre,40.61201633,0.589844358,2026,Mitjà
 275,43136D,Platja de les Delícies,la Ràpita,,mar,Costa Terres de l'Ebre,40.6063617529,0.5832405398,1997,Baix
 277,43004A,Platja de la Martinenca,Alcanar,,mar,Costa Terres de l'Ebre,40.5730045875,0.5464159831,1991,Baix
 278,43004D,Platja del Maricel,Alcanar,,mar,Costa Terres de l'Ebre,40.5691532493,0.54024902262,1998,Baix

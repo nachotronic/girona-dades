@@ -477,6 +477,11 @@
    ],
    "tablaValoracionPlaya": [
     {
+     "anyo": 2026,
+     "calidadcontroladadesde": 1990,
+     "traduccion": "Excel·lent"
+    },
+    {
      "anyo": 2025,
      "calidadcontroladadesde": 1990,
      "traduccion": "Excel·lent"
@@ -616,9 +621,9 @@
    "icono": "fora-temporada.png"
   },
   "estadoPlaya": {
-   "temperatura": 13.1,
+   "temperatura": 14.3,
    "fecha": "22/10/2026",
-   "hora": "23:00",
+   "hora": "21:00",
    "timestampPre": {
     "date": "2026-10-22 16:01:30.000000",
     "timezone_type": 3,
@@ -636,9 +641,9 @@
   },
   "estadoMar": {
    "alturaolas": 0.3,
-   "direccionolas": 263,
-   "velocidadviento": 2.7,
-   "direccionviento": 248.2,
+   "direccionolas": 262.2,
+   "velocidadviento": 3.3,
+   "direccionviento": 232.3,
    "uvminimo": "0",
    "uvmaximo": "0",
    "uv_max_literal": "Baix",
