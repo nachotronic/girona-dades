@@ -17,6 +17,7 @@ from .comun import _sesion, carpeta, normaliza
 from .territorio import municipios
 
 URL = "https://www.educacion.gob.es/centros/exportarListadoCentrosExcel"
+DETALL = "https://www.educacion.gob.es/centros/detalleCentro"
 FORM = {"nivel": "0", "naturaleza": "0", "concertado": "", "familia": "0", "ensenanza": "0", "modalidad": "0",
         "tipoCentro": "0", "provincial": "", "comarca": "", "pais": "", "localidad": "0", "codCentro": "",
         "nombreCentro": "", "denominacion": "0", "ensenanzaFP": ""}
@@ -40,6 +41,16 @@ def _ine(nom: str, noms: dict[str, str]) -> str | None:
             return noms[normaliza(part)]
     cand = [k for k in noms if n and (set(n.split()) <= set(k.split()) or set(k.split()) <= set(n.split()))]
     return noms[cand[0]] if len(cand) == 1 else None
+
+
+def _municipi_detall(codi: str) -> str | None:
+    """Nombre del municipio en la ficha del centro (el listado solo da la localidad)."""
+    import re
+    from bs4 import BeautifulSoup
+    r = _sesion.post(DETALL, data={"codCentro": codi}, timeout=60)
+    t = BeautifulSoup(r.content, "lxml").get_text(" ", strip=True)
+    m = re.search(r"Municipio:\s*(.*?)\s*Localidad:", t)
+    return m.group(1).strip() if m and m.group(1).strip() else None
 
 
 def ejecutar() -> str:
@@ -83,6 +94,26 @@ def ejecutar() -> str:
     if not parts:
         return "ERROR: ninguna provincia\n" + "\n".join(lineas)
     df = pd.concat(parts, ignore_index=True)
+    # Localidades que no son municipios (entidades de población): el municipio sale en la ficha de un centro
+    fl = sal / "localitats.csv"
+    loc = pd.read_csv(fl, dtype=str) if fl.exists() else pd.DataFrame(columns=["p", "localidad", "ine"])
+    conegut = {(r.p, r.localidad): r.ine for r in loc.itertuples()}
+    codi = next((c for c in df.columns if c.lower().startswith(("código", "codigo"))), None)
+    nous, fitxes = [], 0
+    for (p, l), g in df[df["ine"].isna()].groupby([df[codi].str[:2], "localidad"]):
+        if (p, l) not in conegut and fitxes < 3000:
+            fitxes += 1
+            try:
+                nom = _municipi_detall(g[codi].iloc[0])
+            except Exception:  # noqa: BLE001
+                nom = None
+            conegut[(p, l)] = _ine(nom, noms.get(p, {})) if nom else None
+            nous.append({"p": p, "localidad": l, "ine": conegut[(p, l)], "municipio": nom})
+        df.loc[g.index, "ine"] = conegut.get((p, l))
+    if nous:
+        pd.concat([loc, pd.DataFrame(nous)], ignore_index=True).to_csv(fl, index=False)
+    lineas.append(f"{fitxes} fichas consultadas para localidades que no son municipios")
+    sense = int(df["ine"].isna().sum())
     df.to_csv(sal / "centres.csv", index=False)
     lineas.insert(0, f"{len(df)} centros, {df['ine'].nunique()} municipios, {sense} sin municipio")
     if sense:
