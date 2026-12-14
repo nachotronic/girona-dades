@@ -3630,8 +3630,8 @@ def main():
             g = rc[gen].fillna("").str.lower()
             rc["inf"] = g.str.contains("infantil|bressol|casa de ni|haur|guarder|preescolar") & ~g.str.contains("primaria|primària|secundaria|secundària|lehen")
             # Tipos por la denominación genérica (un centro puede contar en varios)
-            TIPUS = {"pri": r"primaria|primària|lehen|rural|col\.?legi|colegio p[uú]blico|\bescola\b(?! (?:bressol|de m|d.art|oficial|d.idiomes|superior))|\bzer\b|educaci[oó]n b[aá]sica|obligatori|varias ense|diversos ensenyaments|centro integrado \\(",
-                     "sec": r"secundaria|secundària|institut|bigarren|bachiller|batxiller|obligatori|varias ense|diversos ensenyaments|centro integrado \\(",
+            TIPUS = {"pri": r"primaria|primària|lehen|rural|col\.?legi|colegio p[uú]blico|\bescola\b(?! (?:bressol|de m|d.art|oficial|d.idiomes|superior))|\bzer\b|educaci[oó]n b[aá]sica|obligatori|varias ense|diversos ensenyaments|centro integrado \(",
+                     "sec": r"secundaria|secundària|institut|bigarren|bachiller|batxiller|obligatori|varias ense|diversos ensenyaments|centro integrado \(",
                      "esp": r"especial|berezi",
                      "fp": r"formaci[oó]n? profesional|formació professional|lanbide|capacitaci|integrado de formaci|n[aá]utic|\bfp\b",
                      "adu": r"adult|helduen",
