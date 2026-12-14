@@ -81,3 +81,7 @@ Peso de la hostelería en Benidorm	ss_hos	Benidorm	mun
 Empleo industrial en Elche	ss_ind	Elx/Elche	mun
 Dónde se crea más empleo	ss_var		rank
 Autónomos en Cuenca	ss_aut|q_reta|cj_reta|llocs_autonoms	Cuenca	mun
+Colegios en Getafe	rcd_n|edu_centres	Getafe	mun
+Colegios concertados en Valladolid	rcd_conc	Valladolid	mun
+Escuelas infantiles en Zaragoza	rcd_inf|ua_292651	Zaragoza	mun
+Dónde hay más colegios privados	rcd_priv		rank

@@ -17,6 +17,9 @@ from .comun import _sesion, carpeta, normaliza
 from .territorio import municipios
 
 URL = "https://www.educacion.gob.es/centros/exportarListadoCentrosExcel"
+# El buscador numera las comunidades a su manera en Extremadura, Galicia, La Rioja, C. Valenciana y País Vasco
+CCAA_RCD = {"06": "10", "10": "10", "15": "11", "27": "11", "32": "11", "36": "11", "26": "12",
+            "03": "16", "12": "16", "46": "16", "01": "17", "20": "17", "48": "17"}
 DETALL = "https://www.educacion.gob.es/centros/detalleCentro"
 FORM = {"nivel": "0", "naturaleza": "0", "concertado": "", "familia": "0", "ensenanza": "0", "modalidad": "0",
         "tipoCentro": "0", "provincial": "", "comarca": "", "pais": "", "localidad": "0", "codCentro": "",
@@ -59,7 +62,7 @@ def ejecutar() -> str:
     parts, lineas, sense = [], [], 0
     for p in AMBITO:
         try:
-            r = _sesion.post(URL, data={"idComunidad": PROVINCIAS[p]["ccaa"], "idProvincia": p, **FORM}, timeout=180)
+            r = _sesion.post(URL, data={"idComunidad": CCAA_RCD.get(p, PROVINCIAS[p]["ccaa"]), "idProvincia": p, **FORM}, timeout=180)
             r.raise_for_status()
             d = pd.read_excel(io.BytesIO(r.content), dtype=str)
         except Exception as e:  # noqa: BLE001
@@ -86,6 +89,8 @@ def ejecutar() -> str:
                 lineas.append(f"{p}: {fora} centros de otra provincia (descartados)")
                 d = d[d[codi].str[:2] == p]
         lineas.append(f"{p}: {len(d)} centros")
+        if len(d) < 20:
+            lineas.append(f"{p}: ERROR casi sin centros (¿código de comunidad?)")
         d.insert(0, "ine", d["localidad"].map(lambda x: _ine(x, noms.get(p, {}))))
         sense += int(d["ine"].isna().sum())
         parts.append(d)

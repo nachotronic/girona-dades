@@ -3617,6 +3617,33 @@ def main():
             print(f"afiliats_ss: {len(per_ine)} municipios, último mes {ultim}, años {sorted(set(mesos.values()))}")
     except Exception as e:  # noqa: BLE001
         print("AVISO afiliats_ss:", e)
+    # Ministerio de Educación: Registro Estatal de Centros Docentes no Universitarios (centros por municipio)
+    try:
+        frc = P / "centres_es" / "centres.csv"
+        if frc.exists():
+            import datetime as _dt
+            rc = pd.read_csv(frc, dtype=str)
+            codi = next(c for c in rc.columns if c.lower().startswith(("código", "codigo")))
+            nat = next(c for c in rc.columns if c.lower().startswith("naturaleza"))
+            gen = next(c for c in rc.columns if "gen" in c.lower() and "denomina" in c.lower())
+            rc = rc[rc["ine"].notna()].drop_duplicates(codi)
+            g = rc[gen].fillna("").str.lower()
+            rc["inf"] = g.str.contains("infantil|bressol|casa de ni|haur") & ~g.str.contains("primaria|primària|secundaria|secundària|lehen")
+            a = str(int(_dt.date.fromtimestamp(frc.stat().st_mtime).year))
+            per = {}
+            for ine, x in rc.groupby("ine"):
+                n = len(x)
+                o = {"n": {a: n}, "inf": {a: int(x["inf"].sum())}}
+                for k, pat in (("pub", "públic|public"), ("conc", "concert"), ("priv", "privad")):
+                    o[k] = {a: round(x[nat].fillna("").str.lower().str.contains(pat).sum() / n * 100, 1)}
+                per[ine] = o
+            for m in municipios:
+                if m["ine"] in per:
+                    m["rcd"] = per[m["ine"]]
+            anys_extra["rcd"] = int(a)
+            print(f"centres_es: {len(rc)} centros en {len(per)} municipios")
+    except Exception as e:  # noqa: BLE001
+        print("AVISO centres_es:", e)
     # Sol y potencial fotovoltaico (PVGIS por sección censal): tema «ene», bloque de la ficha y gráficos en la sección Energia
     import insolacio_web
     try:
