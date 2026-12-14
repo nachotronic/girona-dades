@@ -576,7 +576,7 @@ window.PREGUNTA_DIC = {
     av_alq: "alquiler declarado, lloguer declarat, alquiler declarado en el irpf, lloguer declarat a l irpf, cuanto se paga de alquiler segun hacienda, quant es paga de lloguer segons hisenda",
     av_m2: "alquiler por m2, alquiler por metro cuadrado, lloguer per metre quadrat, alquiler el metro cuadrado, precio del alquiler por metro cuadrado, lloguer per m2, alquiler el metro, lloguer el metre, precio del alquiler por metro, preu del lloguer per metre",
     av_rent: "rentabilidad del alquiler, rendibilitat del lloguer, rentabilidad de alquilar, rendibilitat de llogar, rentabilidad bruta, rendibilitat bruta, invertir en vivienda, invertir en pisos",
-    rcd_n: "centros docentes, centres docents, numero de colegios, nombre d escoles, cuantos colegios, quantes escoles",
+    rcd_n: "colegios, escuelas, escoles, col legis, coles, centros educativos, centres educatius, centros docentes, centres docents, numero de colegios, nombre d escoles, cuantos colegios, quantes escoles",
     rcd_h: "colegios por habitante, escoles per habitant, centros educativos por habitante, centres educatius per habitant",
     rcd_pub: "colegios publicos, escoles publiques, escuela publica, escola publica, centros publicos, centres publics, educacion publica, educacio publica",
     rcd_conc: "colegios concertados, escoles concertades, concertada, concertados, escuela concertada, escola concertada",
@@ -847,7 +847,7 @@ window.PREGUNTA_DIC = {
   // Si un indicador queda buit al web d'un territori (fonts només de Girona), les seves frases passen a aquest altre
   SUBST: { int_total: "fets", int_conv: "fets", int_domicilis: "mo_robatori_forca", int_violencia: "mo_robatori_violencia", int_sexual: "mo_agressions_sexuals", int_drogues: "mo_drogues", int_ciber: "mo_estafes",
     catala: "parlar_cat", llocs: "llocs_treball", empreses: "comptes_cot", xt_auton: "llocs_autonoms", sector_agri: "llocs_agri", sector_ind: "llocs_ind", sector_const: "llocs_const", sector_serveis: "llocs_serv",
-    preu_m2: "cj_vt", edu_centres: "rcd_n", edu_conc: "rcd_conc", edu_priv: "rcd_priv", preu_m2_usat: "cj_vt", lloguer: "av_alq", lloguer_m2: "av_m2", hut: "tur_vte_pct", tur_hut_n: "tur_vte_pct", tur_hut_viv: "tur_vte_pct", tur_pl_h: "tur_vte_pl_h", tur_pl_hut_h: "tur_vte_pl_h" },
+    preu_m2: "cj_vt", edu_conc: "rcd_conc", edu_priv: "rcd_priv", preu_m2_usat: "cj_vt", lloguer: "av_alq", lloguer_m2: "av_m2", hut: "tur_vte_pct", tur_hut_n: "tur_vte_pct", tur_hut_viv: "tur_vte_pct", tur_pl_h: "tur_vte_pl_h", tur_pl_hut_h: "tur_vte_pl_h" },
   FORA: ["Barcelona", "Mataró", "Badalona", "Sabadell", "Terrassa", "L'Hospitalet", "Hospitalet", "Tarragona", "Lleida", "Lérida", "Reus", "Manresa", "Vic", "Granollers",
     "Calella", "Malgrat de Mar", "Pineda de Mar", "Arenys de Mar", "Canet de Mar", "Sitges", "Madrid", "Perpinyà", "Perpiñán", "Perpignan", "Andorra", "Tordera", "Santa Susanna",
     "Palafolls", "Sant Cugat", "Sant Cugat del Vallès", "Cornellà", "Castelldefels", "Vilanova i la Geltrú", "Igualada", "Berga", "Solsona", "La Seu d'Urgell", "Tortosa",

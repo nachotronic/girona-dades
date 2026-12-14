@@ -1345,7 +1345,7 @@
     ...SOC.map(([k, ca, es]) => ({ id: "soc_c_" + k, tema: "soc", ca, es, a: "soc_c_" + k, sumable: false, com: SOZ(k), nota: NOTA_SOCC, ...N1,
       ref: () => { const r = D.soc_ref && D.soc_ref["soc_c_" + k]; const o = r ? r[D.anys && D.anys["soc_c_" + k]] || CUL_DARRER(r) : null; return o ? { gi: o.gi, cat: o.cat } : {}; } })),
     ...AIR.map(([k, ca, es, fmtk]) => ({ id: "soc_" + k, tema: "tur", sk: "soc_" + k, ca, es, a: "soc_air", sumable: false, v: (m) => SO("soc_" + k)(m, D.anys && D.anys.soc_air), t: SO("soc_" + k), nota: NOTA_AIR, ...fmtk })),
-    ...RCD.map(([k, ca, es, x]) => { const { t, sumable, ...fmtk } = x; return { id: "rcd_" + k, tema: "edu", ca, es, a: "rcd", sumable: !!sumable, v: (m) => (t || RCV(k))(m, D.anys && D.anys.rcd), t: t || RCV(k), nota: NOTA_RCD, ...fmtk }; }),
+    ...RCD.map(([k, ca, es, x]) => { const { t, sumable, ...fmtk } = x; return { id: "rcd_" + k, tema: "edu", ca, es, a: "rcd", sumable: !!sumable, buit: () => !(window.TERR && TERR.id === "esp"), v: (m) => (t || RCV(k))(m, D.anys && D.anys.rcd), t: t || RCV(k), nota: NOTA_RCD, ...fmtk }; }),
     ...SS.map(([k, ca, es, x]) => { const { sec, t, nota, sumable, ...fmtk } = x; return { id: "ss_" + k, tema: "tre", ca, es, a: "ss", sumable: !!sumable, v: (m) => (t || SSV(k))(m, D.anys && D.anys.ss), t: t || SSV(k), nota: nota || (sec ? NOTA_SS_SEC : NOTA_SS), ...fmtk }; }),
     ...AV.map(([k, ca, es, fmtk]) => ({ id: "av_" + k, tema: "hab", ca, es, a: "av", sumable: false, v: (m) => AVV(k)(m, D.anys && D.anys.av), t: AVV(k), nota: NOTA_AV, ...fmtk })),
     ...ENE.map(([k, a, ca, es, nota, fmtk]) => ({ id: "en_" + k, tema: "ene", ca, es, a, sumable: false, v: (m) => EN("en_" + k)(m, D.anys && D.anys[a]), t: a === "en_cob" ? EN("en_" + k) : undefined, nota,
