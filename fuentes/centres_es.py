@@ -66,7 +66,8 @@ def ejecutar() -> str:
         if col is None:
             lineas.append(f"{p}: ERROR sin columna de municipio ({list(d.columns)[:12]})")
             continue
-        d.insert(0, "ine", d[col].map(lambda x: _ine(x, noms.get(p, {}))))
+        d = d.rename(columns={col: "localidad"})
+        d.insert(0, "ine", d["localidad"].map(lambda x: _ine(x, noms.get(p, {}))))
         sense += int(d["ine"].isna().sum())
         parts.append(d)
         if p == AMBITO[0]:
@@ -77,5 +78,5 @@ def ejecutar() -> str:
     df.to_csv(sal / "centres.csv", index=False)
     lineas.insert(0, f"{len(df)} centros, {df['ine'].nunique()} municipios, {sense} sin municipio")
     if sense:
-        lineas.append("sin municipio (muestra): " + ", ".join(sorted(set(df[df['ine'].isna()][col].astype(str)))[:30]))
+        lineas.append("sin municipio (muestra): " + ", ".join(sorted(set(df[df['ine'].isna()]['localidad'].astype(str)))[:30]))
     return "\n".join(lineas)
