@@ -145,7 +145,7 @@ def ejecutar() -> str:
         fx = pd.concat([fx, pd.DataFrame(nous_fx)], ignore_index=True)
         fx.to_csv(ff, index=False)
     if gen:
-        g = dict(zip(fx["codi"], fx["generica"]))
+        g = {c: (a if isinstance(a, str) and a else b) for c, a, b in zip(fx["codi"], fx["generica"], fx["tipo"])}
         buit = df[gen].isna()
         df.loc[buit, gen] = df.loc[buit, codi].map(g)
         lineas.append(f"tipo desde la ficha: {len(nous_fx)} nuevas, {int(df[gen].isna().sum())} centros siguen sin tipo")
