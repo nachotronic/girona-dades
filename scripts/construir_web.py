@@ -3635,7 +3635,8 @@ def main():
                 n = len(x)
                 o = {"n": {a: n}, "inf": {a: int(x["inf"].sum())}}
                 for k, pat in (("pub", "públic|public"), ("conc", "concert"), ("priv", "privad")):
-                    o[k] = {a: round(x[nat].fillna("").str.lower().str.contains(pat).sum() / n * 100, 1)}
+                    if n >= 5:  # con 1 o 2 centros el porcentaje no dice nada
+                        o[k] = {a: round(x[nat].fillna("").str.lower().str.contains(pat).sum() / n * 100, 1)}
                 per[ine] = o
             for m in municipios:
                 if m["ine"] in per:
