@@ -55,13 +55,14 @@ def ejecutar() -> str:
             lineas.append(f"{p}: ERROR {type(e).__name__}: {str(e)[:120]}")
             continue
         # La cabecera puede no estar en la primera fila
-        if not any("ocalidad" in str(c) or "unicipio" in str(c) for c in d.columns):
-            fila = next((i for i in range(min(10, len(d))) if any("ocalidad" in str(x) or "unicipio" in str(x) for x in d.iloc[i])), None)
+        clau = lambda x: "localidad" in str(x).lower() or "municipio" in str(x).lower()  # noqa: E731
+        if not any(clau(c) for c in d.columns):
+            fila = next((i for i in range(min(10, len(d))) if any(clau(x) for x in d.iloc[i])), None)
             if fila is not None:
                 d.columns = [str(x).strip() for x in d.iloc[fila]]
                 d = d.iloc[fila + 1:]
         d.columns = [str(c).strip() for c in d.columns]
-        col = next((c for c in d.columns if "unicipio" in c), None) or next((c for c in d.columns if "ocalidad" in c), None)
+        col = next((c for c in d.columns if "municipio" in c.lower()), None) or next((c for c in d.columns if "localidad" in c.lower()), None)
         if col is None:
             lineas.append(f"{p}: ERROR sin columna de municipio ({list(d.columns)[:12]})")
             continue
