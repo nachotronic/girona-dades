@@ -46,14 +46,22 @@ def _ine(nom: str, noms: dict[str, str]) -> str | None:
     return noms[cand[0]] if len(cand) == 1 else None
 
 
-def _municipi_detall(codi: str) -> str | None:
-    """Nombre del municipio en la ficha del centro (el listado solo da la localidad)."""
+def _fitxa(codi: str) -> dict:
+    """Municipio, denominación genérica y tipo de centro de la ficha del centro."""
     import re
     from bs4 import BeautifulSoup
     r = _sesion.post(DETALL, data={"codCentro": codi}, timeout=60)
     t = BeautifulSoup(r.content, "lxml").get_text(" ", strip=True)
-    m = re.search(r"Municipio:\s*(.*?)\s*Localidad:", t)
-    return m.group(1).strip() if m and m.group(1).strip() else None
+    out = {}
+    for k, a, b in (("municipio", "Municipio:", "Localidad:"), ("tipo", "Tipo de centro:", "Denominación genérica:"),
+                    ("generica", "Denominación genérica:", "Enseñanzas impartidas")):
+        m = re.search(re.escape(a) + r"\s*(.*?)\s*" + re.escape(b), t)
+        out[k] = m.group(1).strip() if m and m.group(1).strip() else None
+    return out
+
+
+def _municipi_detall(codi: str) -> str | None:
+    return _fitxa(codi)["municipio"]
 
 
 def ejecutar() -> str:
@@ -118,6 +126,29 @@ def ejecutar() -> str:
     if nous:
         pd.concat([loc, pd.DataFrame(nous)], ignore_index=True).to_csv(fl, index=False)
     lineas.append(f"{fitxes} fichas consultadas para localidades que no son municipios")
+    # Centros sin denominación genérica en el listado (Cataluña): tipo desde la ficha, guardado en fitxes.csv
+    gen = next((c for c in df.columns if "gen" in c.lower() and "denomina" in c.lower()), None)
+    ff = sal / "fitxes.csv"
+    fx = pd.read_csv(ff, dtype=str) if ff.exists() else pd.DataFrame(columns=["codi", "generica", "tipo"])
+    tenim = set(fx["codi"])
+    falten = [c for c in df.loc[df[gen].isna() if gen else [], codi] if c not in tenim] if gen else []
+    nous_fx, t0 = [], __import__("time").time()
+    for c in falten:
+        if __import__("time").time() - t0 > 50 * 60:
+            break
+        try:
+            f = _fitxa(c)
+        except Exception:  # noqa: BLE001
+            continue
+        nous_fx.append({"codi": c, "generica": f["generica"], "tipo": f["tipo"]})
+    if nous_fx:
+        fx = pd.concat([fx, pd.DataFrame(nous_fx)], ignore_index=True)
+        fx.to_csv(ff, index=False)
+    if gen:
+        g = dict(zip(fx["codi"], fx["generica"]))
+        buit = df[gen].isna()
+        df.loc[buit, gen] = df.loc[buit, codi].map(g)
+        lineas.append(f"tipo desde la ficha: {len(nous_fx)} nuevas, {int(df[gen].isna().sum())} centros siguen sin tipo")
     sense = int(df["ine"].isna().sum())
     df.to_csv(sal / "centres.csv", index=False)
     lineas.insert(0, f"{len(df)} centros, {df['ine'].nunique()} municipios, {sense} sin municipio")

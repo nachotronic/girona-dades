@@ -3628,12 +3628,21 @@ def main():
             gen = next(c for c in rc.columns if "gen" in c.lower() and "denomina" in c.lower())
             rc = rc[rc["ine"].notna()].drop_duplicates(codi)
             g = rc[gen].fillna("").str.lower()
-            rc["inf"] = g.str.contains("infantil|bressol|casa de ni|haur") & ~g.str.contains("primaria|primària|secundaria|secundària|lehen")
+            rc["inf"] = g.str.contains("infantil|bressol|casa de ni|haur|guarder|preescolar") & ~g.str.contains("primaria|primària|secundaria|secundària|lehen")
+            # Tipos por la denominación genérica (un centro puede contar en varios)
+            TIPUS = {"pri": r"primaria|primària|lehen|rural|col\.?legi|colegio p[uú]blico|\bescola\b(?! (?:bressol|de m|d.art|oficial|d.idiomes|superior))|\bzer\b|educaci[oó]n b[aá]sica|obligatori",
+                     "sec": r"secundaria|secundària|institut|bigarren|bachiller|batxiller|obligatori",
+                     "esp": r"especial|berezi",
+                     "fp": r"formaci[oó]n? profesional|formació professional|lanbide|capacitaci|integrado de formaci|n[aá]utic|\bfp\b",
+                     "adu": r"adult|helduen",
+                     "art": r"m[uú]sica|danza|dansa|conservatori|idiom|hizkuntza|\bartes?\b|d.art|deport|esport|dise[nñ]o|disseny|cer[aá]mica|canto|restauraci"}
+            for k, pat in TIPUS.items():
+                rc[k] = g.str.contains(pat)
             a = str(int(_dt.date.fromtimestamp(frc.stat().st_mtime).year))
             per = {}
             for ine, x in rc.groupby("ine"):
                 n = len(x)
-                o = {"n": {a: n}, "inf": {a: int(x["inf"].sum())}}
+                o = {"n": {a: n}, **{k: {a: int(x[k].sum())} for k in ["inf", *TIPUS]}}
                 for k, pat in (("pub", "públic|public"), ("conc", "concert"), ("priv", "privad")):
                     if n >= 5:  # con 1 o 2 centros el porcentaje no dice nada
                         o[k] = {a: round(x[nat].fillna("").str.lower().str.contains(pat).sum() / n * 100, 1)}
@@ -3642,7 +3651,7 @@ def main():
                 if m["ine"] in per:
                     m["rcd"] = per[m["ine"]]
             anys_extra["rcd"] = int(a)
-            print(f"centres_es: {len(rc)} centros en {len(per)} municipios")
+            print(f"centres_es: {len(rc)} centros en {len(per)} municipios; " + ", ".join(f"{k} {int(rc[k].sum())}" for k in ["inf", *TIPUS]) + f"; sin tipo {int((g == '').sum())}")
     except Exception as e:  # noqa: BLE001
         print("AVISO centres_es:", e)
     # Sol y potencial fotovoltaico (PVGIS por sección censal): tema «ene», bloque de la ficha y gráficos en la sección Energia
