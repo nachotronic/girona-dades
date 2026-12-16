@@ -176,15 +176,5 @@
     boto.setAttribute("aria-pressed", String(p));
   });
 
-  // Variantes para elegir (?nv=b fija, ?nv=c bloque en la portada); por defecto, cinta que corre
-  const v = (location.search.match(/[?&]nv=([abc])/) || [])[1];
-  if (v && v !== "a") {
-    document.documentElement.classList.add("nv-" + v);
-    if (v === "c") {
-      const c = document.getElementById("novetats"), meta = document.querySelector(".hero .meta");
-      if (c && meta) meta.after(c);
-    }
-  }
-
   window.pintaNovetats = pinta;
 })();

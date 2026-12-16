@@ -1739,27 +1739,3 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 }
 .emb .novetats { display: none !important; }
 
-/* Variante B: fija, sin movimiento, se desliza a mano */
-.nv-b .novetats { background: var(--fons); color: var(--text); border-bottom: 1px solid var(--tinta); }
-.nv-b .nv-llista { animation: none; }
-.nv-b .nv-llista.copia, .nv-b .nv-pausa { display: none; }
-.nv-b .nv-pista { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent 100%); }
-.nv-b .nv-pista::-webkit-scrollbar { display: none; }
-.nv-b .nv-et { background: var(--tinta); color: var(--fons); }
-.nv-b .nv-que { opacity: 1; color: var(--text-2); }
-
-/* Variante C: bloque «Últimes dades» dentro de la portada, lista vertical de las 6 más recientes */
-.nv-c .novetats { background: none; color: var(--text); border: 0; border-top: 6px solid var(--tinta); margin-top: 28px; overflow: visible; }
-.nv-c .nv-dins { display: block; height: auto; padding: 0; }
-.nv-c .nv-et { display: inline-flex; background: none; color: var(--text); padding: 10px 0 8px; margin: 0; font-size: 12px; }
-.nv-c .nv-pista { display: block; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-.nv-c .nv-llista { animation: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
-.nv-c .nv-llista.copia, .nv-c .nv-pausa { display: none; }
-.nv-c .nv-llista li { border-top: 1px solid var(--vora); padding: 10px 0 12px; white-space: normal; }
-.nv-c .nv-llista li:nth-child(n+7) { display: none; }
-.nv-c .nv-llista li::after { display: none; }
-.nv-c .nv-item { display: grid; gap: 4px; }
-.nv-c .nv-item strong { font-size: 19px; line-height: 1.1; }
-.nv-c .nv-que { opacity: 1; color: var(--text-2); }
-@media (max-width: 900px) { .nv-c .nv-llista { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .nv-c .nv-llista { grid-template-columns: 1fr; } .nv-c .nv-llista li:nth-child(n+5) { display: none; } }
