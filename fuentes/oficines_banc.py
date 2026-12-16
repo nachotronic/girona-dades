@@ -41,7 +41,9 @@ class _App:
         self.s = requests.Session()
         self.s.headers["User-Agent"] = UA
         self.s.get(HOME, timeout=60).raise_for_status()
-        self.unic = str(uuid.uuid4())
+        # Como el navegador: peticiones XHR que piden XML
+        self.s.headers.update({"X-Requested-With": "XMLHttpRequest", "Accept": "application/xml",
+                               "Referer": APP + "exbwciuias/xml/Arranque.html"})
 
     def _exec(self, r: requests.Response) -> str:
         m = re.search(r"execution=(e\d+s\d+)", r.url)
@@ -70,20 +72,28 @@ class _App:
     def csv(self, data: str) -> str:
         ex, _ = self.obre()
         a, m, d = data.split("-")
+        unic = str(uuid.uuid4())
         r = self.s.post(FLUX + f"distribucionExcel0/Solicitar?execution={ex}", timeout=300, data={
             "TipoOficina": "O", "Entidad": "", "ComunidadAutonoma": "", "Provincia": "", "Pais": "ES",
             "mostrarListaErrores": "false", "Municipio": "",
             "Nivel1CM": "Distribución geográfica de oficinas de Entidades de crédito",
             "FechaReferenciaString": f"{d}/{m}/{a}", "IdOperacion": OPER, "_eventId": "Solicitar",
-            "IdUnico": self.unic, "idioma": "es", "paisIdioma": ""})
+            "IdUnico": unic, "idioma": "es", "paisIdioma": ""})
         r.raise_for_status()
-        ex2 = self._exec(r)
-        f = self.s.post(FLUX + f"mostrarFichero0/muestraFicheroIAS?execution={ex2}", timeout=300,
-                        data={"IdOperacion": OPER, "_eventId": "muestraFicheroIAS", "IdUnico": self.unic,
-                              "idioma": "es", "paisIdioma": ""})
+        # La pantalla siguiente (mostrarFichero) da el nombre del fichero, que queda en gestiondeficheros/<IdUnico>/
+        nom = re.search(r"[\w.-]+\.csv", r.text)
+        f = self.s.get(APP + f"gestiondeficheros/{unic}/{nom.group(0) if nom else 'listado_oficinas_Entidades_credito.csv'}", timeout=300)
         f.raise_for_status()
-        txt = f.content.decode("latin-1")
-        if "Nº de oficinas" not in txt[:600] and "Nº de oficinas" not in txt[:600]:
+        try:  # volver al formulario (cierra el paso del flujo)
+            self.s.post(FLUX + f"mostrarFichero0/muestraFicheroIAS?execution={self._exec(r)}", timeout=60,
+                        data={"IdOperacion": OPER, "_eventId": "muestraFicheroIAS", "IdUnico": unic, "idioma": "es", "paisIdioma": ""})
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            txt = f.content.decode("utf-8")
+        except UnicodeDecodeError:
+            txt = f.content.decode("latin-1")
+        if "de oficinas" not in txt[:600]:
             raise RuntimeError(f"BdE {data}: respuesta inesperada ({f.headers.get('content-type')}, {txt[:200]!r})")
         return txt
 
