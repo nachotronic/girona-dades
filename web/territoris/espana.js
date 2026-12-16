@@ -121,7 +121,7 @@ window.TERR = {
     },
     ambit: ["espana", "espanya", "toda espana", "tot espanya", "el conjunt d'espanya", "el conjunto de espana", "el pais", "el pais entero"],
     ca: {
-      exemples: ["Quin municipi té més atur?", "Renda a Sevilla vs Málaga", "Renda a Getafe", "Pobles amb la renda per sobre de 20.000 €", "Com ha canviat la població de Soria?", "Valor cadastral a Marbella"],
+      exemples: ["Quin municipi té més atur?", "Renda a Sevilla vs Málaga", "Compara Valladolid i Burgos", "Renda a Getafe", "Pobles amb la renda per sobre de 20.000 €", "Com ha canviat la població de Soria?", "Valor cadastral a Marbella"],
       prov: "Espanya", gi: "Espanya", la_prov: "Espanya", el_prov: "Espanya",
       fora: (n) => `${n} no és un municipi d'Espanya.`,
       sense_prov: "Aquest indicador no té un valor per al conjunt d'Espanya.",
@@ -133,7 +133,7 @@ window.TERR = {
       a_comarca: (c) => `municipis de la província de ${c}`, area_nota_com: (n) => `Dada de la província de <b>${n}</b>: la font no la publica per municipis.`,
     },
     es: {
-      exemples: ["¿Qué municipio tiene más paro?", "Renta en Sevilla vs Málaga", "Renta en Getafe", "Pueblos con la renta por encima de 20.000 €", "¿Cómo ha cambiado la población de Soria?", "Valor catastral en Marbella"],
+      exemples: ["¿Qué municipio tiene más paro?", "Renta en Sevilla vs Málaga", "Compara Valladolid y Burgos", "Renta en Getafe", "Pueblos con la renta por encima de 20.000 €", "¿Cómo ha cambiado la población de Soria?", "Valor catastral en Marbella"],
       prov: "España", gi: "España", la_prov: "España", el_prov: "España",
       fora: (n) => `${n} no es un municipio de España.`,
       sense_prov: "Este indicador no tiene un valor para el conjunto de España.",

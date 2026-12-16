@@ -2451,8 +2451,9 @@
   }
   // Para el resumen de la ficha (resum.js)
   window.indMapa = { IND, valorProvincia, anysDe };
-  window.fitxaIndicadors = async (m) => {
-    if (!geoMun) return "";
+  // Valores de todos los indicadores de un municipio con su escala y referencias (ficha y comparador)
+  async function dadesMun(m) {
+    if (!geoMun) return null;
     const [abs, abp] = await Promise.all([areaDe("abs", m), areaDe("abp", m)]);
     const pj = m.x && m.x.pj ? { id: m.x.pj, nom: m.x.pj_nom } : null, AR = D.arees || {};
     const valorM = (i) => {
@@ -2462,11 +2463,10 @@
       if (i.pj && pj) return i.pj((AR.pj || {})[pj.id]);
       return null;
     };
-    const cap = `<div class="fi-fila fi-cap"><span></span><span class="fi-strip-cap"></span><span>${m.nom}</span><span>${t("ref_gi_curt")}</span><span>${t("ref_cat")}</span><span>${t("ref_esp")}</span></div>`;
-    const blocs = TEMES.map((tm) => {
+    const temes = TEMES.map((tm) => {
       const files = IND.filter((i) => i.tema === tm.id && !i.cat && !i.el && !buitI(i)).map((i) => {
         const v = valorM(i);
-        if (v == null || !isFinite(v)) return "";
+        if (v == null || !isFinite(v)) return null;
         const r = (i.ref && (i.a === "sol" || i.a === "irpf" || i.a === "ats" || /^hb/.test(i.a || "") || i.a === "veh" || i.a === "acc" || i.a === "accu" || /^cul_/.test(i.a || "") || i.a === "ua" || ["cad", "cad_vm2", "cad_ibi"].includes(i.a)) ? i.ref() : (D.ref || {})[i.id]) || {};
         const gi = valorProvincia(i), cat = r.cat, esp = r.esp;
         // Escala: todos los municipios (o áreas) y las referencias
@@ -2476,11 +2476,25 @@
         const tots = lz ? [] : i.v ? D.municipios.map((x) => i.v(x)) : Object.values(AR[zk] || {}).map((x) => i[zk](x));
         const vs = lz ? (lz[0] || [v, v]) : tots.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
         const mn = Math.min(vs[0], ...[gi, cat, esp].filter((x) => x != null)), mx = Math.max(vs[vs.length - 1], ...[gi, cat, esp].filter((x) => x != null));
-        const X = (x) => (mx > mn ? 3 + ((x - mn) / (mx - mn)) * 94 : 50);
         const pos = lz ? (lz[1] ? lz[1][0] : 1) : vs.length - vs.filter((x) => x <= v).length + 1;
         const nv = lz ? (lz[1] ? lz[1][2] : 1) : vs.length;
+        const area = !i.v ? (i.abs ? abs : i.abp ? abp : pj) : null;
+        return { i, v, gi, cat, esp, mn, mx, pos, nv, area: area ? area.nom : null, areaId: area ? area.id : null };
+      }).filter(Boolean);
+      return { tema: tm, files };
+    });
+    return { temes, aar: m.x && m.x.aar ? { aar: m.x.aar, reb: m.x.reb } : null };
+  }
+  window.mapaDadesMun = dadesMun;
+  window.fitxaIndicadors = async (m) => {
+    const dd = await dadesMun(m);
+    if (!dd) return "";
+    const cap = `<div class="fi-fila fi-cap"><span></span><span class="fi-strip-cap"></span><span>${m.nom}</span><span>${t("ref_gi_curt")}</span><span>${t("ref_cat")}</span><span>${t("ref_esp")}</span></div>`;
+    const blocs = dd.temes.map(({ tema: tm, files: ff }) => {
+      const files = ff.map(({ i, v, gi, cat, esp, mn, mx, pos, nv, area: an }) => {
+        const X = (x) => (mx > mn ? 3 + ((x - mn) / (mx - mn)) * 94 : 50);
         const marca = (x, cls, tit) => (x != null && isFinite(x) ? `<i class="${cls}" style="left:${X(x).toFixed(1)}%" title="${tit}: ${i.f(x)}"></i>` : "");
-        const area = !i.v ? `<span class="fi-area">${(i.abs ? abs : i.abp ? abp : pj).nom}</span>` : "";
+        const area = !i.v ? `<span class="fi-area">${an}</span>` : "";
         return `<div class="fi-fila"><span class="fi-nom">${nomInd(i, true)}<small>${i[LANG][1]}${area ? " · " : ""}${area}</small></span>
           <span class="fi-strip" aria-hidden="true"><b></b>${marca(esp, "m-esp", t("ref_esp"))}${marca(cat, "m-cat", t("ref_cat"))}${marca(gi, "m-gi", t("ref_gi"))}${marca(v, "m-mun", m.nom)}</span>
           <span class="fi-v">${i.f(v)}${i.v && !i.cat ? `<small>${t("posicio_curt", pos, nv)}</small>` : ""}</span>
