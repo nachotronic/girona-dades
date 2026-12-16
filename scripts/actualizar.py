@@ -97,7 +97,7 @@ FONTS = {
     "tributs": ("Ministerio de Hacienda, tipus impositius municipals", "anual"),
     "cgpj": ("CGPJ, estadística judicial per partit judicial", "trimestral"),
     "interior": ("Ministerio del Interior, Balance de Criminalidad", "trimestral"),
-    "ine_cens": ("INE, cens anual, índex de preus del lloguer, divorcis i nacionalitzacions", "anual"),
+    "ine_cens": ("INE, cens anual, índex de preus del lloguer, habitatges buits (cens 2021), migracions, PIB provincial, divorcis, matrimonis i nacionalitzacions", "anual"),
     "condemnats": ("INE, condemnats per nacionalitat, i Interior, detinguts i investigats estrangers", "anual"),
     "exportacions": ("Comerç exterior: AEAT (Duanes), fitxers territorials per província, país i producte", "mensual"),
     "demografia": ("Naixements, defuncions i causes de mort (INE), defuncions per ABS (CatSalut) i noms dels nadons (Idescat)", "setmanal/mensual"),

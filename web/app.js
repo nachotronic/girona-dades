@@ -343,20 +343,32 @@ function grafLinia(cont, series, f = (v) => fmt(v)) {
   const W = Math.max(300, Math.min(720, cont.clientWidth || 560)), H = W < 440 ? 220 : 260, m = { t: 24, r: 16, b: 28, l: 52 };
   const anys = [...new Set(series.flatMap((s) => Object.keys(s.dades)))].map(Number).sort((a, b) => a - b);
   if (!anys.length) { cont.textContent = t("sense"); return; }
-  const max = niceMax(Math.max(...series.flatMap((s) => Object.values(s.dades))));
-  m.l = Math.max(m.l, 14 + 8 * fmt(max).length);
+  const vals = series.flatMap((s) => Object.values(s.dades)).filter((v) => v != null);
+  const mnv = Math.min(0, ...vals);
+  // Sèries amb valors negatius (saldos): l'eix baixa per sota de zero
+  let max, min = 0, ticks;
+  if (mnv < 0) {
+    const st = niceMax((Math.max(0, ...vals) - mnv) / 4);
+    min = -Math.ceil(-mnv / st) * st; max = Math.max(st, Math.ceil(Math.max(0, ...vals) / st) * st);
+    ticks = []; for (let v = min; v <= max + st / 2; v += st) ticks.push(v);
+  } else {
+    max = niceMax(Math.max(...vals));
+    const div = divisions(max);
+    ticks = []; for (let i = 0; i <= div; i++) ticks.push((max / div) * i);
+  }
+  m.l = Math.max(m.l, 14 + 8 * Math.max(fmt(max).length, fmt(min).length));
   const x = escala(anys[0], anys[anys.length - 1], m.l, W - m.r);
-  const y = escala(0, max, H - m.b, m.t);
+  const y = escala(min, max, H - m.b, m.t);
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, cont);
   const g = el("g", { class: "graella" }, svg);
   const ax = el("g", { class: "eix" }, svg);
-  const div = divisions(max);
-  for (let i = 0; i <= div; i++) {
-    const v = (max / div) * i, yy = y(v);
-    if (i) el("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy }, g);
-    el("text", { x: m.l - 8, y: yy + 4, "text-anchor": "end" }, ax).textContent = fmt(v, max < 5 && (max / div) % 1 ? 2 : 0);
-  }
-  el("line", { class: "base", x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, svg);
+  const pasT = ticks.length > 1 ? ticks[1] - ticks[0] : max;
+  ticks.forEach((v) => {
+    const yy = y(v);
+    if (v !== 0) el("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy }, g);
+    el("text", { x: m.l - 8, y: yy + 4, "text-anchor": "end" }, ax).textContent = fmt(v, Math.max(Math.abs(max), Math.abs(min)) < 5 && pasT % 1 ? 2 : 0);
+  });
+  el("line", { class: "base", x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }, svg);
   const pas = Math.ceil(anys.length / (W < 440 ? 4 : 7));
   anys.forEach((a, i) => { if (i % pas === 0 || (i === anys.length - 1 && (anys.length - 1) % pas >= pas / 2)) el("text", { x: x(a), y: H - 8, "text-anchor": "middle" }, ax).textContent = a; });
   series.forEach((s) => {

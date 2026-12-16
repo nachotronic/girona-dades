@@ -1,0 +1,19 @@
+# Dades noves de l'INE: habitatges buits del cens 2021, migracions per municipi, PIB provincial i matrimonis
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+viviendas vacías según el censo en Roses	ic_cv_vac	Roses	mun
+habitatges buits segons el cens a Begur	ic_cv_vac	Begur	mun
+viviendas de uso esporádico en Llançà	ic_cv_esp	Llançà	mun
+consumo eléctrico por vivienda en Olot	ic_cv_kwh|kwh	Olot	mun
+mudanzas en Salt	ic_mig_t|ic_mig_n	Salt	mun
+cuánta gente viene a vivir a Figueres	ic_mig_t|ic_mig_n	Figueres	mun
+saldo con el resto de España en Blanes	ic_mig_i	Blanes	mun
+gent que ve de l'estranger a Lloret de Mar	ic_mig_e	Lloret de Mar	mun
+municipios con más mudanzas	ic_mig_t|ic_mig_n		rank
+la riqueza de cada provincia	graf:pib_provs		graf
+pib de la provincia	graf:pib_evol|graf:pib_provs		graf
+bodas en la provincia	graf:mat_evol		graf
+matrimonios del mismo sexo	graf:mat_tipus		graf
+casaments amb estrangers	graf:mat_tipus		graf
+de dónde viene la gente	graf:mig_tipus		graf
+viviendas vacías y segundas residencias	graf:hab_cens|ic_cv_vac|segones		graf
+valor añadido por ramas	graf:pib_vab		graf
