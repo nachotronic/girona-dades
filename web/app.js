@@ -43,6 +43,7 @@ const T = {
     h_prov: "La província en xifres",
     h_evol: "Com ha evolucionat",
     g_lloguer: "Lloguer mitjà mensual",
+    k_lloguer_av: "Lloguer declarat", g_lloguer_av: "Lloguer declarat a l'IRPF (Hisenda)", n_esforc_av: "amb el lloguer declarat a l'IRPF",
     g_compra: "Compravendes d'habitatges",
     sol_tit: "Plaques solars", sol_sub: (n, kw, a, mx) => `${n} instal·lacions fotovoltaiques d'autoconsum i ${kw} kW de potència a finals del ${a}.${mx ? ` L'any amb més instal·lacions noves va ser el ${mx}.` : ""}`,
     sol_k_h: "Instal·lacions per 1.000 habitants", sol_k_w: "Potència per habitant", sol_k_viv: "Instal·lacions per 100 habitatges",
@@ -147,6 +148,7 @@ const T = {
     h_prov: "La provincia en cifras",
     h_evol: "Cómo ha evolucionado",
     g_lloguer: "Alquiler medio mensual",
+    k_lloguer_av: "Alquiler declarado", g_lloguer_av: "Alquiler declarado en el IRPF (Hacienda)", n_esforc_av: "con el alquiler declarado en el IRPF",
     g_compra: "Compraventas de viviendas",
     sol_tit: "Placas solares", sol_sub: (n, kw, a, mx) => `${n} instalaciones fotovoltaicas de autoconsumo y ${kw} kW de potencia a finales de ${a}.${mx ? ` El año con más instalaciones nuevas fue ${mx}.` : ""}`,
     sol_k_h: "Instalaciones por 1.000 habitantes", sol_k_w: "Potencia por habitante", sol_k_viv: "Instalaciones por 100 viviendas",
@@ -568,6 +570,13 @@ function obreFitxa(ine, desplaca) {
   const [aG, vG] = ultim(m.gini);
   const cjm = D.cj && D.cj.mun && D.cj.mun[ine];
   const llM = cjm ? cjUltim(cjm.llq) : null, cvM = cjm ? cjUltim(cjm.cvq, "t", true) : null;
+  // Sin fianzas (fuera de Cataluña): alquiler declarado en el IRPF (Agencia Tributaria, municipios de más de 20.000 habitantes)
+  const senseLl = !Object.values(m.alquiler || {}).some((v) => v != null);
+  const llAv = senseLl && m.av && m.av.alq && ultim(m.av.alq)[1] != null ? ultim(m.av.alq) : null;
+  const esfAv = llAv ? (() => { const rh = val(m.renta_hogar, String(llAv[0])); return rh ? [llAv[0], (llAv[1] * 12 / rh) * 100] : null; })() : null;
+  // Sin registro de la Generalitat (fuera de Cataluña): viviendas turísticas del INE (VTE)
+  const vte = m.tur && m.tur.vte_viv && ultim(m.tur.vte_viv)[1] != null ? ultim(m.tur.vte_viv) : null;
+  const vteP = vte && m.tur.vte_pct ? m.tur.vte_pct[vte[0]] : null;
   f.hidden = false;
   f.innerHTML = `
     <div class="fitxa-cap">
@@ -582,16 +591,18 @@ function obreFitxa(ine, desplaca) {
     <div class="fitxa-resum"></div>
     <div class="xifres">
       ${llM ? tile(`${t("k_lloguer")} ${llM.et}`, `${fmt(llM.v)} <small>€/mes</small>`, variacioCj(llM, true))
+        : llAv ? tile(`${t("k_lloguer_av")} ${llAv[0]}`, `${fmt(llAv[1])} <small>€/mes</small>`, variacio(m.av.alq, llAv[0], String(llAv[0] - 1), true))
         : tile(`${t("k_lloguer")} 2025`, val(m.alquiler, "2025") ? `${fmt(val(m.alquiler, "2025"))} <small>€/mes</small>` : "–", variacio(m.alquiler, "2025", "2024", true))}
       ${cvM ? tile(`${t("k_compra")} ${cvM.et}`, fmt(cvM.v), variacioCj(cvM))
         : tile(`${t("k_compra")} 2025`, fmt(val(m.compraventas, "2025")), variacio(m.compraventas, "2025", "2024"))}
       ${tile(`${t("k_renda")} ${aR || ""}`, vR ? `${fmt(vR)} <small>€</small>` : "–", aG ? `Gini ${fmt(vG, 1)}` : "")}
-      ${tile(`${t("k_esforc")} 2024`, pct(esf, 0), esf ? t("n_esforc") : "")}
-      ${tile(t("k_hut"), fmt(m.hut), m.viviendas ? t("n_hut", fmt((m.hut / m.viviendas) * 100, 1)) : "")}
+      ${esf || !esfAv ? tile(`${t("k_esforc")} 2024`, pct(esf, 0), esf ? t("n_esforc") : "") : tile(`${t("k_esforc")} ${esfAv[0]}`, pct(esfAv[1], 0), t("n_esforc_av"))}
+      ${!m.viviendas && vte ? tile(`${t("k_hut")} ${vte[0]}`, fmt(vte[1]), vteP != null ? t("n_hut", fmt(vteP, 1)) : "")
+        : tile(t("k_hut"), m.viviendas || m.hut ? fmt(m.hut) : "–", m.viviendas ? t("n_hut", fmt((m.hut / m.viviendas) * 100, 1)) : "")}
       ${tile(t("k_antics"), m.viviendas ? pct((m.viv_antes_1980 / m.viviendas) * 100, 0) : "–", m.poblacion_etca ? t("n_estacional", fmt(m.poblacion_etca)) : t("n_antics"))}
     </div>
     <div class="dos">
-      <figure class="grafic"><figcaption><span>${t("g_lloguer")}</span><span class="unitat">€/mes</span></figcaption><div class="g-ll"></div></figure>
+      <figure class="grafic"><figcaption><span>${t(llAv ? "g_lloguer_av" : "g_lloguer")}</span><span class="unitat">€/mes</span></figcaption><div class="g-ll"></div></figure>
       <figure class="grafic"><figcaption><span>${t("g_renda")}</span><span class="unitat">${t("u_euros_any")}</span></figcaption><div class="g-re"></div></figure>
       <figure class="grafic"><figcaption><span>${t("g_compra")}</span><span class="unitat">${t("u_operacions")}</span></figcaption><div class="g-cv"></div></figure>
     </div>
@@ -617,7 +628,7 @@ function obreFitxa(ine, desplaca) {
   f.querySelector(".a-seccions").addEventListener("click", () => { if (window.mapaMunicipi) window.mapaMunicipi(m.ine); });
   f.querySelector(".a-compara").addEventListener("click", () => { if (window.comparaMunicipis) window.comparaMunicipis(m.ine, null, true); });
   f.querySelector(".tanca").addEventListener("click", () => { f.hidden = true; seleccionat = null; try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { /* */ } });
-  grafLinia(f.querySelector(".g-ll"), [
+  grafLinia(f.querySelector(".g-ll"), llAv ? [{ nom: m.nom, color: "var(--serie-1)", dades: m.av.alq }] : [
     { nom: m.nom, color: "var(--serie-1)", dades: m.alquiler },
     { nom: t("provincia"), color: "var(--serie-2)", dades: D.provincia.alquiler },
   ], (v) => `${fmt(v)} €`);
