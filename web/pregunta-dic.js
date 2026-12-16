@@ -218,7 +218,7 @@ window.PREGUNTA_DIC = {
     educ_sup: "estudios superiores, estudis superiors, universitarios, universitaris, carrera, titulados, titulats, graduados, nivel educativo, nivell educatiu, formacion, formacio, licenciados, llicenciats",
     educ_prim: "sin estudios, sense estudis, estudios primarios, estudis primaris, poca formacion, baix nivell educatiu",
     educ_sec1: "solo la eso, nomes l eso, graduado escolar, graduat escolar, estudios basicos, estudis basics, secundaria obligatoria, secundaria obligatoria, nivel educativo, nivell educatiu",
-    educ_sec2: "bachillerato, batxillerat, fp de grado medio, fp de grau mitja, formacion profesional, formacio professional, estudios medios, estudis mitjans, nivel educativo, nivell educatiu",
+    educ_sec2: "bachillerato, batxillerat, fp de grado medio, fp de grau mitja, estudios medios, estudis mitjans, nivel educativo, nivell educatiu",
     est_sup: "estudios superiores por seccion, estudis superiors per seccio, nivel de estudios por seccion, nivell d estudis per seccio, estudios superiores censo, estudis superiors cens",
     est_sec2: "bachillerato por seccion, batxillerat per seccio",
     est_sec1: "eso por seccion, eso per seccio",
