@@ -9,7 +9,7 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 030302,Equipaments culturals,0,,2024,0,221,8,030302_equipaments-culturals_dades_2024_0.csv,https://www.ddgi.cat/xifra/qualitat/qbi.asp?IdMenu=03030201
 030305,Consums energètics,,,2023,0,221,6,030305_consums-energetics_dades_2023_0.csv,https://www.ddgi.cat/xifra/qualitat/cgn.asp?IdMenu=03030501
 030306,Emissions de CO 2,0,,2019,0,221,7,030306_emissions-de-co-2_dades_2019_0.csv,https://www.ddgi.cat/xifra/qualitat/CO2ER.asp?IdMenu=03030601
-030307,Sanitat,0,,2025,0,221,3,030307_sanitat_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/qof.asp?IdMenu=03030703
+030307,Sanitat,0,,2026,0,221,3,030307_sanitat_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/qof.asp?IdMenu=03030703
 030308,Educació,0,,2025,0,221,7,030308_educacio_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/edu_centres.asp?IdMenu=03030801
 030309,Assistencial,0,,2025,0,221,6,030309_assistencial_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/res_gentgran.asp?IdMenu=03030901
 030312,Estat de l'habitatge,0,,2025,0,221,3,030312_estat-de-l-habitatge_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/hbu.asp?IdMenu=03031201
@@ -20,9 +20,9 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 030703,Compliment objectiu estabilitat pressupostària,,,2025,0,221,8,030703_compliment-objectiu-estabilitat-pressupo_dades_2025_0.csv,https://www.ddgi.cat/xifra/financera/epr.asp?IdMenu=030703
 030704,Deute viu,,,2025,0,221,6,030704_deute-viu_dades_2025_0.csv,https://www.ddgi.cat/xifra/financera/deute_viu.asp?IdMenu=030704
 030705,Fonts de finançament,,,2026,0,221,12,030705_fonts-de-financament_dades_2026_0.csv,https://www.ddgi.cat/xifra/financera/ibu.asp?IdMenu=03070505
-030706,Cost efectiu dels serveis prestats,,,2024,0,45,6,030706_cost-efectiu-dels-serveis-prestats_dades_2024_0.csv,https://www.ddgi.cat/xifra/financera/cesel.asp?IdMenu=030706
-030706,Cost efectiu dels serveis prestats,,,2024,1,20,6,030706_cost-efectiu-dels-serveis-prestats_dades_2024_1.csv,https://www.ddgi.cat/xifra/financera/cesel.asp?IdMenu=030706
-030706,Cost efectiu dels serveis prestats,,,2024,2,23,6,030706_cost-efectiu-dels-serveis-prestats_dades_2024_2.csv,https://www.ddgi.cat/xifra/financera/cesel.asp?IdMenu=030706
+030706,Cost efectiu dels serveis prestats,,,2025,0,45,6,030706_cost-efectiu-dels-serveis-prestats_dades_2025_0.csv,https://www.ddgi.cat/xifra/financera/cesel.asp?IdMenu=030706
+030706,Cost efectiu dels serveis prestats,,,2025,1,20,6,030706_cost-efectiu-dels-serveis-prestats_dades_2025_1.csv,https://www.ddgi.cat/xifra/financera/cesel.asp?IdMenu=030706
+030706,Cost efectiu dels serveis prestats,,,2025,2,23,6,030706_cost-efectiu-dels-serveis-prestats_dades_2025_2.csv,https://www.ddgi.cat/xifra/financera/cesel.asp?IdMenu=030706
 030401,Hotels per categoria,0,,2025,0,222,12,030401_hotels-per-categoria_dades_2025_0.csv,https://www.ddgi.cat/xifra/activecon/tur_hotels.asp?IdMenu=030401
 030402,Càmpings per categoria,0,,2025,0,221,7,030402_campings-per-categoria_dades_2025_0.csv,https://www.ddgi.cat/xifra/activecon/tur_campings.asp?IdMenu=030402
 030404,Residències-cases de pagès per tipus,0,,2025,0,221,7,030404_residencies-cases-de-pages-per-tipus_dades_2025_0.csv,https://www.ddgi.cat/xifra/activecon/tur_casespages.asp?IdMenu=030404
@@ -38,12 +38,11 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 030516,Entitats financeres,0,,2026,0,221,6,030516_entitats-financeres_dades_2026_0.csv,https://www.ddgi.cat/xifra/activecon/Ent_Fin2.asp?IdMenu=03051601
 030518,Renda familiar disponible,,,2023,0,94,3,030518_renda-familiar-disponible_dades_2023_0.csv,https://www.ddgi.cat/xifra/activecon/RendaFam.asp?IdMenu=030518
 030520,Producte interior brut,,,2023,0,36,3,030520_producte-interior-brut_dades_2023_0.csv,https://www.ddgi.cat/xifra/activecon/pib.asp?IdMenu=03052001
-030521,Impost sobre la renda de les persones físiques (IRPF),,,2023,0,221,4,030521_impost-sobre-la-renda-de-les-persones-fi_dades_2023_0.csv,https://www.ddgi.cat/xifra/activecon/irpf.asp?IdMenu=030521
+030521,Impost sobre la renda de les persones físiques (IRPF),,,2024,0,221,4,030521_impost-sobre-la-renda-de-les-persones-fi_dades_2024_0.csv,https://www.ddgi.cat/xifra/activecon/irpf.asp?IdMenu=030521
 030601,Llocs de treball,0,,,0,221,7,030601_llocs-de-treball_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/inss/inssAssal.asp?IdMenu=03060101
 030604,Ocupats,0,,,0,221,5,030604_ocupats_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/atur/osx.asp?IdMenu=03060401
 030606,Atur registrat,,,,0,221,7,030606_atur-registrat_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/atur/aturPeriodes.asp?IdMenu=03060602&agrupat=7
 030608,Atur registrat estrangers,,,,0,221,7,030608_atur-registrat-estrangers_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/atur/aturEstPeriodes.asp?IdMenu=03060802&agrupat=7
-030609,Beneficiaris de prestacions per desocupació,0,,2026,0,221,6,030609_beneficiaris-de-prestacions-per-desocupa_dades_2026_0.csv,https://www.ddgi.cat/xifra/atur/ppd.asp?IdMenu=030609
 030620,Contractació registrada (2006-2018),,,,0,221,7,030620_contractacio-registrada-2006-2018_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/contractes/ContPeriodes.asp?IdMenu=03062001&agrupat=1
 03010102,Consorcis,,,,0,25,4,03010102_consorcis_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/entorn/municipis2.asp?amb=2&IdMenu=03010102
 03010104,Municipis,,,,0,222,7,03010104_municipis_dades_ultimo_0.csv,https://www.ddgi.cat/xifra/entorn/municipis.asp?IdMenu=03010104
@@ -116,7 +115,7 @@ idmenu,titulo,dades,dades_nom,any,tabla,filas,columnas,fichero,url
 03030201,Biblioteques per titularitat,0,,2024,0,221,8,03030201_biblioteques-per-titularitat_dades_2024_0.csv,https://www.ddgi.cat/xifra/qualitat/qbi.asp?IdMenu=03030201
 03030501,Consum de gas natural,,,2023,0,221,6,03030501_consum-de-gas-natural_dades_2023_0.csv,https://www.ddgi.cat/xifra/qualitat/cgn.asp?IdMenu=03030501
 03030601,Emissions de CO 2 d'edificis residencials,0,,2019,0,221,7,03030601_emissions-de-co-2-d-edificis-residencial_dades_2019_0.csv,https://www.ddgi.cat/xifra/qualitat/CO2ER.asp?IdMenu=03030601
-03030703,Oficines de farmàcia,0,,2025,0,221,3,03030703_oficines-de-farmacia_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/qof.asp?IdMenu=03030703
+03030703,Oficines de farmàcia,0,,2026,0,221,3,03030703_oficines-de-farmacia_dades_2026_0.csv,https://www.ddgi.cat/xifra/qualitat/qof.asp?IdMenu=03030703
 03030801,Centres educatius per tipus d'ensenyament,0,,2025,0,221,7,03030801_centres-educatius-per-tipus-d-ensenyamen_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/edu_centres.asp?IdMenu=03030801
 03030901,Places en residències per a gent gran,0,,2025,0,221,6,03030901_places-en-residencies-per-a-gent-gran_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/res_gentgran.asp?IdMenu=03030901
 03031201,Registre d'habitatges buits i d'habitatges ocupats sense títol habilitant,0,,2025,0,221,3,03031201_registre-d-habitatges-buits-i-d-habitatg_dades_2025_0.csv,https://www.ddgi.cat/xifra/qualitat/hbu.asp?IdMenu=03031201

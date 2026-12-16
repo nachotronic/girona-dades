@@ -1,12 +1,12 @@
 [
- "censo: ERROR SSLError: HTTPSConnectionPool(host='www.ine.es', port=443): Max retries exceeded with url: /censos2021/C2021_Indicadores.csv (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))",
+ "censo: ERROR HTTPError: 404 Client Error: Not Found for url: https://www.ine.es/censos2021/C2021_Indicadores.csv",
  "matrícula 2025/2026: 15261 filas (2683 de Girona); histórico 9713 filas",
  "centros 2026/2027: 635 en Girona",
  "preinscripción: 76479 filas, cursos ['2024-2025', '2025-2026', '2026-2027']",
  "evaluación 6e: 165 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', \"Consorci d'Educació de Barcelona\", 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona', \"Terres de l'Ebre\"]",
  "evaluación 4eso: 147 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', \"Consorci d'Educació de Barcelona\", 'Garraf', 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona']",
  "universitarios: 221 municipios, 43 comarcas; columnas ['Codi', 'Nom', 'Estudien al mateix municipi', 'Estudien a la resta de la comarca', 'Estudien a la resta de Catalunya', 'Total alumnes residents']",
- "estadística de l'ensenyament 2025/2026: alumnos de Girona por etapa: llar 7714, inf 19018, pri 47406, eso 36603, batx 9467, fp 15228",
+ "estadística de l'ensenyament 2025/2026: alumnos de Girona por etapa: llar 7714, inf 19018, pri 47406, eso 36603, batx 9467, fp 16642",
  "personal docente 2025/2026: 12439 en Girona",
  "resultados ESO 2024/2025: 36833 alumnos evaluados en Girona"
 ]
