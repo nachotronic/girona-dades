@@ -65,7 +65,8 @@ class _App:
         ds = []
         for d in re.findall(r"\b(\d{2})/(\d{2})/(\d{4})\b", xml):
             iso = f"{d[2]}-{d[1]}-{d[0]}"
-            if iso not in ds and "2014" < iso[:4] < "2100":
+            # Solo cierres de trimestre (hay un 20/06/2018 suelto, sin fichero; y algún 30/03 o 30/12)
+            if iso not in ds and "2014" < iso[:4] < "2100" and int(d[1]) in (3, 6, 9, 12) and int(d[0]) >= 28:
                 ds.append(iso)
         if not ds:
             raise RuntimeError("BdE: la pantalla del informe no trae fechas de referencia")
@@ -143,18 +144,19 @@ def ejecutar() -> str:
     ultima = dates[-1]
     ordre = sorted(falten, reverse=True)
     fi = fi_font(LIMIT_S)
-    noves, ultima_txt = [], None
+    noves, fallides, ultima_txt = [], [], None
     for x in ordre:
         if time.time() > fi:
             break
         try:
             txt = app.csv(x)
-        except Exception as e:  # noqa: BLE001
-            print(f"oficines_banc {x}: {e}; se reabre la sesión")
+        except Exception as e:  # noqa: BLE001 - una fecha sin fichero (p. ej. 20/06/2018) no para las demás
+            print(f"oficines_banc {x}: {e}; se salta y se reabre la sesión")
+            fallides.append(x)
             time.sleep(10)
             app = _App()
             app.dates()
-            txt = app.csv(x)
+            continue
         d = _llegeix(txt)
         if d.empty:
             raise RuntimeError(f"BdE {x}: CSV sin filas de España")
@@ -170,6 +172,8 @@ def ejecutar() -> str:
     if ultima_txt is not None:
         e = ultima_txt[ultima_txt["ine"].map(es_del_ambito)].groupby(["ine", "entitat"], as_index=False)["n"].sum()
         e.rename(columns={"n": "oficines"}).sort_values(["ine", "oficines"], ascending=[True, False]).to_csv(dir_ / "entitats.csv", index=False)
+    if pv.empty:
+        raise RuntimeError(f"BdE: ninguna fecha descargada (fallan {fallides[:5]})")
     pv = pv.drop_duplicates(["data", "prov"], keep="last").sort_values(["data", "prov"])
     mu = mu.drop_duplicates(["data", "ine"], keep="last").sort_values(["data", "ine"])
     pv[["data", "prov", "oficines", "municipis", "entitats"]].to_csv(fp, index=False)
@@ -177,7 +181,7 @@ def ejecutar() -> str:
     falta = len(dates) - pv["data"].nunique()
     u = pv[pv["data"] == pv["data"].max()]
     return (f"Oficinas BdE: {pv['data'].nunique()} fechas ({pv['data'].min()}–{pv['data'].max()}), nuevas {len(noves)}"
-            f"{f', faltan {falta}' if falta > 0 else ''}; última: {int(u['oficines'].sum())} oficinas en España, "
+            f"{f', faltan {falta}' if falta > 0 else ''}{f' (sin fichero: {fallides})' if fallides else ''}; última: {int(u['oficines'].sum())} oficinas en España, "
             f"{mu[mu['data'] == mu['data'].max()]['ine'].nunique()} municipios del ámbito con oficina")
 
 
