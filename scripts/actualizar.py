@@ -46,6 +46,8 @@ import traceback
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
+sys.path.insert(0, str(RAIZ / "scripts"))
+import novetats  # noqa: E402
 PROC = RAIZ / "data" / "processed"
 F_JSON = RAIZ / "data" / "estado.json"
 F_MD = RAIZ / "data" / "estado.md"
@@ -269,6 +271,13 @@ def main(nombres: list[str]) -> int:
     signal.signal(signal.SIGALRM, _alarma)
     estat = llegeix_estat()
     blocs, errors, saltades = [], 0, []
+    # Lo que ha cambiado desde la última ejecución fuera de aquí (cargas manuales, PR con datos nuevos)
+    try:
+        fora = novetats.revisa_tot("manual")
+        if fora:
+            blocs.append("### Datos cambiados fuera del Action\n\n" + ", ".join(f["font"] for f in fora) + "\n")
+    except Exception:  # noqa: BLE001 - el cintillo de novedades nunca debe parar la actualización
+        traceback.print_exc()
     for i, n in enumerate(nombres):
         queda = (fi_total - time.time()) if fi_total else None
         if queda is not None and queda < 2 * MARGE_S:
@@ -285,6 +294,7 @@ def main(nombres: list[str]) -> int:
             os.environ["FONT_FI"] = str(time.time() + (queda - MARGE_S) / pendents - MARGE_S)
         t0, inici = time.time(), ara()
         abans = mides()
+        marca = novetats.marca()
         if tope is not None:
             signal.alarm(max(60, int(tope)))
         try:
@@ -303,6 +313,12 @@ def main(nombres: list[str]) -> int:
             res += "\n\nFicheros restaurados (habrían perdido más de la mitad):\n" + "\n".join(restaurats)
             e = "error" if e == "error" else "avís"
         durada = round(time.time() - t0)
+        try:
+            nov = novetats.registra(n, marca)
+            if nov:
+                res += f"\n\nNovetat: {nov['tipus']}" + (f" ({nov.get('p_ant')} -> {nov['p']})" if nov.get("p_ant") else "")
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
         prev = estat.get(n, {})
         # Fallos seguidos y desde cuándo (para avisar solo si se repite y con un texto estable)
         prev_falla = prev.get("falla", 1 if prev.get("estat") in ("avís", "error") else 0)

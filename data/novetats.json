@@ -1,0 +1,477 @@
+[
+ {
+  "d": "2026-12-16T11:26:41Z",
+  "font": "ine_cens",
+  "n": 14,
+  "tipus": "nou",
+  "p": "2025"
+ },
+ {
+  "d": "2026-12-16T10:33:57Z",
+  "font": "estudis_cens",
+  "n": 2,
+  "tipus": "nou",
+  "p": "2024"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "antifrau",
+  "n": 2,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "cadastre",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "centres_es",
+  "n": 3,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "cultura",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2027",
+  "files": 58
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "educacio",
+  "n": 5,
+  "tipus": "revisio",
+  "files": 1
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "emex",
+  "n": 1,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "insolacio",
+  "n": 1,
+  "p": "2026-12",
+  "p_ant": "2026-11",
+  "tipus": "periode",
+  "files": 26
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "inundacio",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "liquidacions",
+  "n": 1,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "mapaelectoral",
+  "n": 4,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "nacionalitat",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2025"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "padro",
+  "n": 2,
+  "p": "2026",
+  "p_ant": "2025",
+  "tipus": "periode",
+  "files": 221
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "referencies",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-16T02:46:16Z",
+  "font": "xifra",
+  "n": 10,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "aigua_bany",
+  "n": 3,
+  "p": "2026",
+  "p_ant": "2025",
+  "tipus": "periode",
+  "files": 246
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "cgpj",
+  "n": 1,
+  "tipus": "revisio",
+  "p": "2026",
+  "files": 30
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "aena",
+  "n": 1,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 3
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "afiliacio",
+  "n": 1,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 446
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "conjuntura",
+  "n": 6,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 672
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "demografia",
+  "n": 3,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 5
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "diners_publics",
+  "n": 6,
+  "tipus": "revisio",
+  "p": "2026",
+  "files": 492
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "eleccions",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 2
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "energia",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "generalitat",
+  "n": 3,
+  "p": "2026",
+  "p_ant": "2025",
+  "tipus": "periode",
+  "files": 221
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "habitatge",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "imv",
+  "n": 1,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 72
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "interior",
+  "n": 1,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "medi_ambient",
+  "n": 7,
+  "p": "2026-12-14",
+  "p_ant": "2026-12-07",
+  "tipus": "periode",
+  "files": 21
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "placsp",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 10
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "salut",
+  "n": 3,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "social",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "subastes",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 4
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "turisme",
+  "n": 2,
+  "p": "2026-10",
+  "p_ant": "2026-09",
+  "tipus": "periode",
+  "files": 615
+ },
+ {
+  "d": "2026-12-14T21:47:38Z",
+  "font": "xifra_municipal",
+  "n": 1,
+  "p": "2025",
+  "p_ant": "2024",
+  "tipus": "periode",
+  "files": 9503
+ },
+ {
+  "d": "2026-12-13T16:46:39Z",
+  "font": "afiliats_ss",
+  "n": 2,
+  "tipus": "nou",
+  "p": "2026-10"
+ },
+ {
+  "d": "2026-12-12T10:30:51Z",
+  "font": "aeat_vivienda",
+  "n": 1,
+  "tipus": "nou",
+  "p": "2024"
+ },
+ {
+  "d": "2026-12-10T09:15:39Z",
+  "font": "antifrau",
+  "n": 15,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-08T13:40:55Z",
+  "font": "emergencies",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "cultura",
+  "n": 3,
+  "tipus": "revisio",
+  "p": "2027",
+  "files": 11
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "diners_publics",
+  "n": 6,
+  "tipus": "revisio",
+  "p": "2026",
+  "files": 137
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "educacio",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "emergencies",
+  "n": 1,
+  "tipus": "revisio",
+  "p": "2026-08"
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "energia",
+  "n": 2,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "generalitat",
+  "n": 4,
+  "tipus": "revisio",
+  "p": "2026",
+  "files": 920
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "habitatge",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "medi_ambient",
+  "n": 7,
+  "p": "2026-12",
+  "p_ant": "2026-11",
+  "tipus": "periode",
+  "files": 94
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "salut",
+  "n": 5,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "social",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-07T19:29:52Z",
+  "font": "xifra",
+  "n": 10,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-07T11:51:21Z",
+  "font": "placsp",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 942
+ },
+ {
+  "d": "2026-12-06T21:16:25Z",
+  "font": "emergencies",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-05T21:20:39Z",
+  "font": "demografia",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-05T21:20:39Z",
+  "font": "emergencies",
+  "n": 1,
+  "tipus": "revisio",
+  "p": "2026-08"
+ },
+ {
+  "d": "2026-12-04T23:24:09Z",
+  "font": "placsp",
+  "n": 1,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-04T23:24:09Z",
+  "font": "subastes",
+  "n": 1,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-04T21:29:39Z",
+  "font": "comparativa",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026-06"
+ },
+ {
+  "d": "2026-12-04T21:29:39Z",
+  "font": "policia",
+  "n": 3,
+  "tipus": "revisio",
+  "p": "2026-10"
+ },
+ {
+  "d": "2026-12-04T21:29:39Z",
+  "font": "xifra_treball",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 688
+ },
+ {
+  "d": "2026-12-04T12:49:22Z",
+  "font": "nacionalitat",
+  "n": 2,
+  "tipus": "nou",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-04T12:40:53Z",
+  "font": "hospitals",
+  "n": 2,
+  "tipus": "nou",
+  "p": "2025"
+ },
+ {
+  "d": "2026-12-04T12:40:53Z",
+  "font": "sinistralitat",
+  "n": 3,
+  "tipus": "nou",
+  "p": "2025"
+ },
+ {
+  "d": "2026-12-04T12:07:27Z",
+  "font": "banca",
+  "n": 2,
+  "tipus": "nou",
+  "p": "2026-11"
+ },
+ {
+  "d": "2026-12-04T12:07:27Z",
+  "font": "eurostat",
+  "n": 6,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-04T12:07:27Z",
+  "font": "pensions",
+  "n": 2,
+  "tipus": "nou",
+  "p": "2026-11"
+ }
+]
