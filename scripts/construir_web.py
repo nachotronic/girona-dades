@@ -2228,10 +2228,17 @@ def nacionalitat_indicadores(pob):
         ex = tot.get(ine)
         if ex and ex == ex:
             nac[ine] = {"any": ult_ine, "ex": int(ex), "font": "ine", "p": [[c, int(v)] for c, v in zip(g["c"].head(10), g["valor"].head(10))]}
-        if ex and ex >= 20 and len(g):
+        # Primera nacionalidad en todos los municipios con extranjeros; el peso (nac_top_pct), solo con 20 o más
+        if ex and ex == ex and len(g):
             c0, v0 = g.iloc[0]["c"], g.iloc[0]["valor"]
-            res.setdefault(ine, {}).update({"nac_top": c0, "nac_top_pct": round(100 * v0 / ex, 1), "nac_top_n": int(v0), "nac_ex": int(ex)})
+            res.setdefault(ine, {}).update({"nac_top": c0, "nac_top_n": int(v0), "nac_ex": int(ex)})
+            if ex >= 20:
+                res[ine]["nac_top_pct"] = round(100 * v0 / ex, 1)
             tops[c0] = tops.get(c0, 0) + 1
+    # Municipios sin extranjeros o solo de países que el INE no detalla: nac_ex para explicarlo en el mapa
+    for ine, ex in tot.items():
+        if ex == ex and "nac_ex" not in res.get(ine, {}):
+            res.setdefault(ine, {})["nac_ex"] = int(ex)
     anys["nac"] = ult_ine
     prov_ine = pais.groupby("c")["valor"].sum().sort_values(ascending=False)
     ordre = sorted(tops, key=lambda c: (-tops[c], -prov_ine.get(c, 0)))
