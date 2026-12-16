@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed data/estado.md data/estado.json
+          git add data/processed data/estado.md data/estado.json data/novetats.json data/empremtes.json
           git commit -m "Actualizar datos" || { echo "Sin cambios"; exit 0; }
           git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"
       # Avisos: una issue abierta (con email al propietario) mientras alguna fuente falle o lleve

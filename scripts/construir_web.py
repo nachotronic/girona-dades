@@ -49,6 +49,27 @@ def estat_fonts() -> dict:
     return res
 
 
+def novetats_web(n: int = 24) -> list:
+    """Últimos cambios de datos para el cintillo de la web (data/novetats.json, lo escribe scripts/novetats.py).
+    Solo periodos nuevos, datos nuevos y revisiones que añaden filas; como mucho uno por fuente."""
+    try:
+        fets = json.loads((RAIZ / "data" / "novetats.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    res, vistes = [], set()
+    for f in fets:
+        if f["font"] in vistes or not (f.get("tipus") in ("periode", "nou") or (f.get("files") or 0) >= 10):
+            continue
+        vistes.add(f["font"])
+        res.append({k: f[k] for k in ("d", "font", "tipus", "p", "p_ant", "files") if f.get(k) is not None})
+        if len(res) >= n:
+            break
+    # El mismo día, primero los meses o años nuevos, luego los datos nuevos y luego las revisiones
+    orden = {"periode": 0, "nou": 1}
+    res.sort(key=lambda f: (f["d"][:10], -orden.get(f.get("tipus"), 2)), reverse=True)
+    return res
+
+
 def num(s):
     """'17.794' -> 17794 ; '33,0' -> 33.0 ; NaN -> None"""
     if s is None or (isinstance(s, float) and math.isnan(s)):
@@ -3988,6 +4009,7 @@ def main():
         },
         "municipios": municipios,
         "fonts": estat_fonts(),
+        "novetats": novetats_web(),
     }
     def ordena(o):
         if isinstance(o, dict):
