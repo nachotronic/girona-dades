@@ -18,6 +18,8 @@
       estiu: (v) => `El juliol i l'agost hi arriba el ${v} dels turistes de l'any.`,
       pas: "Punt de pas: la telefonia mòbil hi compta com a turistes sobretot camioners i viatgers que hi dormen de camí i mòbils francesos de la frontera. Per això aquí no es donen turistes per mòbil ni entren als rànquings; el gràfic mensual és només orientatiu.",
       font: "Fonts: Registre de Turisme de Catalunya; Xifra (Diputació de Girona); INE, turisme a partir de la telefonia mòbil (experimental); Agència Tributària de Catalunya.",
+      font_p: { reg: "Registre de Turisme de Catalunya", xifra: "Xifra (Diputació de Girona)", vte: "INE, habitatges d'ús turístic (experimental)", mov: "INE, turisme a partir de la telefonia mòbil (experimental)", atc: "Agència Tributària de Catalunya" }, fonts: (n) => (n > 1 ? "Fonts: " : "Font: "),
+      sub_esp: "Pisos turístics i turistes segons la telefonia mòbil.",
       mesos: ["G", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       x_places: "Places turístiques", xn_places: (v) => `${v} per cada 100 habitants`,
       x_hut: "Pisos turístics", xn_hut: (v) => `${v} places`,
@@ -42,6 +44,8 @@
       estiu: (v) => `En julio y agosto llega el ${v} de los turistas del año.`,
       pas: "Punto de paso: la telefonía móvil cuenta aquí como turistas sobre todo a camioneros y viajeros que duermen de camino y a móviles franceses de la frontera. Por eso aquí no se dan turistas por móvil ni entran en los rankings; el gráfico mensual es solo orientativo.",
       font: "Fuentes: Registre de Turisme de Catalunya; Xifra (Diputació de Girona); INE, turismo a partir de la telefonía móvil (experimental); Agència Tributària de Catalunya.",
+      font_p: { reg: "Registre de Turisme de Catalunya", xifra: "Xifra (Diputació de Girona)", vte: "INE, viviendas de uso turístico (experimental)", mov: "INE, turismo a partir de la telefonía móvil (experimental)", atc: "Agència Tributària de Catalunya" }, fonts: (n) => (n > 1 ? "Fuentes: " : "Fuente: "),
+      sub_esp: "Pisos turísticos y turistas según la telefonía móvil.",
       mesos: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
       x_places: "Plazas turísticas", xn_places: (v) => `${v} por cada 100 habitantes`,
       x_hut: "Pisos turísticos", xn_hut: (v) => `${v} plazas`,
@@ -108,14 +112,18 @@
         <div class="tu-barres">${vals.map(([x, y], i) => `<div class="tu-mes" title="${fmt(x + y)}"><span class="tu-col"><b class="tu-int" style="height:${(y / mx) * 100}%"></b><b class="tu-rec" style="height:${(x / mx) * 100}%"></b></span><i>${tx("mesos")[i]}</i></div>`).join("")}</div>
         <p class="tu-lleg"><span><i class="tu-rec"></i>${tx("estr")}</span><span><i class="tu-int"></i>${tx("nac")}</span></p></figure>`;
     }
-    cont.innerHTML = `<section class="tu"><h3 class="ajt-tit">${tx("tit")}</h3><p class="tb-sub">${tx("sub")} ${frases.join(" ")}</p>
+    // Fuentes y subtítulo, solo de lo que sale (fuera de Cataluña no hay registro de la Generalitat, Xifra ni ATC)
+    const fs = [f.pl != null || ah || reg.hotel_pl || reg.camp_pl ? "reg" : "", ap ? "xifra" : "", av ? "vte" : "", am || an || afr || aes || f.mov_pas ? "mov" : "", ai ? "atc" : ""].filter(Boolean);
+    const font = tx("fonts", fs.length) + fs.map((k) => TX[LANG].font_p[k]).join("; ") + ".";
+    const sub = fs.includes("reg") ? tx("sub") : tx("sub_esp");
+    cont.innerHTML = `<section class="tu"><h3 class="ajt-tit">${tx("tit")}</h3><p class="tb-sub">${sub} ${frases.join(" ")}</p>
       <div class="xifres">${tiles.slice(0, 9).join("")}</div>
       <div class="dos tu-dos">
         ${tu.mov_rec ? `<figure class="grafic"><figcaption><span>${tx("g_mov")}</span></figcaption><div class="g-tmov"></div></figure>` : ""}
         ${mesos}
         ${tu.hut_n && Object.keys(tu.hut_n).length > 1 ? `<figure class="grafic"><figcaption><span>${tx("g_hut")}</span></figcaption><div class="g-thut"></div></figure>` : ""}
       </div>
-      <p class="fb-font">${tx("font")}</p></section>`;
+      <p class="fb-font">${font}</p></section>`;
     const gm = cont.querySelector(".g-tmov");
     if (gm) grafLinia(gm, [
       { nom: tx("estr"), color: "var(--serie-1)", dades: tu.mov_rec || {} },
