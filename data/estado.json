@@ -458,6 +458,15 @@
   "durada": 272,
   "resum": "población INE 56945: 53 zonas, años 2001-2026\nherencies: 50 provincias, Girona 234 valores, último (2026, 6)\ntestaments: 50 provincias, Girona 78 valores, último (2026, 2)\nabintestat: 50 provincias, Girona 78 valores, último (2026, 2)\ndonacions: 50 provincias, Girona 78 valores, último (2026, 2)\npoder_general: 50 provincias, Girona 78 valores, último (2026, 2)\npoder_plets: 50 provincias, Girona 234 valores, último (2026, 6)\npoder_altres: 50 provincias, Girona 234 valores, último (2026, 6)\nhip_vivenda: 50 provincias, Girona 468 valores, último (2026, 6)\nhip_total: 50 provincias, Girona 468 valores, último (2026, 6)\ncancel_hip: 50 provincias, Girona 468 valores, último (2026, 6)\nsubrogacio: 50 provincias, Girona 156 valores, último (2026, 2)\npolissa: 50 provincias, Girona 468 valores, último (2026, 6)\npolissa_aval: 50 provincias, Girona 468 valores, último (2026, 6)\nsocietats: 50 provincias, Girona 390 valores, último (2026, 2)\nsegregacio: 50 provincias, Girona 78 valores, último (2026, 2)\nsubsanacio: 50 provincias, Girona 78 valores, último (2026, 2)\nactes.csv: 206452 filas, 16 indicadores"
  },
+ "oficines_banc": {
+  "estat": "ok",
+  "intent": "2026-12-16T19:58:57Z",
+  "ok": "2026-12-16T19:58:57Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 762,
+  "resum": "Oficinas BdE: 47 fechas (2015-03-31–2026-09-30), nuevas 47; última: 16777 oficinas en España, 94 municipios del ámbito con oficina\n\nNovetat: nou"
+ },
  "padro": {
   "estat": "ok",
   "intent": "2026-12-15T22:29:08Z",
