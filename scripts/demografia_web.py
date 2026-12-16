@@ -21,7 +21,7 @@ import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
-from fuentes.ambito import AMBITO  # noqa: E402
+from fuentes.ambito import AMBITO, ESPANA  # noqa: E402
 
 # Zona del territorio de la web: la provincia (Girona) o «amb», la suma de las provincias del ámbito
 Z = AMBITO[0] if len(AMBITO) == 1 else "amb"
@@ -389,7 +389,8 @@ def construir(salida: pathlib.Path) -> dict:
             ser[z] = [[y, str(y), _r(100 * gi["Total"][c][y] / tg[y])] for y in sorted(tg) if y in gi["Total"].get(c, {})]
         G["dm_causes_evol"] = {"tipus": "linia", "u": "%", "dec": 1, "noms": "dm_cev", "series": ser}
     # 8. CatSalut: defunciones por mes en la región sanitaria (con el corte de días incompletos)
-    sal = _salut()
+    # (CatSalut y los nombres del Idescat son de Cataluña: en la web de España no se usan)
+    sal = None if ESPANA else _salut()
     if sal:
         gm = sal["gi"].resample("MS").sum()
         fi = sal["fi"]
@@ -450,7 +451,7 @@ def construir(salida: pathlib.Path) -> dict:
                 caus[c] = {"pct": pc, "taxa": tx}
         M["causes"] = {"any": anyc, "caps": caus}
     # 10. Cifras de los nombres
-    noms = _noms()
+    noms = None if ESPANA else _noms()
     out = {"generat": dt.date.today().isoformat(), "x": X, "g": G, "mapa": M, "noms": noms}
     salida.mkdir(parents=True, exist_ok=True)
     (salida / "demografia.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")

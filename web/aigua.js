@@ -16,6 +16,8 @@
       gestio: (g, s, c) => `Subministra l'aigua ${g}${s ? ` (gestió ${s.toLowerCase()})` : ""}${c ? `; clavegueram amb gestió ${c.toLowerCase()}` : ""}.`,
       soc_si: " L'empresa o l'ajuntament té tarifes socials, a més de les del cànon.", soc_no: " No consta cap tarifa social pròpia, a part de les del cànon.",
       sense_esc: "L'ajuntament no declara a Hisenda ingressos per la taxa d'escombraries (o menys de 20 € per habitatge): la paga amb altres impostos o la cobra el consell comarcal.",
+      tit_esc: "Taxa d'escombraries", sub_esc: "Quant cobra l'ajuntament per la taxa d'escombraries, per habitatge i per habitant.",
+      font_esc: "Fonts: Ministeri d'Hisenda, liquidació dels pressupostos (taxes 302 i 303); Cadastre (habitatges). La taxa d'escombraries és el que recapta l'ajuntament dividit entre tots els habitatges: inclou comerços i segones residències.",
       font: "Fonts: Agència Catalana de l'Aigua (preu de l'aigua); Ministeri d'Hisenda, liquidació dels pressupostos (taxes 302 i 303); Cadastre (habitatges). La taxa d'escombraries és el que recapta l'ajuntament dividit entre tots els habitatges: inclou comerços i segones residències.",
       s_tit: "El preu de l'aigua i de les escombraries",
       s_sub: "Què paga una llar per l'aigua a cada municipi (ACA, llar de tres persones, 144 m³ l'any, sense IVA) i quant cobren els ajuntaments per la taxa d'escombraries (Ministeri d'Hisenda). Al mapa, el tema «Aigua i escombraries» ho baixa a cada municipi i any.",
@@ -37,6 +39,8 @@
       gestio: (g, s, c) => `Suministra el agua ${g}${s ? ` (gestión ${s.toLowerCase()})` : ""}${c ? `; alcantarillado con gestión ${c.toLowerCase()}` : ""}.`,
       soc_si: " La empresa o el ayuntamiento tiene tarifas sociales, además de las del canon.", soc_no: " No consta ninguna tarifa social propia, aparte de las del canon.",
       sense_esc: "El ayuntamiento no declara a Hacienda ingresos por la tasa de basura (o menos de 20 € por vivienda): la paga con otros impuestos o la cobra el consejo comarcal.",
+      tit_esc: "Tasa de basura", sub_esc: "Cuánto cobra el ayuntamiento por la tasa de basura, por vivienda y por habitante.",
+      font_esc: "Fuentes: Ministerio de Hacienda, liquidación de los presupuestos (tasas 302 y 303); Catastro (viviendas). La tasa de basura es lo que recauda el ayuntamiento dividido entre todas las viviendas: incluye comercios y segundas residencias.",
       font: "Fuentes: Agència Catalana de l'Aigua (precio del agua); Ministerio de Hacienda, liquidación de los presupuestos (tasas 302 y 303); Catastro (viviendas). La tasa de basura es lo que recauda el ayuntamiento dividido entre todas las viviendas: incluye comercios y segundas residencias.",
       s_tit: "El precio del agua y de la basura",
       s_sub: "Lo que paga un hogar por el agua en cada municipio (ACA, hogar de tres personas, 144 m³ al año, sin IVA) y cuánto cobran los ayuntamientos por la tasa de basura (Ministerio de Hacienda). En el mapa, el tema «Agua y basura» lo baja a cada municipio y año.",
@@ -83,16 +87,18 @@
     let txt = i.g ? tx("gestio", i.g, i.gs, i.gc) : "";
     if (i.ts === "Sí" || i.ts === "Si") txt += tx("soc_si"); else if (i.ts === "No") txt += tx("soc_no");
     if (!ae && D.anys && D.anys.esc) txt += " " + tx("sense_esc");
-    cont.innerHTML = `<section class="tb fx-aig"><h3 class="ajt-tit">${tx("tit")}</h3>
-      <p class="tb-sub">${tx("sub", a || (D.anys && D.anys.aig) || "")}</p>
+    // Sin precio del agua (la ACA solo cubre Cataluña): solo la basura, sin textos ni fuentes del agua
+    const nomesEsc = !a;
+    cont.innerHTML = `<section class="tb fx-aig"><h3 class="ajt-tit">${nomesEsc ? tx("tit_esc") : tx("tit")}</h3>
+      <p class="tb-sub">${nomesEsc ? tx("sub_esc") : tx("sub", a || (D.anys && D.anys.aig) || "")}</p>
       <div class="xifres">${tiles.join("")}</div>
       ${taula}
       <div class="dos">
-        <figure class="grafic"><figcaption><span>${tx("g_fact")}</span><span class="unitat">${tx("u_eur")}</span></figcaption><div class="g-aig"></div></figure>
+        ${nomesEsc ? "" : `<figure class="grafic"><figcaption><span>${tx("g_fact")}</span><span class="unitat">${tx("u_eur")}</span></figcaption><div class="g-aig"></div></figure>`}
         <figure class="grafic"><figcaption><span>${tx("g_esc")}</span><span class="unitat">${tx("u_eur")}</span></figcaption><div class="g-esc"></div></figure>
       </div>
       ${txt ? `<p class="fx-dada aig-txt">${txt}</p>` : ""}
-      <p class="fb-font">${tx("font")}</p></section>`;
+      <p class="fb-font">${nomesEsc ? tx("font_esc") : tx("font")}</p></section>`;
     const f0 = (v) => (v == null ? "–" : `${fmt(v)} €`);
     if (window.grafLinia) {
       if (o.fact) grafLinia(cont.querySelector(".g-aig"), [

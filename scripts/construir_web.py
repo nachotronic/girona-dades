@@ -1727,6 +1727,70 @@ def _curs_ini(c):
     return int(m.group(1)) if m else None
 
 
+EST_NIV = ("pri", "sec1", "sec2", "sup")
+
+
+def estudis_cens_indicadores():
+    """Nivel de estudios de la población de 15 años o más (INE, Censo anual, fuente estudis_cens).
+    Devuelve (por municipio {ine: {"est": {clave: {año: %}}}}, por sección {cusec: {est_*: %}} del último año,
+    referencias del último año, series de referencia {clave: {año: {gi, cat, esp}}}, último año)."""
+    f = P / "estudis_cens" / "estudis.csv.gz"
+    if not f.exists():
+        return {}, {}, {}, {}, None
+    from fuentes.ambito import AMBITO
+    d = pd.read_csv(f, dtype={"codi": str, "any": str})
+    d = d[d["tot"] > 0]
+    ult = d["any"].max()
+
+    def pcts(t):
+        o = {k: 100 * t[k] / t["tot"] for k in EST_NIV}
+        return o
+
+    mun, sec = {}, {}
+    # Municipios: serie de cada año; % de superiores de hombres y de mujeres aparte
+    for x in d[d["codi"].str.len() == 5].itertuples():
+        if x.tot < 50:
+            continue
+        o = mun.setdefault(x.codi, {}).setdefault("est", {})
+        if x.sexe == "T":
+            for k in EST_NIV:
+                v = getattr(x, k)
+                if v == v:
+                    o.setdefault(k, {})[x.any] = round(100 * v / x.tot, 1)
+        elif x.sexe in ("H", "D") and x.sup == x.sup and x.tot >= 100:
+            o.setdefault("sup_" + x.sexe.lower(), {})[x.any] = round(100 * x.sup / x.tot, 1)
+    s = d[(d["codi"].str.len() == 10) & (d["sexe"] == "T") & (d["any"] == ult)]
+    for x in s.itertuples():
+        if x.tot < 50:
+            continue
+        sec[x.codi] = {f"est_{k}": round(100 * getattr(x, k) / x.tot, 1) for k in EST_NIV if getattr(x, k) == getattr(x, k)}
+    # Referencias: provincias del ámbito (gi), Cataluña y España, cada año
+    p = d[d["codi"].str.len() == 2]
+    serie = {}
+    for (a, sx), g in p.groupby(["any", "sexe"]):
+        zones = {"gi": g[g["codi"].isin(AMBITO)], "cat": g[g["codi"].isin(["08", "17", "25", "43"])], "esp": g}
+        for z, gz in zones.items():
+            if gz.empty or gz["codi"].nunique() < (len(AMBITO) if z == "gi" else 4 if z == "cat" else 52):
+                continue
+            t = gz[["tot", *EST_NIV]].sum()
+            if sx == "T":
+                for k, v in pcts(t).items():
+                    serie.setdefault(f"est_{k}", {}).setdefault(a, {})[z] = round(float(v), 1)
+            elif sx in ("H", "D"):
+                serie.setdefault(f"est_sup_{sx.lower()}", {}).setdefault(a, {})[z] = round(float(100 * t["sup"] / t["tot"]), 1)
+    refs = {k: v[ult] for k, v in serie.items() if ult in v}
+    # Cada provincia por separado (ficha: el municipio frente a su provincia)
+    pp = {}
+    for x in p[p["sexe"] == "T"].itertuples():
+        for k in EST_NIV:
+            pp.setdefault(x.codi, {}).setdefault(k, {})[x.any] = round(100 * getattr(x, k) / x.tot, 1)
+    for x in p[p["sexe"].isin(["H", "D"])].itertuples():
+        pp.setdefault(x.codi, {}).setdefault("sup_" + x.sexe.lower(), {})[x.any] = round(100 * x.sup / x.tot, 1)
+    serie["_p"] = pp
+    print(f"estudis_cens: {len(mun)} municipios, {len(sec)} secciones, último año {ult}")
+    return mun, sec, refs, serie, int(ult)
+
+
 def educacio_indicadores(pob):
     """Devuelve (por municipio, por sección, refs, años)."""
     d = P / "educacio"
@@ -3269,6 +3333,12 @@ def main():
     for ine, x in ed.items():
         extra_mun.setdefault(ine, {}).update(x)
     anys_extra.update(anys_ed)
+    est_mun, est_sec, refs_est, est_ref, any_est = _seg(estudis_cens_indicadores, ({}, {}, {}, {}, None))
+    for k, v in est_sec.items():
+        ed_sec.setdefault(k, {}).update(v)
+    refs_ed.update(refs_est)
+    if any_est:
+        anys_extra["est"] = any_est
     en, refs_en, anys_en, prov_en = _seg(ensenyament_indicadores, ({}, {}, {}, {}))
     for ine, x in en.items():
         extra_mun.setdefault(ine, {}).update(x)
@@ -3576,6 +3646,10 @@ def main():
             print(f"aeat_vivienda: {len(per_ine)} municipios, {sorted(av['any'].unique())}")
     except Exception as e:  # noqa: BLE001
         print("AVISO aeat_vivienda:", e)
+    # INE, Censo anual: nivel de estudios de la población de 15 años o más (m.est = {clave: {año: %}})
+    for m in municipios:
+        if m["ine"] in est_mun:
+            m["est"] = est_mun[m["ine"]]["est"]
     # Seguridad Social: afiliados por municipio (cuenta de cotización), diciembres y último mes; sectores del último mes
     try:
         fss = P / "afiliats_ss" / "municipis.csv"
@@ -3889,7 +3963,7 @@ def main():
         "generado": dt.date.today().isoformat(),
         "arees": zones, "ref": refs, "prov": prov_territori({**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"], **bkw["prov"], **psw["prov"], **snw["prov"], **cvw["prov"], **sbw["prov"]}), "salut": {**salut_series(), **hpw["salut"]}, "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
         "anys": {**anys_extra, **hw["anys"], **({"trib": any_trib} if any_trib else {}), **({"trib_coef": max(y for x in trib.values() for y in x.get("ibi_coef", {}))} if any(x.get("ibi_coef") for x in trib.values()) else {}), **({"veh": any_veh} if any_veh else {}), **({"sol": any_sol} if any_sol else {}), **({"irpf": aw["any"]} if aw["any"] else {}), **({"com": any_com} if any_com else {}), **({"cad": any_cad} if any_cad else {}), **anys_cd, **({"cad_vm2": cad_districtes()[3], "cad_ibi": max(refs_cad.get("ibi_rec") or {0: 0}) or None} if any_cad else {})},
-        "acc_ref": trw["refs"], "cul_ref": cuw["refs"], "xm_ref": xmw["refs"], "xm": xmw["prov"], "amb_ref": maw["refs"], "en_ref": enw["refs"], "dp_ref": dpw["refs"], "dp": {"prov": {**dpw["prov"], **plw["dp"], **acw["dp"]}, "x": dpw["xifres"]}, "soc_ref": sow["refs"], "soc": {"prov": sow["prov"], "x": sow["xifres"]}, "eu": {"prov": euw["prov"], "x": euw["x"], "noms": euw["noms"]} if euw["prov"] else None, "mc_ref": mcw["refs"], "mort": {"prov": mcw["prov"], "x": mcw["xifres"]} if mcw["prov"] else None, "en": {"prov": enw["prov"], "x": enw["xifres"]}, "ins": {"prov": iw["prov"], "x": iw["xifres"]} if iw["mun"] else None, "ic": {"ref": inw["refs"], "x": inw["xifres"]} if inw["refs"] else None, "aig": {"prov": agw["prov"], "x": agw["xifres"], "ref": agw["refs"], **({"esc_avanc": 1} if agw["anys"].get("esc_avanc") else {})} if agw["mun"] else None, "inu": {"prov": nw["prov"], "x": nw["xifres"]} if nw["mun"] else None, "bany": {"prov": bw["prov"], "x": bw["xifres"]} if bw["pb"] else None, "ri": {"prov": riw["prov"], "x": riw["xifres"]} if riw["mun"] else None, "gb": {"prov": gbw["prov"], "x": gbw["xifres"], "noms": gbw["noms"]} if gbw["mun"] else None, "sor": {"prov": srw["prov"], "x": srw["xifres"], "ref": srw["refs"]} if srw["mun"] else None, "ua": {"z": uaw["zones"], "n": uaw["n"]} if uaw["mun"] else None, "amb": {"prov": maw["prov"], **({"emb": maw["emb"]} if maw.get("emb") else {}), **({"zqa": maw["zqa_info"]} if maw.get("zqa_info") else {})}, "trib_ref": refs_trib, "veh_ref": refs_veh, "ats_ref": refs_ats, "sol_ref": refs_sol, "irpf_ref": aw["refs"], "cad_ref": refs_cad, "hb_ref": hw["refs"], "cad_u_ref": usos_cad_ref, "cad_t_ref": {k[1:]: v for k, v in tit_cad.items() if k.startswith("_")}, "com_ref": refs_com, "sol_mes": mes_sol, "tur": tw["prov"], "tur_ref": tw["refs"], "mob": {"ref": mw["ref"], "s": mw["seccio"], "min_n": mobilitat_web.MIN_N} if mw["any"] else None,
+        "acc_ref": trw["refs"], "cul_ref": cuw["refs"], "xm_ref": xmw["refs"], "xm": xmw["prov"], "amb_ref": maw["refs"], "en_ref": enw["refs"], "est_ref": est_ref or None, "dp_ref": dpw["refs"], "dp": {"prov": {**dpw["prov"], **plw["dp"], **acw["dp"]}, "x": dpw["xifres"]}, "soc_ref": sow["refs"], "soc": {"prov": sow["prov"], "x": sow["xifres"]}, "eu": {"prov": euw["prov"], "x": euw["x"], "noms": euw["noms"]} if euw["prov"] else None, "mc_ref": mcw["refs"], "mort": {"prov": mcw["prov"], "x": mcw["xifres"]} if mcw["prov"] else None, "en": {"prov": enw["prov"], "x": enw["xifres"]}, "ins": {"prov": iw["prov"], "x": iw["xifres"]} if iw["mun"] else None, "ic": {"ref": inw["refs"], "x": inw["xifres"]} if inw["refs"] else None, "aig": {"prov": agw["prov"], "x": agw["xifres"], "ref": agw["refs"], **({"esc_avanc": 1} if agw["anys"].get("esc_avanc") else {})} if agw["mun"] else None, "inu": {"prov": nw["prov"], "x": nw["xifres"]} if nw["mun"] else None, "bany": {"prov": bw["prov"], "x": bw["xifres"]} if bw["pb"] else None, "ri": {"prov": riw["prov"], "x": riw["xifres"]} if riw["mun"] else None, "gb": {"prov": gbw["prov"], "x": gbw["xifres"], "noms": gbw["noms"]} if gbw["mun"] else None, "sor": {"prov": srw["prov"], "x": srw["xifres"], "ref": srw["refs"]} if srw["mun"] else None, "ua": {"z": uaw["zones"], "n": uaw["n"]} if uaw["mun"] else None, "amb": {"prov": maw["prov"], **({"emb": maw["emb"]} if maw.get("emb") else {}), **({"zqa": maw["zqa_info"]} if maw.get("zqa_info") else {})}, "trib_ref": refs_trib, "veh_ref": refs_veh, "ats_ref": refs_ats, "sol_ref": refs_sol, "irpf_ref": aw["refs"], "cad_ref": refs_cad, "hb_ref": hw["refs"], "cad_u_ref": usos_cad_ref, "cad_t_ref": {k[1:]: v for k, v in tit_cad.items() if k.startswith("_")}, "com_ref": refs_com, "sol_mes": mes_sol, "tur": tw["prov"], "tur_ref": tw["refs"], "mob": {"ref": mw["ref"], "s": mw["seccio"], "min_n": mobilitat_web.MIN_N} if mw["any"] else None,
         "provincia": {
             "poblacion": sum(m["poblacion"] or 0 for m in municipios),
             "alquiler": prov_alq, "compraventas": prov_cv, "renta_persona": prov_renta,

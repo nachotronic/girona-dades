@@ -91,3 +91,9 @@ Conservatorios en Oviedo	rcd_art	Oviedo	mun
 Formación profesional en Murcia	rcd_fp	Murcia	mun
 Compara Valladolid y Burgos	-	Valladolid;Burgos	comp
 Sevilla contra Málaga	-	Sevilla;Málaga	comp
+Estudios superiores en Getafe	est_sup	Getafe	mun
+¿Dónde hay más universitarios?	est_sup		rank
+Gente sin estudios en Jaén	est_pri	Jaén	mun
+Mujeres con estudios superiores en Salamanca	est_sup_d	Salamanca	mun
+Nivel de estudios por secciones en Sevilla	est_sup|est_sec1|est_sec2|est_pri	Sevilla	sec
+Bachillerato en Lugo	est_sec2	Lugo	mun
