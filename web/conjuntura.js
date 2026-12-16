@@ -94,7 +94,7 @@
     { id: "hip_imp", g: "hab", per: "m", linia: true, u: "€", font: "INE, Hipoteques" },
     { id: "llq", g: "hab", per: "t", u: "€", mapa: "cj_llq", font: "Incasòl" },
     { id: "pm2_12", g: "hab", per: "t", u: "€", linia: true, mapa: "preu_m2", font: "Secretaria d'Habitatge, Registradors" },
-    { id: "vt", g: "hab", per: "t", u: "€", linia: true, font: "Ministeri d'Habitatge" },
+    { id: "vt", g: "hab", per: "t", u: "€", linia: true, font: { ca: "Ministeri d'Habitatge", es: "Ministerio de Vivienda" } },
     { id: "ini", g: "hab", per: "t", flux: true, mapa: "cj_ini", font: "Secretaria d'Habitatge" },
     { id: "pern", g: "tur", per: "m", flux: true, mega: true, font: "INE, EOH" },
     { id: "extra", g: "tur", per: "m", flux: true, mega: true, font: "INE, EOAP, EOAC, EOTR" },
@@ -234,7 +234,7 @@
       <div class="cj-c"></div>
       ${!c.linia && ant ? `<p class="cj-lleg">${tx("llegenda", etPer(ps[i]), etPer(ant))}</p>` : ""}
       ${acumTxt}${extraTxt}
-      <p class="cj-peu"><span>${tx("font")}: ${c.font}</span>${c.mapa ? `<button type="button" class="cj-mapa" data-ind="${c.mapa}">${tx("al_mapa")} →</button>` : ""}</p>
+      <p class="cj-peu"><span>${tx("font")}: ${typeof c.font === "object" ? c.font[LANG] : c.font}</span>${c.mapa ? `<button type="button" class="cj-mapa" data-ind="${c.mapa}">${tx("al_mapa")} →</button>` : ""}</p>
     </figure>`;
   }
 

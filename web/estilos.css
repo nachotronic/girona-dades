@@ -782,12 +782,24 @@ th, td { padding-left: 10px; padding-right: 10px; }
 .cj-peu { margin: auto 0 0; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font: 10.5px var(--mono); color: var(--text-3); }
 .cj-mapa { font: 500 12px var(--sans); background: none; border: 1px solid var(--tinta); color: var(--tinta); border-radius: 0; padding: 5px 10px; cursor: pointer; }
 .cj-mapa:hover { background: var(--tinta); color: var(--fons); }
+/* Sin huecos: la última figura de una fila incompleta ocupa las columnas que sobran */
+.cj-graella > .cj-fig:last-child:nth-child(3n + 1), .cj-fitxa > .cj-fig:last-child:nth-child(3n + 1) { grid-column: span 3; }
+.cj-graella > .cj-fig:last-child:nth-child(3n + 2), .cj-fitxa > .cj-fig:last-child:nth-child(3n + 2) { grid-column: span 2; }
+/* Sola en su fila: textos a la izquierda y gráfico a la derecha (un gráfico a todo el ancho queda vacío) */
+@media (min-width: 1021px) {
+  .cj-graella > .cj-fig:last-child:nth-child(3n + 1) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 32px; align-content: start; }
+  .cj-graella > .cj-fig:last-child:nth-child(3n + 1) > * { grid-column: 1; }
+  .cj-graella > .cj-fig:last-child:nth-child(3n + 1) > .cj-c { grid-column: 2; grid-row: 1 / span 9; margin-top: 0; align-self: center; }
+}
 @media (max-width: 1020px) {
+  .cj-graella > .cj-fig:last-child, .cj-fitxa > .cj-fig:last-child { grid-column: auto; }
+  .cj-graella > .cj-fig:last-child:nth-child(2n + 1) { grid-column: span 2; }
   .cj-graella { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cj-graella > .cj-fig:not(:nth-child(3n + 1)) { border-left: 0; }
   .cj-graella > .cj-fig:nth-child(2n) { border-left: 1px solid var(--vora); }
 }
 @media (max-width: 620px) {
+  .cj-graella > .cj-fig:last-child:nth-child(2n + 1) { grid-column: auto; }
   .cj-graella { grid-template-columns: 1fr; }
   .cj-graella > .cj-fig:nth-child(2n) { border-left: 0; }
   .cj-fig { padding: 14px 0 18px; }
