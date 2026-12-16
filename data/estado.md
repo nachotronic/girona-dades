@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-16 02:46 UTC
+Última ejecución: 2026-12-16 03:26 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-12-14 21:18 | 2026-12-14 21:18 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-16 01:48 | 2026-12-16 01:48 | anual |
 | energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital) | ok | 2026-12-14 21:24 | 2026-12-14 21:24 | setmanal/anual |
-| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-15 01:35 | diari |
+| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-16 02:47 | diari |
 | diners_publics — Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública) | ok | 2026-12-14 21:25 | 2026-12-14 21:25 | setmanal/anual |
 | culte — Centres de culte: llocs de culte per municipi i confessió (Afers Religiosos, Generalitat) i edificis religiosos per secció (OpenStreetMap) | ok | 2026-12-16 01:49 | 2026-12-16 01:49 | anual |
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-12-14 21:30 | 2026-12-14 21:30 | setmanal/anual |
@@ -78,196 +78,13 @@
 | antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | biennal |
 | aeat_vivienda — Agencia Tributaria, habitatges declarats a l'IRPF: lloguer als municipis de més de 20.000 habitants | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | anual |
 | afiliats_ss — Seguretat Social, afiliats a l'últim dia del mes per municipi, règim i sector | ok | 2026-12-14 21:39 | 2026-12-14 21:39 | mensual |
-| centres_es — Ministeri d'Educació, Registre estatal de centres docents no universitaris | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | mensual |
+| centres_es — Ministeri d'Educació, Registre estatal de centres docents no universitaris | — | — | — | mensual |
 
 ## Detalle de la última ejecución
 
-### territorio: ok (2 s)
+### carburants: error (2385 s)
 
 ```
-221 municipios, 9 comarcas
-```
-
-### geometria: ok (86 s)
-
-```
-536 secciones, 221 municipios (CRS origen EPSG:25830)
-249790 de 249948 edificios asignados a 536 secciones
-```
-
-### ine: ok (42 s)
-
-```
-10 tablas del Atlas (17)
-31016 Indicadores de renta media y mediana: 60840 filas de 1 provincias
-31017 Distribución por fuente de ingresos: 50700 filas de 1 provincias
-31018 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo: 91260 filas de 1 provincias
-31019 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y tramos de edad: 273780 filas de 1 provincias
-31020 Porcentaje de población con ingresos por unidad de consumo por debajo de determinados umbrales fijos por sexo y nacionalidad: 182520 filas de 1 provincias
-31021 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo: 182520 filas de 1 provincias
-31022 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y tramos de edad: 547560 filas de 1 provincias
-31023 Porcentaje de población con ingresos por unidad de consumo por debajo/encima de determinados umbrales relativos por sexo y nacionalidad: 365040 filas de 1 provincias
-37697 Índice de Gini y Distribución de la renta P80/P20: 20280 filas de 1 provincias
-31024 Indicadores demográficos: 70980 filas de 1 provincias
-```
-
-### xifra: ok (175 s)
-
-```
-130 tablas de 128 páginas; 0 errores
-```
-
-### catastro: ok (312 s)
-
-```
-221 municipios, 249948 edificios, 514588 viviendas; 0 sin código INE; errores: []
-```
-
-### referencies: ok (5 s)
-
-```
-EMEX: 232 indicadores
-INE 53689 (renta media y mediana): 18 valores
-INE 53687 (fuentes de ingresos): 15 valores
-INE 53690 (umbrales fijos): 27 valores
-INE 53694 (umbrales relativos): 54 valores
-```
-
-### emex: ok (87 s)
-
-```
-221 municipios, 44182 valores; errores: []
-```
-
-### educacio: avís (32 s)
-
-```
-censo: ERROR HTTPError: 404 Client Error: Not Found for url: https://www.ine.es/censos2021/C2021_Indicadores.csv
-matrícula 2025/2026: 15261 filas (2683 de Girona); histórico 9713 filas
-centros 2026/2027: 635 en Girona
-preinscripción: 76479 filas, cursos ['2024-2025', '2025-2026', '2026-2027']
-evaluación 6e: 165 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', "Consorci d'Educació de Barcelona", 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona', "Terres de l'Ebre"]
-evaluación 4eso: 147 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', "Consorci d'Educació de Barcelona", 'Garraf', 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona']
-universitarios: 221 municipios, 43 comarcas; columnas ['Codi', 'Nom', 'Estudien al mateix municipi', 'Estudien a la resta de la comarca', 'Estudien a la resta de Catalunya', 'Total alumnes residents']
-estadística de l'ensenyament 2025/2026: alumnos de Girona por etapa: llar 7714, inf 19018, pri 47406, eso 36603, batx 9467, fp 16642
-personal docente 2025/2026: 12439 en Girona
-resultados ESO 2024/2025: 36833 alumnos evaluados en Girona
-```
-
-### nacionalitat: ok (184 s)
-
-```
-cens anual per secció ({'17': 66411}): 100034 files, anys 2021-2026, 539 seccions, 221 municipis
-idescat 6000: 10715 filas, 16 municipios, años 2021-2025, columnas ['YEAR', 'MUN', 'COUNTRY_G', 'SEX', 'CONCEPT', 'valor']
-idescat 16352: 35055 filas, 26 municipios, años 2021-2025, columnas ['YEAR', 'MUN', 'AGE', 'NATION', 'SEX', 'CONCEPT', 'valor']
-tablas Girona: {'nacionalitats': [33790], 'edat_nacionalitat': [33789]}
-```
-
-### universitaris: ok (2 s)
-
-```
-universitarios: 221 municipios, 43 comarcas; columnas ['Codi', 'Nom', 'Estudien al mateix municipi', 'Estudien a la resta de la comarca', 'Estudien a la resta de Catalunya', 'Total alumnes residents']
-```
-
-### mapaelectoral: ok (23 s)
-
-```
-G20041: 4473 filas de votos, zonas {'SE': 495, 'MU': 221, 'CA': 1}
-G20081: 5141 filas de votos, zonas {'SE': 523, 'MU': 221, 'CA': 1}
-E20041: 4375 filas de votos, zonas {'SE': 495, 'MU': 221, 'CA': 1}
-E20091: 4917 filas de votos, zonas {'SE': 525, 'MU': 221, 'CA': 1}
-M20071: 680 filas de votos, zonas {'MU': 221, 'CA': 1}
-G19771: 1482 filas de votos, zonas {'MU': 217, 'CA': 1}
-G19791: 1485 filas de votos, zonas {'MU': 218, 'CA': 1}
-G19821: 1643 filas de votos, zonas {'MU': 213, 'CA': 1}
-G19861: 1491 filas de votos, zonas {'MU': 221, 'CA': 1}
-G19891: 1493 filas de votos, zonas {'MU': 221, 'CA': 1}
-G19931: 1424 filas de votos, zonas {'MU': 221, 'CA': 1}
-G19961: 1248 filas de votos, zonas {'MU': 221, 'CA': 1}
-G20001: 1296 filas de votos, zonas {'MU': 221, 'CA': 1}
-E19871: 1787 filas de votos, zonas {'MU': 221, 'CA': 1}
-E19891: 1654 filas de votos, zonas {'MU': 221, 'CA': 1}
-E19941: 1583 filas de votos, zonas {'MU': 221, 'CA': 1}
-E19991: 1666 filas de votos, zonas {'MU': 221, 'CA': 1}
-M19791: 422 filas de votos, zonas {'MU': 216, 'CA': 1}
-M19831: 422 filas de votos, zonas {'MU': 219, 'CA': 1}
-M19871: 416 filas de votos, zonas {'MU': 218, 'CA': 1}
-M19911: 467 filas de votos, zonas {'MU': 219, 'CA': 1}
-M19951: 530 filas de votos, zonas {'MU': 221, 'CA': 1}
-M19991: 559 filas de votos, zonas {'MU': 221, 'CA': 1}
-M20031: 587 filas de votos, zonas {'MU': 221, 'CA': 1}
-R19331: 885 filas de votos, zonas {'MU': 218, 'CA': 1}
-R19361: 445 filas de votos, zonas {'MU': 219, 'CA': 1}
-```
-
-### vehicles: ok (11 s)
-
-```
-2025: 221 municipios, parque del ámbito 729603, Cataluña 5698722, España 38641163
-2026: todavía no publicado
-```
-
-### aeat: ok (3 s)
-
-```
-2022: ya guardado
-2023: ya guardado
-2024: ya guardado
-```
-
-### anuari_aeat: ok (111 s)
-
-```
-IRPF provincial: años 2009-2024
-salarios: años 2009-2025
-pensiones: años 2009-2025
-IRPF municipal: 96 municipios de Girona, años 2013-2024 (72 filas de España sin código)
-```
-
-### padro: ok (20 s)
-
-```
-esperanza 30687: 6 series de 465; ej.: Girona. Mortalidad. Esperanza de vida. Ambos sexos. 0 años. Dato base. ; Girona. Mortalidad. Esperanza de vida. Hombres. 0 años. Dato base. ; Girona. Mortalidad. Esperanza de vida. Mujeres. 0 años. Dato base. ; Torrent. Mortalidad. Esperanza de vida. Ambos sexos. 0 años. Dato base. 
-esperanza 77117: 3 series de 156; ej.: Mortalidad. Girona. Ambos sexos.; Mortalidad. Girona. Varones.; Mortalidad. Girona. Mujeres.
-DIRCE: 24 tablas; por municipio: 4721 Empresas por municipio y actividad principal
-DIRCE 4721: 34188 filas de Girona
-op 22: 65 tablas, 1 de Girona: 2870 Girona: Población por municipios y sexo. 
-tabla 2870: 221 municipios, años 1996-2026
-```
-
-### pressupostos: ok (7 s)
-
-```
-102311 filas, 221 municipios, años 2011-2025
-```
-
-### tributs: ok (288 s)
-
-```
-2025: 218 municipios de Girona, 7399 de España
-2026: 213 municipios de Girona, 7391 de España
-```
-
-### condemnats: ok (98 s)
-
-```
-INE condenados: 585 filas (2013-2025), origen 520, tipos 61
-INE población 56947: 176400 filas, 2002-01-2026-01
-Interior detenciones: 14080 filas (2010-2025), países 52
-```
-
-### comerc: error (10800 s)
-
-```
-Traceback (most recent call last):
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/comun.py", line 58, in get
-    r.raise_for_status()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: https://censcomerc.empresa.gencat.cat/api/sector/filtre/municipi?municipi=la+Tallada+d%27Empord%C3%A0&year=2021
-
-During handling of the above exception, another exception occurred:
-
 Traceback (most recent call last):
   File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 290, in main
     res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
