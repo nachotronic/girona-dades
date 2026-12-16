@@ -3758,7 +3758,13 @@ def main():
     for m in municipios:
         if m["ine"] in inw["mun"]:
             m["ic"] = inw["mun"][m["ine"]]
-    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens")})
+    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens", "cv", "mig")})
+    # Sense l'EMEX (tot Espanya), els habitatges no principals del cens 2021 surten de l'INE
+    for m in municipios:
+        np_ = ((m.get("ic") or {}).get("cv_np") or {}).get("2021")
+        if np_ is not None and (m.get("x") or {}).get("segones") is None:
+            m.setdefault("x", {})["segones"] = np_
+            anys_extra.setdefault("segones", 2021)
     # Agua y basura: precio del agua (ACA) y tasa de basura (Hacienda, liquidaciones). Tema «aig», ficha y Medi ambient
     import aigua_web
     try:
