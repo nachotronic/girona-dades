@@ -20,6 +20,8 @@
       top_g95: "Les 10 gasolineres amb la gasolina 95 més barata", top_diesel: "Les 10 gasolineres amb el gasoil més barat", top_car: "Les 5 més cares (gasolina 95)", top_dia: (d) => `Preus del ${d}. Només gasolineres obertes al públic.`,
       cob: "Internet", cob_txt: (a, f, g1, c5) => `Al juny del ${a}, <b>${f}</b> dels habitatges tenien fibra fins a casa, ${g1} podien tenir 1 Gbps i ${c5} cobertura 5G.`,
       font: "Fonts: ICAEN, Generalitat, Ministeri per a la Transició Ecològica i Ministeri per a la Transformació Digital.",
+      sub_p: { cert: "Lletra energètica dels habitatges certificats", rec: "recàrrega elèctrica", gas: "gasolineres", cob: "cobertura d'internet" },
+      font_p: { cert: "ICAEN", rec: "Generalitat", gas: "Ministeri per a la Transició Ecològica", cob: "Ministeri per a la Transformació Digital" }, i: " i ", fonts: (n) => (n > 1 ? "Fonts: " : "Font: "),
       x_cert: "Habitatges certificats amb lletra E, F o G", xn_cert: (n, ab, nous) => `de ${n} certificats; A o B, ${ab}${nous ? ` (els edificis nous, ${nous})` : ""}`,
       x_g95: (d) => `Gasolina 95, ${d}`, xn_g95: (c, e) => `mediana de la província; Catalunya ${c}, Espanya ${e}`,
       x_rec: "Punts de recàrrega elèctrica", xn_rec: (r, m, h) => `${r} de ràpids, en ${m} municipis; ${h} per 10.000 habitants`,
@@ -41,6 +43,8 @@
       top_g95: "Las 10 gasolineras con la gasolina 95 más barata", top_diesel: "Las 10 gasolineras con el gasóleo más barato", top_car: "Las 5 más caras (gasolina 95)", top_dia: (d) => `Precios del ${d}. Solo gasolineras abiertas al público.`,
       cob: "Internet", cob_txt: (a, f, g1, c5) => `En junio de ${a}, <b>${f}</b> de las viviendas tenían fibra hasta casa, ${g1} podían tener 1 Gbps y ${c5} cobertura 5G.`,
       font: "Fuentes: ICAEN, Generalitat, Ministerio para la Transición Ecológica y Ministerio para la Transformación Digital.",
+      sub_p: { cert: "Letra energética de las viviendas certificadas", rec: "recarga eléctrica", gas: "gasolineras", cob: "cobertura de internet" },
+      font_p: { cert: "ICAEN", rec: "Generalitat", gas: "Ministerio para la Transición Ecológica", cob: "Ministerio para la Transformación Digital" }, i: " y ", fonts: (n) => (n > 1 ? "Fuentes: " : "Fuente: "),
       x_cert: "Viviendas certificadas con letra E, F o G", xn_cert: (n, ab, nous) => `de ${n} certificados; A o B, ${ab}${nous ? ` (los edificios nuevos, ${nous})` : ""}`,
       x_g95: (d) => `Gasolina 95, ${d}`, xn_g95: (c, e) => `mediana de la provincia; Cataluña ${c}, España ${e}`,
       x_rec: "Puntos de recarga eléctrica", xn_rec: (r, m, h) => `${r} rápidos, en ${m} municipios; ${h} por 10.000 habitantes`,
@@ -74,12 +78,19 @@
     const c = f.cert, r = f.rec, g = f.gas, o = f.cob, X = (D.en && D.en.x) || {};
     const cert = c && c.n >= 10 ? `<p class="fx-sub2">${tx("cert")}</p><p class="fx-dada">${tx("cert_n", fmt(c.n))}</p>${barra(c.dist)}
       <p class="fx-dada">${tx("cert_txt", pct(c.eg, 0), pct(c.ab, 1), fmt(c.kwh))}</p>` : "";
-    const rec = `<p class="fx-sub2">${tx("rec")}</p><p class="fx-dada">${r ? tx("rec_txt", fmt(r.n), r.rapid ? fmt(r.rapid) : "", r.kw ? fmt(r.kw) : "") : tx("rec_cap")}</p>`;
+    // El registro de puntos de recarga es de la Generalitat: «ninguno» solo tiene sentido en Cataluña y si se ha descargado
+    const recCat = D.anys && D.anys.en_rec && ["08", "17", "25", "43"].includes(m.ine.slice(0, 2));
+    const rec = r || recCat ? `<p class="fx-sub2">${tx("rec")}</p><p class="fx-dada">${r ? tx("rec_txt", fmt(r.n), r.rapid ? fmt(r.rapid) : "", r.kw ? fmt(r.kw) : "") : tx("rec_cap")}</p>` : "";
     const gas = g ? `<p class="fx-sub2">${tx("gas")}</p><p class="fx-dada">${tx("gas_txt", fmt(g.n), eur(g.g95), eur(g.diesel), dia(X.carb && X.carb.dia))}${g.barata && g.n > 1 ? tx("gas_bar", esc(g.barata.rotul), eur(g.barata.g95)) : ""}</p>` : "";
     const cob = o && o.ftth != null ? `<p class="fx-sub2">${tx("cob")}</p><p class="fx-dada">${tx("cob_txt", D.anys && D.anys.en_cob, pct(o.ftth, o.ftth > 99 ? 1 : 0), pct(o["1g"], 0), pct(o["5g"], 0))}</p>` : "";
-    return `<section class="fitxa-bloc fx-ene"><h3>${tx("h")}</h3><p class="fb-sub">${tx("sub")}</p>
+    if (!cert && !rec && !gas && !cob) return "";
+    // Subtítulo y fuentes, solo de lo que sale (fuera de Cataluña no hay certificados ni recarga de la Generalitat)
+    const parts = [["cert", cert], ["rec", rec], ["gas", gas], ["cob", cob]].filter((x) => x[1]).map((x) => x[0]);
+    const llista = (l) => (l.length > 1 ? `${l.slice(0, -1).join(", ")}${tx("i")}${l[l.length - 1]}` : l[0]);
+    const sub = llista(parts.map((k, n) => { const v = TX[LANG].sub_p[k]; return n ? v : v[0].toUpperCase() + v.slice(1); })) + ".";
+    return `<section class="fitxa-bloc fx-ene"><h3>${tx("h")}</h3><p class="fb-sub">${sub}</p>
       <div class="fx-dues"><div>${cert}${cob}</div><div>${rec}${gas}</div></div>${g ? taulaGas(g.llista) : ""}
-      <p class="fb-font">${tx("font")}</p></section>`;
+      <p class="fb-font">${tx("fonts", parts.length)}${llista(parts.map((k) => TX[LANG].font_p[k]))}.</p></section>`;
   };
 
   if (!window.PG) return;

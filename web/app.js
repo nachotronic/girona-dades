@@ -66,7 +66,7 @@ const T = {
     f_cad: "immobles, valor cadastral, sòl i usos per municipi (1990-2026), IBI per municipi (2008-2025) i valor i superfície de l'habitatge per districte censal",
     f_hab: "habitatges iniciats i acabats (1990-2025), habitatge protegit, cèdules d'habitabilitat per municipi i secció, àrees de política d'habitatge i Mapa urbanístic de Catalunya",
     f_trib: "tipus de l'IBI, IAE, impost de circulació, plusvàlua i ICIO de cada ajuntament (2000-2026)",
-    f_aeat: "declarants de l'IRPF per municipi", f_anuari_aeat: "anuari estadístic: IRPF per municipi des del 2013, salaris i pensions", f_aeat_vivienda: "habitatges declarats a l'IRPF: lloguer dels municipis de més de 20.000 habitants", f_afiliats_ss: "afiliats per municipi, règim i activitat", f_centres_es: "registre estatal de centres docents no universitaris", f_padro: "població oficial de cada municipi i empreses", f_nac: "població per nacionalitat", f_pres: "liquidació dels pressupostos municipals",
+    f_aeat: "declarants de l'IRPF per municipi", f_anuari_aeat: "anuari estadístic: IRPF per municipi des del 2013, salaris i pensions", f_estudis_cens: "nivell d'estudis per municipi i secció censal (cens anual de població)", f_aeat_vivienda: "habitatges declarats a l'IRPF: lloguer dels municipis de més de 20.000 habitants", f_afiliats_ss: "afiliats per municipi, règim i activitat", f_centres_es: "registre estatal de centres docents no universitaris", f_padro: "població oficial de cada municipi i empreses", f_nac: "població per nacionalitat", f_pres: "liquidació dels pressupostos municipals",
     f_edu: "alumnes, centres, docents, preinscripció, avaluacions i nivell d'estudis", f_univ: "on estudien els universitaris de cada municipi", f_afil: "afiliats i autònoms per municipi de residència, cada mes",
     f_dgt: "matriculacions de vehicles per municipi, cada mes", f_trf: "transferències de vehicles (segona mà) per municipi, cada mes", f_aena: "passatgers de l'aeroport de Girona, cada mes",
     font_act: "Descarregat", font_manual: "Càrrega manual", f_cvreg: "compravendes inscrites als registres i preu per m² per municipi, cada trimestre", f_esca: "enquesta de salut per regió sanitària i sèrie de Catalunya", f_sem: "temps de resposta, codis d'urgència i recursos per regió sanitària", f_mortalitat: "esperança de vida, mortalitat per causes, prematura i evitable per regió sanitària i comarca, cada any", font_avis: "Última descàrrega correcta", font_avis_t: "L'última descàrrega va fallar en part: es mostren les dades anteriors",
@@ -170,7 +170,7 @@ const T = {
     f_cad: "inmuebles, valor catastral, suelo y usos por municipio (1990-2026), IBI por municipio (2008-2025) y valor y superficie de la vivienda por distrito censal",
     f_hab: "viviendas iniciadas y acabadas (1990-2025), vivienda protegida, cédulas de habitabilidad por municipio y sección, áreas de política de vivienda y Mapa urbanístico de Cataluña",
     f_trib: "tipos del IBI, IAE, impuesto de circulación, plusvalía e ICIO de cada ayuntamiento (2000-2026)",
-    f_aeat: "declarantes del IRPF por municipio", f_anuari_aeat: "anuario estadístico: IRPF por municipio desde 2013, salarios y pensiones", f_aeat_vivienda: "viviendas declaradas en el IRPF: alquiler de los municipios de más de 20.000 habitantes", f_afiliats_ss: "afiliados por municipio, régimen y actividad", f_centres_es: "registro estatal de centros docentes no universitarios", f_padro: "población oficial de cada municipio y empresas", f_nac: "población por nacionalidad", f_pres: "liquidación de los presupuestos municipales",
+    f_aeat: "declarantes del IRPF por municipio", f_anuari_aeat: "anuario estadístico: IRPF por municipio desde 2013, salarios y pensiones", f_estudis_cens: "nivel de estudios por municipio y sección censal (censo anual de población)", f_aeat_vivienda: "viviendas declaradas en el IRPF: alquiler de los municipios de más de 20.000 habitantes", f_afiliats_ss: "afiliados por municipio, régimen y actividad", f_centres_es: "registro estatal de centros docentes no universitarios", f_padro: "población oficial de cada municipio y empresas", f_nac: "población por nacionalidad", f_pres: "liquidación de los presupuestos municipales",
     f_edu: "alumnos, centros, docentes, preinscripción, evaluaciones y nivel de estudios", f_univ: "dónde estudian los universitarios de cada municipio", f_afil: "afiliados y autónomos por municipio de residencia, cada mes",
     f_dgt: "matriculaciones de vehículos por municipio, cada mes", f_trf: "transferencias de vehículos (segunda mano) por municipio, cada mes", f_aena: "pasajeros del aeropuerto de Girona, cada mes",
     font_act: "Descargado", font_manual: "Carga manual", f_cvreg: "compraventas inscritas en los registros y precio por m² por municipio, cada trimestre", f_esca: "encuesta de salud por región sanitaria y serie de Cataluña", f_sem: "tiempos de respuesta, códigos de urgencia y recursos por región sanitaria", f_mortalitat: "esperanza de vida, mortalidad por causas, prematura y evitable por región sanitaria y comarca, cada año", font_avis: "Última descarga correcta", font_avis_t: "La última descarga falló en parte: se muestran los datos anteriores",
@@ -338,6 +338,7 @@ function divisions(max) {
 
 /** Línea: series = [{nom, color, dades:{any:valor}}] */
 function grafLinia(cont, series, f = (v) => fmt(v)) {
+  if (window.fitxaSeriesEsp) series = window.fitxaSeriesEsp(cont, series);
   cont.innerHTML = "";
   const W = Math.max(300, Math.min(720, cont.clientWidth || 560)), H = W < 440 ? 220 : 260, m = { t: 24, r: 16, b: 28, l: 52 };
   const anys = [...new Set(series.flatMap((s) => Object.keys(s.dades)))].map(Number).sort((a, b) => a - b);
@@ -592,6 +593,7 @@ function obreFitxa(ine, desplaca) {
     <div class="fitxa-cad"></div>
     <div class="fitxa-trib"></div>
     <div class="fitxa-ic"></div>
+    <div class="fitxa-est"></div>
     <div class="fitxa-aig"></div>
     <div class="fitxa-sol"></div>
     <div class="fitxa-ins"></div>
@@ -618,6 +620,7 @@ function obreFitxa(ine, desplaca) {
   if (window.fitxaTributs) window.fitxaTributs(f.querySelector(".fitxa-trib"), m);
   if (window.fitxaAigua) window.fitxaAigua(f.querySelector(".fitxa-aig"), m);
   if (window.fitxaIneCens) window.fitxaIneCens(f.querySelector(".fitxa-ic"), m);
+  if (window.fitxaEstudis) window.fitxaEstudis(f.querySelector(".fitxa-est"), m);
   if (window.fitxaTurisme) window.fitxaTurisme(f.querySelector(".fitxa-tur"), m);
   if (window.fitxaAllotjaments) window.fitxaAllotjaments(f.querySelector(".fitxa-allot"), m);
   if (window.fitxaMobilitat) window.fitxaMobilitat(f.querySelector(".fitxa-mob"), m);
@@ -626,6 +629,7 @@ function obreFitxa(ine, desplaca) {
   if (window.fitxaRiscIncendi) window.fitxaRiscIncendi(f.querySelector(".fitxa-inc"), m);
   if (window.fitxaGbif) window.fitxaGbif(f.querySelector(".fitxa-gb"), m);
   if (window.fitxaProposa) window.fitxaProposa(f.querySelector(".fitxa-proposa"), m);
+  if (window.netejaFitxaEsp) window.netejaFitxaEsp(f, m);
   if (window.fitxaIndicadors) window.fitxaIndicadors(m).then((html) => { if (seleccionat === m.ine) f.querySelector(".fitxa-ind").innerHTML = html; });
   if (desplaca) f.scrollIntoView({ behavior: "smooth", block: "start" });
 }

@@ -1576,3 +1576,13 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 .tf-nota b { color: var(--text-2); font-weight: 600; }
 @media (max-width: 1000px) { .tf-llista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tf-llista { grid-template-columns: minmax(0, 1fr); } }
+
+/* Nivel de estudios (estudis.js): barras apiladas de la ficha */
+.est-barres { display: grid; gap: 10px; margin: 8px 0 6px; }
+.est-fila { display: grid; grid-template-columns: minmax(90px, 30%) 1fr; gap: 10px; align-items: center; font-size: 13px; }
+.est-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.est-barra { display: flex; height: 22px; background: var(--fons-2, #eee); }
+.est-barra b { display: flex; align-items: center; justify-content: center; color: #fff; font: 500 11px var(--mono, monospace); overflow: hidden; }
+.est-barra b:nth-child(3), .est-barra b:nth-child(4) { color: var(--tinta); }
+.est-llegenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-2); margin: 6px 0 0; }
+.est-llegenda i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }

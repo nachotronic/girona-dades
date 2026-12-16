@@ -122,11 +122,11 @@
     const reescriu = (v) => (typeof v === "function" ? (...a) => terr(v(...a)) : Array.isArray(v) ? v.map(reescriu) : typeof v === "string" ? terr(v) : v);
     ["ca", "es"].forEach((l) => Object.keys(TX[l]).forEach((k) => { if (!/_noms$/.test(k)) TX[l][k] = reescriu(TX[l][k]); }));
     Object.assign(TX.ca, {
-      m_tit: "Les províncies catalanes i les altres", font_dm_salut: "Font: CatSalut, registre de defuncions del Registre central d'assegurats",
+      m_tit: TERR.id === "esp" ? "Les províncies d'Espanya" : "Les províncies catalanes i les altres", font_dm_salut: "Font: CatSalut, registre de defuncions del Registre central d'assegurats",
       h_m: (r, n, v, e) => `De ${n} províncies, de més a menys: ${r}${e ? `. Espanya, ${e}` : ""}.`,
     });
     Object.assign(TX.es, {
-      m_tit: "Las provincias catalanas y las demás", font_dm_salut: "Fuente: CatSalut, registro de defunciones del Registre central d'assegurats",
+      m_tit: TERR.id === "esp" ? "Las provincias de España" : "Las provincias catalanas y las demás", font_dm_salut: "Fuente: CatSalut, registro de defunciones del Registre central d'assegurats",
       h_m: (r, n, v, e) => `De ${n} provincias, de más a menos: ${r}${e ? `. España, ${e}` : ""}.`,
     });
     TX.ca.h_n_cat = TX.es.h_n_cat = () => "";
