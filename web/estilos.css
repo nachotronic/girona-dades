@@ -1690,6 +1690,14 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 .pq-cmp p { margin: 0; font: 700 18px/1.15 var(--serif); font-variation-settings: "wdth" 80; color: var(--tinta); }
 .pq-cmp-boto { font: 500 14px var(--sans); padding: 9px 16px; border: 0; border-radius: 0; background: var(--tinta); color: var(--fons); cursor: pointer; white-space: nowrap; }
 .pq-cmp-boto:hover { background: var(--accent); }
+/* Oficinas bancarias (oficines.js): entidades del municipio */
+.ofb-ents { display: grid; gap: 7px; margin: 8px 0 6px; }
+.ofb-ent { display: grid; grid-template-columns: minmax(110px, 42%) 1fr 34px; gap: 10px; align-items: center; font-size: 13px; }
+.ofb-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofb-barra { height: 14px; background: var(--fons-2, #eee); }
+.ofb-barra b { display: block; height: 100%; background: var(--barra); }
+.ofb-v { font: 500 12px var(--mono, monospace); text-align: right; }
+.ofb-cap { font: 700 18px/1.2 var(--serif); font-variation-settings: "wdth" 80; color: var(--accent); margin: 6px 0 12px; }
 /* Nivel de estudios (estudis.js): barras apiladas de la ficha */
 .est-barres { display: grid; gap: 10px; margin: 8px 0 6px; }
 .est-fila { display: grid; grid-template-columns: minmax(90px, 30%) 1fr; gap: 10px; align-items: center; font-size: 13px; }

@@ -81,13 +81,15 @@ class _App:
             "IdUnico": unic, "idioma": "es", "paisIdioma": ""})
         r.raise_for_status()
         # La pantalla siguiente (mostrarFichero) da el nombre del fichero y el IdUnico de la conversación (el del
-        # servidor, no el que se envía): el fichero queda en gestiondeficheros/<IdUnico>/<Fichero>
+        # servidor, no el que se envía): el fichero queda en gestiondeficheros/<IdUnico>/<Fichero> hasta que se
+        # vuelve al formulario (muestraFicheroIAS), y se pide como una navegación normal, no como XHR
         nom = re.search(r'Nombre="Fichero">([^<]+)<', r.text)
         iu = re.search(r"<IdUnico>([^<]+)</IdUnico>", r.text)
         if not iu:
             raise RuntimeError(f"BdE {data}: la respuesta no trae IdUnico ({r.text[:300]!r})")
         unic = iu.group(1)
-        f = self.s.get(APP + f"gestiondeficheros/{unic}/{nom.group(1) if nom else 'listado_oficinas_Entidades_credito.csv'}", timeout=300)
+        f = self.s.get(APP + f"gestiondeficheros/{unic}/{nom.group(1) if nom else 'listado_oficinas_Entidades_credito.csv'}", timeout=300,
+                       headers={"X-Requested-With": None, "Accept": "text/html,*/*"})  # como XHR da 404
         f.raise_for_status()
         try:  # volver al formulario (cierra el paso del flujo)
             self.s.post(FLUX + f"mostrarFichero0/muestraFicheroIAS?execution={self._exec(r)}", timeout=60,

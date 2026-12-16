@@ -58,7 +58,7 @@ MARGE_S = 5 * 60  # lo que se deja al final de cada tramo para escribir ficheros
 DIES_CADUCAT = 15  # fuentes que se ejecutan cada semana: dos semanas sin éxito es un problema
 DIES_CADUCAT_MENSUAL = 40  # las del grupo mensual: un mes y pico sin éxito
 
-TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp", "antifrau", "aeat_vivienda", "afiliats_ss", "centres_es", "estudis_cens"]
+TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp", "antifrau", "aeat_vivienda", "afiliats_ss", "centres_es", "estudis_cens", "oficines_banc"]
 
 # Nombre de cada fuente (para estado.md, la issue y la web) y cada cuánto publica el organismo
 FONTS = {
@@ -122,6 +122,7 @@ FONTS = {
     "diners_publics": ("Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública)", "setmanal/anual"),
     "eurostat": ("Eurostat: PIB, valor afegit, ocupació, turisme i població de les regions europees (NUTS 3)", "anual"),
     "banca": ("Banco de España (crèdits i dipòsits per província) i Banc Central Europeu (Euríbor)", "trimestral/mensual"),
+    "oficines_banc": ("Banco de España, registre d'oficines: oficines bancàries per municipi", "trimestral"),
     "subastes": ("BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials", "setmanal"),
     "antifrau": ("Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO)", "biennal"),
     "placsp": ("Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província", "setmanal"),

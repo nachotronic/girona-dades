@@ -22,6 +22,11 @@
     h_ss_trams: (p, c, e, m) => `El <b>${p}</b> de les pensions de la província no arriben als 900 € al mes (${m})${c ? `; a Catalunya, el ${c}` : ""}; a Espanya, el ${e}.`,
     ss: { jub: "Jubilació", viud: "Viduïtat", incap: "Incapacitat permanent", orf: "Orfandat", h: "Homes", d: "Dones", t600: "Fins a 600 €", t900: "De 600 a 900 €", t1200: "De 900 a 1.200 €", t2000: "De 1.200 a 2.000 €", t3000: "De 2.000 a 3.000 €", t3000m: "Més de 3.000 €" },
     pens: "pensions", pens_1: "pensió",
+    ofb_h: ["Oficines bancàries", "Oficines de bancs i caixes per 10.000 habitants"],
+    h_ofb_h: (v, t, n, n0, t0, c, e) => `Queden <b>${n} oficines bancàries</b> a la província (${t}), ${v} per cada 10.000 habitants${c ? `; a Catalunya, ${c}` : ""}; a Espanya, ${e}. El ${t0} n'hi havia ${n0}.`,
+    ofb_sense: ["Gent sense banc al poble", "Població que viu en un municipi sense cap oficina bancària (%)"],
+    h_ofb_sense: (p, n, m, tot, t) => `<b>${n} persones</b> (el ${p} de la població) viuen en un dels <b>${m} municipis</b> de ${tot} que no tenen cap oficina bancària (${t}).`,
+    font_ofb: "Font: Banc d'Espanya, Registre d'oficines d'entitats supervisades (oficines operatives d'entitats de crèdit), i INE (població)",
     font_bde: "Font: Banc d'Espanya, Butlletí estadístic (quadre 4.28), i INE (població). Llars i empreses: «altres sectors residents», sense administracions públiques",
     font_ecb: "Font: Banc Central Europeu",
     font_ss: "Font: Seguretat Social, pensions contributives en vigor per províncies",
@@ -45,6 +50,11 @@
     h_ss_trams: (p, c, e, m) => `El <b>${p}</b> de las pensiones de la provincia no llegan a 900 € al mes (${m})${c ? `; en Cataluña, el ${c}` : ""}; en España, el ${e}.`,
     ss: { jub: "Jubilación", viud: "Viudedad", incap: "Incapacidad permanente", orf: "Orfandad", h: "Hombres", d: "Mujeres", t600: "Hasta 600 €", t900: "De 600 a 900 €", t1200: "De 900 a 1.200 €", t2000: "De 1.200 a 2.000 €", t3000: "De 2.000 a 3.000 €", t3000m: "Más de 3.000 €" },
     pens: "pensiones", pens_1: "pensión",
+    ofb_h: ["Oficinas bancarias", "Oficinas de bancos y cajas por 10.000 habitantes"],
+    h_ofb_h: (v, t, n, n0, t0, c, e) => `Quedan <b>${n} oficinas bancarias</b> en la provincia (${t}), ${v} por cada 10.000 habitantes${c ? `; en Cataluña, ${c}` : ""}; en España, ${e}. En ${t0} había ${n0}.`,
+    ofb_sense: ["Gente sin banco en el pueblo", "Población que vive en un municipio sin ninguna oficina bancaria (%)"],
+    h_ofb_sense: (p, n, m, tot, t) => `<b>${n} personas</b> (el ${p} de la población) viven en uno de los <b>${m} municipios</b> de ${tot} que no tienen ninguna oficina bancaria (${t}).`,
+    font_ofb: "Fuente: Banco de España, Registro de oficinas de entidades supervisadas (oficinas operativas de entidades de crédito), e INE (población)",
     font_bde: "Fuente: Banco de España, Boletín estadístico (cuadro 4.28), e INE (población). Hogares y empresas: «otros sectores residentes», sin administraciones públicas",
     font_ecb: "Fuente: Banco Central Europeo",
     font_ss: "Fuente: Seguridad Social, pensiones contributivas en vigor por provincias",
@@ -58,12 +68,14 @@
   const mesTxt = (m) => et(m).toLowerCase();
   const tt = (x) => (window.TERR && window.terrText ? window.terrText(x) : x);
   window.PG.titular((id, sp) => {
-    if (!/^(bde_|ss_|euribor$)/.test(id)) return null;
+    if (!/^(bde_|ss_|ofb_|euribor$)/.test(id)) return null;
     const s = sp.series || {}, g = ul(s.gi), gs = sp.grups || [];
     const at = (k) => (g && s[k] ? s[k].find((q) => q[0] === g[0]) || null : null), c = window.TERR ? null : at("cat"), e = at("esp");
     if (id === "bde_cred" && g) { const a = sp.abs || {}; return tt(tp("h_bde_cred", fmt(g[2]), et(g[1]), c ? fmt(c[2]) : null, e ? fmt(e[2]) : "–", tp("bde_total", fmt(a.cred, 1), fmt(a.max, 1), et(a.tmax || "")))); }
     if (id === "bde_dep" && g) return tt(tp("h_bde_dep", fmt(g[2]), et(g[1]), c ? fmt(c[2]) : null, e ? fmt(e[2]) : "–"));
     if (id === "bde_ratio" && g) { const mx = s.gi.reduce((a, b) => (b[2] > a[2] ? b : a)); return tt(tp("h_bde_ratio", fmt(g[2]), et(g[1]), fmt(mx[2]), et(mx[1]))); }
+    if (id === "ofb_h" && g) { const a = sp.abs || {}; return tt(tp("h_ofb_h", fmt(g[2], 1), et(g[1]), fmt(a.n), fmt(a.n0), et(a.t0 || ""), c ? fmt(c[2], 1) : null, e ? fmt(e[2], 1) : "–")); }
+    if (id === "ofb_sense" && g) { const a = sp.abs || {}; return tt(tp("h_ofb_sense", pct(g[2], 1), fmt(a.pob), fmt(a.mun), fmt(a.tot), et(a.t || g[1]))); }
     if (id === "euribor" && g) {
       const a = s.gi.find((q) => q[1] === `${+g[1].slice(0, 4) - 1}${g[1].slice(4)}`), mx = s.gi.reduce((x, y) => (y[2] > x[2] ? y : x));
       return tp("h_euribor", fmt(g[2], 2), mesTxt(g[1]), a ? fmt(a[2], 2) : "–", a ? a[1] : "", fmt(mx[2], 2), mesTxt(mx[1]));
