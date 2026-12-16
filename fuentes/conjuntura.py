@@ -72,6 +72,14 @@ def _totals(df: pd.DataFrame, tipus: str) -> pd.DataFrame:
     return pd.concat(parts)
 
 
+def _mesos(ftot) -> int:
+    """Meses de España en el fichero de sumas ya guardado (0 si no existe)."""
+    if not ftot.exists():
+        return 0
+    t = pd.read_csv(ftot, dtype=str)
+    return int(t.loc[t["ambit"] == "esp", "mes"].nunique())
+
+
 def ejecutar() -> str:
     sal = carpeta("conjuntura")
     avui = dt.date.today()
@@ -80,12 +88,18 @@ def ejecutar() -> str:
         for any_ in range(DESDE_TIPUS.get(tipus, DESDE), avui.year + 1):
             desti = sal / f"sepe_{tipus}_{any_}.csv"
             tancat = any_ < avui.year - (1 if avui.month <= 2 else 0)
-            if tancat and desti.exists() and (sal / f"sepe_totals_{tipus}_{any_}.csv").exists():
+            ftot = sal / f"sepe_totals_{tipus}_{any_}.csv"
+            # Un año cerrado se da por bueno si tiene los 12 meses (o los que tenía el fichero del SEPE): una descarga
+            # cortada dejó 2024 con solo enero en la web de España y no se volvía a bajar
+            mesos_ant = _mesos(ftot)
+            if tancat and desti.exists() and mesos_ant >= (11 if any_ == 2020 else 12):
                 lineas.append(f"{tipus} {any_}: ya guardado")
                 continue
             try:
                 r = get(URL.format(fichero=fichero, any=any_), timeout=600)
                 df = _llegeix(r.content, tipus)
+                if df["mes"].nunique() < mesos_ant:
+                    raise ValueError(f"descarga incompleta: {df['mes'].nunique()} meses, había {mesos_ant}")
                 gi = df[en_ambito(df["prov"])].drop(columns=["ca", "ca_nom", "prov", "prov_nom", "mes_nom"])
                 gi.to_csv(desti, index=False)
                 _totals(df, tipus).to_csv(sal / f"sepe_totals_{tipus}_{any_}.csv", index=False)
