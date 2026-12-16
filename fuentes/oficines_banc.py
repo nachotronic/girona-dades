@@ -21,7 +21,6 @@ from __future__ import annotations
 import io
 import re
 import time
-import uuid
 
 import pandas as pd
 import requests
@@ -51,15 +50,18 @@ class _App:
             raise RuntimeError(f"BdE: sin execution en {r.url}")
         return m.group(1)
 
-    def obre(self) -> tuple[str, str]:
-        """Abre el informe; devuelve (execution, XML de la pantalla con las fechas)."""
+    def obre(self) -> str:
+        """Abre el informe (una sola conversación por sesión: el servidor guarda los ficheros con el IdUnico de la
+        primera) y devuelve el XML de la pantalla, con las fechas de referencia."""
         r = self.s.post(APP + "DistribucionGeograficaExcel", timeout=60,
                         data={"IdOperacion": OPER, "_eventId": "OK", "IdUnico": "0", "idioma": "es", "paisIdioma": ""})
         r.raise_for_status()
-        return self._exec(r), r.text
+        self.ex = self._exec(r)
+        self.iu = re.search(r"<IdUnico>([^<]+)</IdUnico>", r.text).group(1)
+        return r.text
 
     def dates(self) -> list[str]:
-        _, xml = self.obre()
+        xml = self.obre()
         ds = []
         for d in re.findall(r"\b(\d{2})/(\d{2})/(\d{4})\b", xml):
             iso = f"{d[2]}-{d[1]}-{d[0]}"
@@ -70,32 +72,29 @@ class _App:
         return sorted(ds)
 
     def csv(self, data: str) -> str:
-        ex, _ = self.obre()
         a, m, d = data.split("-")
-        unic = str(uuid.uuid4())
-        r = self.s.post(FLUX + f"distribucionExcel0/Solicitar?execution={ex}", timeout=300, data={
+        r = self.s.post(FLUX + f"distribucionExcel0/Solicitar?execution={self.ex}", timeout=300, data={
             "TipoOficina": "O", "Entidad": "", "ComunidadAutonoma": "", "Provincia": "", "Pais": "ES",
             "mostrarListaErrores": "false", "Municipio": "",
             "Nivel1CM": "Distribución geográfica de oficinas de Entidades de crédito",
             "FechaReferenciaString": f"{d}/{m}/{a}", "IdOperacion": OPER, "_eventId": "Solicitar",
-            "IdUnico": unic, "idioma": "es", "paisIdioma": ""})
+            "IdUnico": self.iu, "idioma": "es", "paisIdioma": ""})
         r.raise_for_status()
-        # La pantalla siguiente (mostrarFichero) da el nombre del fichero y el IdUnico de la conversación (el del
-        # servidor, no el que se envía): el fichero queda en gestiondeficheros/<IdUnico>/<Fichero> hasta que se
-        # vuelve al formulario (muestraFicheroIAS), y se pide como una navegación normal, no como XHR
+        # La pantalla siguiente (mostrarFichero) da el nombre del fichero, que queda en gestiondeficheros/<IdUnico>/
+        # hasta que se vuelve al formulario (muestraFicheroIAS); se pide como una navegación normal (como XHR da 404)
         nom = re.search(r'Nombre="Fichero">([^<]+)<', r.text)
         iu = re.search(r"<IdUnico>([^<]+)</IdUnico>", r.text)
         if not iu:
             raise RuntimeError(f"BdE {data}: la respuesta no trae IdUnico ({r.text[:300]!r})")
-        unic = iu.group(1)
-        f = self.s.get(APP + f"gestiondeficheros/{unic}/{nom.group(1) if nom else 'listado_oficinas_Entidades_credito.csv'}", timeout=300,
-                       headers={"X-Requested-With": None, "Accept": "text/html,*/*"})  # como XHR da 404
+        ex2 = self._exec(r)
+        f = self.s.get(APP + f"gestiondeficheros/{iu.group(1)}/{nom.group(1) if nom else 'listado_oficinas_Entidades_credito.csv'}",
+                       timeout=300, headers={"X-Requested-With": None, "Accept": "text/html,*/*"})
         f.raise_for_status()
-        try:  # volver al formulario (cierra el paso del flujo)
-            self.s.post(FLUX + f"mostrarFichero0/muestraFicheroIAS?execution={self._exec(r)}", timeout=60,
-                        data={"IdOperacion": OPER, "_eventId": "muestraFicheroIAS", "IdUnico": unic, "idioma": "es", "paisIdioma": ""})
-        except Exception:  # noqa: BLE001
-            pass
+        # Volver al formulario: la siguiente fecha se pide en el paso nuevo de la misma conversación
+        v = self.s.post(FLUX + f"mostrarFichero0/muestraFicheroIAS?execution={ex2}", timeout=60,
+                        data={"IdOperacion": OPER, "_eventId": "muestraFicheroIAS", "IdUnico": self.iu, "idioma": "es", "paisIdioma": ""})
+        v.raise_for_status()
+        self.ex = self._exec(v)
         try:
             txt = f.content.decode("utf-8")
         except UnicodeDecodeError:
@@ -154,6 +153,7 @@ def ejecutar() -> str:
             print(f"oficines_banc {x}: {e}; se reabre la sesión")
             time.sleep(10)
             app = _App()
+            app.dates()
             txt = app.csv(x)
         d = _llegeix(txt)
         if d.empty:
