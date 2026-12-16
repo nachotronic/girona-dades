@@ -17,4 +17,4 @@ qué bancos hay en Banyoles	ofb_e	Banyoles	mun
 pueblos sin banco	graf:ofb_sense|ofb_n		graf|rank
 municipis sense oficina bancària	graf:ofb_sense|ofb_n		graf|rank
 dónde han cerrado más bancos	ofb_dif|ofb_var		rank
-cierre de oficinas bancarias	graf:ofb_h|ofb_dif		graf|rank
+cierre de oficinas bancarias	graf:ofb_h|ofb_dif		graf|rank|prov

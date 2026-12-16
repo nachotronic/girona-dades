@@ -39,7 +39,8 @@
   const MIN = new Set(["de", "del", "la", "las", "los", "y", "i", "d", "el", "en"]);
   const nomEnt = (s) => s.replace(/,?\s*(S\.?\s*A\.?\s*U?\.?|S\.?\s*C\.?\s*C\.?|SOCIEDAD COOPERATIVA DE CREDITO|S\.A\.E\.|SUCURSAL EN ESPA[ÑN]A)\s*$/i, "").replace(/,\s*$/, "").trim()
     .toLowerCase().split(/(\s+)/).map((w, i) => (i && MIN.has(w) ? w : w.replace(/^[\p{L}]/u, (c) => c.toUpperCase()))).join("")
-    .replace(/\b(Bbva|Ing|Bnp|Ubs|Ico|Mdb|Bmn|Ccm)\b/g, (x) => x.toUpperCase());
+    .replace(/\b(Bbva|Ing|Bnp|Ubs|Ico|Mdb|Bmn|Ccm)\b/g, (x) => x.toUpperCase())
+    .replace(/^Banco Bilbao Vizcaya Argentaria$/, "BBVA").replace(/^Caixabank$/, "CaixaBank").replace(/^Ibercaja Banco$/, "Ibercaja");
   const provAny = () => {
     const s = D.prov && D.prov.ofb_h && D.prov.ofb_h.series && D.prov.ofb_h.series.gi;
     const o = {};

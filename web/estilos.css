@@ -1692,7 +1692,7 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 .pq-cmp-boto:hover { background: var(--accent); }
 /* Oficinas bancarias (oficines.js): entidades del municipio */
 .ofb-ents { display: grid; gap: 7px; margin: 8px 0 6px; }
-.ofb-ent { display: grid; grid-template-columns: minmax(110px, 42%) 1fr 34px; gap: 10px; align-items: center; font-size: 13px; }
+.ofb-ent { display: grid; grid-template-columns: minmax(110px, 42%) 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
 .ofb-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ofb-barra { height: 14px; background: var(--fons-2, #eee); }
 .ofb-barra b { display: block; height: 100%; background: var(--barra); }
