@@ -1,0 +1,19 @@
+# Comparador de dos municipis (compara.js): node scripts/pregunta/prova.mjs web scripts/pregunta/bateria-compara.tsv
+# pregunta	indicador esperat	municipis	tipus
+compara Girona y Figueres	-	Girona;Figueres	comp
+compara Girona amb Figueres	-	Girona;Figueres	comp
+Girona vs Figueres	-	Girona;Figueres	comp
+Blanes versus Lloret de Mar	-	Blanes;Lloret de Mar	comp
+Olot contra Ripoll	-	Olot;Ripoll	comp
+Girona frente a Salt	-	Girona;Salt	comp
+diferencias entre Girona y Figueres	-	Girona;Figueres	comp
+diferències entre Banyoles i Olot	-	Banyoles;Olot	comp
+en qué se diferencian Palamós y Palafrugell	-	Palamós i Sant Joan;Palafrugell	comp
+en què s'assemblen Roses i Cadaqués	-	Roses;Cadaqués	comp
+en qué se parecen Blanes y Lloret	-	Blanes;Lloret de Mar	comp
+comparar Figueres con Girona	-	Figueres;Girona	comp
+compara el alquiler de Girona y Figueres	lloguer	Girona;Figueres	comp
+compara la renta de Salt y Girona	renda	Salt;Girona	comp
+compara l'atur de Blanes i Lloret	cj_atur|atur	Blanes;Lloret de Mar	comp
+Compara Girona i Figueres	-	Girona;Figueres	comp
+Compara Girona y Figueres	-	Girona;Figueres	comp

@@ -110,7 +110,7 @@ window.TERR = {
   pregunta: {
     ambit: ["catalunya", "cataluna", "tot catalunya", "toda cataluna", "el conjunt de catalunya", "el conjunto de cataluna"],
     ca: {
-      exemples: ["Quants assalariats hi ha a Tremp?", "Quin municipi té més atur?", "Lloguer a Reus vs Tarragona", "Atur i lloguer a Badalona", "Pobles amb el lloguer per sota de 600 €", "Com ha canviat la població de Lleida?", "Qui va guanyar les eleccions a Vic?", "Secció més rica de Barcelona", "Desnonaments a Manresa", "Dades d'habitatge de Sitges"],
+      exemples: ["Quants assalariats hi ha a Tremp?", "Quin municipi té més atur?", "Lloguer a Reus vs Tarragona", "Compara Lleida i Tarragona", "Atur i lloguer a Badalona", "Pobles amb el lloguer per sota de 600 €", "Com ha canviat la població de Lleida?", "Qui va guanyar les eleccions a Vic?", "Secció més rica de Barcelona", "Desnonaments a Manresa", "Dades d'habitatge de Sitges"],
       prov: "Catalunya", gi: "Catalunya", la_prov: "Catalunya", el_prov: "Catalunya",
       fora: (n) => `${n} no és de Catalunya. Aquest web només cobreix els seus 947 municipis.`,
       sense_prov: "Aquest indicador no té un valor per al conjunt de Catalunya.",
@@ -119,7 +119,7 @@ window.TERR = {
       el_bloc_prov: (b, v) => `${b}: <b>${v}</b> a Catalunya.`,
     },
     es: {
-      exemples: ["¿Cuántos asalariados hay en Tremp?", "¿Qué municipio tiene más paro?", "Alquiler en Reus vs Tarragona", "Paro y alquiler en Badalona", "Pueblos con el alquiler por debajo de 600 €", "¿Cómo ha cambiado la población de Lleida?", "¿Quién ganó las elecciones en Vic?", "Sección más rica de Barcelona", "Desahucios en Manresa", "Datos de vivienda de Sitges"],
+      exemples: ["¿Cuántos asalariados hay en Tremp?", "¿Qué municipio tiene más paro?", "Alquiler en Reus vs Tarragona", "Compara Lleida y Tarragona", "Paro y alquiler en Badalona", "Pueblos con el alquiler por debajo de 600 €", "¿Cómo ha cambiado la población de Lleida?", "¿Quién ganó las elecciones en Vic?", "Sección más rica de Barcelona", "Desahucios en Manresa", "Datos de vivienda de Sitges"],
       prov: "Cataluña", gi: "Cataluña", la_prov: "Cataluña", el_prov: "Cataluña",
       fora: (n) => `${n} no es de Cataluña. Esta web solo cubre sus 947 municipios.`,
       sense_prov: "Este indicador no tiene un valor para el conjunto de Cataluña.",

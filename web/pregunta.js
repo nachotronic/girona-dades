@@ -20,7 +20,7 @@
   // ---------------------------------------------------------------- Textos
   const X = {
     ca: {
-      exemples: ["Quants assalariats hi ha a Agullana?", "Quin municipi té més atur?", "Lloguer a Olot vs Figueres", "Atur i lloguer a Salt", "Pobles amb el lloguer per sota de 600 €", "Com ha canviat la població de Salt?", "Qui va guanyar les eleccions a Girona?", "Secció més rica de Girona", "Desnonaments a Figueres", "Dades d'habitatge de Lloret"],
+      exemples: ["Quants assalariats hi ha a Agullana?", "Quin municipi té més atur?", "Lloguer a Olot vs Figueres", "Compara Girona i Figueres", "Atur i lloguer a Salt", "Pobles amb el lloguer per sota de 600 €", "Com ha canviat la població de Salt?", "Qui va guanyar les eleccions a Girona?", "Secció més rica de Girona", "Desnonaments a Figueres", "Dades d'habitatge de Lloret"],
       prov: "Província de Girona", cat: "Catalunya", esp: "Espanya", gi: "Província",
       posicio: (p, n) => `Posició <b>${p}</b> de ${n} municipis amb dada, de més a menys.`,
       posicio_z: (p, n, z) => `Posició <b>${p}</b> de ${n} ${z}, de més a menys.`,
@@ -41,6 +41,7 @@
       rank_nota: "Els municipis petits poden tenir valors extrems. Pots afinar-ho: «de més de 5.000 habitants».",
       mes_de: (n) => `municipis de més de ${n} habitants`, menys_de: (n) => `municipis de menys de ${n} habitants`, a_comarca: (c) => `municipis de la comarca ${c}`,
       cap_rank: "Cap municipi compleix aquestes condicions.",
+      cmp_tot: (a, b) => `${a} i ${b}, cara a cara en totes les dades`, cmp_boto: "Obre el comparador",
       comp_tit: "Comparació", evol_tit: "Evolució", pos_curt: (p, n) => `posició ${p} de ${n}`, sense_curt: "sense dada",
       evol_frase: (a, va, b, vb, d) => `De ${a} a ${b} ha passat de <b>${va}</b> a <b>${vb}</b>${d ? ` (${d})` : ""}.`,
       sense_serie: "Aquest indicador no té sèrie històrica al web; aquesta és la darrera dada.",
@@ -109,7 +110,7 @@
       s_mes: (i) => `Municipis amb més ${i.toLowerCase()}`, s_menys: (i) => `Municipis amb menys ${i.toLowerCase()}`, s_a: (i, m) => `${i} a ${m}`, s_evol: (i, m) => `Evolució de ${i.toLowerCase()} a ${m}`, s_vs: (i, a, b) => `${i} a ${a} vs ${b}`,
     },
     es: {
-      exemples: ["¿Cuántos asalariados hay en Agullana?", "¿Qué municipio tiene más paro?", "Alquiler en Olot vs Figueres", "Paro y alquiler en Salt", "Pueblos con el alquiler por debajo de 600 €", "¿Cómo ha cambiado la población de Salt?", "¿Quién ganó las elecciones en Girona?", "Sección más rica de Girona", "Desahucios en Figueres", "Datos de vivienda de Lloret"],
+      exemples: ["¿Cuántos asalariados hay en Agullana?", "¿Qué municipio tiene más paro?", "Alquiler en Olot vs Figueres", "Compara Girona y Figueres", "Paro y alquiler en Salt", "Pueblos con el alquiler por debajo de 600 €", "¿Cómo ha cambiado la población de Salt?", "¿Quién ganó las elecciones en Girona?", "Sección más rica de Girona", "Desahucios en Figueres", "Datos de vivienda de Lloret"],
       prov: "Provincia de Girona", cat: "Cataluña", esp: "España", gi: "Provincia",
       posicio: (p, n) => `Puesto <b>${p}</b> de ${n} municipios con dato, de más a menos.`,
       posicio_z: (p, n, z) => `Puesto <b>${p}</b> de ${n} ${z}, de más a menos.`,
@@ -130,6 +131,7 @@
       rank_nota: "Los municipios pequeños pueden tener valores extremos. Puedes afinarlo: «de más de 5.000 habitantes».",
       mes_de: (n) => `municipios de más de ${n} habitantes`, menys_de: (n) => `municipios de menos de ${n} habitantes`, a_comarca: (c) => `municipios de la comarca ${c}`,
       cap_rank: "Ningún municipio cumple estas condiciones.",
+      cmp_tot: (a, b) => `${a} y ${b}, cara a cara en todos los datos`, cmp_boto: "Abre el comparador",
       comp_tit: "Comparación", evol_tit: "Evolución", pos_curt: (p, n) => `puesto ${p} de ${n}`, sense_curt: "sin dato",
       evol_frase: (a, va, b, vb, d) => `De ${a} a ${b} ha pasado de <b>${va}</b> a <b>${vb}</b>${d ? ` (${d})` : ""}.`,
       sense_serie: "Este indicador no tiene serie histórica en la web; este es el último dato.",
@@ -240,6 +242,7 @@
     "mas mes menos menys mayor major menor maximo maxim minimo minim alto alta altos altas alt alts bajo baja bajos bajas baix baixa baixos baixes top ranking ranquing rankings lista llista " +
     "clasificacion classificacio primero primeros primer primers primera primeras ordenados ordenats evolucion evolucio cambiado canviat ido anat historico historic serie historia " +
     "tendencia desde des fins hasta ano anos any anys provincia provincial catalunya cataluna espana espanya compara comparar comparacion comparacio comparativa " +
+    "diferencia diferencias diferencies diferencian diferencien diferenciant parecen semblen assemblen semblanca semejanzas " +
     "media mitjana promedio mitja resto resta demas altres otros respecte frente ultims ultimos darrers fue va era hi havia habia hubo tenia").split(" "));
   const LLOC = new Set("municipio municipios municipi municipis pueblo pueblos poble pobles ciudad ciudades ciutat ciutats localidad localidades donde on lugar lloc llocs sitio".split(" "));
   const XERRA = new Set(("puedes podrias pots podries sabes saps conocer coneixer mostrar muestra muestrame ensenya ensenyam ver veure decir dir quisiera gustaria agradaria favor porfa hola gracias gracies mucho mucha molt molta poco poca poc tanto existe existen registrado registrat cada " +
@@ -1411,6 +1414,11 @@
     } catch (e) {
       console.error(e);
       html = noEntenc("");
+    }
+    // Dos municipios: enlace al comparador con todos los indicadores (compara.js)
+    if (tipus === "comp" && q.muns.length >= 2 && window.comparaMunicipis) {
+      const [ma, mb] = q.muns;
+      html = `<div class="pq-cmp"><p>${esc(tx("cmp_tot", nomMun(ma), nomMun(mb)))}</p><button type="button" class="pq-cmp-boto" data-cmp="${ma.ine},${mb.ine}">${esc(tx("cmp_boto"))} →</button></div>` + html;
     }
     if (nuclis) html = html.replace(/(<\/h3>)/, `$1${nuclis}`) || nuclis;
     // Nom parcial de més d'un municipi («Feliu»): s'agafa el més poblat i s'ofereixen els altres
