@@ -24,6 +24,11 @@
       k_mig: "Saldo migratori", n_mig: (a, n, p) => `${n} persones el ${a}, per 1.000 habitants. Província: ${p}`,
       g_mig: "Saldo migratori per 1.000 habitants", u_mil: "‰",
       font2: "Fonts: INE, Censo de Población y Viviendas 2021 i Estadística de Migraciones y Cambios de Residencia.",
+      tit3: "Pobles, nuclis i veïnats", sub3: (a) => `Població de cada entitat de població del municipi l'1 de gener del ${a}, segons el Nomenclàtor de l'INE.`,
+      k_ent: "Entitats de població", n_ent: "pobles, nuclis, urbanitzacions i veïnats amb gent",
+      k_fora: "Fora del nucli principal", n_fora: (p) => `dels habitants. Província: ${p}`, k_dis: "Disseminat", n_dis: (p) => `cases aïllades, fora de qualsevol nucli. Província: ${p}`,
+      c_ent: "Entitat", c_pob: (a) => `Habitants ${a}`, c_var: (a) => `Des del ${a}`, c_65: "65 anys o més", c_ext: "Estrangers", totes: (n) => `Veure les ${n} entitats`,
+      font3: "Font: INE, Nomenclátor: Población del Padrón Continuo por Unidad Poblacional. Una entitat pot tenir un o més nuclis i població disseminada.",
     },
     es: {
       tit: "Alquiler y trabajo según el INE",
@@ -44,6 +49,11 @@
       k_mig: "Saldo migratorio", n_mig: (a, n, p) => `${n} personas en ${a}, por 1.000 habitantes. Provincia: ${p}`,
       g_mig: "Saldo migratorio por 1.000 habitantes", u_mil: "‰",
       font2: "Fuentes: INE, Censo de Población y Viviendas 2021 y Estadística de Migraciones y Cambios de Residencia.",
+      tit3: "Pueblos, núcleos y barrios", sub3: (a) => `Población de cada entidad de población del municipio a 1 de enero de ${a}, según el Nomenclátor del INE.`,
+      k_ent: "Entidades de población", n_ent: "pueblos, núcleos, urbanizaciones y barrios con gente",
+      k_fora: "Fuera del núcleo principal", n_fora: (p) => `de los habitantes. Provincia: ${p}`, k_dis: "Diseminado", n_dis: (p) => `casas aisladas, fuera de cualquier núcleo. Provincia: ${p}`,
+      c_ent: "Entidad", c_pob: (a) => `Habitantes ${a}`, c_var: (a) => `Desde ${a}`, c_65: "65 años o más", c_ext: "Extranjeros", totes: (n) => `Ver las ${n} entidades`,
+      font3: "Fuente: INE, Nomenclátor: Población del Padrón Continuo por Unidad Poblacional. Una entidad puede tener uno o más núcleos y población diseminada.",
     },
   };
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
@@ -69,11 +79,30 @@
       <p class="fb-font">${tx("font2")}</p></section>`;
   };
 
+  // Nomenclátor: entitats de població del municipi (m.nuc = {a, a0, l: [[nom, pob, pob a0, % 65+, % estrangers]]})
+  const N_NUC = 12;
+  const blocNuc = (m) => {
+    const n = m.nuc, o = m.ic || {};
+    if (!n || !n.l || !n.l.length) return "";
+    const a = String(n.a), tiles = [];
+    const ent = n.l.filter((x) => x[1] > 0).length;
+    tiles.push(tile(tx("k_ent"), fmt(ent), tx("n_ent")));
+    if (o.nom_fora && o.nom_fora[a] != null) tiles.push(tile(tx("k_fora"), pct(o.nom_fora[a], 1), tx("n_fora", pct(ref("nom_fora", a, "gi"), 1))));
+    if (o.nom_dis && o.nom_dis[a] != null) tiles.push(tile(tx("k_dis"), pct(o.nom_dis[a], 1), tx("n_dis", pct(ref("nom_dis", a, "gi"), 1))));
+    const vr = (x) => (x[2] == null || !x[2] ? "–" : pct((x[1] / x[2] - 1) * 100, 0, true));
+    const files = n.l.map((x, i) => `<tr${i >= N_NUC ? " hidden" : ""}><td>${x[0]}</td><td class="tb-v">${fmt(x[1])}</td>${n.a0 ? `<td>${vr(x)}</td>` : ""}<td>${x[3] == null ? "–" : pct(x[3], 0)}</td><td>${x[4] == null ? "–" : pct(x[4], 0)}</td></tr>`).join("");
+    const taula = n.l.length > 1 ? `<div class="tb-taula fx-nuc-t"><table><thead><tr><th>${tx("c_ent")}</th><th class="tb-v">${tx("c_pob", n.a)}</th>${n.a0 ? `<th>${tx("c_var", n.a0)}</th>` : ""}<th>${tx("c_65")}</th><th>${tx("c_ext")}</th></tr></thead><tbody>${files}</tbody></table>${n.l.length > N_NUC ? `<button type="button" class="gas-mes" onclick="this.previousElementSibling.querySelectorAll('tr[hidden]').forEach((t)=>{t.hidden=false});this.remove()">${tx("totes", n.l.length)}</button>` : ""}</div>` : "";
+    return `<section class="tb fx-nuc"><h3 class="ajt-tit">${tx("tit3")}</h3>
+      <p class="tb-sub">${tx("sub3", n.a)}</p>
+      <div class="xifres">${tiles.join("")}</div>${taula}
+      <p class="fb-font">${tx("font3")}</p></section>`;
+  };
+
   window.fitxaIneCens = (cont, m) => {
     if (!cont) return;
     const o = m.ic;
-    if (!o) { cont.innerHTML = ""; return; }
-    const viv = blocViv(m);
+    if (!o) { cont.innerHTML = blocNuc(m); return; }
+    const viv = blocNuc(m) + blocViv(m);
     const pintaMig = () => {
       const g = cont.querySelector(".g-mig");
       if (!g || !window.grafLinia) return;

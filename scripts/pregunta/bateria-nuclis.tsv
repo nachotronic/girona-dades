@@ -1,0 +1,18 @@
+# Nomenclàtor de l'INE (nuclis i disseminat) i projeccions de població
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+población fuera del núcleo principal en Begur	ic_nom_fora	Begur	mun
+població disseminada a Olot	ic_nom_dis	Olot	mun
+cuántos núcleos tiene Vall de Bianya	ic_nom_ent	Vall de Bianya, la	mun
+quants pobles té Torroella de Montgrí	ic_nom_ent	Torroella de Montgrí	mun
+viven en casas aisladas en Santa Pau	ic_nom_dis	Santa Pau	mun
+municipios con más población diseminada	ic_nom_dis		rank
+municipi més dispers	ic_nom_fora		rank
+población de Llafranc	pob	Palafrugell	mun
+habitantes de Tamariu	pob	Palafrugell	mun
+habitants de l'Estartit	pob	Torroella de Montgrí	mun
+cuánta gente vive en Empuriabrava	pob	Castelló d'Empúries	mun
+proyección de población	graf:dm_proj		graf
+cuánta gente habrá en 2041	graf:dm_proj		graf
+població el 2041	graf:dm_proj|proj2044		graf|prov
+pirámide de población futura	graf:dm_proj_edat|proj2044		graf|prov
+quants grans hi haurà el 2041	graf:dm_proj_edat|proj_65|proj2044		graf|rank|prov

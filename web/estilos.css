@@ -1747,3 +1747,15 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 }
 .emb .novetats { display: none !important; }
 
+/* Nomenclàtor: taula d'entitats de població de la fitxa */
+.fx-nuc-t td:first-child, .fx-nuc-t th:first-child { text-align: left; font-family: var(--sans, inherit); }
+.fx-nuc-t .gas-mes { margin-top: 8px; }
+@media (max-width: 560px) {
+  .tb .fx-nuc-t table { display: table; font-size: 12.5px; }
+  .tb .fx-nuc-t tbody { display: table-row-group; }
+  .tb .fx-nuc-t thead { display: table-header-group; }
+  .tb .fx-nuc-t tbody tr { display: table-row; padding: 0; }
+  .tb .fx-nuc-t td, .tb .fx-nuc-t th { padding: 8px 4px; border-bottom: 1px solid var(--vora); font-size: 12.5px; }
+  .tb .fx-nuc-t th { font-size: 9.5px; white-space: normal; }
+  .tb .fx-nuc-t td.tb-v { font-size: 15px; }
+}

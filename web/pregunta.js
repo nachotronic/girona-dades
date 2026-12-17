@@ -34,6 +34,7 @@
       no_tinc_mun: (m, w) => `He reconegut <b>${m}</b>, però no tinc dades de «${w}» per municipi. Aquest és el seu resum:`,
       fora: (n) => `${n} no és de la província de Girona. Aquest web només cobreix els seus 221 municipis.`,
       nucli: (n, m) => `${n} forma part del municipi de <b>${m}</b>: les dades són de tot el municipi.`,
+      nucli_hab: (n, m, h, a) => `A ${n} hi viuen <b>${h} persones</b> (${a}, Nomenclàtor de l'INE). Forma part del municipi de <b>${m}</b>: les altres dades són de tot el municipi.`,
       parcial: (w, m) => `He entès «${w}» com a ${m}, el més poblat. Volies dir un altre?`,
       rank_sobre: (asc) => `Rànquing · de ${asc ? "menys a més" : "més a menys"}`,
       rank_frase: (m, v, asc) => `El valor més ${asc ? "baix" : "alt"} és el de <b>${m}</b>: <b>${v}</b>.`,
@@ -124,6 +125,7 @@
       no_tinc_mun: (m, w) => `He reconocido <b>${m}</b>, pero no tengo datos de «${w}» por municipio. Este es su resumen:`,
       fora: (n) => `${n} no es de la provincia de Girona. Esta web solo cubre sus 221 municipios.`,
       nucli: (n, m) => `${n} forma parte del municipio de <b>${m}</b>: los datos son de todo el municipio.`,
+      nucli_hab: (n, m, h, a) => `En ${n} viven <b>${h} personas</b> (${a}, Nomenclátor del INE). Forma parte del municipio de <b>${m}</b>: los demás datos son de todo el municipio.`,
       parcial: (w, m) => `He entendido «${w}» como ${m}, el más poblado. ¿Querías decir otro?`,
       rank_sobre: (asc) => `Ranking · de ${asc ? "menos a más" : "más a menos"}`,
       rank_frase: (m, v, asc) => `El valor más ${asc ? "bajo" : "alto"} es el de <b>${m}</b>: <b>${v}</b>.`,
@@ -360,6 +362,18 @@
       [DIC.ALIES[m.nom], window.TERR && TERR.pregunta && TERR.pregunta.alies && TERR.pregunta.alies[m.nom]].filter(Boolean).join("|").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "mun", m }));
     });
     Object.entries(DIC.NUCLIS || {}).forEach(([n, mun]) => { if (mun && perNom[mun]) add(n, { tipus: "mun", m: perNom[mun], nucli: n }); else if (!mun) foraN.push(n); });
+    // Entitats de població del Nomenclàtor (m.nuc): pobles i urbanitzacions de 200 habitants o més amb un nom que no és de cap
+    // municipi ni de cap altra entitat. Només coincidència exacta, i amb majúscula o darrere d'una preposició.
+    {
+      const fets = new Set(ent.map((e) => e.k)), vist = {};
+      D.municipios.forEach((m) => ((m.nuc && m.nuc.l) || []).forEach((x) => {
+        if (x[1] < 200) return;
+        const tk = toks(x[0]), k = clau(tk);
+        if (k.length < 5 || fets.has(k)) return;
+        (vist[k] = vist[k] || []).push([x[0], m]);
+      }));
+      Object.values(vist).forEach((l) => { if (l.length === 1 && norm(l[0][0]) !== norm(l[0][1].nom)) add(l[0][0], { tipus: "mun", m: l[0][1], nucli: l[0][0], auto: true }); });
+    }
     const coms = [...new Set(D.municipios.map((m) => m.comarca))];
     coms.forEach((c) => { add(c, { tipus: "com", c }); (DIC.COM_ALIES[c] || "").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "com", c })); });
     ((window.TERR && window.TERR.pregunta && window.TERR.pregunta.ambit) || ["provincia de girona", "provincia de gerona", "la provincia", "provincia", "comarques gironines", "comarcas gerundenses", "toda la provincia", "tota la provincia", "conjunto de la provincia"]).forEach((p) => add(p, { tipus: "prov" }));
@@ -485,7 +499,7 @@
         ENT.forEach((e) => {
           let sc = 0;
           if (e.k === k) sc = k.length * 2 + 1;
-          else if (buidaIni) return;
+          else if (buidaIni || e.auto) return;
           else if (k.length >= 5 && e.k.length >= 5 && k[0] === e.k[0]) {
             // Aproximat: només si la finestra no és vocabulari de les dades
             const nua = fin.filter((w) => !ART.has(w));
@@ -505,6 +519,10 @@
             if (!(r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase()) || s === 0) return;
           }
           if (e.vocab && !(s > 0 && PREP.has(tk[s - 1]))) return;
+          if (e.auto) {
+            const r = rawTk[s] || "";
+            if (!(r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase()) && !(s > 0 && PREP.has(tk[s - 1]))) return;
+          }
           if (e.tipus === "mun" && (RISC.has(sencer) || (e.parcial && n === 1 && tk.length > 2))) {
             const r = rawTk[s] || "";
             const majus = r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase();
@@ -1387,7 +1405,10 @@
     let html = "";
     const capM = (x) => x.charAt(0).toUpperCase() + x.slice(1);
     const bonic = (n) => n.replace(/\b([lsd]) (?=[aeiouh])/g, "$1'").split(" ").map((w, k) => { const a = /^([lsd]')(.+)$/.exec(w); if (a) return (k ? a[1] : a[1].toUpperCase()) + capM(a[2]); return k && /^(de|del|la|les|el|els|i)$/.test(w) ? w : capM(w); }).join(" ");
-    const nuclis = q.nuclis.filter(([n, m]) => !norm(nomMun(m)).startsWith(norm(n))).map(([n, m]) => `<p class="pq-avis">${tx("nucli", esc(bonic(n)), esc(nomMun(m)))}</p>`).join("");
+    // Habitants del nucli segons el Nomenclàtor (m.nuc), si hi és amb el mateix nom (amb article o sense)
+    const sArt = (x) => norm(x).replace(/^(el|la|els|les|l'|los|las|es|sa|ses|s') ?/, "").replace(/[^a-z0-9]/g, "");
+    const habNucli = (n, m) => { const x = ((m.nuc && m.nuc.l) || []).find((e) => sArt(e[0]) === sArt(n)); return x ? [x[0], x[1], m.nuc.a] : null; };
+    const nuclis = q.nuclis.filter(([n, m]) => !norm(nomMun(m)).startsWith(norm(n))).map(([n, m]) => { const h = habNucli(n, m); return `<p class="pq-avis">${h ? tx("nucli_hab", esc(h[0]), esc(nomMun(m)), fmt(h[1]), h[2]) : tx("nucli", esc(bonic(n)), esc(nomMun(m)))}</p>`; }).join("");
     try {
       if (tipus === "broma") html = respBroma(q, raw);
       else if (tipus === "fora") html = `<p class="pq-frase">${esc(tx("fora", q.fora[0]))}</p>` + noEntenc("").replace(/^<p class="pq-frase">.*?<\/p>/, "");

@@ -290,6 +290,70 @@ def _noms():
 
 # ---------------------------------------------------------------------------
 
+PROJ = RAIZ / "data" / "processed" / "ine_cens"
+# Grups d'edat de la projecció (edat inicial del grup de 5 anys -> grup)
+PROJ_EDAT = [(0, 14, "0_14"), (15, 29, "15_29"), (30, 44, "30_44"), (45, 64, "45_64"), (65, 79, "65_79"), (80, 200, "80mes")]
+
+
+def _proj(G, X, M):
+    """Projeccions de població de l'INE (2026-2041): mapa de províncies, evolució i edats del territori."""
+    fn = PROJ / "proj_naix.csv.gz"
+    if not fn.exists():
+        return
+    pn = pd.read_csv(fn, dtype={"ambit": str})
+    pn = pn[pn["Conceptos demógraficos"] == "Población"] if "Conceptos demógraficos" in pn else pn
+    col = "Lugar de nacimiento"
+    pv = pn.pivot_table(index=["ambit", "any"], columns=col, values="valor", aggfunc="sum")
+    a0, a1 = int(pn["any"].min()), int(pn["any"].max())
+    cod = lambda amb: "esp" if amb == "esp" else amb[1:] if amb.startswith("p") else None
+    tot = {(cod(amb), int(a)): r.get("Total") for (amb, a), r in pv.iterrows() if cod(amb)}
+    ext = {(cod(amb), int(a)): r.get("Extranjero") for (amb, a), r in pv.iterrows() if cod(amb)}
+    provs = sorted({c for c, _ in tot if c != "esp"})
+    var = lambda c: _r(100 * (tot[(c, a1)] / tot[(c, a0)] - 1), 1) if tot.get((c, a0)) and tot.get((c, a1)) else None
+    M["proj_var"] = {"any": f"{a0}-{a1}", "dec": 1, "v": {c: var(c) for c in provs if var(c) is not None}, "esp": var("esp")}
+    M["proj_ext"] = {"any": a1, "dec": 1, "v": {c: _r(100 * ext[(c, a1)] / tot[(c, a1)], 1) for c in provs if tot.get((c, a1))}, "esp": _r(100 * ext[("esp", a1)] / tot[("esp", a1)], 1)}
+    fg = PROJ / "proj_grans.csv.gz"
+    if fg.exists():
+        g = pd.read_csv(fg, dtype={"ambit": str})
+        g = g[(g["Semiintervalos de edad"] == "65 y más años") & (g["any"] == a1)]
+        v = {cod(a): _r(x, 1) for a, x in zip(g["ambit"], g["valor"]) if cod(a)}
+        M["proj_65"] = {"any": a1, "dec": 1, "v": {c: x for c, x in v.items() if c != "esp"}, "esp": v.get("esp")}
+    fd = PROJ / "proj_dep.csv.gz"
+    if fd.exists():
+        d = pd.read_csv(fd, dtype={"ambit": str})
+        d = d[d["any"] == a1]
+        v = {cod(a): _r(x, 1) for a, x in zip(d["ambit"], d["valor"]) if cod(a)}
+        M["proj_dep"] = {"any": a1, "dec": 1, "v": {c: x for c, x in v.items() if c != "esp"}, "esp": v.get("esp")}
+    # Territori de la web: la província, la suma de les de l'àmbit o Espanya
+    zs = ["esp"] if ESPANA else AMBITO
+    pt = lambda a: sum(tot.get((z, a)) or 0 for z in zs)
+    anys = sorted({a for _, a in tot})
+    ser_g = [[a, str(a), _r(100 * (pt(a) / pt(a0) - 1), 2)] for a in anys if pt(a0)]
+    ser_e = [[a, str(a), _r(100 * (tot[("esp", a)] / tot[("esp", a0)] - 1), 2)] for a in anys if tot.get(("esp", a))]
+    G["dm_proj"] = {"tipus": "linia", "u": "%", "dec": 1, "zero": True, "noms": "dm_proj", "series": {"esp": ser_e} if ESPANA else {"gi": ser_g, "esp": ser_e}}
+    X["proj"] = {"a0": a0, "a1": a1, "p0": round(pt(a0)), "p1": round(pt(a1)), "var": _r(100 * (pt(a1) / pt(a0) - 1), 1), "var_esp": var("esp"),
+                 "ext0": _r(100 * sum(ext.get((z, a0)) or 0 for z in zs) / pt(a0), 1), "ext1": _r(100 * sum(ext.get((z, a1)) or 0 for z in zs) / pt(a1), 1),
+                 "ncreix": sum(1 for c in provs if (var(c) or 0) > 0), "np": len(provs)}
+    # Per edats: % de cada grup al primer i a l'últim any de la projecció
+    fe = PROJ / "proj_edat.csv.gz"
+    if fe.exists():
+        e = pd.read_csv(fe, dtype={"ambit": str, "edat": str})
+        e = e[(e["sexe"] == "Total") & (e["edat"] != "tot")]
+        e["edat"] = e["edat"].astype(int)
+        amb_e = ["esp"] if ESPANA else ["p" + z for z in AMBITO]
+        e = e[e["ambit"].isin(amb_e)]
+        if len(e):
+            def grups(a):
+                x = e[e["any"] == a]
+                t = x["valor"].sum()
+                return {k: 100 * x[(x["edat"] >= lo) & (x["edat"] <= hi)]["valor"].sum() / t for lo, hi, k in PROJ_EDAT} if t else {}
+            g1, g0 = grups(a1), grups(a0)
+            G["dm_proj_edat"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "cat"], "noms": "dm_pa", "anys": [a1, a0], "any": a1,
+                                 "grups": [{"g": k, "c": "edp:" + k, "gi": _r(g1.get(k)), "cat": _r(g0.get(k))} for _, _, k in PROJ_EDAT]}
+            X["proj"].update({"g65_0": _r(g0.get("65_79", 0) + g0.get("80mes", 0)), "g65_1": _r(g1.get("65_79", 0) + g1.get("80mes", 0)),
+                              "g80_0": _r(g0.get("80mes")), "g80_1": _r(g1.get("80mes")), "g14_0": _r(g0.get("0_14")), "g14_1": _r(g1.get("0_14"))})
+
+
 def construir(salida: pathlib.Path) -> dict:
     res = {"abs": {}, "abs_meta": {}}
     if not (DIR / "ine.json").exists():
@@ -450,7 +514,12 @@ def construir(salida: pathlib.Path) -> dict:
             if pc:
                 caus[c] = {"pct": pc, "taxa": tx}
         M["causes"] = {"any": anyc, "caps": caus}
-    # 10. Cifras de los nombres
+    # 10. Proyecciones de población del INE (fuente ine_cens)
+    try:
+        _proj(G, X, M)
+    except Exception as e:  # noqa: BLE001
+        print("demografia: projeccions ERROR", type(e).__name__, e)
+    # 11. Cifras de los nombres
     noms = None if ESPANA else _noms()
     out = {"generat": dt.date.today().isoformat(), "x": X, "g": G, "mapa": M, "noms": noms}
     salida.mkdir(parents=True, exist_ok=True)
