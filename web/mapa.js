@@ -20,6 +20,12 @@
   const EU = { f: eur, c: (v) => fmt(v) };
   const A = (k) => (x) => (x && x[k] != null ? x[k] : null);
   const X = (k) => (m) => (m.x && m.x[k] != null ? m.x[k] : null);
+  const OFB = (k) => (m, a) => (a != null && m.ofb && m.ofb[k] && m.ofb[k][a] != null ? m.ofb[k][a] : null);
+  const ofbProv = (a, perHab) => { let n = 0, p = 0, k = 0; (D.municipios || []).forEach((m) => { const v = OFB("n")(m, a); if (v != null) { n += v; k++; const h = OFB("h")(m, a); if (h) p += (v / h) * 10000; } }); return !k ? null : perHab ? (p ? (n / p) * 10000 : null) : n; };
+  const ofbData = () => { const x = D.anys && D.anys.ofb_data; if (!x) return { ca: "", es: "" }; const [y, mm, dd] = x.split("-"); return { ca: `${+dd}/${+mm}/${y}`, es: `${+dd}/${+mm}/${y}` }; };
+  const NOTA_OFB = { get ca() { return `Banc d'Espanya, Registre d'oficines d'entitats supervisades: oficines operatives d'entitats de crèdit (bancs, cooperatives de crèdit i sucursals d'entitats estrangeres), sense les de representació. Cada any, la dada del 31 de desembre; l'últim, la del ${ofbData().ca}. Per habitant, amb el padró de l'INE.`; }, get es() { return `Banco de España, Registro de oficinas de entidades supervisadas: oficinas operativas de entidades de crédito (bancos, cooperativas de crédito y sucursales de entidades extranjeras), sin las de representación. Cada año, el dato del 31 de diciembre; el último, el del ${ofbData().es}. Por habitante, con el padrón del INE.`; } };
+  const NOTA_OFB_DIF = { get ca() { return `${NOTA_OFB.ca} Oficines obertes el ${ofbData().ca} menys les del 31 de desembre del ${D.anys && D.anys.ofb_0}: en negatiu, les que s'han tancat.`; }, get es() { return `${NOTA_OFB.es} Oficinas abiertas el ${ofbData().es} menos las del 31 de diciembre de ${D.anys && D.anys.ofb_0}: en negativo, las que se han cerrado.`; } };
+  const NOTA_OFB_VAR = { get ca() { return `${NOTA_OFB_DIF.ca} Només municipis amb 3 oficines o més el primer any.`; }, get es() { return `${NOTA_OFB_DIF.es} Solo municipios con 3 oficinas o más el primer año.`; } };
   const S = (k) => (x) => (x[k] != null ? x[k] : null);
   const suma = (o, anys) => anys.reduce((s, a) => s + (o && o[a] != null ? o[a] : NaN), 0);
   const ANYS5 = ["2021", "2022", "2023", "2024", "2025"];
@@ -1506,7 +1512,18 @@
     { id: "co2_transport", tema: "ene", ca: ["CO₂ del transport", "Emissions de CO₂ del transport per habitant (tones/any)"], es: ["CO₂ del transporte", "Emisiones de CO₂ del transporte por habitante (toneladas/año)"], a: "co2", v: X("co2_transport"), nota: NX, ...N1 },
     { id: "co2_residencial", tema: "ene", ca: ["CO₂ de les llars", "Emissions de CO₂ dels habitatges per habitant (tones/any)"], es: ["CO₂ de los hogares", "Emisiones de CO₂ de las viviendas por habitante (toneladas/año)"], a: "co2", v: X("co2_residencial"), nota: NX, ...N2 },
     { id: "gas", tema: "ene", ca: ["Consum de gas", "Consum de gas natural per habitant (kWh)"], es: ["Consumo de gas", "Consumo de gas natural por habitante (kWh)"], a: "gas", v: X("gas"), nota: { ca: "Xifra. Només municipis amb xarxa de gas i dades publicades.", es: "Xifra. Solo municipios con red de gas y datos publicados." }, ...N0 },
-    { id: "bancs", tema: "ter", ca: ["Oficines bancàries", "Oficines de bancs i caixes per 10.000 habitants"], es: ["Oficinas bancarias", "Oficinas de bancos y cajas por 10.000 habitantes"], a: "bancs", v: X("bancs"), nota: { ca: "Banc d'Espanya, via Xifra.", es: "Banco de España, vía Xifra." }, ...N1 },
+    // Oficinas bancarias (Banco de España, registro de oficinas): m.ofb = {n, h, e: {año: v}, dif, var: {último año: v}, ent}
+    { id: "bancs", tema: "ter", ca: ["Oficines bancàries", "Oficines de bancs i caixes per 10.000 habitants"], es: ["Oficinas bancarias", "Oficinas de bancos y cajas por 10.000 habitantes"], a: "ofb", sumable: false,
+      v: (m) => (m.ofb ? OFB("h")(m, D.anys && D.anys.ofb) : X("bancs")(m)), t: (m, a) => (m.ofb ? OFB("h")(m, a) : null), pv: (a) => ofbProv(a, true),
+      ref: () => { const r = (D.ref || {}).bancs || {}; return { cat: r.cat, esp: r.esp }; }, nota: NOTA_OFB, ...N1 },
+    { id: "ofb_n", tema: "ter", ca: ["Nombre d'oficines bancàries", "Oficines de bancs i caixes obertes al municipi"], es: ["Número de oficinas bancarias", "Oficinas de bancos y cajas abiertas en el municipio"], a: "ofb", sumable: true, buit: () => !(D.anys && D.anys.ofb),
+      v: (m) => OFB("n")(m, D.anys && D.anys.ofb), t: OFB("n"), pv: (a) => ofbProv(a, false), nota: NOTA_OFB, ...N0 },
+    { id: "ofb_dif", tema: "ter", ca: ["Oficines tancades", "Oficines bancàries obertes ara menys les que hi havia el primer any de la sèrie"], es: ["Oficinas cerradas", "Oficinas bancarias abiertas ahora menos las que había el primer año de la serie"], a: "ofb", sumable: true, buit: () => !(D.anys && D.anys.ofb),
+      v: (m) => OFB("dif")(m, D.anys && D.anys.ofb), nota: NOTA_OFB_DIF, f: (v) => `${v > 0 ? "+" : ""}${fmt(v)}`, c: (v) => `${v > 0 ? "+" : ""}${fmt(v)}` },
+    { id: "ofb_var", tema: "ter", ca: ["Oficines bancàries: variació", "Variació del nombre d'oficines bancàries des del primer any de la sèrie (%)"], es: ["Oficinas bancarias: variación", "Variación del número de oficinas bancarias desde el primer año de la serie (%)"], a: "ofb", sumable: false, buit: () => !(D.anys && D.anys.ofb),
+      v: (m) => OFB("var")(m, D.anys && D.anys.ofb), nota: NOTA_OFB_VAR, f: (v) => pct(v, 1, true), c: (v) => pct(v, 0, true) },
+    { id: "ofb_e", tema: "ter", ca: ["Entitats amb oficina", "Bancs i caixes diferents amb oficina al municipi"], es: ["Entidades con oficina", "Bancos y cajas distintos con oficina en el municipio"], a: "ofb", sumable: false, buit: () => !(D.anys && D.anys.ofb),
+      v: (m) => OFB("e")(m, D.anys && D.anys.ofb), t: OFB("e"), nota: NOTA_OFB, ...N0 },
     { id: "biblio", tema: "cul", ca: ["Biblioteques", "Biblioteques per 10.000 habitants"], es: ["Bibliotecas", "Bibliotecas por 10.000 habitantes"], a: "biblio", v: X("biblio"), nota: NX, ...N1 },
     { id: "museus", sumable: false, tema: "cul", ca: ["Museus", "Museus i col·leccions"], es: ["Museos", "Museos y colecciones"], a: "museus", v: X("museus"), nota: NX, ...N0 },
     { id: "explotacions", tema: "ter", ca: ["Explotacions agràries", "Explotacions agràries per 1.000 habitants"], es: ["Explotaciones agrarias", "Explotaciones agrarias por 1.000 habitantes"], a: "explotacions", v: X("explotacions"), nota: { ca: "Cens agrari 2020 (INE), via Xifra.", es: "Censo agrario 2020 (INE), vía Xifra." }, ...N1 },
@@ -1725,6 +1742,7 @@
       if (i.tema === "com") D.municipios.forEach((m) => Object.values(m.com || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (/^cad(_|$)/.test(i.a || "")) D.municipios.forEach((m) => Object.values(m.cad || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (i.a === "sol") D.municipios.forEach((m) => Object.values(m.sol || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
+      if (i.a === "ofb") D.municipios.forEach((m) => Object.keys((m.ofb || {}).n || {}).forEach((a) => tots.add(a)));
       if (i.a === "irpf") D.municipios.forEach((m) => Object.values(m.irpf || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (i.a === "ats") D.municipios.forEach((m) => Object.values(m.ats || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));
       if (/^hb_/.test(i.a || "")) D.municipios.forEach((m) => Object.values(m.hb || {}).forEach((o) => Object.keys(o).forEach((a) => tots.add(a))));

@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-16 17:52 UTC
+Última ejecución: 2026-12-16 20:11 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -80,24 +80,14 @@
 | afiliats_ss — Seguretat Social, afiliats a l'últim dia del mes per municipi, règim i sector | ok | 2026-12-14 21:39 | 2026-12-14 21:39 | mensual |
 | centres_es — Ministeri d'Educació, Registre estatal de centres docents no universitaris | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | mensual |
 | estudis_cens — INE, cens anual de població: nivell d'estudis per municipi i secció censal | ok | 2026-12-16 10:29 | 2026-12-16 10:29 | anual |
+| oficines_banc — Banco de España, registre d'oficines: oficines bancàries per municipi | ok | 2026-12-16 19:58 | 2026-12-16 19:58 | trimestral |
 
 ## Detalle de la última ejecución
 
-### carburants: error (2381 s)
+### oficines_banc: ok (762 s)
 
 ```
-Traceback (most recent call last):
-  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 291, in main
-    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
-    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
-    return _json_sede(url, intents)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
-curl: (22) The requested URL returned error: 503
-curl: (22) Th
+Oficinas BdE: 47 fechas (2015-03-31–2026-09-30), nuevas 47; última: 16777 oficinas en España, 94 municipios del ámbito con oficina
 
+Novetat: nou
 ```

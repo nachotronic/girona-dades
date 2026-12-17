@@ -3756,6 +3756,14 @@ def main():
             print(f"centres_es: {len(rc)} centros en {len(per)} municipios; " + ", ".join(f"{k} {int(rc[k].sum())}" for k in ["inf", *TIPUS]) + f"; sin tipo {int((g == '').sum())}")
     except Exception as e:  # noqa: BLE001
         print("AVISO centres_es:", e)
+    # Oficinas bancarias por municipio (Banco de España, registro de oficinas): mapa (tema «ter»), ficha y «La provincia»
+    import oficines_web
+    ofw = _seg(lambda: oficines_web.construir([m["ine"] for m in municipios]), {"mun": {}, "anys": {}, "ref": {}, "prov": {}, "resum": "sin datos"})
+    print("oficines_banc:", ofw["resum"])
+    for m in municipios:
+        if m["ine"] in ofw["mun"]:
+            m["ofb"] = ofw["mun"][m["ine"]]
+    anys_extra.update(ofw["anys"])
     # Sol y potencial fotovoltaico (PVGIS por sección censal): tema «ene», bloque de la ficha y gráficos en la sección Energia
     import insolacio_web
     try:
@@ -3967,6 +3975,8 @@ def main():
     euw = _seg(eurostat_web.construir, {"prov": {}, "x": {}, "noms": {}, "resum": "sin datos"})
     print("eurostat:", euw["resum"])
     refs = referencias()
+    for k, v in ofw["ref"].items():
+        refs.setdefault(k, {}).update(v)
     for k, v in refs_emex.items():
         refs.setdefault(k, {}).update(v)
     for k, v in refs_ed.items():
@@ -3995,7 +4005,7 @@ def main():
         refs.setdefault("lloguer", {})["gi"] = prov_alq[max(prov_alq)]
     datos = {
         "generado": dt.date.today().isoformat(),
-        "arees": zones, "ref": refs, "prov": prov_territori({**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"], **bkw["prov"], **psw["prov"], **snw["prov"], **cvw["prov"], **sbw["prov"]}), "salut": {**salut_series(), **hpw["salut"]}, "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
+        "arees": zones, "ref": refs, "prov": prov_territori({**provincia_series(), **educacio_series(), **prov_en, **universitaris_series(), **prov_nac, **esperanca_series(), **jw["prov"], **prov_sol, **aw["prov"], **({"bomb_mes": BOMB_MES} if BOMB_MES else {}), **cadastre_prov(refs_cad, any_cad, usos_cad_ref, tit_cad), **hw["prov"], **trw["prov"], **icw["prov"], **pmw["prov"], **cuw["prov"], **mtw["prov"], **inw["prov"], **bkw["prov"], **ofw["prov"], **psw["prov"], **snw["prov"], **cvw["prov"], **sbw["prov"]}), "salut": {**salut_series(), **hpw["salut"]}, "pres_noms": noms_pres, "paisos": paisos, "paisos_ordre": paisos_ordre,
         "anys": {**anys_extra, **hw["anys"], **({"trib": any_trib} if any_trib else {}), **({"trib_coef": max(y for x in trib.values() for y in x.get("ibi_coef", {}))} if any(x.get("ibi_coef") for x in trib.values()) else {}), **({"veh": any_veh} if any_veh else {}), **({"sol": any_sol} if any_sol else {}), **({"irpf": aw["any"]} if aw["any"] else {}), **({"com": any_com} if any_com else {}), **({"cad": any_cad} if any_cad else {}), **anys_cd, **({"cad_vm2": cad_districtes()[3], "cad_ibi": max(refs_cad.get("ibi_rec") or {0: 0}) or None} if any_cad else {})},
         "acc_ref": trw["refs"], "cul_ref": cuw["refs"], "xm_ref": xmw["refs"], "xm": xmw["prov"], "amb_ref": maw["refs"], "en_ref": enw["refs"], "est_ref": est_ref or None, "dp_ref": dpw["refs"], "dp": {"prov": {**dpw["prov"], **plw["dp"], **acw["dp"]}, "x": dpw["xifres"]}, "soc_ref": sow["refs"], "soc": {"prov": sow["prov"], "x": sow["xifres"]}, "eu": {"prov": euw["prov"], "x": euw["x"], "noms": euw["noms"]} if euw["prov"] else None, "mc_ref": mcw["refs"], "mort": {"prov": mcw["prov"], "x": mcw["xifres"]} if mcw["prov"] else None, "en": {"prov": enw["prov"], "x": enw["xifres"]}, "ins": {"prov": iw["prov"], "x": iw["xifres"]} if iw["mun"] else None, "ic": {"ref": inw["refs"], "x": inw["xifres"]} if inw["refs"] else None, "aig": {"prov": agw["prov"], "x": agw["xifres"], "ref": agw["refs"], **({"esc_avanc": 1} if agw["anys"].get("esc_avanc") else {})} if agw["mun"] else None, "inu": {"prov": nw["prov"], "x": nw["xifres"]} if nw["mun"] else None, "bany": {"prov": bw["prov"], "x": bw["xifres"]} if bw["pb"] else None, "ri": {"prov": riw["prov"], "x": riw["xifres"]} if riw["mun"] else None, "gb": {"prov": gbw["prov"], "x": gbw["xifres"], "noms": gbw["noms"]} if gbw["mun"] else None, "sor": {"prov": srw["prov"], "x": srw["xifres"], "ref": srw["refs"]} if srw["mun"] else None, "ua": {"z": uaw["zones"], "n": uaw["n"]} if uaw["mun"] else None, "amb": {"prov": maw["prov"], **({"emb": maw["emb"]} if maw.get("emb") else {}), **({"zqa": maw["zqa_info"]} if maw.get("zqa_info") else {})}, "trib_ref": refs_trib, "veh_ref": refs_veh, "ats_ref": refs_ats, "sol_ref": refs_sol, "irpf_ref": aw["refs"], "cad_ref": refs_cad, "hb_ref": hw["refs"], "cad_u_ref": usos_cad_ref, "cad_t_ref": {k[1:]: v for k, v in tit_cad.items() if k.startswith("_")}, "com_ref": refs_com, "sol_mes": mes_sol, "tur": tw["prov"], "tur_ref": tw["refs"], "mob": {"ref": mw["ref"], "s": mw["seccio"], "min_n": mobilitat_web.MIN_N} if mw["any"] else None,
         "provincia": {
