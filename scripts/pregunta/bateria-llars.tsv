@@ -1,0 +1,14 @@
+# Lloc de naixement (cens anual), tinença i superfície (cens 2021) i projecció de llars de l'INE
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+nacidos en el mismo municipio en Olot	ic_nx_mun	Olot	mun
+nacidos en el extranjero por seccion en Salt	ic_nx_ext|nascuts_estr	Salt	mun|sec
+nascuts a la resta d'Espanya a Figueres	ic_nx_resp|xm_naix_esp	Figueres	mun
+cuántos hogares habrá	graf:llars_proj		graf
+quantes llars hi haurà	graf:llars_proj		graf
+hogares más pequeños	graf:llars_mida		graf
+propiedad o alquiler en la provincia	graf:viv_tin		graf
+cómo son de grandes las casas	graf:viv_sup		graf
+alquiler según el tamaño del municipio	graf:viv_mida		graf
+países de nacimiento de los residentes	graf:nx_paisos		graf
+dónde ha nacido la gente	graf:nx_orig		graf
+viviendas de alquiler según el censo en Girona	lloguer_pct	Girona	mun

@@ -24,6 +24,13 @@ github.com/es-ine/mcp, que fa servir la mateixa API Tempus):
 - Proyecciones de Población (PROP, 326), projecció a curt termini 2026-2041 per província: població per lloc de naixement
     (36725), proporció de gent gran (36752), taxa de dependència (36754) de totes les províncies -> proj_*.csv.gz;
     i per edat i sexe (36726) de les províncies de l'àmbit i d'Espanya -> proj_edat.csv.gz
+- Proyección de Hogares (PROH, 70), 54562: llars per mida (1, 2, 3, 4 i més persones) i mida mitjana de totes les
+    províncies, 2026-2041 -> proj_llars.csv.gz
+- Censo de Población y Viviendas 2021: règim de tinença (59523) i superfície útil (59522) de les 52 províncies i per mida
+    de municipi; i dels 151 municipis grans (59529, 59528). Per secció ja no es publiquen.
+- Censo de Población anual (463), taules per província amb municipis i seccions, 2021-: població per lloc de naixement
+    (Espanya/estranger), per país de naixement (principals països) i per relació entre el lloc de naixement i el de
+    residència (CSV jaxiT3) -> naix.csv.gz i naix_paisos.csv.gz
 
 Es baixa cada taula sencera (API Tempus amb metadades) i es guarden, en llarg, només les files del municipi, la província,
 Catalunya i el total nacional, amb totes les dimensions de la taula. La forma final la fa scripts/ine_cens_web.py.
@@ -61,14 +68,19 @@ TAULES = {
     "proj_naix": 36725,
     "proj_grans": 36752,
     "proj_dep": 36754,
+    "proj_llars": 54562,
+    "cv_tinenca_prov": 59523,
+    "cv_superf_prov": 59522,
+    "cv_tinenca_mun": 59529,
+    "cv_superf_mun": 59528,
 }
 # Quants anys es baixen de cada taula (per defecte, 30) i filtres de l'API (tv)
-NULT = {"proj_naix": 20, "proj_grans": 20, "proj_dep": 20, "cv_tipus": 1, "cv_consum": 1, "mig_mun": 10, "mat_dif": 50, "mat_h": 50, "mat_m": 50, "mat_ext": 50}
+NULT = {"proj_llars": 20, "cv_tinenca_prov": 1, "cv_superf_prov": 1, "cv_tinenca_mun": 1, "cv_superf_mun": 1, "proj_naix": 20, "proj_grans": 20, "proj_dep": 20, "cv_tipus": 1, "cv_consum": 1, "mig_mun": 10, "mat_dif": 50, "mat_h": 50, "mat_m": 50, "mat_ext": 50}
 FILTRE = {"mig_mun": "18:451"}
 # Taules de les quals es guarden totes les províncies (per comparar-les), no només les de l'àmbit
-TOTES_PROV = {"pib_pc", "pib_vab", "proj_naix", "proj_grans", "proj_dep"}
+TOTES_PROV = {"pib_pc", "pib_vab", "proj_naix", "proj_grans", "proj_dep", "proj_llars", "cv_tinenca_prov", "cv_superf_prov"}
 # Taules del cens 2021 sense any a les dades
-ANY_FIX = {"cv_tipus": 2021, "cv_consum": 2021}
+ANY_FIX = {"cv_tipus": 2021, "cv_consum": 2021, "cv_tinenca_prov": 2021, "cv_superf_prov": 2021, "cv_tinenca_mun": 2021, "cv_superf_mun": 2021}
 
 
 def _dades(ident: int, nult: int, tv: str | None = None) -> list:
@@ -230,6 +242,116 @@ def _proj_edat() -> str:
     return f"proj_edat (36726): {len(df)} files, {df['ambit'].nunique()} àmbits, anys {df['any'].min()}-{df['any'].max()}"
 
 
+CSV = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{}.csv"
+NAIX = {
+    "naix": "Población por sexo y país de nacimiento (España/extranjero)",
+    "rel": "Población por sexo y relación entre lugar de nacimiento y lugar de residencia",
+    "pais": "Población por sexo y país de nacimiento (principales países)",
+}
+NAIX_COL = {
+    "Total": "tot", "España": "esp", "Extranjero": "ext",
+    "Mismo municipio al de residencia": "r_mun", "Distinto municipio de la misma provincia": "r_prov",
+    "Distinta provincia de la misma comunidad": "r_ccaa", "Distinta comunidad": "r_esp",
+    "Nacido en el extranjero o en antiguos territorios españoles": "r_ext",
+}
+
+
+def _taules_naix(sal) -> dict:
+    """Id de la taula de cada província per a cada clau de NAIX (amb memòria cau: els ids no canvien)."""
+    import json
+    from .ambito import PROVINCIAS
+    cache = sal / "taules_naix.json"
+    ids = json.loads(cache.read_text()) if cache.exists() else {}
+    if all(all(p in ids.get(k, {}) for p in PROVINCIAS) for k in NAIX):
+        return ids
+    noms = {v: k for k, v in NAIX.items()}
+    for t in get(f"{API}/TABLAS_OPERACION/463", timeout=120).json():
+        k = noms.get(t["Nombre"].strip())
+        if not k or t["Id"] in ids.get(k, {}).values():
+            continue
+        try:
+            g = get(f"{API}/GRUPOS_TABLA/{t['Id']}", pausa=0.1).json()
+            v = get(f"{API}/VALORES_GRUPOSTABLA/{t['Id']}/{g[0]['Id']}", pausa=0.1).json()
+        except Exception:  # noqa: BLE001
+            continue
+        provs = [x["Codigo"] for x in v if x.get("FK_Variable") == 115]
+        if len(provs) == 1:
+            ids.setdefault(k, {})[provs[0]] = t["Id"]
+    cache.write_text(json.dumps(ids, indent=1, sort_keys=True))
+    return ids
+
+
+def _csv_naix(ident: int) -> pd.DataFrame:
+    r = get(CSV.format(ident), params={"nocab": 1}, timeout=600)
+    df = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig")
+    df.columns = ["prov", "mun", "secc", "sexe", "cat", "any", "valor"]
+    df = df[df["sexe"] == "Total"]
+    df["codi"] = df["secc"].fillna(df["mun"]).fillna(df["prov"]).str.split(" ").str[0]
+    df["valor"] = pd.to_numeric(df["valor"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+    df["any"] = df["any"].astype(int)
+    df = df.dropna(subset=["valor"])
+    # Fora de l'àmbit només la fila de la província (referències)
+    if not ESPANA:
+        df = df[(df["codi"].str.len() == 2) | df["codi"].str[:2].isin(AMBITO)]
+    return df[["codi", "any", "cat", "valor"]]
+
+
+def _naix() -> str:
+    """Lloc de naixement per província, municipi i secció (cens anual). Es baixen les 52 províncies per tenir-ne les
+    referències; els municipis i seccions, només els de l'àmbit."""
+    from .ambito import PROVINCIAS
+    sal = carpeta("ine_cens")
+    ids = _taules_naix(sal)
+    parts, paisos, errs = [], [], []
+    for p in PROVINCIAS:
+        ample = []
+        for k in ("naix", "rel"):
+            ident = ids.get(k, {}).get(p)
+            if not ident:
+                errs.append(f"{k} {p}: sense taula")
+                continue
+            try:
+                d = _csv_naix(ident)
+                d = d[d["cat"].isin(NAIX_COL) & ~((k == "rel") & (d["cat"] == "Total"))]
+                ample.append(d)
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"{k} {p} ({ident}): {type(e).__name__}: {str(e)[:120]}")
+        if ample:
+            d = pd.concat(ample)
+            d["cat"] = d["cat"].map(NAIX_COL)
+            parts.append(d.pivot_table(index=["codi", "any"], columns="cat", values="valor", aggfunc="first").reset_index())
+        ident = ids.get("pais", {}).get(p)
+        if ident and (ESPANA or p in AMBITO):
+            try:
+                d = _csv_naix(ident)
+                d = d[~d["cat"].isin(["Total", "España"])]
+                # Seccions: només l'últim any (si no, a Espanya són milions de files)
+                d = d[(d["codi"].str.len() < 10) | (d["any"] == d["any"].max())]
+                paisos.append(d.rename(columns={"cat": "pais"}))
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"pais {p} ({ident}): {type(e).__name__}: {str(e)[:120]}")
+    if not parts:
+        raise ValueError(f"naix: sense dades {errs[:5]}")
+    df = pd.concat(parts, ignore_index=True)
+    cols = ["tot", "esp", "ext", "r_mun", "r_prov", "r_ccaa", "r_esp", "r_ext"]
+    for c in cols:
+        if c not in df.columns:
+            df[c] = pd.NA
+        df[c] = df[c].round(0).astype("Int64")
+    df = df[["codi", "any", *cols]].drop_duplicates(["codi", "any"])
+    df.to_csv(sal / "naix.csv.gz", index=False)
+    txt = (f"naix: {len(df)} files, anys {df['any'].min()}-{df['any'].max()}, {df.loc[df['codi'].str.len() == 2, 'codi'].nunique()} províncies, "
+           f"{df.loc[df['codi'].str.len() == 5, 'codi'].nunique()} municipis, {df.loc[df['codi'].str.len() == 10, 'codi'].nunique()} seccions")
+    if paisos:
+        dp = pd.concat(paisos, ignore_index=True)
+        dp["valor"] = dp["valor"].round(0).astype(int)
+        dp.to_csv(sal / "naix_paisos.csv.gz", index=False)
+        txt += f"; països: {len(dp)} files, {dp['pais'].nunique()} categories"
+    if errs:
+        txt += "; ERROR " + "; ".join(errs[:6])
+    return txt
+
+
 def ejecutar() -> str:
     sal = carpeta("ine_cens")
     lineas = []
@@ -244,7 +366,7 @@ def ejecutar() -> str:
         except Exception as e:  # noqa: BLE001
             lineas.append(f"{clau} ({ident}): ERROR {type(e).__name__}: {str(e)[:300]}")
             lineas.append(f"  metadades de la primera sèrie: {str(_MOSTRA)[:400]}")
-    for f in (_nomenclator, _proj_edat):
+    for f in (_nomenclator, _proj_edat, _naix):
         try:
             lineas.append(f())
         except Exception as e:  # noqa: BLE001

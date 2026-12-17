@@ -1571,6 +1571,10 @@ def prov_espanya(prov: dict) -> dict:
     """
     res = {}
     for k, sp in prov.items():
+        if isinstance(sp, dict) and sp.get("tots"):
+            # Gràfics que ja es fan per a tot Espanya (sèries per anys o un sol valor d'Espanya): tal com són
+            res[k] = {x: y for x, y in sp.items() if x != "tots"}
+            continue
         if k in PROV_NOMES_GIRONA or not isinstance(sp, dict) or sp.get("noms"):
             continue
         sp = dict(sp)
@@ -3790,11 +3794,11 @@ def main():
         print("ine_cens:", inw["resum"])
     except Exception as e:  # noqa: BLE001 - la web se publica igual sin estos datos
         print("ine_cens: ERROR", type(e).__name__, e)
-        inw = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}, "nuclis": {}}
+        inw = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}, "nuclis": {}, "sec": {}}
     for m in municipios:
         if m["ine"] in inw["mun"]:
             m["ic"] = inw["mun"][m["ine"]]
-    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens", "cv", "mig", "nom")})
+    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens", "cv", "mig", "nom", "nx")})
     # Nomenclátor: entitats singulars de cada municipi (fitxa)
     nuc = (inw.get("nuclis") or {})
     for m in municipios:
@@ -4040,6 +4044,8 @@ def main():
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     print(f"{SALIDA}: {SALIDA.stat().st_size // 1024} KB, {len(municipios)} municipios")
     sec = secciones()
+    for cusec, x in (inw.get("sec") or {}).items():
+        sec.setdefault(cusec, {}).update(x)
     for cusec, x in ed_sec.items():
         sec.setdefault(cusec, {}).update(x)
     for cusec, x in hw["sec"].items():
