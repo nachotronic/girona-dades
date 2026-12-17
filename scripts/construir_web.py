@@ -3782,11 +3782,16 @@ def main():
         print("ine_cens:", inw["resum"])
     except Exception as e:  # noqa: BLE001 - la web se publica igual sin estos datos
         print("ine_cens: ERROR", type(e).__name__, e)
-        inw = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}}
+        inw = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}, "nuclis": {}}
     for m in municipios:
         if m["ine"] in inw["mun"]:
             m["ic"] = inw["mun"][m["ine"]]
-    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens", "cv", "mig")})
+    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens", "cv", "mig", "nom")})
+    # Nomenclátor: entitats singulars de cada municipi (fitxa)
+    nuc = (inw.get("nuclis") or {})
+    for m in municipios:
+        if m["ine"] in (nuc.get("llista") or {}):
+            m["nuc"] = {"a": nuc["any"], "a0": nuc.get("any0"), "l": nuc["llista"][m["ine"]]}
     # Sense l'EMEX (tot Espanya), els habitatges no principals del cens 2021 surten de l'INE
     for m in municipios:
         np_ = ((m.get("ic") or {}).get("cv_np") or {}).get("2021")

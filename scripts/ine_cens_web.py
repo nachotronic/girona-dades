@@ -83,8 +83,93 @@ def _poblacio() -> dict:
     return out
 
 
+PART = {"de", "del", "dels", "la", "las", "les", "los", "el", "els", "i", "y", "en", "a", "o", "d", "l", "da", "do", "das", "dos", "das", "e"}
+
+
+def nom_nucli(n: str) -> str:
+    """«FAR D'EMPORDÀ (EL)» -> «el Far d'Empordà»; «*DISEMINADO* X» -> «Disseminat»."""
+    n = re.sub(r"\s+", " ", str(n)).strip()
+    art = None
+    m = re.match(r"^(.*) \((EL|LA|ELS|LES|L'|LOS|LAS|O|A|OS|AS|SA|ES|SES|S')\)$", n)
+    if m:
+        n, art = m.group(1), m.group(2)
+    def cap(w, prim):
+        if not w:
+            return w
+        lw = w.lower()
+        # d'Empordà, l'Escala
+        m_ = re.match(r"^([dl])'(.+)$", lw)
+        if m_:
+            return (m_.group(1).upper() if prim else m_.group(1)) + "'" + cap(m_.group(2), True)
+        if not prim and lw in PART:
+            return lw
+        return "-".join(x[:1].upper() + x[1:] for x in lw.split("-"))
+    ws = n.split(" ")
+    out = " ".join(cap(w, i == 0) for i, w in enumerate(ws))
+    if art:
+        a = art.lower()
+        out = (a + out) if a.endswith("'") else f"{a} {out}"
+        out = out[:1].upper() + out[1:]
+    return out
+
+
+def _nomen(noms: dict, posa, res):
+    """Nomenclátor: nombre d'entitats singulars, població disseminada i fora del nucli principal; llista d'entitats."""
+    f = P / "nomen.csv.gz"
+    if not f.exists():
+        return {}
+    df = pd.read_csv(f, dtype={"ine": str, "codi": str})
+    df = df[df["ine"].isin(noms)]
+    if not len(df):
+        return {}
+    anys = sorted(df["any"].unique().tolist())
+    ua = max(anys)
+    df["nv"] = df["codi"].str[4:]
+    tot = df[df["codi"] == "000000"].set_index(["ine", "any"])["pob"]
+    es_ = df[(df["nv"] == "00") & (df["codi"].str[2:4] != "00")]
+    nuc = df[~df["nv"].isin(["00", "99"])]
+    dis = df[df["nv"] == "99"].groupby(["ine", "any"])["pob"].sum()
+    gran = nuc.groupby(["ine", "any"])["pob"].max()
+    nent = es_[es_["pob"] > 0].groupby(["ine", "any"]).size()
+    sumes = {}
+    for (ine, a), t in tot.items():
+        if not t or t <= 0:
+            continue
+        posa(ine, "nom_ent", a, int(nent.get((ine, a), 0)), 0)
+        posa(ine, "nom_dis", a, dis.get((ine, a), 0) / t * 100)
+        posa(ine, "nom_fora", a, (1 - gran.get((ine, a), 0) / t) * 100)
+        s_ = sumes.setdefault(a, [0, 0, 0])
+        s_[0] += t
+        s_[1] += dis.get((ine, a), 0)
+        s_[2] += t - gran.get((ine, a), 0)
+    for a, (t, d, fo) in sumes.items():
+        R = res["refs"]
+        R.setdefault("nom_dis", {})[str(a)] = {"gi": round(d / t * 100, 1)}
+        R.setdefault("nom_fora", {})[str(a)] = {"gi": round(fo / t * 100, 1)}
+    res["anys"]["nom"] = int(ua)
+    # Llista d'entitats singulars de cada municipi: [nom, població, població fa 10 anys, % 65+, % estrangers]
+    a0 = ua - 10 if (ua - 10) in anys else None
+    ant = es_[es_["any"] == a0].set_index(["ine", "codi"])["pob"] if a0 else pd.Series(dtype=float)
+    llista = {}
+    for _, r in es_[es_["any"] == ua].iterrows():
+        p_ = int(r["pob"])
+        pa = ant.get((r["ine"], r["codi"])) if a0 else None
+        e65 = r.get("e65")
+        ext = r.get("ext")
+        llista.setdefault(r["ine"], []).append([nom_nucli(r["nom"]), p_, None if pa is None or pa != pa else int(pa),
+                                               None if e65 != e65 or e65 is None or not p_ else round(e65 / p_ * 100),
+                                               None if ext != ext or ext is None or not p_ else round(ext / p_ * 100)])
+    for ine in llista:
+        llista[ine].sort(key=lambda x: -x[1])
+    n_ent = sum(len(v) for v in llista.values())
+    res["xifres"].update({"nom_any": int(ua), "nom_any0": a0, "nom_n": n_ent,
+                          "nom_dis": (res["refs"].get("nom_dis") or {}).get(str(ua), {}).get("gi"),
+                          "nom_fora": (res["refs"].get("nom_fora") or {}).get(str(ua), {}).get("gi")})
+    return {"any": int(ua), "any0": a0, "llista": llista}
+
+
 def construir(municipios) -> dict:
-    res = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}, "resum": "sense dades"}
+    res = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}, "nuclis": {}, "resum": "sense dades"}
     noms = {m["ine"]: _nom(m["nom"]) for m in municipios}
     mun, R = res["mun"], res["refs"]
 
@@ -101,6 +186,9 @@ def construir(municipios) -> dict:
     def serie(k, z):
         o = R.get(k) or {}
         return [[int(a), a, o[a][z]] for a in sorted(o) if o[a].get(z) is not None]
+
+    # ---------- Nomenclátor: nuclis i disseminats ----------
+    res["nuclis"] = _nomen(noms, posa, res)
 
     # ---------- IPVA: índex de preus del lloguer (IRPF) ----------
     im, ip = _llegeix("ipva_mun"), _llegeix("ipva_prov")
@@ -458,7 +546,8 @@ def construir(municipios) -> dict:
             if k.endswith("_esp") and X_.get(k[:-4]) is None and k[:-4] not in ("nac", "ipva_var", "ipva_15", "div_taxa"):
                 X_[k[:-4]] = X_[k]
 
-    res["resum"] = (f"{len(mun)} municipis; habitatges buits 2021: {res['xifres'].get('cv_vac')} % ({res['xifres'].get('cv_vac_n')} municipis); "
+    res["resum"] = (f"nomenclàtor {res['anys'].get('nom')}: {res['xifres'].get('nom_n')} entitats, disseminat {res['xifres'].get('nom_dis')} %; "
+                    f"{len(mun)} municipis; habitatges buits 2021: {res['xifres'].get('cv_vac')} % ({res['xifres'].get('cv_vac_n')} municipis); "
                     f"saldo migratori {res['anys'].get('mig')}: {res['xifres'].get('mig_t')} ‰; PIB per habitant {res['anys'].get('pib')}: {res['xifres'].get('pib_gi')}; "
                     f"matrimonis {res['anys'].get('mat')}: {res['xifres'].get('mat_n')}; "
                     f"{len(mun)} municipis; IPVA {res['anys'].get('ipva')}: {res['xifres'].get('ipva_var')} % ({res['xifres'].get('ipva_n')} municipis); "

@@ -13,6 +13,7 @@
   };
   const EDM = { menys20: ["Menys de 20 anys", "Menos de 20 años"], "20_24": ["20 a 24 anys", "20 a 24 años"], "25_29": ["25 a 29 anys", "25 a 29 años"], "30_34": ["30 a 34 anys", "30 a 34 años"], "35_39": ["35 a 39 anys", "35 a 39 años"], "40mes": ["40 anys o més", "40 años o más"] };
   const EDD = { "0_14": ["0 a 14 anys", "0 a 14 años"], "15_44": ["15 a 44 anys", "15 a 44 años"], "45_64": ["45 a 64 anys", "45 a 64 años"], "65_74": ["65 a 74 anys", "65 a 74 años"], "75_84": ["75 a 84 anys", "75 a 84 años"], "85_94": ["85 a 94 anys", "85 a 94 años"], "95mes": ["95 anys o més", "95 años o más"] };
+  const EDP = { "0_14": ["0 a 14 anys", "0 a 14 años"], "15_29": ["15 a 29 anys", "15 a 29 años"], "30_44": ["30 a 44 anys", "30 a 44 años"], "45_64": ["45 a 64 anys", "45 a 64 años"], "65_79": ["65 a 79 anys", "65 a 79 años"], "80mes": ["80 anys o més", "80 años o más"] };
   const TX = {
     ca: {
       x_naix: "Naixements, últims 12 mesos", x_def: "Defuncions, últims 12 mesos", x_saldo: "Creixement natural, 12 mesos", n_saldo: "naixements menys defuncions",
@@ -56,6 +57,17 @@
       i_saldo: ["Creixement natural", "Naixements menys defuncions per 1.000 habitants"], i_esperanca: ["Esperança de vida", "Anys de vida en néixer"],
       i_naix_var: ["Naixements: variació", "Naixements dels últims 12 mesos respecte als 12 anteriors (%)"], i_def_var: ["Defuncions: variació", "Defuncions dels últims 12 mesos respecte als 12 anteriors (%)"],
       i_causes: ["Causes de mort", "Defuncions per causa"], c_pct: "% de les defuncions", c_taxa: "Per 100.000 habitants",
+      // Projeccions de població (INE)
+      i_proj_var: ["Població el 2041 (projecció)", "Creixement de la població projectat entre el 2026 i el 2041 (%)"], i_proj_65: ["Gent gran el 2041 (projecció)", "Persones de 65 anys o més el 2041, segons la projecció (% de la població)"],
+      i_proj_ext: ["Nascuts a l'estranger el 2041", "Residents nascuts a l'estranger el 2041, segons la projecció (% de la població)"], i_proj_dep: ["Dependència el 2041", "Menors de 16 i majors de 64 per cada 100 persones de 16 a 64 anys, el 2041 (projecció)"],
+      any_proj: (a) => `Projecció de l'INE, ${a}`, font_m_proj: "Font: INE, Proyecciones de Población 2026-2041 (projecció a curt termini per províncies). Suposa que es mantenen les tendències actuals de naixements, defuncions i migracions",
+      dm_proj: ["Quanta gent hi haurà el 2041", "Creixement de la població projectat respecte al 2026 (%)"], dm_proj_noms: { gi: "Província de Girona", esp: "Espanya" },
+      dm_proj_edat: ["Una població més gran", "Població per edats segons la projecció de l'INE (%)"],
+      h_proj: (p1, a1, v, a0, ve, x0, x1) => `Si es mantenen les tendències, la província tindrà <b>${p1} habitants</b> el ${a1}, un ${v} més que el ${a0} (Espanya, ${ve}). Els nascuts a l'estranger passarien del ${x0} al ${x1}.`,
+      h_proj_esp: (p1, a1, v, a0, x0, x1) => `Si es mantenen les tendències, Espanya tindrà <b>${p1} habitants</b> el ${a1}, un ${v} més que el ${a0}. Els nascuts a l'estranger passarien del ${x0} al ${x1}.`,
+      h_proj_edat: (a1, g1, a0, g0, v1, v0) => `El ${a1}, el <b>${g1}</b> de la població tindrà 65 anys o més (el ${g0} el ${a0}), i els majors de 80 seran el ${v1} (${v0} ara).`,
+      x_proj: (a) => `Població el ${a} (projecció)`, n_proj: (v, a) => `${v} respecte al ${a} · INE`,
+      font_dm_proj: "Font: INE, Proyecciones de Población 2026-2041 (projecció a curt termini). No és una predicció: diu què passaria si es mantinguessin les tendències actuals de natalitat, mortalitat i migracions",
       h_m: (r, n, v, e) => `Girona ocupa el lloc <b>${r}</b> de ${n} províncies, de més a menys: <b>${v}</b>${e ? `. Espanya, ${e}` : ""}.`,
       sense: "Sense dades", any_m: (a) => `Dades del ${a}`, font_m: "Font: INE (Indicadors demogràfics bàsics, Moviment natural de la població, estimacions mensuals provisionals i Estadística de defuncions segons la causa de mort). Taxa per causa: calculada amb la població que es dedueix de la taxa bruta de mortalitat",
       // Noms
@@ -105,6 +117,17 @@
       i_saldo: ["Crecimiento natural", "Nacimientos menos defunciones por 1.000 habitantes"], i_esperanca: ["Esperanza de vida", "Años de vida al nacer"],
       i_naix_var: ["Nacimientos: variación", "Nacimientos de los últimos 12 meses respecto a los 12 anteriores (%)"], i_def_var: ["Defunciones: variación", "Defunciones de los últimos 12 meses respecto a los 12 anteriores (%)"],
       i_causes: ["Causas de muerte", "Defunciones por causa"], c_pct: "% de las defunciones", c_taxa: "Por 100.000 habitantes",
+      // Proyecciones de población (INE)
+      i_proj_var: ["Población en 2041 (proyección)", "Crecimiento de la población proyectado entre 2026 y 2041 (%)"], i_proj_65: ["Mayores en 2041 (proyección)", "Personas de 65 años o más en 2041, según la proyección (% de la población)"],
+      i_proj_ext: ["Nacidos en el extranjero en 2041", "Residentes nacidos en el extranjero en 2041, según la proyección (% de la población)"], i_proj_dep: ["Dependencia en 2041", "Menores de 16 y mayores de 64 por cada 100 personas de 16 a 64 años, en 2041 (proyección)"],
+      any_proj: (a) => `Proyección del INE, ${a}`, font_m_proj: "Fuente: INE, Proyecciones de Población 2026-2041 (proyección a corto plazo por provincias). Supone que se mantienen las tendencias actuales de nacimientos, defunciones y migraciones",
+      dm_proj: ["Cuánta gente habrá en 2041", "Crecimiento de la población proyectado respecto a 2026 (%)"], dm_proj_noms: { gi: "Provincia de Girona", esp: "España" },
+      dm_proj_edat: ["Una población más mayor", "Población por edades según la proyección del INE (%)"],
+      h_proj: (p1, a1, v, a0, ve, x0, x1) => `Si se mantienen las tendencias, la provincia tendrá <b>${p1} habitantes</b> en ${a1}, un ${v} más que en ${a0} (España, ${ve}). Los nacidos en el extranjero pasarían del ${x0} al ${x1}.`,
+      h_proj_esp: (p1, a1, v, a0, x0, x1) => `Si se mantienen las tendencias, España tendrá <b>${p1} habitantes</b> en ${a1}, un ${v} más que en ${a0}. Los nacidos en el extranjero pasarían del ${x0} al ${x1}.`,
+      h_proj_edat: (a1, g1, a0, g0, v1, v0) => `En ${a1}, el <b>${g1}</b> de la población tendrá 65 años o más (el ${g0} en ${a0}), y los mayores de 80 serán el ${v1} (${v0} ahora).`,
+      x_proj: (a) => `Población en ${a} (proyección)`, n_proj: (v, a) => `${v} respecto a ${a} · INE`,
+      font_dm_proj: "Fuente: INE, Proyecciones de Población 2026-2041 (proyección a corto plazo). No es una predicción: dice qué pasaría si se mantuvieran las tendencias actuales de natalidad, mortalidad y migraciones",
       h_m: (r, n, v, e) => `Girona ocupa el puesto <b>${r}</b> de ${n} provincias, de más a menos: <b>${v}</b>${e ? `. España, ${e}` : ""}.`,
       sense: "Sin datos", any_m: (a) => `Datos de ${a}`, font_m: "Fuente: INE (Indicadores demográficos básicos, Movimiento natural de la población, estimaciones mensuales provisionales y Estadística de defunciones según la causa de muerte). Tasa por causa: calculada con la población que se deduce de la tasa bruta de mortalidad",
       n_tit: "Los nombres de los bebés", n_u: "Bebés inscritos con cada nombre, provincia de Girona", nenes: "Niñas", nens: "Niños", any: "Año",
@@ -150,10 +173,10 @@
     if (registrat || !window.PG) return;
     registrat = true;
     const tit = (k) => [TX.ca[k], TX.es[k]];
-    const ids = ["dm_nd", "dm_mes", "dm_setm", "dm_rs_mes", "dm_fec", "dm_mare_edat", "dm_mares", "dm_causes_sexe", "dm_causes_evol", "dm_def_edat", "dm_inf"];
+    const ids = ["dm_nd", "dm_mes", "dm_setm", "dm_rs_mes", "dm_fec", "dm_mare_edat", "dm_mares", "dm_causes_sexe", "dm_causes_evol", "dm_def_edat", "dm_inf", "dm_proj", "dm_proj_edat"];
     const ca = {}, es = {};
     ids.forEach((k) => { ca[k] = TX.ca[k]; es[k] = TX.es[k]; });
-    ["dm_nd_noms", "dm_rs_noms", "dm_sexe_noms", "dm_cev_noms", "dm_nom_noms", "font_dm_ine", "font_dm_setm", "font_dm_ecm", "font_dm_idb", "font_dm_salut", "font_dm_noms"].forEach((k) => { ca[k] = TX.ca[k]; es[k] = TX.es[k]; });
+    ["dm_nd_noms", "dm_rs_noms", "dm_sexe_noms", "dm_cev_noms", "dm_nom_noms", "font_dm_ine", "font_dm_setm", "font_dm_ecm", "font_dm_idb", "font_dm_salut", "font_dm_noms", "dm_proj_noms", "font_dm_proj"].forEach((k) => { ca[k] = TX.ca[k]; es[k] = TX.es[k]; });
     window.PG.textos(ca, es);
     void tit;
     window.PG.grup((g, c) => {
@@ -161,6 +184,7 @@
       if (c.startsWith("cau:")) return (CAUSES[c.slice(4)] || [g, g])[L()];
       if (c.startsWith("edm:")) return (EDM[c.slice(4)] || [g, g])[L()];
       if (c.startsWith("edd:")) return (EDD[c.slice(4)] || [g, g])[L()];
+      if (c.startsWith("edp:")) return (EDP[c.slice(4)] || [g, g])[L()];
       return null;
     });
     window.PG.titular((id, sp) => (/^dm_/.test(id) ? titular(id, sp) : null));
@@ -176,6 +200,9 @@
     }
     const sp = G.dm_mares || G.dm_def_edat;
     if (sp && sp.anys) { ca.dm_anys_noms = { gi: String(sp.anys[0]), cat: String(sp.anys[1]) }; es.dm_anys_noms = ca.dm_anys_noms; }
+    if (G.dm_proj_edat && G.dm_proj_edat.anys) { ca.dm_pa_noms = { gi: String(G.dm_proj_edat.anys[0]), cat: String(G.dm_proj_edat.anys[1]) }; es.dm_pa_noms = ca.dm_pa_noms; }
+    // Nom del territori a la sèrie de la projecció
+    if (window.TERR) { ca.dm_proj_noms = { gi: "Catalunya", esp: "Espanya" }; es.dm_proj_noms = { gi: "Cataluña", esp: "España" }; }
     window.PG.textos(ca, es);
   }
 
@@ -206,6 +233,12 @@
       for (let i = s.gi.length - 1; i >= 0; i--) { const p = s.gi[i]; if (cc[p[0]] != null && p[2] > cc[p[0]]) a0 = p[0]; else break; }
       return tx("h_cev", a0 && a0 > s.gi[0][0] ? a0 : null, pct(g[2], 0), pct(c[2], 0), g[0]);
     }
+    if (id === "dm_proj" && X.x.proj) {
+      const p = X.x.proj;
+      if (window.TERR && TERR.id === "esp") return tx("h_proj_esp", fmt(p.p1), p.a1, pct(p.var, 1), p.a0, pct(p.ext0, 1), pct(p.ext1, 1));
+      return tx("h_proj", fmt(p.p1), p.a1, pct(p.var, 1), p.a0, pct(p.var_esp, 1), pct(p.ext0, 1), pct(p.ext1, 1));
+    }
+    if (id === "dm_proj_edat" && X.x.proj && X.x.proj.g65_1 != null) { const p = X.x.proj; return tx("h_proj_edat", p.a1, pct(p.g65_1, 1), p.a0, pct(p.g65_0, 1), pct(p.g80_1, 1), pct(p.g80_0, 1)); }
     if (id === "dm_nom") return sp.h || "";
     return "";
   }
@@ -221,7 +254,7 @@
     if (D.prov && D.prov.causes) G.causes = D.prov.causes;
     return G;
   }
-  const FONT = (id) => (id === "dm_setm" ? "font_dm_setm" : id === "dm_rs_mes" ? "font_dm_salut" : /^dm_(causes|def_edat)/.test(id) ? (id === "dm_def_edat" ? "font_dm_ine" : "font_dm_ecm") : id === "causes" ? "font_causes" : /^dm_(fec|mare_edat|inf)$/.test(id) ? "font_dm_idb" : id === "dm_nom" ? "font_dm_noms" : "font_dm_ine");
+  const FONT = (id) => (/^dm_proj/.test(id) ? "font_dm_proj" : id === "dm_setm" ? "font_dm_setm" : id === "dm_rs_mes" ? "font_dm_salut" : /^dm_(causes|def_edat)/.test(id) ? (id === "dm_def_edat" ? "font_dm_ine" : "font_dm_ecm") : id === "causes" ? "font_causes" : /^dm_(fec|mare_edat|inf)$/.test(id) ? "font_dm_idb" : id === "dm_nom" ? "font_dm_noms" : "font_dm_ine");
 
   // ---------- Cifras ----------
   function xifres() {
@@ -231,6 +264,7 @@
     if (x.naix12) t.push(tile(tx("x_naix"), fmt(x.naix12.n), `${per(x.naix12)} · ${tx("var_ant", pct((x.naix12.n / x.naix12.ant - 1) * 100, 1, true))}`));
     if (x.def12) t.push(tile(tx("x_def"), fmt(x.def12.n), `${per(x.def12)} · ${tx("var_ant", pct((x.def12.n / x.def12.ant - 1) * 100, 1, true))}`));
     if (x.naix12 && x.def12) { const v = x.naix12.n - x.def12.n; t.push(tile(tx("x_saldo"), `${v > 0 ? "+" : ""}${fmt(v)}`, tx("n_saldo"))); }
+    if (x.proj) t.push(tile(tx("x_proj", x.proj.a1), fmt(x.proj.p1), tx("n_proj", pct(x.proj.var, 1, true), x.proj.a0)));
     if (x.fecunditat) t.push(tile(tx("x_fec", x.fecunditat.any), fmt(x.fecunditat.gi, 2), x.fecunditat.esp ? tx("n_fec", fmt(x.fecunditat.esp, 2)) : ""));
     if (x.edat_mare) t.push(tile(tx("x_mare", x.edat_mare.any), `${fmt(x.edat_mare.gi, 1)} <small>${tx("anys")}</small>`, x.edat_mare.esp ? tx("n_mare", fmt(x.edat_mare.esp, 1)) : ""));
     const N = X.noms;
@@ -289,8 +323,8 @@
     return `<div class="pb">${files.map(([n, v, nota, cls]) => `<div class="pb-fila"><span class="pb-nom">${n}${nota ? ` <small class="pb-n">${nota}</small>` : ""}</span><span class="pb-barres"><span class="pb-b"><b class="${cls || "pg-bg-gi"}" style="width:${(Math.abs(v) / mx) * 100}%"></b><em>${f(v)}</em></span></span></div>`).join("")}</div>`;
   };
 
-  const IND = ["natalitat", "fecunditat", "edat_mare", "mortalitat", "mort_inf", "saldo", "esperanca", "naix_var", "def_var", "causes"];
-  const DIV = new Set(["saldo", "naix_var", "def_var"]);
+  const IND = ["natalitat", "fecunditat", "edat_mare", "mortalitat", "mort_inf", "saldo", "esperanca", "naix_var", "def_var", "causes", "proj_var", "proj_65", "proj_ext", "proj_dep"];
+  const DIV = new Set(["saldo", "naix_var", "def_var", "proj_var"]);
   function valorsProv() {
     const M = X.mapa;
     if (est.ind === "causes") {
@@ -303,7 +337,8 @@
   }
   function fmtInd(v, dec) {
     if (v == null) return tx("sense");
-    if (est.ind === "naix_var" || est.ind === "def_var") return pct(v, 1, true);
+    if (est.ind === "naix_var" || est.ind === "def_var" || est.ind === "proj_var") return pct(v, 1, true);
+    if (est.ind === "proj_65" || est.ind === "proj_ext") return pct(v, 1);
     if (est.ind === "causes" && est.mesura === "pct") return pct(v, 1);
     if (est.ind === "saldo") return `${v > 0 ? "+" : ""}${fmt(v, 2)}`;
     return fmt(v, dec);
@@ -326,13 +361,14 @@
     const pos = (c) => ord.findIndex((x) => x[0] === c) + 1;
     const lab = est.ind === "causes" ? [`${CAUSES[est.causa][L()]}`, tx(est.mesura === "pct" ? "c_pct" : "c_taxa")] : tx("i_" + est.ind);
     document.getElementById("dem-esp-tit").textContent = tx("m_tit");
-    document.getElementById("dem-esp-u").textContent = `${lab[0]}: ${lab[1].charAt(0).toLowerCase() + lab[1].slice(1)} · ${tx("any_m", any)}`;
+    const pj = /^proj_/.test(est.ind);
+    document.getElementById("dem-esp-u").textContent = `${lab[0]}: ${lab[1].charAt(0).toLowerCase() + lab[1].slice(1)} · ${tx(pj ? "any_proj" : "any_m", any)}`;
     const hR = window.TERR ? PROVS.filter(pos).sort((a, b) => pos(a) - pos(b)).map((c) => `${nomProv(c)} <b>${pos(c)}a</b> (${fmtInd(v[c], dec)})`).join(", ") : r;
     document.getElementById("dem-esp-h").innerHTML = r ? tx("h_m", hR, n, fmtInd(v[PROVS[0]], dec), esp != null ? fmtInd(esp, dec) : null) : "";
     const rq = ord.slice(0, 10);
     PROVS.map(pos).filter((k) => k > 10).sort((a, b) => a - b).forEach((k) => rq.push(ord[k - 1]));
     document.getElementById("dem-esp-rq").innerHTML = barres(rq.map(([c, x], k) => [`${pos(c)}. ${PROVS.includes(c) ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, x, "", PROVS.includes(c) ? "ex-gi" : "pg-bg-esp"]), (x) => fmtInd(x, dec));
-    document.getElementById("dem-esp-font").textContent = tx("font_m");
+    document.getElementById("dem-esp-font").textContent = tx(pj ? "font_m_proj" : "font_m");
   }
   function controlsEsp() {
     const p = document.getElementById("dem-esp-ctl");
@@ -434,7 +470,7 @@
     xifres();
     controlsEsp();
     if (X.geo_prov) pintaEsp();
-    const ids = ["dm_nd", "dm_mes", "dm_setm", "dm_rs_mes", "dm_fec", "dm_mare_edat", "dm_mares", "dm_causes_sexe", "causes", "dm_causes_evol", "dm_def_edat", "dm_inf"];
+    const ids = ["dm_nd", "dm_mes", "dm_setm", "dm_rs_mes", "dm_fec", "dm_mare_edat", "dm_mares", "dm_causes_sexe", "causes", "dm_causes_evol", "dm_def_edat", "dm_inf", "dm_proj", "dm_proj_edat"];
     window.PG.pintaGrafics(document.getElementById("dem-grafics"), prepara(), ids, FONT);
     pintaNoms();
   }
