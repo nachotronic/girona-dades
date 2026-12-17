@@ -354,6 +354,54 @@ def _proj(G, X, M):
                               "g80_0": _r(g0.get("80mes")), "g80_1": _r(g1.get("80mes")), "g14_0": _r(g0.get("0_14")), "g14_1": _r(g1.get("0_14"))})
 
 
+def _prov_mes(M):
+    """Altres mapes de províncies de l'INE: llars projectades (2041), nascuts a l'estranger (cens anual) i tinença i
+    superfície dels habitatges principals (cens 2021)."""
+    cod = lambda amb: "esp" if amb == "esp" else amb[1:] if str(amb).startswith("p") else None
+    fl = PROJ / "proj_llars.csv.gz"
+    if fl.exists():
+        d = pd.read_csv(fl, dtype={"ambit": str})
+        d = d.assign(c=d["ambit"].map(cod)).dropna(subset=["c"])
+        cc = "Composición del hogar"
+        mida = d[d["Hogares y personas"] == "Tamaño medio del hogar"] if "Hogares y personas" in d else d.iloc[0:0]
+        n = d[d["Hogares y personas"].isna()] if "Hogares y personas" in d else d
+        a0, a1 = int(n["any"].min()), int(n["any"].max())
+        t = n[n[cc] == "Total"].pivot_table(index="c", columns="any", values="valor", aggfunc="sum")
+        u = n[n[cc] == "1"].pivot_table(index="c", columns="any", values="valor", aggfunc="sum")
+        var = {c: _r(100 * (r[a1] / r[a0] - 1), 1) for c, r in t.iterrows() if r.get(a0)}
+        M["llars_var"] = {"any": f"{a0}-{a1}", "dec": 1, "v": {c: v for c, v in var.items() if c != "esp"}, "esp": var.get("esp")}
+        un = {c: _r(100 * u.loc[c, a1] / t.loc[c, a1], 1) for c in t.index if c in u.index}
+        M["llars_1"] = {"any": a1, "dec": 1, "v": {c: v for c, v in un.items() if c != "esp"}, "esp": un.get("esp")}
+        if len(mida):
+            m_ = mida[mida["any"] == a1]
+            v = {c: _r(x, 2) for c, x in zip(m_["c"], m_["valor"])}
+            M["llars_mida"] = {"any": a1, "dec": 2, "v": {c: x for c, x in v.items() if c != "esp"}, "esp": v.get("esp")}
+    fn = PROJ / "naix.csv.gz"
+    if fn.exists():
+        d = pd.read_csv(fn, dtype={"codi": str})
+        d = d[(d["codi"].str.len() == 2) & (d["any"] == d["any"].max())]
+        if d["codi"].nunique() >= 50:
+            v = {c: _r(100 * e / t, 1) for c, e, t in zip(d["codi"], d["ext"], d["tot"]) if t}
+            M["nx_ext"] = {"any": int(d["any"].max()), "dec": 1, "v": v, "esp": _r(100 * d["ext"].sum() / d["tot"].sum(), 1)}
+    ft = PROJ / "cv_tinenca_prov.csv.gz"
+    if ft.exists():
+        d = pd.read_csv(ft, dtype={"ambit": str})
+        d = d[d["Tamaño del municipio"] == "Total (tamaño de municipio)"].assign(c=lambda x: x["ambit"].map(cod)).dropna(subset=["c"])
+        pv = d.pivot_table(index="c", columns="Régimen de tenencia de la vivienda", values="valor", aggfunc="sum")
+        v = {c: _r(100 * r["En alquiler"] / r["Total (régimen de tenencia)"], 1) for c, r in pv.iterrows() if r.get("Total (régimen de tenencia)")}
+        M["cv_alq"] = {"any": 2021, "dec": 1, "v": {c: x for c, x in v.items() if c != "esp"}, "esp": v.get("esp")}
+    fs = PROJ / "cv_superf_prov.csv.gz"
+    if fs.exists():
+        d = pd.read_csv(fs, dtype={"ambit": str})
+        d = d[(d["Tamaño del municipio"] == "Total (tamaño de municipio)") & (d["Tipo de vivienda (principal o no)"] == "Vivienda principal")]
+        d = d.assign(c=d["ambit"].map(cod)).dropna(subset=["c"])
+        pv = d.pivot_table(index="c", columns="Superficia de la vivienda", values="valor", aggfunc="sum").fillna(0)
+        pet = ["Menos de 30m2", "Entre 30 y 45m2", "Entre 46 y 60m2"]
+        con = [c for c in pv.columns if c not in ("Total (superficie útil)", "No consta")]
+        v = {c: _r(100 * sum(r.get(k, 0) for k in pet) / sum(r[k] for k in con), 1) for c, r in pv.iterrows() if sum(r[k] for k in con)}
+        M["cv_m60"] = {"any": 2021, "dec": 1, "v": {c: x for c, x in v.items() if c != "esp"}, "esp": v.get("esp")}
+
+
 def construir(salida: pathlib.Path) -> dict:
     res = {"abs": {}, "abs_meta": {}}
     if not (DIR / "ine.json").exists():
@@ -519,6 +567,10 @@ def construir(salida: pathlib.Path) -> dict:
         _proj(G, X, M)
     except Exception as e:  # noqa: BLE001
         print("demografia: projeccions ERROR", type(e).__name__, e)
+    try:
+        _prov_mes(M)
+    except Exception as e:  # noqa: BLE001
+        print("demografia: llars, naixement i tinença ERROR", type(e).__name__, e)
     # 11. Cifras de los nombres
     noms = None if ESPANA else _noms()
     out = {"generat": dt.date.today().isoformat(), "x": X, "g": G, "mapa": M, "noms": noms}

@@ -168,8 +168,205 @@ def _nomen(noms: dict, posa, res):
     return {"any": int(ua), "any0": a0, "llista": llista}
 
 
+# Lloc de naixement (cens anual): columnes de naix.csv.gz -> clau (% de la població)
+NAIX_K = {"ext": "nx_ext", "r_mun": "nx_mun", "r_prov": "nx_prov", "r_ccaa": "nx_ccaa", "r_esp": "nx_resp"}
+# Règim de tinença i mida del municipi (cens 2021)
+TIN = {"En propiedad": "prop", "En alquiler": "alq", "Otro régimen de tenencia": "alt"}
+MIDA = ["Menos de 101 habitantes", "De 101 a 500", "De 501 a 1.000", "De 1.001 a 2.000", "De 2.001 a 5.000", "De 5.001 a 10.000",
+        "De 10.001 a 20.000", "De 20.001 a 50.000", "De 50.001 a 100.000", "De 100.001 a 500.000", "Más de 500.000"]
+# Superfície útil (cens 2021): trams -> grup del gràfic
+SUP = {"Menos de 30m2": "s45", "Entre 30 y 45m2": "s45", "Entre 46 y 60m2": "s60", "Entre 61 y 75m2": "s75", "Entre 76 y 90m2": "s90",
+       "Entre 91 y 105m2": "s105", "Entre 106 y 120m2": "s120", "Entre 121 y 150m2": "s150", "Entre 151 y 180m2": "s180", "Más de 180m2": "s180"}
+SUP_MIG = {"Menos de 30m2": 25, "Entre 30 y 45m2": 38, "Entre 46 y 60m2": 53, "Entre 61 y 75m2": 68, "Entre 76 y 90m2": 83, "Entre 91 y 105m2": 98,
+           "Entre 106 y 120m2": 113, "Entre 121 y 150m2": 135, "Entre 151 y 180m2": 165, "Más de 180m2": 220}
+
+
+def _naix(noms, posa, ref, res):
+    """Lloc de naixement per municipi i secció (cens anual de població). Retorna les seccions de l'últim any."""
+    f = P / "naix.csv.gz"
+    if not f.exists():
+        return {}
+    d = pd.read_csv(f, dtype={"codi": str})
+    d = d[d["tot"] > 0]
+    ua = int(d["any"].max())
+    res["anys"]["nx"] = ua
+    for x in d[d["codi"].str.len() == 5].itertuples():
+        if x.codi not in noms:
+            continue
+        for c, k in NAIX_K.items():
+            v = getattr(x, c)
+            if v == v:
+                posa(x.codi, k, x.any, 100 * v / x.tot)
+        posa(x.codi, "nx_n", x.any, x.ext, 0)
+    sec = {}
+    for x in d[(d["codi"].str.len() == 10) & (d["any"] == ua) & (d["tot"] >= 50)].itertuples():
+        sec[x.codi] = {k: round(100 * getattr(x, c) / x.tot, 1) for c, k in NAIX_K.items() if getattr(x, c) == getattr(x, c)}
+    p = d[d["codi"].str.len() == 2]
+    for a, g in p.groupby("any"):
+        zs = {"esp": g} if ESPANA else {"gi": g[g["codi"].isin(AMBITO)], "esp": g}
+        for z, gz in zs.items():
+            if gz.empty or (z == "esp" and gz["codi"].nunique() < 52):
+                continue
+            t = gz["tot"].sum()
+            for c, k in NAIX_K.items():
+                ref(k, a, z, 100 * gz[c].sum() / t)
+    R = res["refs"]
+    serie = lambda k, z: [[int(a), a, o[z]] for a, o in sorted((R.get(k) or {}).items()) if o.get(z) is not None]
+    zg = "esp" if ESPANA else "gi"
+    if R.get("nx_ext"):
+        res["prov"]["nx_evol"] = {"tipus": "linia", "u": "%", "dec": 1, "series": {z: serie("nx_ext", z) for z in ("gi", "esp") if serie("nx_ext", z)}}
+        x = lambda k, z, a=ua: (R.get(k) or {}).get(str(a), {}).get(z)
+        res["prov"]["nx_orig"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "esp"], "any": ua,
+                                  "grups": [{"g": k, "c": "nx:" + k, "gi": x(k, zg), "esp": x(k, "esp")} for k in ("nx_mun", "nx_prov", "nx_ccaa", "nx_resp", "nx_ext")]}
+        a0 = int(d["any"].min())
+        u = sorted([(noms[i], o["nx_ext"][str(ua)]) for i, o in res["mun"].items() if (o.get("nx_ext") or {}).get(str(ua)) is not None], key=lambda t: -t[1])
+        res["xifres"].update({"nx_any": ua, "nx_any0": a0, "nx_ext": x("nx_ext", zg), "nx_ext_esp": x("nx_ext", "esp"), "nx_ext0": x("nx_ext", zg, a0),
+                              "nx_mun": x("nx_mun", zg), "nx_mun_esp": x("nx_mun", "esp"), "nx_resp": x("nx_resp", zg), "nx_resp_esp": x("nx_resp", "esp"),
+                              "nx_max": list(u[0]) if u else None, "nx_nm": len(u)})
+    # Països de naixement: els principals de cada municipi (fitxa) i de la província (gràfic)
+    fp = P / "naix_paisos.csv.gz"
+    if fp.exists():
+        dp = pd.read_csv(fp, dtype={"codi": str})
+        dp = dp[dp["any"] == dp["any"].max()]
+        tot = d[d["any"] == ua].set_index("codi")["tot"].to_dict()
+        for i, g in dp[dp["codi"].str.len() == 5].groupby("codi"):
+            if i not in noms or not tot.get(i):
+                continue
+            g = g[g["valor"] > 0].sort_values("valor", ascending=False)
+            res["mun"].setdefault(i, {})["nxp"] = [[r.pais, int(r.valor), round(100 * r.valor / tot[i], 1)] for r in g.itertuples()][:8]
+        pr = dp[(dp["codi"].str.len() == 2) & (dp["codi"].isin(AMBITO) | ESPANA)].groupby("pais")["valor"].sum()
+        tp = sum(tot.get(c, 0) for c in (PROVINCIAS if ESPANA else AMBITO))
+        if len(pr) and tp:
+            pr = pr.sort_values(ascending=False)
+            res["prov"]["nx_paisos"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi"], "noms": "nx_p", "any": ua,
+                                        "grups": [{"g": n, "c": "pais:" + n, "gi": _r(100 * v / tp, 1)} for n, v in pr.items() if not n.startswith("Otros") and n != "Oceanía"][:12],
+                                        **({"tots": True} if ESPANA else {})}
+            top = [(n, v) for n, v in pr.items() if not n.startswith("Otros") and n != "Oceanía"]
+            if top:
+                res["xifres"]["nx_top"] = [top[0][0], int(top[0][1]), _r(100 * top[0][1] / tp, 1)]
+    return sec
+
+
+def _tinenca(noms, posa, ref, res):
+    """Règim de tinença i superfície dels habitatges principals (cens 2021): províncies i municipis grans."""
+    R = res["refs"]
+    zg = "esp" if ESPANA else "gi"
+    t = _llegeix("cv_tinenca_prov")
+    if len(t):
+        col, cm = "Régimen de tenencia de la vivienda", "Tamaño del municipio"
+        tt = t[t[cm] == "Total (tamaño de municipio)"]
+        provs = tt[tt["ambit"].str.startswith("p")]
+        sel = {"esp": tt[tt["ambit"] == "esp"], **({} if ESPANA else {"gi": provs[provs["ambit"].str[1:].isin(AMBITO)]})}
+        for z, g in sel.items():
+            s_ = g.groupby(col)["valor"].sum()
+            tot = s_.get("Total (régimen de tenencia)")
+            if tot:
+                for cat, k in TIN.items():
+                    ref("cv_" + k, 2021, z, 100 * s_.get(cat, 0) / tot)
+        res["prov"]["viv_tin"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "esp"], "any": 2021,
+                                     "grups": [{"g": k, "c": "tin:" + k, "gi": (R.get("cv_" + k) or {}).get("2021", {}).get(zg), "esp": (R.get("cv_" + k) or {}).get("2021", {}).get("esp")} for k in TIN.values()]}
+        # Lloguer segons la mida del municipi
+        gr = []
+        for i, mida in enumerate(MIDA):
+            o = {"g": mida, "c": f"mida:{i}"}
+            for z, g in sel.items():
+                g = g if z == "esp" else g
+                x = t[(t[cm] == mida) & t["ambit"].isin(g["ambit"].unique())].groupby(col)["valor"].sum()
+                tot = x.get("Total (régimen de tenencia)")
+                if tot and tot >= 500:
+                    o[z] = _r(100 * x.get("En alquiler", 0) / tot, 1)
+            if ESPANA and "esp" in o:
+                o["gi"] = o["esp"]
+            if o.get("gi") is not None or o.get("esp") is not None:
+                gr.append(o)
+        if gr:
+            res["prov"]["viv_mida"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "esp"], "any": 2021, "grups": gr}
+        xr = lambda k, z: (R.get(k) or {}).get("2021", {}).get(z)
+        pg = [x for x in gr if x.get("gi") is not None]
+        res["xifres"].update({"tin_alq": xr("cv_alq", zg), "tin_alq_esp": xr("cv_alq", "esp"), "tin_prop": xr("cv_prop", zg), "tin_prop_esp": xr("cv_prop", "esp"),
+                              "tin_mida": [[pg[0]["c"][5:], pg[0]["gi"]], [pg[-1]["c"][5:], pg[-1]["gi"]]] if len(pg) > 1 else None})
+        res["anys"]["cv"] = 2021
+    tm = _llegeix("cv_tinenca_mun")
+    if len(tm):
+        col = "Régimen de tenencia de la vivienda"
+        for amb, g in tm.groupby("ambit"):
+            s_ = g.groupby(col)["valor"].sum()
+            tot = s_.get("Total (régimen de tenencia)")
+            if tot and amb in noms:
+                posa(amb, "cv_alq", 2021, 100 * s_.get("En alquiler", 0) / tot)
+                posa(amb, "cv_prop", 2021, 100 * s_.get("En propiedad", 0) / tot)
+    su = _llegeix("cv_superf_prov")
+    if len(su):
+        cs, cm, ct = "Superficia de la vivienda", "Tamaño del municipio", "Tipo de vivienda (principal o no)"
+        su = su[(su[cm] == "Total (tamaño de municipio)") & (su[ct] == "Vivienda principal")]
+        provs = su[su["ambit"].str.startswith("p")]
+        sel = {"esp": su[su["ambit"] == "esp"], **({} if ESPANA else {"gi": provs[provs["ambit"].str[1:].isin(AMBITO)]})}
+        gr, mitj = {}, {}
+        for z, g in sel.items():
+            s_ = g.groupby(cs)["valor"].sum()
+            con = sum(s_.get(c, 0) for c in SUP)
+            if not con:
+                continue
+            for c, k in SUP.items():
+                gr.setdefault(k, {})[z] = gr.get(k, {}).get(z, 0) + 100 * s_.get(c, 0) / con
+            mitj[z] = sum(SUP_MIG[c] * s_.get(c, 0) for c in SUP) / con
+            ref("cv_m60", 2021, z, 100 * sum(s_.get(c, 0) for c in ("Menos de 30m2", "Entre 30 y 45m2", "Entre 46 y 60m2")) / con)
+            ref("cv_m120", 2021, z, 100 * sum(s_.get(c, 0) for c in ("Entre 121 y 150m2", "Entre 151 y 180m2", "Más de 180m2")) / con)
+        if gr:
+            ks = list(dict.fromkeys(SUP.values()))
+            res["prov"]["viv_sup"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "esp"], "any": 2021,
+                                        "grups": [{"g": k, "c": "sup:" + k, "gi": _r(gr[k].get(zg)), "esp": _r(gr[k].get("esp"))} for k in ks]}
+            xr = lambda k, z: (R.get(k) or {}).get("2021", {}).get(z)
+            res["xifres"].update({"sup_m": _r(mitj.get(zg), 0), "sup_m_esp": _r(mitj.get("esp"), 0), "sup_60": xr("cv_m60", zg), "sup_60_esp": xr("cv_m60", "esp"),
+                                  "sup_120": xr("cv_m120", zg), "sup_120_esp": xr("cv_m120", "esp")})
+    sm = _llegeix("cv_superf_mun")
+    if len(sm):
+        cs, ct = "Superficia de la vivienda", "Tipo de vivienda (principal o no)"
+        sm = sm[sm[ct] == "Vivienda principal"]
+        for amb, g in sm.groupby("ambit"):
+            s_ = g.groupby(cs)["valor"].sum()
+            con = sum(s_.get(c, 0) for c in SUP)
+            if con and amb in noms:
+                posa(amb, "cv_m60", 2021, 100 * sum(s_.get(c, 0) for c in ("Menos de 30m2", "Entre 30 y 45m2", "Entre 46 y 60m2")) / con)
+                posa(amb, "cv_sup", 2021, sum(SUP_MIG[c] * s_.get(c, 0) for c in SUP) / con, 0)
+
+
+def _llars(res):
+    """Projecció de llars de l'INE (2026-2041): evolució i mida de les llars del territori."""
+    d = _llegeix("proj_llars")
+    if not len(d):
+        return
+    cc = "Composición del hogar"
+    mida = d[d["Hogares y personas"] == "Tamaño medio del hogar"] if "Hogares y personas" in d else d.iloc[0:0]
+    d = d[d["Hogares y personas"].isna()] if "Hogares y personas" in d else d
+    a0, a1 = int(d["any"].min()), int(d["any"].max())
+    provs = d[d["ambit"].str.startswith("p")]
+    sel = {"esp": d[d["ambit"] == "esp"], **({} if ESPANA else {"gi": provs[provs["ambit"].str[1:].isin(AMBITO)]})}
+    tot = {z: g[g[cc] == "Total"].groupby("any")["valor"].sum() for z, g in sel.items()}
+    res["prov"]["llars_proj"] = {"tipus": "linia", "u": "%", "dec": 1, "zero": True,
+                                 "series": {z: [[int(a), str(a), _r(100 * (v / t[a0] - 1), 2)] for a, v in t.items()] for z, t in tot.items() if a0 in t}}
+    zg = "esp" if ESPANA else "gi"
+    gr = []
+    for k in ("1", "2", "3", "4 y más"):
+        x = sel[zg][sel[zg][cc] == k].groupby("any")["valor"].sum()
+        gr.append({"g": k, "c": "llm:" + k[0], "gi": _r(100 * x.get(a1, 0) / tot[zg][a1], 1), "cat": _r(100 * x.get(a0, 0) / tot[zg][a0], 1)})
+    res["prov"]["llars_mida"] = {"tipus": "barres", "u": "%", "dec": 1, "claus": ["gi", "cat"], "noms": "llm_a", "anys": [a1, a0], "any": a1, "grups": gr,
+                                 **({"tots": True} if ESPANA else {})}
+    t0, t1 = tot[zg].get(a0), tot[zg].get(a1)
+    te0, te1 = tot["esp"].get(a0), tot["esp"].get(a1)
+    md = {}
+    if len(mida) and (len(AMBITO) == 1 or ESPANA):
+        amb = "esp" if ESPANA else "p" + AMBITO[0]
+        m_ = mida[mida["ambit"] == amb].set_index("any")["valor"] if len(mida) else {}
+        md = {"m0": _r(m_.get(a0), 2), "m1": _r(m_.get(a1), 2)} if len(m_) else {}
+    u1 = gr[0]
+    res["xifres"]["llars"] = {"a0": a0, "a1": a1, "n0": round(t0), "n1": round(t1), "var": _r(100 * (t1 / t0 - 1), 1), "var_esp": _r(100 * (te1 / te0 - 1), 1),
+                              "u0": u1.get("cat"), "u1": u1.get("gi"), **md}
+    res["anys"]["llars"] = a1
+
+
 def construir(municipios) -> dict:
-    res = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}, "nuclis": {}, "resum": "sense dades"}
+    res = {"mun": {}, "refs": {}, "prov": {}, "xifres": {}, "anys": {}, "nuclis": {}, "sec": {}, "resum": "sense dades"}
     noms = {m["ine"]: _nom(m["nom"]) for m in municipios}
     mun, R = res["mun"], res["refs"]
 
@@ -539,6 +736,13 @@ def construir(municipios) -> dict:
                 res["xifres"].update({"mat_taxa0": xm("mat_tot", "gi", a0), "mat_taxa0_esp": xm("mat_tot", "esp", a0)})
         res["anys"]["mat"] = int(mats["mat_dif"]["any"].max())
 
+    # ---------- Lloc de naixement, tinença i superfície (cens), projecció de llars ----------
+    for nom_f, f in (("naix", lambda: res["sec"].update(_naix(noms, posa, ref, res))), ("tinenca", lambda: _tinenca(noms, posa, ref, res)), ("llars", lambda: _llars(res))):
+        try:
+            f()
+        except Exception as e:  # noqa: BLE001
+            print(f"ine_cens_web {nom_f}: ERROR {type(e).__name__}: {e}")
+
     # A la web de tot Espanya, la xifra «de la província» dels titulars és la d'Espanya
     if ESPANA:
         X_ = res["xifres"]
@@ -546,7 +750,9 @@ def construir(municipios) -> dict:
             if k.endswith("_esp") and X_.get(k[:-4]) is None and k[:-4] not in ("nac", "ipva_var", "ipva_15", "div_taxa"):
                 X_[k[:-4]] = X_[k]
 
-    res["resum"] = (f"nomenclàtor {res['anys'].get('nom')}: {res['xifres'].get('nom_n')} entitats, disseminat {res['xifres'].get('nom_dis')} %; "
+    res["resum"] = (f"naixement {res['anys'].get('nx')}: nascuts a l'estranger {res['xifres'].get('nx_ext')} %, {len(res['sec'])} seccions; "
+                    f"lloguer 2021 {res['xifres'].get('tin_alq')} %; llars {res['xifres'].get('llars', {}).get('var')} %; "
+                    f"nomenclàtor {res['anys'].get('nom')}: {res['xifres'].get('nom_n')} entitats, disseminat {res['xifres'].get('nom_dis')} %; "
                     f"{len(mun)} municipis; habitatges buits 2021: {res['xifres'].get('cv_vac')} % ({res['xifres'].get('cv_vac_n')} municipis); "
                     f"saldo migratori {res['anys'].get('mig')}: {res['xifres'].get('mig_t')} ‰; PIB per habitant {res['anys'].get('pib')}: {res['xifres'].get('pib_gi')}; "
                     f"matrimonis {res['anys'].get('mat')}: {res['xifres'].get('mat_n')}; "

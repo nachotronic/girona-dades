@@ -60,6 +60,10 @@
       // Projeccions de població (INE)
       i_proj_var: ["Població el 2041 (projecció)", "Creixement de la població projectat entre el 2026 i el 2041 (%)"], i_proj_65: ["Gent gran el 2041 (projecció)", "Persones de 65 anys o més el 2041, segons la projecció (% de la població)"],
       i_proj_ext: ["Nascuts a l'estranger el 2041", "Residents nascuts a l'estranger el 2041, segons la projecció (% de la població)"], i_proj_dep: ["Dependència el 2041", "Menors de 16 i majors de 64 per cada 100 persones de 16 a 64 anys, el 2041 (projecció)"],
+      i_llars_var: ["Llars el 2041 (projecció)", "Creixement del nombre de llars projectat entre el 2026 i el 2041 (%)"], i_llars_1: ["Llars d'una persona el 2041", "Llars unipersonals el 2041, segons la projecció (% de les llars)"],
+      i_llars_mida: ["Mida de la llar el 2041", "Persones per llar el 2041, segons la projecció"], i_nx_ext: ["Nascuts a l'estranger", "Residents nascuts a l'estranger (% de la població, cens anual)"],
+      i_cv_alq: ["Habitatges de lloguer", "Habitatges principals de lloguer (%, cens 2021)"], i_cv_m60: ["Pisos petits", "Habitatges principals de 60 m² útils o menys (%, cens 2021)"],
+      font_m_llars: "Font: INE, Proyección de Hogares 2026-2041", font_m_nx: "Font: INE, Censo de Población anual (lloc de naixement)", font_m_cv: "Font: INE, Censo de Población y Viviendas 2021",
       any_proj: (a) => `Projecció de l'INE, ${a}`, font_m_proj: "Font: INE, Proyecciones de Población 2026-2041 (projecció a curt termini per províncies). Suposa que es mantenen les tendències actuals de naixements, defuncions i migracions",
       dm_proj: ["Quanta gent hi haurà el 2041", "Creixement de la població projectat respecte al 2026 (%)"], dm_proj_noms: { gi: "Província de Girona", esp: "Espanya" },
       dm_proj_edat: ["Una població més gran", "Població per edats segons la projecció de l'INE (%)"],
@@ -120,6 +124,10 @@
       // Proyecciones de población (INE)
       i_proj_var: ["Población en 2041 (proyección)", "Crecimiento de la población proyectado entre 2026 y 2041 (%)"], i_proj_65: ["Mayores en 2041 (proyección)", "Personas de 65 años o más en 2041, según la proyección (% de la población)"],
       i_proj_ext: ["Nacidos en el extranjero en 2041", "Residentes nacidos en el extranjero en 2041, según la proyección (% de la población)"], i_proj_dep: ["Dependencia en 2041", "Menores de 16 y mayores de 64 por cada 100 personas de 16 a 64 años, en 2041 (proyección)"],
+      i_llars_var: ["Hogares en 2041 (proyección)", "Crecimiento del número de hogares proyectado entre 2026 y 2041 (%)"], i_llars_1: ["Hogares de una persona en 2041", "Hogares unipersonales en 2041, según la proyección (% de los hogares)"],
+      i_llars_mida: ["Tamaño del hogar en 2041", "Personas por hogar en 2041, según la proyección"], i_nx_ext: ["Nacidos en el extranjero", "Residentes nacidos en el extranjero (% de la población, censo anual)"],
+      i_cv_alq: ["Viviendas de alquiler", "Viviendas principales de alquiler (%, censo 2021)"], i_cv_m60: ["Pisos pequeños", "Viviendas principales de 60 m² útiles o menos (%, censo 2021)"],
+      font_m_llars: "Fuente: INE, Proyección de Hogares 2026-2041", font_m_nx: "Fuente: INE, Censo de Población anual (lugar de nacimiento)", font_m_cv: "Fuente: INE, Censo de Población y Viviendas 2021",
       any_proj: (a) => `Proyección del INE, ${a}`, font_m_proj: "Fuente: INE, Proyecciones de Población 2026-2041 (proyección a corto plazo por provincias). Supone que se mantienen las tendencias actuales de nacimientos, defunciones y migraciones",
       dm_proj: ["Cuánta gente habrá en 2041", "Crecimiento de la población proyectado respecto a 2026 (%)"], dm_proj_noms: { gi: "Provincia de Girona", esp: "España" },
       dm_proj_edat: ["Una población más mayor", "Población por edades según la proyección del INE (%)"],
@@ -323,8 +331,8 @@
     return `<div class="pb">${files.map(([n, v, nota, cls]) => `<div class="pb-fila"><span class="pb-nom">${n}${nota ? ` <small class="pb-n">${nota}</small>` : ""}</span><span class="pb-barres"><span class="pb-b"><b class="${cls || "pg-bg-gi"}" style="width:${(Math.abs(v) / mx) * 100}%"></b><em>${f(v)}</em></span></span></div>`).join("")}</div>`;
   };
 
-  const IND = ["natalitat", "fecunditat", "edat_mare", "mortalitat", "mort_inf", "saldo", "esperanca", "naix_var", "def_var", "causes", "proj_var", "proj_65", "proj_ext", "proj_dep"];
-  const DIV = new Set(["saldo", "naix_var", "def_var", "proj_var"]);
+  const IND = ["natalitat", "fecunditat", "edat_mare", "mortalitat", "mort_inf", "saldo", "esperanca", "naix_var", "def_var", "causes", "proj_var", "proj_65", "proj_ext", "proj_dep", "llars_var", "llars_1", "llars_mida", "nx_ext", "cv_alq", "cv_m60"];
+  const DIV = new Set(["saldo", "naix_var", "def_var", "proj_var", "llars_var"]);
   function valorsProv() {
     const M = X.mapa;
     if (est.ind === "causes") {
@@ -337,8 +345,9 @@
   }
   function fmtInd(v, dec) {
     if (v == null) return tx("sense");
-    if (est.ind === "naix_var" || est.ind === "def_var" || est.ind === "proj_var") return pct(v, 1, true);
-    if (est.ind === "proj_65" || est.ind === "proj_ext") return pct(v, 1);
+    if (est.ind === "naix_var" || est.ind === "def_var" || est.ind === "proj_var" || est.ind === "llars_var") return pct(v, 1, true);
+    if (["proj_65", "proj_ext", "llars_1", "nx_ext", "cv_alq", "cv_m60"].includes(est.ind)) return pct(v, 1);
+    if (est.ind === "llars_mida") return fmt(v, 2);
     if (est.ind === "causes" && est.mesura === "pct") return pct(v, 1);
     if (est.ind === "saldo") return `${v > 0 ? "+" : ""}${fmt(v, 2)}`;
     return fmt(v, dec);
@@ -361,14 +370,14 @@
     const pos = (c) => ord.findIndex((x) => x[0] === c) + 1;
     const lab = est.ind === "causes" ? [`${CAUSES[est.causa][L()]}`, tx(est.mesura === "pct" ? "c_pct" : "c_taxa")] : tx("i_" + est.ind);
     document.getElementById("dem-esp-tit").textContent = tx("m_tit");
-    const pj = /^proj_/.test(est.ind);
+    const pj = /^(proj|llars)_/.test(est.ind);
     document.getElementById("dem-esp-u").textContent = `${lab[0]}: ${lab[1].charAt(0).toLowerCase() + lab[1].slice(1)} · ${tx(pj ? "any_proj" : "any_m", any)}`;
     const hR = window.TERR ? PROVS.filter(pos).sort((a, b) => pos(a) - pos(b)).map((c) => `${nomProv(c)} <b>${pos(c)}a</b> (${fmtInd(v[c], dec)})`).join(", ") : r;
     document.getElementById("dem-esp-h").innerHTML = r ? tx("h_m", hR, n, fmtInd(v[PROVS[0]], dec), esp != null ? fmtInd(esp, dec) : null) : "";
     const rq = ord.slice(0, 10);
     PROVS.map(pos).filter((k) => k > 10).sort((a, b) => a - b).forEach((k) => rq.push(ord[k - 1]));
     document.getElementById("dem-esp-rq").innerHTML = barres(rq.map(([c, x], k) => [`${pos(c)}. ${PROVS.includes(c) ? `<b>${nomProv(c)}</b>` : nomProv(c)}`, x, "", PROVS.includes(c) ? "ex-gi" : "pg-bg-esp"]), (x) => fmtInd(x, dec));
-    document.getElementById("dem-esp-font").textContent = tx(pj ? "font_m_proj" : "font_m");
+    document.getElementById("dem-esp-font").textContent = tx(/^llars_/.test(est.ind) ? "font_m_llars" : pj ? "font_m_proj" : est.ind === "nx_ext" ? "font_m_nx" : /^cv_/.test(est.ind) ? "font_m_cv" : "font_m");
   }
   function controlsEsp() {
     const p = document.getElementById("dem-esp-ctl");
