@@ -3033,6 +3033,26 @@
 "h": "c023c1966f812ee637c8fa7fbc7ce79a",
 "p": "2021"
 },
+"ine_cens/cv_superf_mun.csv.gz": {
+"files": 36,
+"h": "95cf18e87744f1cb8618880be2fdef63",
+"p": "2021"
+},
+"ine_cens/cv_superf_prov.csv.gz": {
+"files": 31104,
+"h": "f1b2385efc45a3ff026c59da50b91c74",
+"p": "2021"
+},
+"ine_cens/cv_tinenca_mun.csv.gz": {
+"files": 4,
+"h": "420364d636ea2ff43e2cd4c54270ef4b",
+"p": "2021"
+},
+"ine_cens/cv_tinenca_prov.csv.gz": {
+"files": 3456,
+"h": "4e2a158ea2b99a0fd24eb8b88555a2f2",
+"p": "2021"
+},
 "ine_cens/cv_tipus.csv.gz": {
 "files": 666,
 "h": "2779a51314dfee2f8a1f975e0c8cea7e",
@@ -3083,6 +3103,21 @@
 "h": "6f7824f6b3d19eba2760d3b0119988f6",
 "p": "2025"
 },
+"ine_cens/naix.csv.gz": {
+"files": 4853,
+"h": "2416909c0b5c704f23b7cad8fe3046ba",
+"p": "2026"
+},
+"ine_cens/naix_paisos.csv.gz": {
+"files": 35549,
+"h": "39940d37385afb5aa30bd05dd7ac806f",
+"p": "2026"
+},
+"ine_cens/nomen.csv.gz": {
+"files": 5781,
+"h": "5c7f6adde79e9eae6791b3374247a9e7",
+"p": "2025"
+},
 "ine_cens/pib_pc.csv.gz": {
 "files": 4851,
 "h": "1b58efc918bbdf4e816531031999cbee",
@@ -3092,6 +3127,29 @@
 "files": 13520,
 "h": "96f1159962a343f119fb397e97d5495c",
 "p": "2025"
+},
+"ine_cens/proj_dep.csv.gz": {
+"files": 848,
+"h": "c0a0e4af030e0693b54bd1f12b8eae01"
+},
+"ine_cens/proj_edat.csv.gz": {
+"files": 2016,
+"h": "0c0c36d58c1e2514557869e2169b8a8a"
+},
+"ine_cens/proj_grans.csv.gz": {
+"files": 6784,
+"h": "c7c46d2c0fe18c0373f03e648d0ed5f1"
+},
+"ine_cens/proj_llars.csv.gz": {
+"files": 6912,
+"h": "6b8baa31f8c24a343c27c3b7927f945f"
+},
+"ine_cens/proj_naix.csv.gz": {
+"files": 2544,
+"h": "9bf6f23dc630c9a5b9c5b2d8a4184729"
+},
+"ine_cens/taules_naix.json": {
+"h": "531b7ae2d7fd4d72ae4635e603561cb1"
 },
 "insolacio/anys.csv": {
 "files": 684,
