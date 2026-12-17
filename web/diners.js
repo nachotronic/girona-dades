@@ -123,7 +123,8 @@
   window.pintaSeccioDp = () => {
     const A = D.dp && D.dp.prov, sec = document.getElementById("s-dp");
     if (!A || !Object.keys(A).length) { if (sec) sec.hidden = true; return; }
-    if (window.TERR) Object.entries(A).forEach(([k, x]) => { if (x && x.series) { delete x.series.cat; x.noms = k; } });
+    // Antifrau (ac_*) porta els seus noms («ac»): només els altres gràfics prenen el nom propi del gràfic
+    if (window.TERR) Object.entries(A).forEach(([k, x]) => { if (x && x.series) { delete x.series.cat; if (!/^ac_/.test(k)) x.noms = k; } });
     const ids = ["dp_subv", "dp_menor", "dp_1of", "lic_evol", "lic_qui", "lic_empreses", "lic_oferta", "ac_quanta", "ac_s_quanta", "ac_evol", "ac_s_augment", "ac_inst", "ac_tramits", "ac_ambits", "ac_just", "ac_conf", "ac_actituds", "ac_s_vota"].filter((k) => A[k]);
     const font = (id) => (/^ac_/.test(id) ? "font_ac" : /^lic_/.test(id) ? "font_lic" : id === "dp_subv" ? "font_dp_raisc" : id === "dp_menor" ? "font_dp_reg" : "font_dp_plat");
     window.PG.pintaGrafics(document.getElementById("dp-grafics"), A, ids, font);
