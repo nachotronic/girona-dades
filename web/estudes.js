@@ -11,7 +11,7 @@
     h_est_sust: (z, a, b, c, t, ea, ec, et, any, n) => `${z === "esp" ? "A Espanya" : "A Catalunya"}, el <b>${a}</b> dels estudiants de 14 a 18 anys ha begut alcohol l'últim mes i el ${b} s'ha emborratxat; el <b>${c}</b> ha fumat cànnabis i el ${t}, tabac${ea ? ` (Espanya: ${ea}, ${ec} i ${et})` : ""}. Enquesta del ${any} a ${n} alumnes${z === "esp" ? "" : " catalans"}.`,
     est_ccaa_can: ["Cànnabis, comunitat per comunitat", "Estudiants de 14 a 18 anys que n'han fumat l'últim mes (%)"],
     est_ccaa_alc: ["Alcohol, comunitat per comunitat", "Estudiants de 14 a 18 anys que n'han begut l'últim mes (%)"],
-    h_est_ccaa: (s, pos, n, v, e, mx, vmx) => `Catalunya és la <b>${pos}</b> comunitat de ${n} on més estudiants ${s}: el <b>${v}</b>, davant del ${e} d'Espanya. Al capdavant, ${mx}, amb el ${vmx}.`,
+    h_est_ccaa: (s, pos, n, v, e, mx, vmx) => `Catalunya és ${/^[aeiou]/.test(pos) ? "l'" : "la "}<b>${pos}</b> comunitat de ${n} on més estudiants ${s}: el <b>${v}</b>, davant del ${e} d'Espanya. Al capdavant, ${mx}, amb el ${vmx}.`,
     h_est_ccaa_esp: (s, e, mx, vmx, mn, vmn) => `A Espanya, el <b>${e}</b> dels estudiants de 14 a 18 anys ${s}. Al capdavant, ${mx} (${vmx}); a la cua, ${mn} (${vmn}).`,
     s_can: "ha fumat cànnabis l'últim mes", s_alc: "ha begut alcohol l'últim mes",
     s_can_pl: "han fumat cànnabis l'últim mes", s_alc_pl: "han begut alcohol l'últim mes",
