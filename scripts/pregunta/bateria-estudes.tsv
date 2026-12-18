@@ -1,0 +1,13 @@
+# Dades noves: ESTUDES (Pla Nacional sobre Drogues), drogues entre els estudiants de 14 a 18 anys
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+consumo de drogas en los jóvenes	graf:est_sust		graf
+quants estudiants fumen porros	graf:est_sust|graf:est_ccaa_can		graf
+adolescentes que se emborrachan	graf:est_sust		graf
+vapers entre els adolescents	graf:est_sust		graf
+en qué comunidad se fuma más marihuana	graf:est_ccaa_can		graf
+en quina comunitat beuen més alcohol els estudiants	graf:est_ccaa_alc		graf
+evolución del consumo de drogas	graf:est_evol		graf
+pastillas para dormir	graf:est_evol		graf
+a qué edad empiezan a beber	graf:est_edat		graf
+a quina edat fumen el primer porro	graf:est_edat		graf
+drogas en estudiantes	graf:est_sust		graf
