@@ -203,6 +203,26 @@
 "h": "953e9c781da1c4f4696d3beabb507900",
 "p": "2026"
 },
+"caixabank/consum.csv": {
+"files": 48208,
+"h": "a9d575cd12e9f351aae0fbc15bfd3ba2",
+"p": "2026-11"
+},
+"caixabank/habitatge.csv": {
+"files": 11633,
+"h": "8b07ce275aa8b824c0085f311a680333",
+"p": "2026-11"
+},
+"caixabank/salaris.csv": {
+"files": 16472,
+"h": "298b58eff6796f16171b5bbb180240a3",
+"p": "2026-11"
+},
+"caixabank/turisme.csv": {
+"files": 52478,
+"h": "5ebc18bbeccabed60876187cecd7f368",
+"p": "2026-11"
+},
 "catastro/codigos.csv": {
 "files": 221,
 "h": "97b40dc0294226f74a61de033f3eb72e"
@@ -257,6 +277,11 @@
 "cgpj/vdg_trimestral.csv": {
 "files": 4420,
 "h": "6a0979c0477b69f53af3c0800a83c201",
+"p": "2025"
+},
+"colegiats/colegiats.csv": {
+"files": 1696,
+"h": "1b72073c208649de54f982f6178a77f6",
 "p": "2025"
 },
 "comerc/cecc.csv": {
@@ -6257,6 +6282,19 @@
 "files": 160,
 "h": "f36f0d592240e9e8224e4200bfa1e1ca",
 "p": "2022"
+},
+"sidamun/detall.csv": {
+"files": 221,
+"h": "76f91a7145ca00891ca51123fe2485d0",
+"p": "2026-12-21"
+},
+"sidamun/provincies.csv": {
+"files": 896,
+"h": "b06347b952fdf1d1f83484361a2d8c59"
+},
+"sidamun/valors.csv": {
+"files": 3757,
+"h": "f5b6e4811c8046b5d87038c166a4e697"
 },
 "sinistralitat/comarques.csv": {
 "files": 880,
