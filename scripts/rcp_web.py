@@ -27,6 +27,9 @@ from fuentes.ambito import ESPANA  # noqa: E402
 F = RAIZ / "data" / "processed" / "rcp" / "rcp.csv"
 TAXES = {"tot": "ap_tot", "est": "ap_est", "ccaa": "ap_ccaa", "loc": "ap_loc", "gc": "ap_gc", "pn": "ap_pn", "pa": "ap_pa", "ffaa": "ap_ffaa"}
 NUMS = {"gc": "ap_gc_n", "pn": "ap_pn_n"}
+# Hasta 2022 el boletín no separaba la policía autonómica y contaba menos personal de las comunidades (en 2023 pasan
+# de 1,6 a 1,8 millones): esas series empiezan en 2023
+DES_2023 = {"tot", "ccaa", "pa", "pol"}
 
 
 def taula() -> pd.DataFrame:
@@ -62,12 +65,13 @@ def provincies() -> dict:
             o = out.setdefault(prov, {})
             if pob:
                 for k, cl in TAXES.items():
-                    if k == "pa" and not n.get("pa"):
+                    if (k == "pa" and not n.get("pa")) or (k in DES_2023 and int(a) < 2023):
                         continue
                     if k in n:
                         o.setdefault(cl, {})[a] = round(n[k] / pob * 1000, 2)
-                pol = n.get("gc", 0) + n.get("pn", 0) + n.get("pa", 0)
-                o.setdefault("ap_pol", {})[a] = round(pol / pob * 1000, 2)
+                if int(a) >= 2023:
+                    pol = n.get("gc", 0) + n.get("pn", 0) + n.get("pa", 0)
+                    o.setdefault("ap_pol", {})[a] = round(pol / pob * 1000, 2)
             for k, cl in NUMS.items():
                 if k in n:
                     o.setdefault(cl, {})[a] = int(n[k])

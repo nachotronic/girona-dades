@@ -107,9 +107,17 @@ farmacéuticos en Sevilla	cs_far	Sevilla	area
 provincias con más médicos	cs_med		rank
 centros de salud en Jaén	sdm_ap	Jaén	mun
 médicos en Úbeda	cs_med	Úbeda	area
-policías en Jaén	sg_pol	Jaén	mun
+policías en Jaén	ap_pol	Jaén	area
 policía local en Sevilla	sg_pol	Sevilla	mun
 gasto en policía en Úbeda	sg_pol	Úbeda	mun
 cuánto gasta Madrid en bomberos	sg_bom	Madrid	mun
 gasto en seguridad en Getafe	sg_seg	Getafe	mun
 municipios que más gastan en policía	sg_pol		rank
+guardias civiles en Jaén	ap_gc	Jaén	area
+cuántos guardias civiles hay en Jaén	ap_gc_n	Jaén	area
+policía nacional en Sevilla	ap_pn	Sevilla	area
+militares en Cádiz	ap_ffaa	Cádiz	area
+empleados públicos en Jaén	ap_tot	Jaén	area
+funcionarios municipales en Soria	ap_loc	Soria	area
+ertzaintza en Bizkaia	ap_pa	Bizkaia	area
+provincias con más guardias civiles	ap_gc		rank

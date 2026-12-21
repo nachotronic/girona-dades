@@ -15,6 +15,8 @@ Se suman por provincia:
   gc    Guardia Civil
   pn    Policía Nacional
   pa    policías autonómicas (Mossos d'Esquadra, Ertzaintza, Policía Foral, Policía Canaria)
+        (los cuatro sin el personal en formación o en prácticas, que va en ffaa_f, gc_f, pn_f y pa_f: las academias
+        de Baeza o Ávila inflarían Jaén y Ávila)
   san   instituciones sanitarias de las comunidades
   doc   docencia no universitaria de las comunidades
 
@@ -83,15 +85,21 @@ def _grups(d: pd.DataFrame) -> pd.DataFrame:
     ta = d["TIPO_ADMINISTRACION"].map(_txt)
     sa = d["SUBTIPO_ADMINISTRACION"].map(_txt)
     to = d["TIPO_ORGANISMO"].map(_txt)
+    # Alumnos en prácticas o en formación (academias de Baeza, Ávila, militares…): aparte, para no inflar la provincia
+    fo = d["SUBTIPO_PERSONAL"].map(_txt).str.contains("formacion|practicas") if "SUBTIPO_PERSONAL" in d.columns else ta == "_"
     filtres = {
         "tot": ta.notna(),
         "est": ta.str.contains("estado"),
         "ccaa": ta.str.contains("comunidades autonomas"),
         "loc": ta.str.contains("entidades locales"),
-        "ffaa": ta.str.contains("estado") & (to == "fuerzas armadas"),
-        "gc": ta.str.contains("estado") & (to == "guardia civil"),
-        "pn": ta.str.contains("estado") & (to == "policia nacional"),
-        "pa": ta.str.contains("comunidades autonomas") & (sa == "policia"),
+        "ffaa": ta.str.contains("estado") & (to == "fuerzas armadas") & ~fo,
+        "gc": ta.str.contains("estado") & (to == "guardia civil") & ~fo,
+        "pn": ta.str.contains("estado") & (to == "policia nacional") & ~fo,
+        "pa": ta.str.contains("comunidades autonomas") & (sa == "policia") & ~fo,
+        "ffaa_f": ta.str.contains("estado") & (to == "fuerzas armadas") & fo,
+        "gc_f": ta.str.contains("estado") & (to == "guardia civil") & fo,
+        "pn_f": ta.str.contains("estado") & (to == "policia nacional") & fo,
+        "pa_f": ta.str.contains("comunidades autonomas") & (sa == "policia") & fo,
         "san": ta.str.contains("comunidades autonomas") & sa.str.contains("sanitari"),
         "doc": ta.str.contains("comunidades autonomas") & sa.str.contains("docencia no universitaria"),
     }
@@ -135,7 +143,9 @@ def ejecutar() -> str:
         try:
             t = _llegeix(u)
         except Exception as e:  # noqa: BLE001
-            errs.append(f"{per}: {type(e).__name__} {str(e)[:80]}")
+            # El último boletín (con el nombre supuesto) puede no estar publicado todavía
+            if per != max(zips) or "404" not in str(e):
+                errs.append(f"{per}: {type(e).__name__} {str(e)[:80]}")
             continue
         if t is None:
             if per != max(zips):
