@@ -18,7 +18,8 @@ Dos pasadas:
      «Municipio (y código)», ordenado por código INE) salen el hospital, la autovía y los municipios de 5.000, 20.000
      y 50.000 habitantes más cercanos con el tiempo en coche, el grado de urbanización (DEGURBA), el área urbana
      funcional y los recuentos de servicios. Una petición por municipio (unos 4 s): solo con ámbitos de hasta
-     MAX_DETALL municipios, con caché y límite de tiempo; se rehace entera cada REFRESC_DIES días.
+     MAX_DETALL municipios, con caché y límite de tiempo (SIDAMUN_LIMIT_MIN, 60 por defecto): en España (8.132
+     municipios, unas 7 horas) se completa en varias ejecuciones. Cada municipio se rehace a los REFRESC_DIES días.
 
 Salida en data/processed/sidamun/:
   valors.csv   ine, clau, valor                     (pasada 1, municipios del ámbito)
@@ -29,6 +30,7 @@ from __future__ import annotations
 import datetime as dt
 import io
 import json
+import os
 import re
 import time
 
@@ -41,9 +43,9 @@ from .comun import carpeta, fi_font, get, normaliza
 H = "https://public.tableau.com"
 LLIBRE = "SistemaIntegradoDatosMunicipales"
 URL_INE = "https://www.ine.es/daco/daco42/codmun/diccionario{aa}.xlsx"
-MAX_DETALL = 1000
+MAX_DETALL = 10000
 REFRESC_DIES = 120
-LIMIT_S = 60 * 60
+LIMIT_S = 60 * float(os.environ.get("SIDAMUN_LIMIT_MIN", "60"))
 
 # Indicadores de los mapas que se guardan: (vista, etiqueta del selector) -> clave
 INDICADORS = {
@@ -308,7 +310,7 @@ def _detall(dic: pd.DataFrame, fet: pd.DataFrame, fi: float) -> tuple[pd.DataFra
     camp = json.loads(f'"{m.group(1)}"')
     noms = dict(zip(dic["codi"], dic["nom"]))
     ant = _llegeix({w.name.strip(): w.data for w in vi.wb.worksheets})
-    nous, n = [], 0
+    nous, n, dolents = [], 0, 0
     for c in falten:
         if time.time() > fi:
             break
@@ -325,8 +327,13 @@ def _detall(dic: pd.DataFrame, fet: pd.DataFrame, fi: float) -> tuple[pd.DataFra
         ant = {k: v for k, v in fila.items() if k not in ("ine", "data")}
         # El índice del filtro va por el orden de códigos del INE: si el municipio elegido no es el esperado, se descarta
         if _clau(fila.get("nom", "")) != _clau(noms[c]) and not any(_clau(p) == _clau(fila.get("nom", "")) for p in noms[c].split("/")):
-            print(f"SIDAMUN detalle {c}: sale «{fila.get('nom')}» en vez de «{noms[c]}»; se para (el orden del filtro no cuadra)")
-            break
+            dolents += 1
+            print(f"SIDAMUN detalle {c}: sale «{fila.get('nom')}» en vez de «{noms[c]}»; se salta")
+            if dolents >= 5:
+                print("SIDAMUN detalle: cinco nombres seguidos que no cuadran; se para (el orden del filtro ha cambiado)")
+                break
+            continue
+        dolents = 0
         for k in ["t_hosp", "t_autov", "t5", "t20", "t50"]:
             if k in fila:
                 fila[k] = _num(fila[k])
@@ -364,8 +371,8 @@ def ejecutar() -> str:
     if n_amb <= MAX_DETALL:
         fd = sal / "detall.csv"
         fet = pd.read_csv(fd, dtype=str) if fd.exists() else pd.DataFrame(columns=COLS_DETALL)
-        if len(fet) and fet["data"].min() < (dt.date.today() - dt.timedelta(days=REFRESC_DIES)).isoformat():
-            fet = fet.iloc[0:0]  # se rehace todo: los tiempos y los servicios cambian poco, pero cambian
+        # Los municipios con más de REFRESC_DIES días se vuelven a pedir (poco a poco, si el ámbito es grande)
+        fet = fet[fet["data"] >= (dt.date.today() - dt.timedelta(days=REFRESC_DIES)).isoformat()]
         fet, n = _detall(dic, fet, fi)
         fet = fet[[c for c in COLS_DETALL if c in fet.columns]].drop_duplicates("ine", keep="last").sort_values("ine")
         fet.to_csv(fd, index=False)
