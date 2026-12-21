@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import io
 import re
+import unicodedata
 import zipfile
 
 import pandas as pd
@@ -40,6 +41,11 @@ BOLETIN = PORTAL + "/funcion-publica/dgfp/registro-central-personal/boletin"
 DAM = PORTAL + "/content/dam/portal-mtdfp/funcion-publica/rcp/boletin"
 MESOS = {1: "Enero", 7: "Julio"}
 PRIMER = (2021, 7)
+
+
+def _txt(x) -> str:
+    """Minúsculas sin acentos, palabras en su orden (normaliza() las ordena)."""
+    return " ".join(unicodedata.normalize("NFKD", str(x)).encode("ascii", "ignore").decode().lower().split())
 
 
 def _zona(nom) -> str | None:
@@ -74,9 +80,9 @@ def _grups(d: pd.DataFrame) -> pd.DataFrame:
     d["n"] = pd.to_numeric(d[v], errors="coerce").fillna(0)
     d["prov"] = d["PROVINCIA"].map(_zona)
     d = d[d["prov"].notna()]
-    ta = d["TIPO_ADMINISTRACION"].astype(str).map(normaliza)
-    sa = d["SUBTIPO_ADMINISTRACION"].astype(str).map(normaliza)
-    to = d["TIPO_ORGANISMO"].astype(str).map(normaliza)
+    ta = d["TIPO_ADMINISTRACION"].map(_txt)
+    sa = d["SUBTIPO_ADMINISTRACION"].map(_txt)
+    to = d["TIPO_ORGANISMO"].map(_txt)
     filtres = {
         "tot": ta.notna(),
         "est": ta.str.contains("estado"),
