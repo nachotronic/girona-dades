@@ -120,6 +120,24 @@ def socrata_prefijos(columna: str) -> str:
 # Nombres que la tabla municipal del Ministerio de Vivienda da con el nombre antiguo o cortado (normalizados)
 ALIAS_MITMA = {"bara roda": "43131", "carles rapita sant": "43136", "corco maria santa": "08254",
                "bisbal falset": "43027", "cruilles he monells sadurni sant": "17901"}
+# Fuera de Cataluña: nombres antiguos, castellanizados o cortados de la misma tabla (se normalizan al cargar)
+_ALIAS_MITMA_ES = {
+    "Arrazua-Ubarrundia": "01008", "Legutiano": "01058", "Ribera Baja/Erribera Beitia": "01047",
+    "Adsubia": "03001", "Alcocer de Planes": "03007", "Facheca": "03067", "Guadiana del Caudillo": "06903",
+    "Deyá": "07018", "Palma de Mallorca": "07040", "Santa Eulalia del Río": "07054",
+    "Castrillo Matajudíos": "09090", "Santa María Rivarredonda": "09353",
+    "Villarcayo de Merindad de Castilla la Vi": "09903",
+    "Almazora/Almassora": "12009", "Benasal": "12026", "Benlloch": "12029",
+    "Castellón de la Plana/Castelló de la Pla": "12040", "Chert/Xert": "12052", "Herbés": "12068",
+    "Sarratella": "12103", "Vistabella del Maestrazgo": "12139",
+    "Oza-Cesuras * Unión de municipios Oza y Cesuras": "15902",
+    "Arcas del Villar": "16905", "Puebla de Don Francisco": "16173", "Bidegoian": "20024",
+    "Veracruz": "22246", "Torre del Campo": "23086", "Candín": "24036", "Villadecanes": "24206",
+    "Pradales": "40161", "Alfarp": "46026", "Benisanó": "46067", "Benisuera": "46069",
+    "Guadasequies": "46138", "Masalavés": "46162", "Novelé/Novetlè": "46180",
+    "Rafelbuñol/Rafelbunyol": "46207", "Sant Joan de l'Ènova": "46222", "Villanueva de Castellón": "46257",
+    "Sopelana": "48085",
+}
 
 
 def filas_mitma(df: pd.DataFrame, noms: dict[str, dict[str, str]]):
@@ -130,23 +148,47 @@ def filas_mitma(df: pd.DataFrame, noms: dict[str, dict[str, str]]):
     no confundir homónimos como Calonge (Girona) y Calonge de Segarra (Barcelona).
     """
     from .comun import normaliza
-    provs = {PROVINCIAS[p]["nom"]: p for p in AMBITO}
+    alias = {**ALIAS_MITMA, **{normaliza(k): v for k, v in _ALIAS_MITMA_ES.items()}}
+    # Cabeceras: «Coruña (A)», «Palmas (Las)», «BALEARS (ILLES)», «Araba/Alava»… se comparan normalizadas
+    provs = {normaliza(n): p for p in AMBITO for n in [PROVINCIAS[p]["nom"], *PROVINCIAS[p].get("alt", [])]}
+    # Nombres que solo existen en una provincia del ámbito: Madrid, Murcia, Navarra, Asturias, Ceuta y
+    # Melilla no llevan cabecera y sus filas siguen a las de la provincia anterior (Lugo, Málaga, Ourense…)
+    unicos: dict[str, str] = {}
+    for p, ns in noms.items():
+        for k in ns:
+            unicos[k] = p if k not in unicos else ""
+
+    def busca(p, n):
+        nombres = noms.get(p, {})
+        ine = nombres.get(n) or (alias.get(n) if alias.get(n, "")[:2] == p else None)
+        if not ine and n:
+            # Municipios renombrados tras fusiones ("Palamós" -> "Palamós i Sant Joan")
+            cand = [k for k in nombres if set(n.split()) <= set(k.split())]
+            ine = nombres[cand[0]] if len(cand) == 1 else None
+        return ine
+
     vistos, prov = set(), None
     for i in range(df.shape[0]):
         f = df.iloc[i]
         if f.iloc[1:].notna().sum() <= 2:
             # Cabecera de provincia o de comunidad (a veces con una celda suelta)
-            prov = provs.get(str(f.iloc[0]).strip())
+            prov = provs.get(normaliza(str(f.iloc[0]).strip()))
             continue
         if prov is None:
             continue
-        nombres = noms.get(prov, {})
         n = normaliza(f.iloc[0]) or str(f.iloc[0]).strip().lower()
-        ine = nombres.get(n) or (ALIAS_MITMA.get(n) if ALIAS_MITMA.get(n, "")[:2] == prov else None)
-        if not ine and n:
-            # Municipios renombrados tras fusiones ("Palamós" -> "Palamós i Sant Joan")
-            cand = [k for k in nombres if set(n.split()) <= set(k.split())]
-            ine = nombres[cand[0]] if len(cand) == 1 else None
+        ine = busca(prov, n)
+        if not ine and unicos.get(n):
+            # Bloque de una provincia sin cabecera: se pasa a ella si la fila siguiente también es suya
+            # (una fila suelta, o un homónimo que falta en `noms`, no cambia de provincia)
+            q = unicos[n]
+            sig = df.iloc[i + 1, 0] if i + 1 < df.shape[0] else None
+            if n == normaliza(PROVINCIAS[q]["nom"]) or (  # Ceuta y Melilla, una fila cada una
+                    sig is not None and not pd.isna(sig) and busca(q, normaliza(sig) or str(sig).strip().lower())):
+                prov = q
+                ine = busca(prov, n)
+        if not ine and os.environ.get("DEBUG_MITMA"):
+            print("MITMA sin municipio:", prov, f.iloc[0])
         # La tabla repite algunos bloques: vale la primera fila
         if ine and ine not in vistos:
             vistos.add(ine)
