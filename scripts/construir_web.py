@@ -3516,6 +3516,17 @@ def main():
                         anys_extra[pre] = max(int(max(o[k])), anys_extra.get(pre) or 0)
     except Exception as e:  # noqa: BLE001
         print("AVISO condemnats provincias:", e)
+    # Web de España: médicos, enfermeros, farmacéuticos y dentistas colegiados por provincia (INE)
+    try:
+        import colegiats_web
+        nom_com = {m["ine"][:2]: m["comarca"] for m in municipios if m.get("comarca")}
+        for pp, o in colegiats_web.provincies().items():
+            if pp in nom_com:
+                zones.setdefault("com", {}).setdefault(nom_com[pp], {}).update(o)
+                if o.get("cs_med"):
+                    anys_extra["cs"] = max(int(max(o["cs_med"])), anys_extra.get("cs") or 0)
+    except Exception as e:  # noqa: BLE001
+        print("AVISO colegiats provincias:", e)
     # Turismo: tema «tur» del mapa, sección Turisme y bloque de la ficha
     import turisme_web
     tw = turisme_web.construir(municipios)

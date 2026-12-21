@@ -97,3 +97,13 @@ Gente sin estudios en Jaén	est_pri	Jaén	mun
 Mujeres con estudios superiores en Salamanca	est_sup_d	Salamanca	mun
 Nivel de estudios por secciones en Sevilla	est_sup|est_sec1|est_sec2|est_pri	Sevilla	sec
 Bachillerato en Lugo	est_sec2	Lugo	mun
+médicos en Jaén	cs_med	Jaén	area
+medicos en jaen	cs_med	Jaén	area
+cuántos médicos hay en la provincia de Jaén	cs_med_n	Jaén	area
+médicos de cabecera en Jaén	sdm_ap	Jaén	mun
+enfermeras en Jaén	cs_inf	Jaén	area
+dentistas en Jaén	sdm_dental	Jaén	mun
+farmacéuticos en Sevilla	cs_far	Sevilla	area
+provincias con más médicos	cs_med		rank
+centros de salud en Jaén	sdm_ap	Jaén	mun
+médicos en Úbeda	cs_med	Úbeda	area
