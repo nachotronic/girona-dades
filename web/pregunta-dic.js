@@ -637,7 +637,7 @@ window.PREGUNTA_DIC = {
     ss_cons: "afiliados en la construccion, afiliats a la construccio, empleo en la construccion, ocupacio a la construccio, peso de la construccion, pes de la construccio",
     ss_com: "afiliados en el comercio, afiliats al comerc, empleo en el comercio, ocupacio al comerc, peso del comercio, pes del comerc",
     ss_hos: "afiliados en la hosteleria, afiliats a l hostaleria, empleo en hosteleria, ocupacio a l hostaleria, trabajan en bares, treballen en bars, peso de la hosteleria, pes de l hostaleria, camareros, cambrers",
-    ss_pub: "afiliados en servicios publicos, afiliats a serveis publics, empleo publico, ocupacio publica, funcionarios, funcionaris, peso del sector publico, pes del sector public",
+    ss_pub: "afiliados en servicios publicos, afiliats a serveis publics, funcionarios, funcionaris, peso del sector publico, pes del sector public",
     av_arr: "pisos alquilados, pisos llogats, viviendas alquiladas, habitatges llogats, cuantos pisos se alquilan, quants pisos es lloguen",
     cn_t: "condenados, condemnats, condenas, condemnes, personas condenadas, persones condemnades, condenados por provincia",
     cn_tes: "condenados espanoles, condemnats espanyols, espanoles condenados, espanyols condemnats",
