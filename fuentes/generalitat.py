@@ -105,9 +105,10 @@ def ejecutar() -> str:
     for ident, nombre in CONJUNTOS.items():
         try:
             df = descarga_conjunto(ident)
-            if ident == "2b4s-skfm" and "Codi IDESCAT municipi" in df.columns:
+            if ident == "2b4s-skfm" and ("Codi IDESCAT municipi" in df.columns or "Codi Municipi" in df.columns):
                 # Por código: el nombre falla con municipios renombrados (Palamós i Sant Joan)
-                filtrado, como = df[en_ambito(df["Codi IDESCAT municipi"].astype(str).str.zfill(6))], f"filtrado por Codi IDESCAT municipi ({','.join(AMBITO)})"
+                cc = "Codi IDESCAT municipi" if "Codi IDESCAT municipi" in df.columns else "Codi Municipi"
+                filtrado, como = df[en_ambito(df[cc].astype(str).str.zfill(6))], f"filtrado por {cc} ({','.join(AMBITO)})"
             else:
                 filtrado, como = _filtra_girona(df)
             filtrado = filtrado.drop(columns=[c for c in filtrado.columns if c.upper() in NO_GUARDAR])
