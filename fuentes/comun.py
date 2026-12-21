@@ -88,9 +88,12 @@ def socrata_csv(ident: str, *, timeout: int = 900, pagina: int = 200_000, domini
     conjunto, para que el resultado tenga las mismas cabeceras que la descarga antigua. Las fechas llegan en ISO."""
     import csv
     import io
+    import sys
 
+    csv.field_size_limit(sys.maxsize)  # hay columnas de geometría (polígonos) muy largas
     cols = get(f"{dominio}/api/views/{ident}.json", timeout=120).json().get("columns", [])
     noms = {c["fieldName"]: c["name"] for c in cols if not c["fieldName"].startswith(":")}
+    dates = {c["fieldName"] for c in cols if c.get("dataTypeName") == "calendar_date"}
     files, cap, offset = [], None, 0
     while True:
         r = get(f"{dominio}/resource/{ident}.csv", params={"$limit": pagina, "$offset": offset, "$order": ":id"},
@@ -105,6 +108,14 @@ def socrata_csv(ident: str, *, timeout: int = 900, pagina: int = 200_000, domini
         offset += pagina
     if cap is None:
         return b""
+    # Fechas como en la descarga antigua: «2001-05-10T00:00:00.000» → «10/05/2001» (con la hora si no es 00:00)
+    idx = [i for i, c in enumerate(cap) if c in dates]
+    for f in files:
+        for i in idx:
+            v = f[i] if i < len(f) else ""
+            m = re.match(r"(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}:\d{2}))?", v)
+            if m:
+                f[i] = f"{m.group(3)}/{m.group(2)}/{m.group(1)}" + (f" {m.group(4)}" if m.group(4) and m.group(4) != "00:00:00" else "")
     out = io.StringIO()
     w = csv.writer(out)
     w.writerow([noms.get(c, c) for c in cap])
