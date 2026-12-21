@@ -110,7 +110,7 @@ FONTS = {
     "cadastre": ("Catastro, estadístiques per municipi i districte censal", "anual"),
     "medi_ambient": ("Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO)", "diari/anual"),
     "insolacio": ("Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat)", "fix (mitjanes climàtiques)"),
-    "liquidacions": ("Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL)", "anual"),
+    "liquidacions": ("Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries i despesa en seguretat i policia local (Ministerio de Hacienda, CONPREL)", "anual"),
     "aigua": ("Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua)", "anual"),
     "aigua_bany": ("Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat)", "anual (anàlisis quinzenals a l'estiu)"),
     "inundacio": ("Zones inundables (10, 100 i 500 anys), zona de flux preferent, àrees de risc i inundacions històriques (Agència Catalana de l'Aigua), creuades amb els habitatges del Cadastre", "anual"),
