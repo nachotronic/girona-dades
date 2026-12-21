@@ -1,72 +1,71 @@
  ,,,,
 Tabla 1.5.,,,,
 Número de transacciones inmobiliarias de vivienda libre según tipología del edificio.,,,,
-(*) Para acceder a la información de años anteriores consulte las pestañas que se encuentran en la parte inferior de este excel.,,,,
-(**) Segundo trimestre de 2026,,,,
+Segundo trimestre de 2026,,,,
 ,Según tipología del edificio,,,
 ,TOTAL,Con una vivienda,Con más de una vivienda,
-TOTAL NACIONAL,176171,45462,130709,34510
-Andalucía,35136,10896,24240,7875
-Almería           ,4183,1153,3030,840
-Cádiz             ,4312,1217,3095,1030
-Córdoba           ,3133,1056,2077,589
-Granada           ,3845,1375,2470,918
-Huelva            ,2041,727,1314,637
-Jaén              ,2615,1188,1427,642
-Málaga            ,8817,2084,6733,1450
-Sevilla           ,6190,2096,4094,1769
-Aragón,4958,1298,3660,825
-Huesca            ,935,287,648,151
-Teruel            ,552,274,278,143
-Zaragoza          ,3471,737,2734,531
-Asturias (Principado de ),4075,852,3223,562
-Balears (Illes),3225,657,2568,712
-Canarias,6368,1447,4921,1427
-Palmas (Las)      ,3418,825,2593,770
-Santa Cruz de Tenerife,2950,622,2328,657
-Cantabria,2417,602,1815,441
-Castilla y León,9813,3346,6467,2116
-Ávila             ,923,449,474,242
-Burgos            ,1473,478,995,281
-León              ,1720,631,1089,344
-Palencia          ,658,226,432,151
-Salamanca         ,1296,353,943,229
-Segovia           ,718,348,370,234
-Soria             ,411,144,267,55
-Valladolid        ,2003,499,1504,399
-Zamora            ,611,218,393,181
-Castilla-La Mancha,9030,4168,4862,2272
-Albacete          ,1427,482,945,257
-Ciudad Real       ,1980,917,1063,385
-Cuenca            ,829,491,338,200
-Guadalajara       ,1262,574,688,406
-Toledo            ,3532,1704,1828,1024
-Cataluña,28555,5791,22764,4953
-Barcelona,18685,2971,15714,2583
-Girona,3739,1093,2646,916
-Lleida,1754,531,1223,416
-Tarragona,4377,1196,3181,1038
-Comunidad Valenciana,26187,6800,19387,5290
-Alicante/Alacant,12752,3645,9107,2669
-Castellón/Castelló,3449,850,2599,665
-Valencia/València,9986,2305,7681,1956
-Extremadura,3332,1396,1936,831
-Badajoz           ,1981,824,1157,508
-Cáceres           ,1351,572,779,323
-Galicia,6768,2147,4621,1549
-Coruña (A),2944,809,2135,615
-Lugo,961,302,659,229
-Ourense,915,464,451,225
-Pontevedra,1948,572,1376,480
-Madrid (Comunidad de),19702,2398,17304,2932
-Murcia (Región de),7215,2512,4703,1683
-Navarra (Comunidad Foral de),1969,468,1501,342
-País Vasco,5832,395,5437,437
-Araba/Alava,708,87,621,116
-Gipuzkoa,1893,119,1774,149
-Bizkaia,3231,189,3042,172
-Rioja (La),1265,240,1025,179
-Ceuta y Melilla,324,49,275,84
-Ceuta,157,12,145,45
-Melilla,167,37,130,39
+TOTAL NACIONAL,175419,45765,129654,34510
+Andalucía,34337,10741,23596,7875
+Almería           ,4049,1130,2919,840
+Cádiz             ,4251,1200,3051,1030
+Córdoba           ,3082,1049,2033,589
+Granada           ,3753,1352,2401,918
+Huelva            ,2013,732,1281,637
+Jaén              ,2545,1166,1379,642
+Málaga            ,8600,2045,6555,1450
+Sevilla           ,6044,2067,3977,1769
+Aragón,4856,1296,3560,825
+Huesca            ,927,288,639,151
+Teruel            ,548,275,273,143
+Zaragoza          ,3381,733,2648,531
+Asturias (Principado de ),3976,849,3127,562
+Balears (Illes),3274,667,2607,712
+Canarias,6177,1414,4763,1427
+Palmas (Las)      ,3312,803,2509,770
+Santa Cruz de Tenerife,2865,611,2254,657
+Cantabria,2379,599,1780,441
+Castilla y León,10162,3548,6614,2116
+Ávila             ,915,451,464,242
+Burgos            ,1496,493,1003,281
+León              ,1983,739,1244,344
+Palencia          ,656,231,425,151
+Salamanca         ,1354,377,977,229
+Segovia           ,720,352,368,234
+Soria             ,416,147,269,55
+Valladolid        ,2004,525,1479,399
+Zamora            ,618,233,385,181
+Castilla-La Mancha,9149,4220,4929,2272
+Albacete          ,1395,476,919,257
+Ciudad Real       ,2113,913,1200,385
+Cuenca            ,821,491,330,200
+Guadalajara       ,1253,578,675,406
+Toledo            ,3567,1762,1805,1024
+Cataluña,28037,5740,22297,4953
+Barcelona,18394,2952,15442,2583
+Girona,3649,1076,2573,916
+Lleida,1726,527,1199,416
+Tarragona,4268,1185,3083,1038
+Comunidad Valenciana,26003,6797,19206,5290
+Alicante/Alacant,12414,3580,8834,2669
+Castellón/Castelló,3646,895,2751,665
+Valencia/València,9943,2322,7621,1956
+Extremadura,3542,1539,2003,831
+Badajoz           ,2088,888,1200,508
+Cáceres           ,1454,651,803,323
+Galicia,7113,2269,4844,1549
+Coruña (A),3095,859,2236,615
+Lugo,1029,335,694,229
+Ourense,949,480,469,225
+Pontevedra,2040,595,1445,480
+Madrid (Comunidad de),19635,2427,17208,2932
+Murcia (Región de),6997,2445,4552,1683
+Navarra (Comunidad Foral de),1950,475,1475,342
+País Vasco,6273,449,5824,437
+Araba/Alava,904,115,789,116
+Gipuzkoa,1987,129,1858,149
+Bizkaia,3382,205,3177,172
+Rioja (La),1245,242,1003,179
+Ceuta y Melilla,314,48,266,84
+Ceuta,152,12,140,45
+Melilla,162,36,126,39
 ** Datos provisionales.,,,,

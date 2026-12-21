@@ -21,22 +21,22 @@ exercici,procediment_adjudicacio,n,imp
 2016,Obert,95,83601654.83000001
 2017,Altres adjudicacions segons instruccions internes aprovades,1,6922.6
 2017,Basat en acord marc,8,193303.43
-2017,Negociat sense publicitat,8,1236255.31
-2017,Obert,232,216042125.54000002
+2017,Negociat sense publicitat,7,1201544.5599999998
+2017,Obert,228,214843679.91999996
 2018,Altres adjudicacions segons instruccions internes aprovades,2,6922.6
 2018,Basat en acord marc,38,3032310.8400000003
 2018,Específic de sistema dinàmic de contractació,1,10800.0
 2018,Menor,2,25089.6
 2018,Negociat amb publicitat,1,34224.0
 2018,Negociat sense publicitat,24,2520234.16
-2018,Obert,716,367185411.2
+2018,Obert,714,366927788.26
 2018,Restringit,1,30144.88
 2019,Altres adjudicacions segons instruccions internes aprovades,2,6922.6
 2019,Basat en acord marc,70,6406643.88
 2019,Menor,2,18462.3
 2019,Negociat amb publicitat,1,24438.0
 2019,Negociat sense publicitat,85,3466331.92
-2019,Obert,1015,339113892.28
+2019,Obert,1011,338620291.43999994
 2019,Restringit,2,267544.88
 2020,Adjudicacions directes no menors,1,392114.0
 2020,Altres adjudicacions segons instruccions internes aprovades,1,6922.6
@@ -44,19 +44,19 @@ exercici,procediment_adjudicacio,n,imp
 2020,Concurs de projectes,3,226793.39
 2020,Específic de sistema dinàmic de contractació,2,101072.8
 2020,Menor,3,12464.25
-2020,Negociat sense publicitat,134,15789421.329999998
-2020,Obert,1648,507175545.04999995
+2020,Negociat sense publicitat,133,15775421.329999998
+2020,Obert,1640,506900423.32
 2020,Restringit,7,1855440.54
-2021,Adjudicacions directes no menors,65,168929.52000000002
+2021,Adjudicacions directes no menors,57,110370.02
 2021,Altres adjudicacions segons instruccions internes aprovades,2,107011.12
-2021,Basat en acord marc,508,35876908.779999994
-2021,Contractes d'emergències,3,33679.06
-2021,Específic de sistema dinàmic de contractació,5,553823.77
-2021,Licitació amb negociació,3,42800.0
-2021,Menor,27305,50665922.07
-2021,Negociat sense publicitat,251,12062770.17
-2021,Obert,3762,824462942.03
-2021,Restringit,13,887448.5800000001
+2021,Basat en acord marc,412,32687073.349999998
+2021,Contractes d'emergències,1,325.0
+2021,Específic de sistema dinàmic de contractació,4,551641.61
+2021,Licitació amb negociació,2,15800.0
+2021,Menor,17872,31255199.409999996
+2021,Negociat sense publicitat,235,11139914.17
+2021,Obert,3616,712485507.3
+2021,Restringit,10,435833.08
 2022,Adjudicacions directes no menors,174,1680054.1499999997
 2022,Altres adjudicacions segons instruccions internes aprovades,25,8066018.17
 2022,Basat en acord marc,2192,150189405.29
@@ -67,7 +67,7 @@ exercici,procediment_adjudicacio,n,imp
 2022,Menor,288227,561174057.62
 2022,Negociat amb publicitat,1,24438.0
 2022,Negociat sense publicitat,783,43441390.379999995
-2022,Obert,9707,3796971318.1200004
+2022,Obert,9708,3797013318.1200004
 2022,Restringit,27,2944792.5300000003
 2022,,14,415232.19999999995
 2023,Adjudicacions directes no menors,189,2624843.1400000006
@@ -79,43 +79,43 @@ exercici,procediment_adjudicacio,n,imp
 2023,Licitació amb negociació,12,660662.48
 2023,Menor,267020,487603010.65
 2023,Negociat sense publicitat,726,41811356.56
-2023,Obert,8535,2005596708.03
+2023,Obert,8538,2008359130.2599998
 2023,Restringit,30,3988225.7800000003
 2023,,18,277275.72000000003
 2024,Adjudicacions directes no menors,197,1596847.2699999998
 2024,Altres adjudicacions segons instruccions internes aprovades,61,3470570.1700000004
 2024,Basat en acord marc,2834,146362126.88
-2024,Concurs de projectes,12,2541954.92
+2024,Concurs de projectes,13,2648541.05
 2024,Contractes d'emergències,85,6094359.789999999
 2024,Específic de sistema dinàmic de contractació,126,4672064.33
 2024,Licitació amb negociació,10,421984.0
 2024,Menor,233232,467901318.17999995
-2024,Negociat sense publicitat,794,38159565.839999996
-2024,Obert,9102,2410169670.8399997
+2024,Negociat sense publicitat,795,38309919.839999996
+2024,Obert,9106,2411312464.31
 2024,Restringit,24,1708414.71
 2024,,25,2795672.4699999997
 2025,Adjudicacions directes no menors,116,1211752.01
 2025,Altres adjudicacions segons instruccions internes aprovades,27,3505729.2
-2025,Basat en acord marc,3128,189488805.48
+2025,Basat en acord marc,3129,190277918.95
 2025,Concurs de projectes,6,463294.41
 2025,Contractes d'emergències,130,6384253.49
 2025,Diàleg Competitiu,1,161157.03
 2025,Específic de sistema dinàmic de contractació,164,8530211.61
 2025,Licitació amb negociació,12,328141.25
-2025,Menor,198484,438505057.59
+2025,Menor,199036,439314721.71999997
 2025,Negociat sense publicitat,890,52854108.92999999
-2025,Obert,9151,1915081277.15
+2025,Obert,9154,1919667223.08
 2025,Restringit,27,2830843.33
 2025,,19,326213.61
 2026,Adjudicacions directes no menors,57,373184.26999999996
 2026,Altres adjudicacions segons instruccions internes aprovades,22,4838685.11
-2026,Basat en acord marc,2900,176550547.87
+2026,Basat en acord marc,2901,176601919.87
 2026,Contractes d'emergències,117,8967515.7
 2026,Específic de sistema dinàmic de contractació,120,2527608.38
 2026,Licitació amb negociació,5,1627712.8
-2026,Menor,88330,221872174.14999998
+2026,Menor,88698,222628992.85999998
 2026,Negociat sense publicitat,923,56041597.370000005
-2026,Obert,8764,1052497442.8499999
+2026,Obert,8770,1052885423.06
 2026,Restringit,42,6213104.28
 2026,,1,60395.6
 2027,Basat en acord marc,8,49181.67

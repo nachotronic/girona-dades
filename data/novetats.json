@@ -1,5 +1,136 @@
 [
  {
+  "d": "2026-12-21T13:44:15Z",
+  "font": "placsp",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 1
+ },
+ {
+  "d": "2026-12-21T13:37:23Z",
+  "font": "subastes",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 7
+ },
+ {
+  "d": "2026-12-21T13:34:29Z",
+  "font": "afiliats_ss",
+  "n": 1,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode"
+ },
+ {
+  "d": "2026-12-21T13:33:58Z",
+  "font": "comparativa",
+  "n": 2,
+  "p": "2026-09",
+  "p_ant": "2026-06",
+  "tipus": "periode",
+  "files": 18
+ },
+ {
+  "d": "2026-12-21T13:31:03Z",
+  "font": "aigua_bany",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026-09-16"
+ },
+ {
+  "d": "2026-12-21T13:23:06Z",
+  "font": "social",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 1
+ },
+ {
+  "d": "2026-12-21T13:23:04Z",
+  "font": "diners_publics",
+  "n": 6,
+  "tipus": "revisio",
+  "p": "2026",
+  "files": 48
+ },
+ {
+  "d": "2026-12-21T13:20:44Z",
+  "font": "energia",
+  "n": 2,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-21T13:20:20Z",
+  "font": "medi_ambient",
+  "n": 7,
+  "p": "2026-12-20",
+  "p_ant": "2026-12-14",
+  "tipus": "periode",
+  "files": 19
+ },
+ {
+  "d": "2026-12-21T13:16:53Z",
+  "font": "transit",
+  "n": 1,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 1
+ },
+ {
+  "d": "2026-12-21T13:16:42Z",
+  "font": "demografia",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-21T13:10:39Z",
+  "font": "habitatge",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-21T12:07:11Z",
+  "font": "transferencias",
+  "n": 2,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-21T12:07:09Z",
+  "font": "dgt",
+  "n": 1,
+  "tipus": "nou"
+ },
+ {
+  "d": "2026-12-21T11:57:38Z",
+  "font": "emergencies",
+  "n": 1,
+  "tipus": "revisio",
+  "p": "2026-08"
+ },
+ {
+  "d": "2026-12-21T11:57:24Z",
+  "font": "provincia",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-21T11:42:55Z",
+  "font": "salut",
+  "n": 3,
+  "p": "2026-10",
+  "p_ant": "2025-10",
+  "tipus": "periode",
+  "files": 144
+ },
+ {
+  "d": "2026-12-21T10:57:15Z",
+  "font": "mitma",
+  "n": 95,
+  "tipus": "nou",
+  "files": 705
+ },
+ {
   "d": "2026-12-17T12:59:33Z",
   "font": "ine_cens",
   "n": 13,
