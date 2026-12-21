@@ -67,8 +67,10 @@ def _zips() -> dict[str, str]:
 
 def _grups(d: pd.DataFrame) -> pd.DataFrame:
     """Suma por provincia y grupo."""
-    v = next(c for c in d.columns if "num_nif" in normaliza(c).replace(" ", "_") or normaliza(c).startswith("suma"))
     d = d.copy()
+    d.columns = [re.sub(r"\s+", "_", str(c).strip().upper()) for c in d.columns]
+    v = next((c for c in d.columns if "NIF" in c or "EFECTIVOS" in c or c.startswith("SUMA")), None) \
+        or [c for c in d.columns if pd.api.types.is_numeric_dtype(d[c])][-1]
     d["n"] = pd.to_numeric(d[v], errors="coerce").fillna(0)
     d["prov"] = d["PROVINCIA"].map(_zona)
     d = d[d["prov"].notna()]
@@ -105,8 +107,11 @@ def _llegeix(url: str) -> pd.DataFrame | None:
     if nom is None:
         return None
     x = pd.read_excel(io.BytesIO(z.read(nom)), sheet_name=None)
-    d = next((t for t in x.values() if "PROVINCIA" in t.columns), None)
-    return _grups(d) if d is not None else None
+    d = next((t for t in x.values() if any(str(c).strip().upper() == "PROVINCIA" for c in t.columns)), None)
+    if d is None:
+        print("rcp: sin columna PROVINCIA en", nom, {k: list(t.columns)[:12] for k, t in x.items()})
+        return None
+    return _grups(d)
 
 
 def ejecutar() -> str:
