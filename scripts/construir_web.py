@@ -3527,6 +3527,17 @@ def main():
                     anys_extra["cs"] = max(int(max(o["cs_med"])), anys_extra.get("cs") or 0)
     except Exception as e:  # noqa: BLE001
         print("AVISO colegiats provincias:", e)
+    # Web de España: personal de las administraciones públicas por provincia (Registro Central de Personal)
+    try:
+        import rcp_web
+        nom_com = {m["ine"][:2]: m["comarca"] for m in municipios if m.get("comarca")}
+        for pp, o in rcp_web.provincies().items():
+            if pp in nom_com:
+                zones.setdefault("com", {}).setdefault(nom_com[pp], {}).update(o)
+                if o.get("ap_tot"):
+                    anys_extra["ap"] = max(int(max(o["ap_tot"])), anys_extra.get("ap") or 0)
+    except Exception as e:  # noqa: BLE001
+        print("AVISO rcp provincias:", e)
     # Turismo: tema «tur» del mapa, sección Turisme y bloque de la ficha
     import turisme_web
     tw = turisme_web.construir(municipios)

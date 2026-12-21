@@ -137,6 +137,15 @@ renta:
     frecuencia: anual
     años: 2018-
     estado: comprobada
+  - id: rcp
+    nombre: Personal al servicio de las administraciones públicas (Registro Central de Personal)
+    organismo: Ministerio para la Transformación Digital y de la Función Pública
+    url: https://digital.gob.es/funcion-publica/dgfp/registro-central-personal/boletin
+    nivel: [provincia]
+    nota: microdatos del boletín semestral (desde julio de 2021); Estado, comunidades, entidades locales, Fuerzas Armadas, Guardia Civil, Policía Nacional y policías autonómicas por provincia de destino
+    frecuencia: semestral
+    años: 2021-
+    estado: comprobada
   - id: imv
     nombre: Ingreso Mínimo Vital, dosier mensual por comunidad y provincia
     organismo: Seguridad Social (INSS)
