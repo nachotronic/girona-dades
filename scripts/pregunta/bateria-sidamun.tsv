@@ -1,0 +1,14 @@
+# Dades noves: SIDAMUN (MITECO): temps a l'hospital, l'autovia i les ciutats, òptiques, dentistes, Correus, DEGURBA
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+hospital más cercano a Camprodon	sdm_hosp	Camprodon	mun
+quant triga Setcases a l'hospital	sdm_hosp	Setcases	mun
+pueblos más lejos del hospital	sdm_hosp		rank
+distancia a la autopista en Olot	sdm_autov	Olot	mun
+municipis més lluny de l'autopista	sdm_autov		rank
+ciudad más cercana a Ripoll	sdm_t20|sdm_t50	Ripoll	mun
+municipios más aislados	sdm_t50		rank
+ópticas en Figueres	sdm_optica	Figueres	mun
+dentistes a Banyoles	sdm_dental	Banyoles	mun
+oficinas de correos en Palafrugell	sdm_correus	Palafrugell	mun
+incendios y cambio climático	sdm_inc_cc		rank|mun|tema|prov
+tiempo hasta una gran ciudad	sdm_t50		rank|prov

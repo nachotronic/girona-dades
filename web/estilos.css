@@ -1698,6 +1698,12 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
 .ofb-barra b { display: block; height: 100%; background: var(--barra); }
 .ofb-v { font: 500 12px var(--mono, monospace); text-align: right; }
 .ofb-cap { font: 700 18px/1.2 var(--serif); font-variation-settings: "wdth" 80; color: var(--accent); margin: 6px 0 12px; }
+/* SIDAMUN: servicios del municipio en la ficha */
+.sdm-serveis { margin: 18px 0 6px; }
+.sdm-serveis h4 { font: 500 11.5px var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); margin: 0 0 8px; }
+.sdm-serveis ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); border-top: 1px solid var(--tinta); }
+.sdm-serveis li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--vora); font-size: 13.5px; }
+.sdm-serveis li b { font: 500 13px var(--mono, monospace); }
 /* Nivel de estudios (estudis.js): barras apiladas de la ficha */
 .est-barres { display: grid; gap: 10px; margin: 8px 0 6px; }
 .est-fila { display: grid; grid-template-columns: minmax(90px, 30%) 1fr; gap: 10px; align-items: center; font-size: 13px; }

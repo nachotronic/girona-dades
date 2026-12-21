@@ -3768,6 +3768,13 @@ def main():
         if m["ine"] in ofw["mun"]:
             m["ofb"] = ofw["mun"][m["ine"]]
     anys_extra.update(ofw["anys"])
+    # SIDAMUN (MITECO): tiempo al hospital, la autovía y la ciudad más cercanos, servicios y riesgos climáticos
+    import sidamun_web
+    sdw = _seg(lambda: sidamun_web.construir([m["ine"] for m in municipios]), {"mun": {}, "ref": {}, "resum": "sin datos"})
+    print("sidamun:", sdw["resum"])
+    for m in municipios:
+        if m["ine"] in sdw["mun"]:
+            m["sdm"] = sdw["mun"][m["ine"]]
     # Sol y potencial fotovoltaico (PVGIS por sección censal): tema «ene», bloque de la ficha y gráficos en la sección Energia
     import insolacio_web
     try:
@@ -3988,6 +3995,8 @@ def main():
     print("eurostat:", euw["resum"])
     refs = referencias()
     for k, v in ofw["ref"].items():
+        refs.setdefault(k, {}).update(v)
+    for k, v in sdw["ref"].items():
         refs.setdefault(k, {}).update(v)
     for k, v in refs_emex.items():
         refs.setdefault(k, {}).update(v)
