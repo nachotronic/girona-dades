@@ -27,12 +27,15 @@ from fuentes.ambito import AMBITO  # noqa: E402
 
 P = RAIZ / "data" / "processed" / "sidamun"
 CAT = ["08", "17", "25", "43"]
-PER_HAB = ["optica", "dental", "correus"]
+PER_HAB = ["optica", "dental", "correus", "farmacia", "ap"]
+# Claves sumadas: atención primaria = centros de salud + consultorios locales
+SUMES = {"ap": ["csalut", "consultori"]}
 TEMPS = ["t_hosp", "t_autov", "t5", "t20", "t50"]
 PCT = ["inc_cc", "sequera"]
 # Indicador del mapa -> clave
 MAPA = {"sdm_hosp": "t_hosp", "sdm_autov": "t_autov", "sdm_t5": "t5", "sdm_t20": "t20", "sdm_t50": "t50",
-        "sdm_optica": "optica_h", "sdm_dental": "dental_h", "sdm_correus": "correus_h", "sdm_inc_cc": "inc_cc"}
+        "sdm_optica": "optica_h", "sdm_dental": "dental_h", "sdm_correus": "correus_h", "sdm_inc_cc": "inc_cc",
+        "sdm_farmacia": "farmacia_h", "sdm_ap": "ap_h"}
 
 
 def _r(v, d=1):
@@ -42,7 +45,7 @@ def _r(v, d=1):
 def _ref(pv: pd.DataFrame, provs: list[str], clau: str) -> float | None:
     """Referencia de un grupo de provincias: tiempos y % = media ponderada por población; por habitante = suma/población."""
     base = clau[:-2] if clau.endswith("_h") else clau
-    x = pv[(pv["clau"] == base) & (pv["prov"].isin(provs))]
+    x = pv[(pv["clau"].isin(SUMES.get(base, [base]))) & (pv["prov"].isin(provs))]
     if x.empty:
         return None
     if clau.endswith("_h"):
@@ -62,7 +65,10 @@ def construir(ines: list[str]) -> dict:
     for ine in ines:
         if ine not in w.index:
             continue
-        r = w.loc[ine]
+        r = w.loc[ine].copy()
+        for k, parts in SUMES.items():
+            if all(c in r.index and pd.notna(r[c]) for c in parts):
+                r[k] = sum(r[c] for c in parts)
         o = {}
         for k, x in r.items():
             if pd.notna(x):
