@@ -1,0 +1,13 @@
+# Dades noves: CaixaBank Research (economia en temps real): despesa amb targeta, habitatge, salaris i turistes
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+gasto con tarjeta en las tiendas	graf:cbr_cons|graf:cbr_munis		graf
+com va el consum a Girona	graf:cbr_cons	Girona	graf
+compras por internet	graf:cbr_canal		graf
+cuánto gastan los turistas con tarjeta	graf:cbr_tur|graf:cbr_tur_pais		graf
+quins turistes gasten més	graf:cbr_tur_pais		graf
+cuántos años de sueldo cuesta un piso	graf:cbr_acc|graf:cbr_acc_cap		graf
+quina part del sou se'n va en el lloguer	graf:cbr_esf		graf
+el recibo del alquiler de los inquilinos	graf:cbr_lloguer		graf
+cuánto suben los sueldos	graf:cbr_sal|graf:cbr_sal_grup		graf
+subida salarial de las mujeres y los jóvenes	graf:cbr_sal_grup		graf
+en qué se gasta más	graf:cbr_sec		graf
