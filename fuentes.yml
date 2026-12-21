@@ -128,6 +128,15 @@ renta:
     frecuencia: mensual
     años: 2018-
     estado: comprobada
+  - id: colegiats
+    nombre: Profesionales sanitarios colegiados (médicos, enfermeros, farmacéuticos, dentistas)
+    organismo: INE
+    url: https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736176781&menu=resultados&idp=1254735573175
+    nivel: [provincia]
+    nota: por provincia de colegiación; no hay datos por municipio. El INE publica tablas nuevas cada año (se buscan en el índice)
+    frecuencia: anual
+    años: 2018-
+    estado: comprobada
   - id: imv
     nombre: Ingreso Mínimo Vital, dosier mensual por comunidad y provincia
     organismo: Seguridad Social (INSS)
