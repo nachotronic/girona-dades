@@ -19,6 +19,7 @@
     pensions: ["Pensions (Seguretat Social)", "Pensiones (Seguridad Social)", "s-prov"],
     banca: ["Crèdits, dipòsits i euríbor", "Créditos, depósitos y euríbor", "s-prov"],
     oficines_banc: ["Oficines bancàries per municipi (Banc d'Espanya)", "Oficinas bancarias por municipio (Banco de España)", "s-mapa"],
+    sidamun: ["Temps a l'hospital i serveis (SIDAMUN)", "Tiempo al hospital y servicios (SIDAMUN)", "s-mapa"],
     llistes_espera: ["Llistes d'espera", "Listas de espera", "s-salut"],
     salut: ["Salut: receptes, infeccions i CAP", "Salud: recetas, infecciones y CAP", "s-salut"],
     hospitals: ["Hospitals", "Hospitales", "s-salut"],
