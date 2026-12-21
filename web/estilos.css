@@ -1765,3 +1765,8 @@ figure.pq-ressalta { outline: 3px solid var(--accent); outline-offset: 6px; tran
   .tb .fx-nuc-t th { font-size: 9.5px; white-space: normal; }
   .tb .fx-nuc-t td.tb-v { font-size: 15px; }
 }
+
+/* CaixaBank Research: hasta cinco series; la «bcn» (Blanes, Madrid...) en otro color para no confundirla con la «cat» */
+.pg-fig[data-id^="cbr_"] .pg-l.pg-bcn { stroke: var(--barra-suau); stroke-width: 2.25; }
+.pg-fig[data-id^="cbr_"] .pg-p.pg-bcn, .pg-fig[data-id^="cbr_"] .pg-e.pg-bcn { fill: var(--barra-suau); }
+.pg-fig[data-id^="cbr_"] .pg-dot.pg-bcn, .pg-fig[data-id^="cbr_"] .pg-bg-bcn { background: var(--barra-suau); }

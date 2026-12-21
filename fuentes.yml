@@ -119,6 +119,15 @@ renta:
     nivel: [municipio, comarca]
     frecuencia: anual
     estado: por_confirmar
+  - id: caixabank
+    nombre: Economía en tiempo real (gasto con tarjeta, accesibilidad a la vivienda, esfuerzo del alquiler, salarios, turismo)
+    organismo: CaixaBank Research
+    url: https://realtimeeconomics.caixabankresearch.com/
+    nivel: [municipio, capital de provincia, comunidad autónoma]
+    nota: CSV públicos del portal (deployedfiles/cabk_realtime/Estaticos/assets/data); gasto solo en los 207 municipios de más de 35.000 habitantes (Girona, Figueres, Blanes, Lloret); variaciones interanuales, no euros
+    frecuencia: mensual
+    años: 2018-
+    estado: comprobada
   - id: imv
     nombre: Ingreso Mínimo Vital, dosier mensual por comunidad y provincia
     organismo: Seguridad Social (INSS)
