@@ -1,22 +1,22 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-21 15:52 UTC
+Última ejecución: 2026-12-21 21:32 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
 | territorio — Municipis i comarques (Idescat) | ok | 2026-12-15 22:11 | 2026-12-15 22:11 | fix |
-| generalitat — Dades obertes de la Generalitat: lloguer, turisme, habitatges iniciats, ens locals… | avís | 2026-11-30 14:44 | 2026-12-21 10:55 | mensual/trimestral |
+| generalitat — Dades obertes de la Generalitat: lloguer, turisme, habitatges iniciats, ens locals… | ok | 2026-12-21 21:15 | 2026-12-21 21:15 | mensual/trimestral |
 | ine — INE, Atlas de distribució de renda | ok | 2026-12-15 22:12 | 2026-12-15 22:12 | anual |
 | mitma — Ministerio de Transportes y Vivienda, Boletín Online | ok | 2026-12-21 10:56 | 2026-12-21 10:56 | trimestral |
 | xifra — Xifra, Diputació de Girona | ok | 2026-12-15 22:13 | 2026-12-15 22:13 | anual |
 | catastro — Catastro INSPIRE, edificis | ok | 2026-12-15 22:16 | 2026-12-15 22:16 | semestral |
 | geometria — INE, seccionat censal 2024 | ok | 2026-12-15 22:11 | 2026-12-15 22:11 | fix |
 | salut — CatSalut: àrees bàsiques de salut, receptes, infeccions i centres | avís | 2026-12-14 19:45 | 2026-12-21 10:57 | setmanal/mensual |
-| policia — Mossos d'Esquadra, fets penals i delictes d'odi | error | 2026-12-14 20:03 | 2026-12-21 11:42 | mensual |
+| policia — Mossos d'Esquadra, fets penals i delictes d'odi | error | 2026-12-14 20:03 | 2026-12-21 21:15 | mensual |
 | referencies — Valors de referència de Catalunya i Espanya | ok | 2026-12-15 22:21 | 2026-12-15 22:21 | anual |
-| provincia — INE, sèries de la província | avís | 2026-12-14 20:04 | 2026-12-21 11:43 | mensual |
+| provincia — INE, sèries de la província | ok | 2026-12-21 21:15 | 2026-12-21 21:15 | mensual |
 | emex — Idescat, El municipi en xifres | ok | 2026-12-15 22:21 | 2026-12-15 22:21 | anual |
-| educacio — Departament d'Educació i INE, cens 2021 | avís | 2026-11-30 15:22 | 2026-12-15 22:23 | anual |
+| educacio — Departament d'Educació i INE, cens 2021 | ok | 2026-12-21 21:30 | 2026-12-21 21:30 | anual |
 | nacionalitat — INE i Idescat, població per nacionalitat | ok | 2026-12-15 22:23 | 2026-12-15 22:23 | anual |
 | universitaris — Idescat, mobilitat universitària | ok | 2026-12-15 22:26 | 2026-12-15 22:26 | anual |
 | conjuntura — SEPE, atur i contractes | ok | 2026-12-21 11:57 | 2026-12-21 11:57 | mensual |
@@ -72,12 +72,12 @@
 | pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-21 13:33 | 2026-12-21 13:33 | mensual |
 | hospitals — Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | anual |
 | sinistralitat — Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | anual |
-| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | avís | 2026-12-14 21:38 | 2026-12-21 13:33 | mensual/trimestral/semestral |
+| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-21 21:31 | 2026-12-21 21:31 | mensual/trimestral/semestral |
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-21 13:37 | 2026-12-21 13:37 | setmanal |
 | placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-21 13:37 | 2026-12-21 13:37 | setmanal |
-| antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | biennal |
+| antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-21 21:32 | 2026-12-21 21:32 | biennal |
 | aeat_vivienda — Agencia Tributaria, habitatges declarats a l'IRPF: lloguer als municipis de més de 20.000 habitants | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | anual |
-| afiliats_ss — Seguretat Social, afiliats a l'últim dia del mes per municipi, règim i sector | avís | 2026-12-14 21:39 | 2026-12-21 13:33 | mensual |
+| afiliats_ss — Seguretat Social, afiliats a l'últim dia del mes per municipi, règim i sector | ok | 2026-12-21 21:31 | 2026-12-21 21:31 | mensual |
 | centres_es — Ministeri d'Educació, Registre estatal de centres docents no universitaris | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | mensual |
 | estudis_cens — INE, cens anual de població: nivell d'estudis per municipi i secció censal | ok | 2026-12-16 10:29 | 2026-12-16 10:29 | anual |
 | oficines_banc — Banco de España, registre d'oficines: oficines bancàries per municipi | ok | 2026-12-21 13:34 | 2026-12-21 13:34 | trimestral |
@@ -89,23 +89,150 @@
 
 ### Datos cambiados fuera del Action
 
-caixabank, colegiats, sidamun
+provincia
 
-### carburants: error (2380 s)
+### generalitat: ok (44 s)
+
+```
+qww9-bvhh: 11753/47541 filas, filtrado por Codi territorial (codigo)
+t2h3-cgys: 47563/112059 filas, filtrado por Codi Municipi (IDESCAT) (codigo)
+q4sr-68c3: 382/1378 filas, filtrado por Municipi (nombre)
+u5i2-b24m: 6020/26778 filas, filtrado por Codi municipi (codigo)
+69zu-w48s: 5525/23687 filas, filtrado por Codi municipi (codigo)
+8idm-becu: 12803/54611 filas, filtrado por CDMUN (codigo)
+2b4s-skfm: ya no es público en el portal (pide iniciar sesión); se conserva la copia anterior
+8aaj-ypcb: 442/1896 filas, filtrado por Codi municipi (codigo)
+yqwd-vj5e: 47/245 filas, filtrado por CODI_MUNICIPI (codigo)
+qnyt-emjc: 47867/341982 filas, filtrado por Regió Policial (RP)=Girona/Gerona
+j8h8-vxug: 5967/25569 filas, filtrado por Codi IDESCAT (codigo)
+nm3n-3vbj: 1963/10591 filas, filtrado por CODI_10 (codigo)
+vevv-8fvw: 221/947 filas, filtrado por CODI_ENS (codigo)
+2v2p-vu4h: 2729/11873 filas, filtrado por CODI_10 (codigo)
+vq27-2ky2: 7125/36748 filas, filtrado por CODI_ENS (codigo)
+ques-gd6z: 2649/11368 filas, filtrado por CODI_ENS (codigo)
+
+Novetat: periode (2026-10 -> 2026-11)
+```
+
+### policia: error (8 s)
 
 ```
 Traceback (most recent call last):
   File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 305, in main
     res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
-    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
-    return _json_sede(url, intents)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
-curl: (22) The requested URL returned error: 503
-curl: (22) Th
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/policia.py", line 95, in ejecutar
+    rel = _csv("dtpq-6fvw")
+          ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/policia.py", line 25, in _csv
+    return pd.read_csv(io.BytesIO(socrata_csv(ident, timeout=900, dominio=DOMINIO)), dtype=str, low_memory=False)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_csv.Error: field larger than field limit (131072)
 
+```
+
+### provincia: ok (897 s)
+
+```
+76143 IPC, variación anual por provincias: 6 series
+76140 IPC, variación anual por CCAA: 6 series
+76134 IPC, variación anual nacional: 3 series
+76154 IPC por provincias y grupos (anual): 56 series
+76141 IPC por provincias y grupos (mensual): 168 series
+65349 EPA, tasas de actividad, paro y empleo por provincia: 18 series
+2074 Hoteles, viajeros y pernoctaciones por CCAA y provincias: 18 series
+2062 Campings, viajeros y pernoctaciones por provincias: 4 series
+6150 ETDP compraventa de viviendas (mensual): 15 series
+6155 ETDP compraventa de viviendas (anual): 15 series
+49280 ETDP compraventa de viviendas: 15 series
+6149 ETDP viviendas transmitidas: 18 series
+10744 Viviendas con ejecución hipotecaria por provincia: 6 series
+6454 Sociedades constituidas por provincias: 36 series
+6464 Sociedades disueltas por provincias: 12 series
+6295 Sociedades constituidas por provincias (mensual): 36 series
+6305 Sociedades disueltas por provincias (mensual): 12 series
+76417 Sociedades por provincias (base nueva): 60 series
+65335 EPA, tasas de paro por sexo y CCAA: 12 series
+2078 Hoteles por puntos turísticos: 16 series
+2039 Hoteles por zonas turísticas: 12 series
+2076 Hoteles: plazas y ocupación por puntos turísticos: 28 series
+3201 HPT: Hipotecas por naturaleza de la finca, meses, provincias, capital prestado y número e importe.: 100 series
+3230 HPT: Hipotecas por naturaleza de la finca, meses, provincias, interés del préstamo y número e importe.: 100 series
+3229 HPT: Hipotecas por naturaleza de la finca (rústicas), meses, provincias, tramos de extensión y número e importe. : 40 series
+3231 HPT: Hipotecas por naturaleza de la finca (urbanas), meses, provincias, tramos de extensión y número e importe.: 60 series
+3232 HPT: Hipotecas por naturaleza de la finca, meses, provincias y número e importe.: 24 series
+76317 HPT: Hipotecas constituidas sobre el total de fincas por naturaleza de la finca. Resultados nacionales y por provincias.: 24 series
+3233 HPT: Hipotecas constituídas en fincas rústicas y urbanas por meses, provincias y número e importe.: 4 series
+3234 HPT: Hipotecas constituídas en bienes muebles por meses, provincias y número e importe.: 4 series
+3235 HPT: Hipotecas anuales por naturaleza de la finca, provincias, capital prestado y número e importe.: 180 series
+3236 HPT: Hipotecas anuales por naturaleza de la finca, provincias, interés del préstamo y número e importe. : 180 series
+3237 HPT: Hipotecas anuales por naturaleza de la finca (rústicas), provincias, tramos de extensión y número e importe. : 60 series
+3238 HPT: Hipotecas anuales por naturaleza de la finca (urbanas), provincias, tramos de extensión y número e importe. : 80 series
+3239 HPT: Hipotecas anuales por naturaleza de la finca, provincias, entidad que concede el préstamo y número e importe.: 180 series
+3240 HPT: Hipotecas anuales por naturaleza de la finca, provincias, duración en años y número e importe.: 180 series
+3241 HPT: Resumen anual de hipotecas por provincias, naturaleza de la finca y número e importe.: 24 series
+3242 HPT: Resumen anual de hipotecas por provincias, bienes muebles y número e importe.: 12 series
+3222 HPT: Hipotecas canceladas registralmente por provincias, naturaleza de la finca y entidad prestamista: 18 series
+73035 ECM: Defunciones por causas (capítulos) por sexo y provincia: 108 series
+2063 EOAP: Viajeros y pernoctaciones por provincias: 4 series
+2061 EOAP: Estancia media por provincias: 1 series
+2072 EOAP: Plazas, apartamentos, grados de ocupación y personal empleado por provincias: 6 series
+49380 EOTR: Viajeros y pernoctaciones por provincias: 4 series
+2073 EOTR: Viajeros y pernoctaciones por provincias: 4 series
+2067 EOTR: Estancia media por provincias: 1 series
+2070 EOTR: Establecimientos, plazas, grados de ocupación y personal empleado por provincias: 6 series
+
+Novetat: revisio
+```
+
+### educacio: ok (23 s)
+
+```
+censo 2021: copia guardada (el INE retiró C2021_Indicadores.csv)
+matrícula 2025/2026: 15261 filas (2683 de Girona); histórico 9713 filas
+centros 2026/2027: 635 en Girona
+preinscripción: 76479 filas, cursos ['2024-2025', '2025-2026', '2026-2027']
+evaluación 6e: 165 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', "Consorci d'Educació de Barcelona", 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona', "Terres de l'Ebre"]
+evaluación 4eso: 147 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', "Consorci d'Educació de Barcelona", 'Garraf', 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona']
+universitarios: 221 municipios, 43 comarcas; columnas ['Codi', 'Nom', 'Estudien al mateix municipi', 'Estudien a la resta de la comarca', 'Estudien a la resta de Catalunya', 'Total alumnes residents']
+estadística de l'ensenyament 2025/2026: alumnos de Girona por etapa: llar 7714, inf 19018, pri 47406, eso 36603, batx 9467, fp 16642
+personal docente 2025/2026: 12439 en Girona
+resultados ESO 2024/2025: 36833 alumnos evaluados en Girona
+
+Novetat: revisio
+```
+
+### afiliats_ss: ok (36 s)
+
+```
+35 ficheros municipales en la web
+sectores 2026-11: 222 municipios
+
+Novetat: periode (2026-10 -> 2026-11)
+```
+
+### comparativa: ok (39 s)
+
+```
+INE 76847 (ecv_arope): 96 valores, 2014–2025
+INE 76846 (ecv_desig): 144 valores, 2008–2025
+INE 9972 (ecv_carencia): 380 valores, 2004–2025
+INE 9990 (ecv_finmes): 291 valores, 2004–2025
+INE 28191 (eaes): 612 valores, 2008–2024
+INE 79662 (etcl): 1050 valores, 2008T1–2026T3
+INE 75808 (icm): 2360 valores, 2000-01–2026-10
+INE 59589 (ecp): 620 valores, último 2026-10-01
+BdE deuda de las CCAA: 490 valores, último 2026-09
+SISLE por comunidad: 20 semestres, 2016-12–2026-06
+
+Novetat: revisio
+```
+
+### antifrau: ok (3 s)
+
+```
+Antifrau (REO del CEO): 9 estudios de corrupción, 8 con microdatos: 620, 708, 759, 837, 909, 1042, 1116, 1175
+REO1043: sin microdatos
+
+Novetat: revisio
 ```

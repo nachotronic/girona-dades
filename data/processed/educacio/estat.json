@@ -1,5 +1,5 @@
 [
- "censo: ERROR HTTPError: 404 Client Error: Not Found for url: https://www.ine.es/censos2021/C2021_Indicadores.csv",
+ "censo 2021: copia guardada (el INE retiró C2021_Indicadores.csv)",
  "matrícula 2025/2026: 15261 filas (2683 de Girona); histórico 9713 filas",
  "centros 2026/2027: 635 en Girona",
  "preinscripción: 76479 filas, cursos ['2024-2025', '2025-2026', '2026-2027']",
