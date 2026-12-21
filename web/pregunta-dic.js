@@ -451,6 +451,8 @@ window.PREGUNTA_DIC = {
     sdm_t50: "ciudad de 50000 habitantes mas cercana, ciutat de 50000 habitants mes propera, distancia a una gran ciudad, distancia a una gran ciutat, tiempo a una gran ciudad, temps a una gran ciutat, lejos de la ciudad, lluny de la ciutat, aislamiento, aillament, municipios aislados, municipis aillats, mas aislados, mes aillats, mas aislado, mes aillat, remotos, remots, gran ciudad, gran ciutat, ciudad grande, ciutat gran, ciudad de 50.000, ciutat de 50.000",
     sdm_optica: "opticas, optiques, optica, optica, opticos, optics, gafas, ulleres, optometrista",
     sdm_dental: "dentistas, dentistes, clinicas dentales, cliniques dentals, dentista, clinica dental, odontologos, odontolegs",
+    sdm_farmacia: "farmacias, farmacies, farmacia, oficinas de farmacia, oficines de farmacia",
+    sdm_ap: "atencion primaria, atencio primaria, centros de salud, centres de salut, consultorios, consultoris, consultorio local, consultori local, ambulatorios, ambulatori, medico de cabecera, metge de capçalera",
     sdm_correus: "correos, correus, oficinas de correos, oficines de correus, oficina de correos, oficina de correus, estafeta",
     sdm_inc_cc: "incendios y cambio climatico, incendis i canvi climatic, riesgo de incendio por cambio climatico, risc d incendi per canvi climatic, peligro de incendio por el calentamiento, perill d incendi per l escalfament, mas dias de riesgo de incendio, mes dies de risc d incendi",
     biblio: "bibliotecas, biblioteques, biblioteca",
