@@ -10,7 +10,7 @@ import io
 
 import pandas as pd
 
-from .comun import RAW, carpeta, get, normaliza, slug
+from .comun import RAW, carpeta, get, normaliza, slug, socrata_csv
 from .territorio import municipios
 from .ambito import AMBITO, en_ambito, nombres_provincia
 
@@ -74,11 +74,10 @@ def _filtra_girona(df: pd.DataFrame) -> tuple[pd.DataFrame, str]:
 
 
 def descarga_conjunto(ident: str) -> pd.DataFrame:
-    url = f"{DOMINIO}/api/views/{ident}/rows.csv?accessType=DOWNLOAD"
-    r = get(url, timeout=600)
+    c = socrata_csv(ident, timeout=600, dominio=DOMINIO)
     (RAW / "generalitat").mkdir(parents=True, exist_ok=True)
-    (RAW / "generalitat" / f"{ident}.csv").write_bytes(r.content)
-    return pd.read_csv(io.BytesIO(r.content), dtype=str, low_memory=False)
+    (RAW / "generalitat" / f"{ident}.csv").write_bytes(c)
+    return pd.read_csv(io.BytesIO(c), dtype=str, low_memory=False)
 
 
 def _agregats_autoconsum(df: pd.DataFrame, salida) -> str:
@@ -120,5 +119,10 @@ def ejecutar() -> str:
                 except Exception as e:  # noqa: BLE001
                     lineas.append(f"agregats autoconsum: ERROR {type(e).__name__}: {str(e)[:120]}")
         except Exception as e:  # noqa: BLE001
-            lineas.append(f"{ident}: ERROR {type(e).__name__}: {str(e)[:120]}")
+            privat = getattr(getattr(e, "response", None), "status_code", None) in (401, 403)
+            if privat and list(salida.glob(f"{ident}_*.csv")):
+                # Conjunto retirado del acceso público (el autoconsumo, desde dic-2026): se conserva la última copia
+                lineas.append(f"{ident}: ya no es público en el portal (pide iniciar sesión); se conserva la copia anterior")
+            else:
+                lineas.append(f"{ident}: ERROR {type(e).__name__}: {str(e)[:120]}")
     return "\n".join(lineas)

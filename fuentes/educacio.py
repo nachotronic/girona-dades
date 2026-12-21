@@ -33,6 +33,10 @@ def _columnas(ident: str) -> dict[str, str]:
 
 
 def _censo(sal) -> str:
+    # El INE retiró el fichero en 2026 (lo sustituye fuentes/estudis_cens.py). El Censo 2021 no cambia: si ya está
+    # descargado, se usa la copia del repositorio
+    if (sal / "censo2021_seccions.csv").exists() and (sal / "censo2021_refs.json").exists():
+        return "censo 2021: copia guardada (el INE retiró C2021_Indicadores.csv)"
     r = get(CENSO, timeout=600)
     df = pd.read_csv(io.BytesIO(r.content), dtype=str)
     # Valores de referencia de Cataluña y España, ponderados por la población de 16 años o más

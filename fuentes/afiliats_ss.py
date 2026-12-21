@@ -100,7 +100,9 @@ def _cnae(u: str, mes: str) -> pd.DataFrame:
     d["ine"] = d["COD MUNICIPIO"].str.strip().str.zfill(5)
     d = d[d["ine"].map(es_del_ambito)]
     d["v"] = d["AFILIADOS"].map(lambda x: _num(x)[0] or 0.0)
-    d["cnae"] = pd.to_numeric(d["COD CNAE"], errors="coerce")
+    # «COD CNAE» (CNAE-2009) o «COD CNAE 25» (CNAE-2025, desde 2026): las divisiones de SECTORS valen para las dos
+    col = next(c for c in d.columns if c.startswith("COD CNAE"))
+    d["cnae"] = pd.to_numeric(d[col], errors="coerce")
     out = d.groupby("ine")["v"].sum().rename("total").to_frame()
     for s, r in SECTORS.items():
         out[s] = d[d["cnae"].isin(list(r))].groupby("ine")["v"].sum()

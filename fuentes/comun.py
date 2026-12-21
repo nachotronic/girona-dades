@@ -77,6 +77,41 @@ def fi_font(segons: float) -> float:
         return fi
 
 
+SOCRATA = "https://analisi.transparenciacatalunya.cat"
+
+
+def socrata_csv(ident: str, *, timeout: int = 900, pagina: int = 200_000, dominio: str = SOCRATA) -> bytes:
+    """CSV completo de un conjunto del portal de datos abiertos (Socrata), con los nombres de columna «humanos».
+
+    La descarga «rows.csv?accessType=DOWNLOAD» dejó de funcionar el 22-12-2026 (410 «feature_deprecated»): se baja
+    por páginas de la API (/resource/ID.csv) y se renombran las columnas (fieldName → name) con los metadatos del
+    conjunto, para que el resultado tenga las mismas cabeceras que la descarga antigua. Las fechas llegan en ISO."""
+    import csv
+    import io
+
+    cols = get(f"{dominio}/api/views/{ident}.json", timeout=120).json().get("columns", [])
+    noms = {c["fieldName"]: c["name"] for c in cols if not c["fieldName"].startswith(":")}
+    files, cap, offset = [], None, 0
+    while True:
+        r = get(f"{dominio}/resource/{ident}.csv", params={"$limit": pagina, "$offset": offset, "$order": ":id"},
+                timeout=timeout)
+        rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
+        if not rows:
+            break
+        cap = cap or rows[0]
+        files += rows[1:]
+        if len(rows) - 1 < pagina:
+            break
+        offset += pagina
+    if cap is None:
+        return b""
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow([noms.get(c, c) for c in cap])
+    w.writerows(files)
+    return out.getvalue().encode("utf-8")
+
+
 def post(url: str, data: dict, **kw) -> requests.Response:
     kw.setdefault("timeout", 120)
     r = _sesion.post(url, data=data, **kw)
