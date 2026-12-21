@@ -99,7 +99,7 @@
 },
 "antifrau/estudis.csv": {
 "files": 9,
-"h": "677e9af57851572137b4d55f71d058fc"
+"h": "1a52ef8192d1e2d49ddff78be604bd98"
 },
 "anuari_aeat/codis.csv": {
 "files": 3123,
@@ -2833,7 +2833,7 @@
 },
 "generalitat/2v2p-vu4h_historial-d-alcaldes.csv": {
 "files": 2729,
-"h": "c0588ef5b98b792f5170bf4465dc8000"
+"h": "004f946c231894efc1c01d574f7291fc"
 },
 "generalitat/69zu-w48s_estadistiques-de-residus-municipals.csv": {
 "files": 5525,
@@ -2867,7 +2867,7 @@
 },
 "generalitat/nm3n-3vbj_composicio-dels-plens-d-ajuntaments.csv": {
 "files": 1963,
-"h": "3244e1ccb1c7a14b680d9e52a638c0e8"
+"h": "0bf621eb031690556706e4d2ffdaf563"
 },
 "generalitat/q4sr-68c3_impost-sobre-estades-en-establiments-turistics-per.csv": {
 "files": 382,
@@ -2898,7 +2898,7 @@
 },
 "generalitat/vevv-8fvw_dades-d-ens-locals-ajuntaments.csv": {
 "files": 221,
-"h": "6d83c31f9e17d296cf78da42a5cf4a01"
+"h": "908985da55c57bc5bb18ca7c67de65e2"
 },
 "generalitat/vq27-2ky2_eleccions-municipals-vots.csv": {
 "files": 7125,
@@ -2906,7 +2906,7 @@
 },
 "generalitat/yqwd-vj5e_metadades-estacions-meteorologiques-automatiques-x.csv": {
 "files": 47,
-"h": "69ee2bf84d4c5a2a22bc6d762589d334"
+"h": "1e833f49212343591a26c2c361843ddb"
 },
 "geo/municipis.geojson": {
 "h": "81b28bb0ced0b687f91f1251ba9f45fe"
@@ -6162,18 +6162,18 @@
 },
 "policia/fets_12m_abp.csv": {
 "files": 860,
-"h": "d85ba372f1162553e1e3d398e10e22d3",
-"p": "2026-10"
+"h": "f1b89c24d75a81b2015c108ca2ccc1d9",
+"p": "2026-11"
 },
 "policia/fets_12m_titol_abp.csv": {
-"files": 1117,
-"h": "d37b7ad53af29e4548490dbbe8868aa2",
-"p": "2026-10"
+"files": 1123,
+"h": "3cd8ec15a88ac27d5796dd0931c0dec0",
+"p": "2026-11"
 },
 "policia/fets_mensuals_rp.csv.gz": {
-"files": 24760,
-"h": "94c8657f10e5ea388d3a10b2274f908b",
-"p": "2026-10"
+"files": 24891,
+"h": "09c5fab8d6f8eff4da155950cedd587a",
+"p": "2026-11"
 },
 "policia/fets_penals_abp.csv.gz": {
 "files": 17014,
