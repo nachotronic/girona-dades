@@ -18,7 +18,7 @@ import time
 import pandas as pd
 
 from .ambito import AMBITO, ESPANA, en_ambito, es_del_ambito
-from .comun import carpeta, get, post
+from .comun import carpeta, get, num_ine, post
 from .xifra import _formulario, _html, _tablas
 
 # Xifra (Diputació de Girona): tablas de turismo con selector de año
@@ -47,7 +47,7 @@ def _llarg(t: pd.DataFrame, taula: str, any_: str) -> pd.DataFrame:
     for c in t.columns:
         if c == ci or c.startswith("Municipi"):
             continue
-        v = pd.to_numeric(t[c].astype(str).str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+        v = num_ine(t[c].astype(str))
         files.append(pd.DataFrame({"any": any_, "ine": t[ci].astype(str).str[:5], "taula": taula, "col": c, "valor": v}))
     return pd.concat(files) if files else pd.DataFrame()
 

@@ -22,7 +22,7 @@ import json
 import pandas as pd
 
 from .ambito import AMBITO, PROVINCIAS
-from .comun import carpeta, get
+from .comun import carpeta, get, num_ine
 
 API = "https://servicios.ine.es/wstempus/js/ES"
 CSV = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{}.csv"
@@ -70,7 +70,7 @@ def _llegeix(ident: int) -> pd.DataFrame:
     df["codi"] = terr.str.split(" ").str[0]
     df["sexe"] = df["sexe"].map(SEXE)
     df["nivell"] = df["nivell"].map(NIVELLS)
-    df["valor"] = pd.to_numeric(df["valor"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+    df["valor"] = num_ine(df["valor"])
     df = df.dropna(subset=["sexe", "nivell", "valor"])
     t = df.pivot_table(index=["codi", "any", "sexe"], columns="nivell", values="valor", aggfunc="first").reset_index()
     for c in NIVELLS.values():

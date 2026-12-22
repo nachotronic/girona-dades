@@ -22,7 +22,7 @@ import re
 import pandas as pd
 
 from .ambito import ESPANA, PROVINCIAS
-from .comun import carpeta, get, normaliza
+from .comun import carpeta, get, normaliza, num_ine
 
 INE = "https://servicios.ine.es/wstempus/js/ES"
 CSV_INE = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{}.csv"
@@ -152,7 +152,7 @@ def _mir(fitxer: str) -> pd.DataFrame:
     d = d[d["zona"].notna()].copy()
     if ESPANA:  # comunidades uniprovinciales: la misma fila como comunidad y como provincia
         d = d.drop_duplicates(subset=[c for c in d.columns if c != d.columns[0]])
-    d["valor"] = pd.to_numeric(d.iloc[:, -2].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+    d["valor"] = num_ine(d.iloc[:, -2])
     d["any"] = pd.to_numeric(d["periodo"] if "periodo" in d else d.iloc[:, -3], errors="coerce")
     return d.dropna(subset=["any"])
 
