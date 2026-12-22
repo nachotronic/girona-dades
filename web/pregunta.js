@@ -60,6 +60,8 @@
       zqa_prov: (n) => `Catalunya té 14 zones de qualitat de l'aire; els municipis de la província són a <b>${n}</b>:`, zqa_fila: (z, n, e) => `<b>${z}</b>: ${n} ${n === "1" ? "municipi" : "municipis"}${e ? ` · estacions: ${e}` : " · cap estació a la província"}`,
       afil_nota: (r, p) => `Són ${r} per cada 100 residents de 15 a 64 anys. Els autònoms són el ${p} dels afiliats.`,
       nac_nota: (m, n, g, p, ex) => `A ${m} hi viuen <b>${n}</b> persones amb nacionalitat ${g}: el ${p} dels ${ex} estrangers del municipi.`,
+      nxp_top_nota: (m, l, a) => `Països de naixement més freqüents a ${m}: ${l} (cens anual de l'INE, ${a}; l'INE només en detalla 14).`,
+      nxp_nota: (m, n, p, e, a) => `A ${m} hi viuen <b>${n}</b> persones nascudes ${p}, de ${e} nascuts a l'estranger (cens anual de l'INE, 1 de gener de ${a}). Nascut a fora no vol dir estranger: molts tenen la nacionalitat espanyola.`,
       nac_top_nota: (m, c, n) => `La primera nacionalitat estrangera de ${m} és <b>${c}</b> (${n} persones).`,
       estr_nota: (m, ex, l) => `A ${m} hi viuen ${ex} estrangers. Les nacionalitats més nombroses: ${l}.`,
       nac_recent: (n, a) => `Segons el cens anual de l'Idescat, a 1 de gener de ${a} eren ${n}.`,
@@ -153,6 +155,8 @@
       zqa_prov: (n) => `Cataluña tiene 14 zonas de calidad del aire; los municipios de la provincia están en <b>${n}</b>:`, zqa_fila: (z, n, e) => `<b>${z}</b>: ${n} ${n === "1" ? "municipio" : "municipios"}${e ? ` · estaciones: ${e}` : " · ninguna estación en la provincia"}`,
       afil_nota: (r, p) => `Son ${r} por cada 100 residentes de 15 a 64 años. Los autónomos son el ${p} de los afiliados.`,
       nac_nota: (m, n, g, p, ex) => `En ${m} viven <b>${n}</b> personas de nacionalidad ${g}: el ${p} de los ${ex} extranjeros del municipio.`,
+      nxp_top_nota: (m, l, a) => `Países de nacimiento más frecuentes en ${m}: ${l} (censo anual del INE, ${a}; el INE solo detalla 14).`,
+      nxp_nota: (m, n, p, e, a) => `En ${m} viven <b>${n}</b> personas nacidas ${p}, de ${e} nacidos en el extranjero (censo anual del INE, 1 de enero de ${a}). Nacido fuera no quiere decir extranjero: muchos tienen la nacionalidad española.`,
       nac_top_nota: (m, c, n) => `La primera nacionalidad extranjera de ${m} es <b>${c}</b> (${n} personas).`,
       estr_nota: (m, ex, l) => `En ${m} viven ${ex} extranjeros. Las nacionalidades más numerosas: ${l}.`,
       nac_recent: (n, a) => `Según el censo anual de Idescat, a 1 de enero de ${a} eran ${n}.`,
@@ -927,6 +931,15 @@
       const cens = window.mapaApi.nacCens && window.mapaApi.nacCens.has(c), ex = cens && x.nac_ex_c ? x.nac_ex_c : x.nac_ex || (m.nac && m.nac.ex);
       const rec = !cens && m.nac && m.nac.font === "idescat" && m.nac.tot && m.nac.tot[c] != null ? " " + tx("nac_recent", fmt(m.nac.tot[c]), m.nac.any) : "";
       return `<p class="pq-nota">${tx("nac_nota", nm, fmt(n), def[LANG === "ca" ? 0 : 1], ex ? pct((100 * n) / ex, 1) : "—", ex ? fmt(ex) : "—")}${rec}</p>`;
+    }
+    if ((i.id === "nascuts_estr" || i.id === "ic_nx_ext") && m.ic && m.ic.nxp && m.ic.nxp.length) {
+      const np = window.nomPaisIne || ((n) => n), l = m.ic.nxp.filter((p) => !/^Otros|^Oceanía/.test(p[0])).slice(0, 5);
+      if (l.length) return `<p class="pq-nota">${tx("nxp_top_nota", nm, l.map(([p, n]) => `${esc(np(p))} (${fmt(n)})`).join(", "), D.anys && D.anys.nxp)}</p>`;
+    }
+    if (/^nxp_[A-Z]+$/.test(i.id)) {
+      const ic = m.ic || {}, n = (ic.nxp_n || {})[i.id.slice(4)], tot = ic.nxp_top && ic.nxp_top[2], a = D.anys && D.anys.nxp;
+      if (!num(n)) return "";
+      return `<p class="pq-nota">${tx("nxp_nota", nm, fmt(n), esc(nomCurt(i).replace(/^(Nascuts|Nacidos) /, "")), num(tot) ? fmt(tot) : "—", a)}</p>`;
     }
     const ex = x.nac_ex || (m.nac && m.nac.ex);
     if (i.id === "nac_top_pct" && x.nac_top) return `<p class="pq-nota">${tx("nac_top_nota", nm, esc(nomPais(x.nac_top)), fmt(x.nac_top_n))}</p>`;

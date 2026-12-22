@@ -244,7 +244,58 @@ def _naix(noms, posa, ref, res):
             top = [(n, v) for n, v in pr.items() if not n.startswith("Otros") and n != "Oceanía"]
             if top:
                 res["xifres"]["nx_top"] = [top[0][0], int(top[0][1]), _r(100 * top[0][1] / tp, 1)]
+        _naix_paisos(d, pd.read_csv(fp, dtype={"codi": str}), noms, posa, ref, res, sec)
     return sec
+
+
+# Països de naixement del cens anual -> codi del mapa (nxp_XX); continents = suma dels països i «Otros …»
+NXP_ISO = {"Francia": "FR", "Reino Unido": "GB", "Rumanía": "RO", "Ucrania": "UA", "Marruecos": "MA", "Cuba": "CU",
+           "República Dominicana": "DO", "Argentina": "AR", "Bolivia": "BO", "Colombia": "CO", "Ecuador": "EC", "Perú": "PE",
+           "Venezuela": "VE", "China": "CN"}
+NXP_CONT = {"EU": ["Francia", "Reino Unido", "Rumanía", "Ucrania", "Otros países de Europa"], "AF": ["Marruecos", "Otros países de África"],
+            "AM": ["Cuba", "República Dominicana", "Argentina", "Bolivia", "Colombia", "Ecuador", "Perú", "Venezuela", "Otros países de América"],
+            "AS": ["China", "Otros países de Asia"]}
+
+
+def _naix_paisos(d, dp, noms, posa, ref, res, sec):
+    """Mapa per país de naixement: % de la població nascuda a cada país (municipis 2021-últim any, seccions l'últim any),
+    principal país de naixement estranger de cada municipi i referències de la província (i d'Espanya a la web d'Espanya)."""
+    tot = d.set_index(["codi", "any"])["tot"].to_dict()
+    dp = dp[dp["pais"].isin(set(NXP_ISO) | {p for v in NXP_CONT.values() for p in v})]
+    if dp.empty:
+        return
+    dp = dp.assign(c=dp["pais"].map(NXP_ISO))
+    cont = pd.concat([dp[dp["pais"].isin(ps)].groupby(["codi", "any"], as_index=False)["valor"].sum().assign(c=k) for k, ps in NXP_CONT.items()])
+    llarg = pd.concat([dp.dropna(subset=["c"])[["codi", "any", "c", "valor"]], cont[["codi", "any", "c", "valor"]]])
+    ua = int(dp["any"].max())
+    for x in llarg.itertuples():
+        t_ = tot.get((x.codi, x.any))
+        if not t_:
+            continue
+        if len(x.codi) == 5:
+            posa(x.codi, "nxp_" + x.c, x.any, 100 * x.valor / t_, 2)
+            if x.any == ua and x.codi in noms:
+                res["mun"].setdefault(x.codi, {}).setdefault("nxp_n", {})[x.c] = int(x.valor)
+        elif len(x.codi) == 10 and x.any == ua and x.codi in sec:
+            sec[x.codi]["nxp_" + x.c] = round(100 * x.valor / t_, 2)
+    # Primer país de naixement estranger (només els 14 que detalla el cens)
+    pa = dp.dropna(subset=["c"])
+    pa = pa[(pa["any"] == ua) & (pa["valor"] > 0)].sort_values("valor", ascending=False)
+    for codi, g in pa.groupby("codi", sort=False):
+        r = g.iloc[0]
+        if len(codi) == 5 and codi in noms:
+            res["mun"].setdefault(codi, {})["nxp_top"] = [r["c"], int(r["valor"]), int(d.loc[(d["codi"] == codi) & (d["any"] == ua), "ext"].fillna(0).sum())]
+        elif len(codi) == 10 and codi in sec:
+            sec[codi]["nxp_top"] = r["c"]
+    # Referències: província (àmbit) i Espanya (només si s'han baixat totes les províncies)
+    pr = llarg[llarg["codi"].str.len() == 2]
+    for (a, c), g in pr.groupby(["any", "c"]):
+        zs = {"esp": g} if ESPANA else {"gi": g[g["codi"].isin(AMBITO)]}
+        for z, gz in zs.items():
+            t_ = sum(tot.get((p, a), 0) for p in gz["codi"])
+            if t_ and not gz.empty and (z != "esp" or gz["codi"].nunique() >= 52):
+                ref("nxp_" + c, a, z, 100 * gz["valor"].sum() / t_, 2)
+    res["anys"]["nxp"] = ua
 
 
 def _tinenca(noms, posa, ref, res):

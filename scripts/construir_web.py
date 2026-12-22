@@ -3844,7 +3844,7 @@ def main():
     for m in municipios:
         if m["ine"] in inw["mun"]:
             m["ic"] = inw["mun"][m["ine"]]
-    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens", "cv", "mig", "nom", "nx")})
+    anys_extra.update({k: v for k, v in inw["anys"].items() if k in ("ipva", "cens", "cv", "mig", "nom", "nx", "nxp")})
     # Nomenclátor: entitats singulars de cada municipi (fitxa)
     nuc = (inw.get("nuclis") or {})
     for m in municipios:
