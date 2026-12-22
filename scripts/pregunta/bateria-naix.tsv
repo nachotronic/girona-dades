@@ -1,0 +1,28 @@
+# País de naixement (cens anual INE) vs nacionalitat: «nacidos en Francia» -> nxp_FR; «franceses» o «nacionalidad francesa» -> nac_FR
+nacidos en Francia en Puigcerdà	nxp_FR	Puigcerdà	mun
+franceses en Puigcerdà	nac_FR	Puigcerdà	mun
+nacionalidad francesa en Puigcerdà	nac_FR	Puigcerdà	mun
+nascuts a França a Puigcerdà	nxp_FR	Puigcerdà	mun
+francesos a Puigcerdà	nac_FR	Puigcerdà	mun
+cuántos nacidos en Marruecos hay en Salt	nxp_MA	Salt	mun
+marroquíes en Salt	nac_MA	Salt	mun
+nascuts al Marroc a Salt	nxp_MA	Salt	mun
+nacidos en Argentina en Girona	nxp_AR	Girona	mun
+argentinos en Girona	nac_AR	Girona	mun
+nascuts a l'Argentina a Girona	nxp_AR	Girona	mun
+nacidos en Colombia en Figueres	nxp_CO	Figueres	mun
+colombianos en Figueres	nac_CO	Figueres	mun
+nacidos en China en Olot	nxp_CN	Olot	mun
+nacionalidad china en Olot	nac_CN	Olot	mun
+nacidos en el Reino Unido en Calonge	nxp_GB	Calonge i Sant Antoni	mun
+británicos en Calonge	nac_GB	Calonge i Sant Antoni	mun
+nacidos en África en Salt	nxp_AF	Salt	mun
+africanos en Salt	nac_AF	Salt	mun
+nacidos en América en Lloret	nxp_AM	Lloret de Mar	mun
+donde hay más nacidos en Ucrania	nxp_UA		rank
+municipios con más nacidos en Rumanía	nxp_RO		rank
+municipios con más rumanos	nac_RO		rank
+país de nacimiento más común en Figueres	nascuts_estr	Figueres	mun
+nacidos en el extranjero en Salt	nascuts_estr	Salt	mun
+nacionalidad venezolana en Girona	nac_VE	Girona	mun
+nacidos en Venezuela en Girona	nxp_VE	Girona	mun

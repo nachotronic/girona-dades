@@ -85,6 +85,7 @@
     { id: "ren", ca: "Renda", es: "Renta" },
     { id: "pob", ca: "Població", es: "Población" },
     { id: "nac", ca: "Nacionalitats", es: "Nacionalidades" },
+    { id: "nxp", ca: "País de naixement", es: "País de nacimiento" },
     { id: "edu", ca: "Educació", es: "Educación" },
     { id: "tre", ca: "Treball", es: "Trabajo" },
     { id: "com", ca: "Comerç", es: "Comercio" },
@@ -1113,6 +1114,16 @@
   // Països i continents del cens anual de l'INE (any més recent, també per secció censal); la resta, del padró
   const NAC_CENS = new Set(["EU", "AF", "AM", "AS", "FR", "GB", "RO", "UA", "MA", "CU", "DO", "AR", "BO", "CO", "EC", "PE", "VE", "CN"]);
   const NOTA_NAC_CENS = { ca: "INE, cens anual de població (1 de gener), per municipi i secció censal. Nacionalitat, no lloc de naixement: qui s'ha nacionalitzat espanyol compta com a espanyol. El cens només detalla aquests països; la resta entra en el total del seu continent.", es: "INE, censo anual de población (1 de enero), por municipio y sección censal. Nacionalidad, no lugar de nacimiento: quien se ha nacionalizado español cuenta como español. El censo solo detalla estos países; el resto entra en el total de su continente." };
+  // Països de naixement del cens anual de l'INE (municipi 2021-, secció l'últim any): m.ic.nxp_XX = {any: %}
+  // [codi, nom ca, nom es]; els continents sumen els països detallats i la resta del continent
+  const NXPS = [
+    ["EU", "a Europa (fora d'Espanya)", "en Europa (fuera de España)"], ["AF", "a l'Àfrica", "en África"], ["AM", "a Amèrica", "en América"], ["AS", "a l'Àsia", "en Asia"],
+    ["MA", "al Marroc", "en Marruecos"], ["RO", "a Romania", "en Rumanía"], ["FR", "a França", "en Francia"], ["GB", "al Regne Unit", "en el Reino Unido"],
+    ["UA", "a Ucraïna", "en Ucrania"], ["CN", "a la Xina", "en China"], ["CO", "a Colòmbia", "en Colombia"], ["AR", "a l'Argentina", "en Argentina"],
+    ["EC", "a l'Equador", "en Ecuador"], ["PE", "al Perú", "en Perú"], ["BO", "a Bolívia", "en Bolivia"], ["VE", "a Veneçuela", "en Venezuela"],
+    ["DO", "a la República Dominicana", "en la República Dominicana"], ["CU", "a Cuba", "en Cuba"],
+  ];
+  const NOTA_NXP = { ca: "INE, cens anual de població (1 de gener): població segons el país de naixement, per municipi (des del 2021) i per secció censal (l'últim any). País de naixement, no nacionalitat: inclou els qui ja tenen la nacionalitat espanyola, i també els fills d'espanyols nascuts a fora (molts dels nascuts a França o a l'Argentina). El cens només detalla aquests països; la resta entra en el total del seu continent.", es: "INE, censo anual de población (1 de enero): población según el país de nacimiento, por municipio (desde 2021) y por sección censal (el último año). País de nacimiento, no nacionalidad: incluye a quienes ya tienen la nacionalidad española, y también a hijos de españoles nacidos fuera (muchos de los nacidos en Francia o Argentina). El censo solo detalla estos países; el resto entra en el total de su continente." };
   const NOTA_NAC = { ca: "INE, padró continu (l'últim any amb detall per municipi). Nacionalitat, no lloc de naixement: qui s'ha nacionalitzat espanyol compta com a espanyol. L'INE només detalla aquests països; la resta (Gàmbia, Hondures, l'Índia…) només entren en el total del seu continent.", es: "INE, padrón continuo (el último año con detalle por municipio). Nacionalidad, no lugar de nacimiento: quien se ha nacionalizado español cuenta como español. El INE solo detalla estos países; el resto (Gambia, Honduras, la India…) solo entra en el total de su continente." };
   const IND = [
     // Coyuntura
@@ -1241,6 +1252,19 @@
         return `<p class="rel">${t("sense_dades")}</p>`;
       }, nota: { ca: "INE, padró continu. Nacionalitat, no lloc de naixement. L'INE només detalla les principals nacionalitats: països com Hondures o Gàmbia queden agrupats; on tots els estrangers són d'aquests països, el municipi surt sense color. Als municipis amb pocs estrangers, la primera nacionalitat pot ser d'una o dues persones.", es: "INE, padrón continuo. Nacionalidad, no lugar de nacimiento. El INE solo detalla las principales nacionalidades: países como Honduras o Gambia quedan agrupados; donde todos los extranjeros son de esos países, el municipio sale sin color. En los municipios con pocos extranjeros, la primera nacionalidad puede ser de una o dos personas." }, notaCat: { ca: "Nombre de municipis on és la primera nacionalitat estrangera.", es: "Número de municipios donde es la primera nacionalidad extranjera." } },
     { id: "nac_top_pct", sumable: false, tema: "nac", ca: ["Pes de la primera nacionalitat", "Primera nacionalitat estrangera (% dels estrangers del municipi)"], es: ["Peso de la primera nacionalidad", "Primera nacionalidad extranjera (% de los extranjeros del municipio)"], a: "nac", v: X("nac_top_pct"), nota: { ca: "INE, padró continu. Nacionalitat, no lloc de naixement. L'INE només detalla les principals nacionalitats: països com Hondures o Gàmbia queden agrupats. Només municipis amb 20 estrangers o més.", es: "INE, padrón continuo. Nacionalidad, no lugar de nacimiento. El INE solo detalla las principales nacionalidades: países como Honduras o Gambia quedan agrupados. Solo municipios con 20 extranjeros o más." }, ...P0 },
+    // País de naixement (cens anual de l'INE)
+    { id: "nxp_top", tema: "nxp", cat: true, ca: ["Principal país de naixement", "Primer país de naixement estranger de cada municipi i secció"], es: ["Principal país de nacimiento", "Primer país de nacimiento extranjero de cada municipio y sección"], a: "nxp", maxCat: 6,
+      v: (m) => (m.ic && m.ic.nxp_top ? m.ic.nxp_top[0] : null), s: S("nxp_top"), f: (v) => nomPais(v), c: (v) => nomPais(v), color: (v) => colorPais(v),
+      infoCat: (m, v, k) => {
+        const x = (m && m.ic && m.ic.nxp_top) || null;
+        if (v && x && x[2]) return `<p class="rel">${t("nxp_info", fmt(x[1]), pct((x[1] / x[2]) * 100, 0), fmt(x[2]))}</p><p class="rel">${t("nxp_k", k, nomPais(v))}</p>`;
+        return v ? `<p class="rel">${t("nxp_k", k, nomPais(v))}</p>` : `<p class="rel">${t("sense_dades")}</p>`;
+      }, nota: { ca: NOTA_NXP.ca + " Només es compara entre aquests 14 països: on el primer és un altre (l'Índia, el Senegal, Alemanya…), surt el primer d'aquesta llista.", es: NOTA_NXP.es + " Solo se compara entre estos 14 países: donde el primero es otro (India, Senegal, Alemania…), sale el primero de esta lista." } },
+    ...NXPS.map(([c, ca, es], k) => { const ik = "nxp_" + c; return { id: ik, tema: "nxp", icK: ik, sumable: false, a: "nxp",
+      ca: [`Nascuts ${ca.replace(/ \(.*/, "")}`, `Residents nascuts ${ca} (% de la població)`], es: [`Nacidos ${es.replace(/ \(.*/, "")}`, `Residentes nacidos ${es} (% de la población)`],
+      v: (m) => ICV(ik)(m, D.anys && D.anys.nxp), t: ICV(ik), pv: ICR(ik, "gi"), s: S(ik),
+      ref: () => { const y = (ind && ind.icK === ik && anyActiu()) || (D.anys && D.anys.nxp); return { esp: ICR(ik, "esp")(y) }; }, nota: NOTA_NXP,
+      f: (v) => pct(v, v > 0 && v < 1 ? 2 : 1), c: (v) => pct(v, v > 0 && v < 0.1 ? 2 : 1) }; }),
     ...NACS.map(([c, ca, es, gca, ges], k) => ({ id: "nac_" + c, sumable: false, tema: "nac", ca: [k < 6 ? `Estrangers: ${ca}` : `Nacionalitat: ${ca}`, `Residents amb nacionalitat ${gca} (% de la població)`], es: [k < 6 ? `Extranjeros: ${es}` : `Nacionalidad: ${es}`, `Residentes con nacionalidad ${ges} (% de la población)`], a: "nac_" + c, v: X("nac_" + c), ...(NAC_CENS.has(c) ? { s: S("nac_" + c), nota: NOTA_NAC_CENS } : { nota: NOTA_NAC }), f: (v) => pct(v, v > 0 && v < 1 ? 2 : 1), c: (v) => pct(v, v > 0 && v < 0.1 ? 2 : 1) })),
     { id: "llar", tema: "pob", ca: ["Mida de la llar", "Persones per llar"], es: ["Tamaño del hogar", "Personas por hogar"], a: "llar", v: X("llar"), s: S("llar"), ...N2 },
     { id: "unipersonals", tema: "pob", ca: ["Viuen sols", "Llars unipersonals (%)"], es: ["Viven solos", "Hogares unipersonales (%)"], a: "unipersonals", v: X("unipersonals"), s: S("unipersonals"), ...P0 },

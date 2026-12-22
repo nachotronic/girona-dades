@@ -26,7 +26,7 @@ const DATOS = path.join(WEB, "datos");
 const CORE = new Set(["ine", "nom", "comarca", "poblacion", "poblacion_etca", "hut", "viviendas", "anyo_mediano", "viv_antes_1980", "edificis",
   "renta_persona", "renta_hogar", "alquiler", "compraventas", "pob_s", "ua", "ua_r"]);
 // Y trozos de otros campos que usan las secciones de la portada (cabecera, medio ambiente, inundaciones)
-const CORE_SUB = { x: ["nascuts_estr", "pj", "pj_nom", "aar", "reb", "nac_top_n", "nac_ex"], amb: ["seq_exc"], inu: ["p100"] };
+const CORE_SUB = { x: ["nascuts_estr", "pj", "pj_nom", "aar", "reb", "nac_top_n", "nac_ex"], amb: ["seq_exc"], inu: ["p100"], ic: ["nxp_top"] };
 // Series de coyuntura de cada municipio que se quedan (tabla de municipios: compraventas y alquiler)
 const CJ_CORE = ["cvq", "llq"];
 
