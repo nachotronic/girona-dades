@@ -1,6 +1,6 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-21 21:36 UTC
+Última ejecución: 2026-12-22 14:38 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@
 | medi_ambient — Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO) | ok | 2026-12-21 13:16 | 2026-12-21 13:16 | diari/anual |
 | zqa — Zones de qualitat de l'aire (ZQA): municipis de cada zona (Direcció General de Qualitat Ambiental) | ok | 2026-12-16 01:48 | 2026-12-16 01:48 | anual |
 | energia — Energia i connectivitat: certificats energètics (ICAEN), punts de recàrrega i cobertura de banda ampla (Ministeri per a la Transformació Digital) | ok | 2026-12-21 13:20 | 2026-12-21 13:20 | setmanal/anual |
-| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-21 15:12 | diari |
+| carburants — Preus dels carburants a cada gasolinera (Ministerio para la Transición Ecológica) | error | 2026-12-01 10:55 | 2026-12-22 13:58 | diari |
 | diners_publics — Diners públics: subvencions i ajuts (RAISC) i contractes públics (Registre públic de contractes i Plataforma de contractació pública) | ok | 2026-12-21 13:20 | 2026-12-21 13:20 | setmanal/anual |
 | culte — Centres de culte: llocs de culte per municipi i confessió (Afers Religiosos, Generalitat) i edificis religiosos per secció (OpenStreetMap) | ok | 2026-12-16 01:49 | 2026-12-16 01:49 | anual |
 | social — Social: serveis socials bàsics, menjador social i dependència (Departament de Drets Socials), equipaments socials (RESES) i anuncis d'Airbnb (Inside Airbnb) | ok | 2026-12-21 13:23 | 2026-12-21 13:23 | setmanal/anual |
@@ -63,7 +63,7 @@
 | soroll — Mapes de soroll: mapa estratègic de l'aglomeració del Gironès i de les carreteres de la Generalitat (Direcció General de Qualitat Ambiental), carreteres de l'Estat (SICA, MITECO) i mapes de capacitat acústica | ok | 2026-12-16 02:17 | 2026-12-16 02:17 | per fase (cada 5 anys) |
 | aigua_bany — Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat) | ok | 2026-12-21 13:27 | 2026-12-21 13:27 | anual (anàlisis quinzenals a l'estiu) |
 | aigua — Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua) | ok | 2026-12-16 02:17 | 2026-12-16 02:17 | anual |
-| liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL) | ok | 2026-12-16 02:17 | 2026-12-16 02:17 | anual |
+| liquidacions — Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries i despesa en seguretat i policia local (Ministerio de Hacienda, CONPREL) | ok | 2026-12-16 02:17 | 2026-12-16 02:17 | anual |
 | ine_cens — INE, cens anual, índex de preus del lloguer, habitatges buits (cens 2021), migracions, PIB provincial, divorcis, matrimonis, nacionalitzacions, Nomenclàtor (nuclis), projeccions de població i de llars, lloc de naixement per secció i tinença dels habitatges (cens 2021) | ok | 2026-12-16 02:30 | 2026-12-16 02:30 | anual |
 | gbif — GBIF: registres de plantes per municipi i secció censal (FloraCAT, iNaturalist, Pl@ntNet, Anthos i altres) | ok | 2026-12-16 02:33 | 2026-12-16 02:33 | mensual |
 | imv — Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província | ok | 2026-12-21 13:31 | 2026-12-21 13:31 | mensual |
@@ -84,51 +84,25 @@
 | sidamun — MITECO, Sistema Integrat de Dades Municipals (SIDAMUN): temps a l'hospital, l'autovia i la ciutat més propers, serveis i riscos climàtics | — | — | — | anual |
 | caixabank — CaixaBank Research, Economia en temps real: despesa amb targeta, habitatge, salaris i turisme | — | — | — | mensual |
 | colegiats — INE, professionals sanitaris col·legiats (metges, infermers, farmacèutics i dentistes) per província | — | — | — | anual |
+| rcp — Registre Central de Personal: empleats públics, Guardia Civil, Policia Nacional i militars per província | — | — | — | semestral |
 
 ## Detalle de la última ejecución
 
-### generalitat: ok (36 s)
+### carburants: error (2394 s)
 
 ```
-qww9-bvhh: 11753/47541 filas, filtrado por Codi territorial (codigo)
-t2h3-cgys: 47563/112059 filas, filtrado por Codi Municipi (IDESCAT) (codigo)
-q4sr-68c3: 382/1378 filas, filtrado por Municipi (nombre)
-u5i2-b24m: 6020/26778 filas, filtrado por Codi municipi (codigo)
-69zu-w48s: 5525/23687 filas, filtrado por Codi municipi (codigo)
-8idm-becu: 12803/54611 filas, filtrado por CDMUN (codigo)
-2b4s-skfm: ya no es público en el portal (pide iniciar sesión); se conserva la copia anterior
-8aaj-ypcb: 442/1896 filas, filtrado por Codi municipi (codigo)
-yqwd-vj5e: 47/245 filas, filtrado por CODI_MUNICIPI (codigo)
-qnyt-emjc: 47867/341982 filas, filtrado por Regió Policial (RP)=Girona/Gerona
-j8h8-vxug: 5967/25569 filas, filtrado por Codi IDESCAT (codigo)
-nm3n-3vbj: 1963/10591 filas, filtrado por CODI_10 (codigo)
-vevv-8fvw: 221/947 filas, filtrado por CODI_ENS (codigo)
-2v2p-vu4h: 2729/11873 filas, filtrado por CODI_10 (codigo)
-vq27-2ky2: 7125/36748 filas, filtrado por CODI_ENS (codigo)
-ques-gd6z: 2649/11368 filas, filtrado por CODI_ENS (codigo)
+Traceback (most recent call last):
+  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 306, in main
+    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
+    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
+    return _json_sede(url, intents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) Th
 
-Novetat: revisio
-```
-
-### policia: ok (34 s)
-
-```
-relación municipio-ABP: 956 filas, columnas ['OBJECTID', 'CODI_MUNICIPI', 'CODI_ABP_MOSSOS', 'CODI_DISTRICTE', 'NOM_DISTRICTE']
-población ABP (año 2026): total 8,204,407
-11 ABP en la provincia (de 60): Alt Empordà-Figueres, Alt Empordà-Roses, Baix Empordà-la Bisbal, Baix Empordà-Sant Feliu, Garrotxa, Gironès-Pla de l'Estany, Ripollès, Selva Interior, Selva Litoral, Cerdanya, Osona
-odio: 4457 hechos 2020-2025, Girona 470 (2020: 46, 2021: 55, 2022: 57, 2023: 73, 2024: 93, 2025: 146)
-series mensuales: 10 regiones, 14 tipos, hasta 2026-11; 12 meses por ABP: 62 ABP
-12 meses por ABP y título: 62 ABP, 2025-12 a 2026-11
-hechos penales: años completos [2023, 2024, 2025], 62 ABP; ABP de Girona sin datos: []
-
-Novetat: periode (2026-10 -> 2026-11)
-```
-
-### antifrau: ok (2 s)
-
-```
-Antifrau (REO del CEO): 9 estudios de corrupción, 8 con microdatos: 620, 708, 759, 837, 909, 1042, 1116, 1175
-REO1043: sin microdatos
-
-Novetat: revisio
 ```
