@@ -1,0 +1,13 @@
+# Fallos que encontró el revisor (scripts/pregunta/revisor.mjs) el 2026-12-22: que no vuelvan
+# pregunta	indicador	municipios	tipo
+Agua en casa en Girona	amb_c_dom	Girona	area
+aigua a casa a Girona	amb_c_dom	Girona	area
+Gente que sale de casa en Lloret de Mar	mob_mou	Lloret de Mar	mun
+renta en Cassà	renda	Cassà de la Selva	mun
+Ruido en Girona	sor_t55	Girona	mun
+soroll a Girona	sor_t55	Girona	mun
+65 años o más en Girona	majors65	Girona	mun
+Menos de 15 años en Girona	menors15	Girona	mun
+85 años y más en Girona	majors85	Girona	mun
+gent de més de 85 anys a Olot	majors85	Olot	mun
+Contra las personas en Girona	persones	Girona

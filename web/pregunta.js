@@ -26,6 +26,7 @@
       posicio_z: (p, n, z) => `Posició <b>${p}</b> de ${n} ${z}, de més a menys.`,
       font: "Font", mapa: "Veure al mapa", fitxa: (n) => `Fitxa de ${n}`, mapa_sec: "Veure les seccions al mapa",
       semblants: "Potser volies dir", altres: "Altres dades que et poden interessar", si_que: (m) => `Dades semblants que sí que hi ha per a ${m}`,
+      canvi_dada: (ind, mun) => `No hi ha dada de «${ind}» per a ${mun}; aquesta és la més semblant que sí que hi ha.`,
       sense_dada: (ind, mun) => `No hi ha dada de <b>${ind}</b> per a ${mun}: la font no la publica per a aquest municipi.`,
       no_entenc: "No he sabut respondre aquesta pregunta amb les dades del web.",
       no_entenc_2: "Funciona millor amb un municipi i una dada concreta. Prova, per exemple:",
@@ -121,6 +122,7 @@
       posicio_z: (p, n, z) => `Puesto <b>${p}</b> de ${n} ${z}, de más a menos.`,
       font: "Fuente", mapa: "Ver en el mapa", fitxa: (n) => `Ficha de ${n}`, mapa_sec: "Ver las secciones en el mapa",
       semblants: "Quizá querías decir", altres: "Otros datos que pueden interesarte", si_que: (m) => `Datos parecidos que sí hay para ${m}`,
+      canvi_dada: (ind, mun) => `No hay dato de «${ind}» para ${mun}; este es el más parecido que sí hay.`,
       sense_dada: (ind, mun) => `No hay dato de <b>${ind}</b> para ${mun}: la fuente no lo publica para este municipio.`,
       no_entenc: "No he sabido responder a esta pregunta con los datos de la web.",
       no_entenc_2: "Funciona mejor con un municipio y un dato concreto. Prueba, por ejemplo:",
@@ -527,6 +529,11 @@
             if (!(r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase()) || s === 0) return;
           }
           if (e.vocab && !(s > 0 && PREP.has(tk[s - 1]))) return;
+          // Una paraula de les dades que només sona com un municipi («casa» ≈ Cassà, «música» ≈ Muxika): cal majúscula a mig de frase
+          if (e.tipus === "mun" && n === 1 && VOCAB.has(sencer) && e.tk && e.tk.join(" ") !== sencer) {
+            const r = rawTk[s] || "";
+            if (!(s > 0 && r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase())) return;
+          }
           if (e.auto) {
             const r = rawTk[s] || "";
             if (!(r && r[0] === r[0].toUpperCase() && r[0] !== r[0].toLowerCase()) && !(s > 0 && PREP.has(tk[s - 1]))) return;
@@ -640,6 +647,16 @@
   const fraseA = (tk, f) => { for (let k = 0; k + f.length <= tk.length; k++) if (f.every((w, j) => tk[k + j] === w)) return k; return -1; };
 
   // ---------------------------------------------------------------- Anàlisi de la pregunta
+  // Un municipi sense la dada triada, i una dada gairebé igual de probable que sí que en té («ruido en Girona»): s'agafa aquesta
+  // (a la web d'Espanya, un cop baixades les dades: respon() la torna a cridar)
+  function ambDada(q) {
+    const { ind, cands, muns } = q;
+    if (!ind || muns.length !== 1 || ind.especial || zonaDe(ind) || num(valFn(ind)(muns[0])) || !cands.length || cands[0].x.i !== ind) return null;
+    // Només de la mateixa família (prefix de l'id) o, amb una puntuació molt propera, del mateix tema
+    const fam = (x) => x.id.split("_")[0];
+    const o = cands.slice(1, 6).find((c) => ((fam(c.x.i) === fam(ind) && c.sc >= cands[0].sc * 0.5) || (c.x.i.tema === ind.tema && c.sc >= cands[0].sc * 0.75)) && !c.x.i.especial && !zonaDe(c.x.i) && num(valFn(c.x.i)(muns[0])));
+    return o ? { ind: o.x.i, cands: [o, ...cands.filter((c) => c !== o)] } : null;
+  }
   function analitza(raw, forcat) {
     const tk = toks(String(raw).replace(/,/g, " y "));
     // Primer els gràfics: les seves paraules entren al vocabulari i no es confonen amb municipis («bebés» ≠ Begues)
@@ -695,7 +712,7 @@
     const mn = /\b(?:top|los|les|els|primeros|primers|primeres|primeras|ultimos|ultims)\s+(\d{1,2})\b|\b(\d{1,2})\s+(?:municipios|municipis|pueblos|pobles|ciudades|ciutats|primeros|primers|secciones|seccions)\b/.exec(txt3);
     if (mn) nTop = Math.max(1, Math.min(50, +(mn[1] || mn[2])));
     const ya = /\b(19[0-9]\d|20[0-4]\d)\b/.exec(txt3);
-    const any = ya ? ya[1] : null;
+    let any = ya ? ya[1] : null;
     const evol = hasF(/ (evolucion|evolucio|evoluciona|evolucionado|evolucionat|cambiado|canviat|cambiat|subido|pujat|crecido|crescut|bajado|baixat|caido|caigut|historico|historic|historica|historia|serie|tendencia|variado|variat|trayectoria|trajectoria) /) ||
       hasF(/ (ha ido|ha anat|a lo largo|al llarg|ultimos anos|ultims anys|en los ultimos|als darrers|els darrers|des de|desde) /) || (has("cuanto", "quant") && hasF(/ (sube|puja|crece|creix|baja|baixa) /));
     const mUlt = /(?:ultimos|ultims|darrers) (\d{1,2}) (?:anos|anys)/.exec(txt);
@@ -746,9 +763,10 @@
       const c2 = puntua(sense, qall.filter((w) => !adjInd.w.has(w)));
       if ((!c2.length || c2[0].sc < 1.2) && !(cands.length && cands[0].x.i.id !== adjInd.id && cands[0].x.synFr.some((f) => f.some((w) => adjInd.w.has(w) || [...adjInd.w].some((a) => eqTok(stem(a), w))) && qall.some((_, k) => k + f.length <= qall.length && f.every((w, j) => eqTok(qall[k + j], w)))))) cands = [{ x: BYID[adjInd.id], sc: 99 }, ...cands.filter((c) => c.x.i.id !== adjInd.id)];
     }
-    let ind = null;
+    let ind = null, canvi = null;
     if (forcat && BYID[forcat]) ind = BYID[forcat].i;
     else if (cands.length && cands[0].sc >= 1.2) ind = cands[0].x.i;
+    if (ind && !forcat) { const t = ambDada({ ind, cands, muns }); if (t) { canvi = ind; ind = t.ind; cands = t.cands; } }
     // «población en 2044»: projecció
     if (ind && ind.id === "pob" && any && +any > new Date().getFullYear() && BYID.proj2044) ind = BYID.proj2044.i;
     // Diverses dades: cada part de la pregunta amb el seu indicador
@@ -786,10 +804,12 @@
     }
     // «el pueblo más rico de Girona»: Girona és la província
     if (muns.length === 1 && muns[0].ine === "17079" && (dir || adjInd) && tk.some((w) => LLOC.has(w)) && !coms.length) { muns.length = 0; prov = true; }
+    // L'any és part del nom de la dada («Edificios de antes de 1980»): no és l'any que es demana
+    if (any && ind && [ind.es[0], ind.ca[0], DIC.SIN[ind.id] || ""].some((x) => String(x).includes(any))) any = null;
     const alt = cands.filter((c) => !inds.includes(c.x.i)).slice(0, 4).map((c) => c.x.i);
     const dubte = !forcat && cands.length > 1 && ind && inds.length === 1 && cands[1].sc >= cands[0].sc * 0.85;
     const ignora = qs.filter(({ w }) => w.length >= 4 && !VOCAB.has(w) && !ADJ.some((a) => a.w.has(w)) && !/^(evoluc|cambi|canvi|pujat|subid|crecid|cresc|bajad|baixat|caid|caigut|compar|seccio|seccion|debajo|encima|sota|superior|inferior|supera|llega|arriba|habitant|vecin|veins|person|barri|censal|mitjan|medi|promed|respect|frente|davant|tant|tanto|tanta)/.test(w)).map((o) => o.w);
-    return { broma, grafs, tk, muns, coms, fora, prov, nuclis, parcials, dir, ranqParaula, nTop, any, evol, ultAnys, compte, font, perque, seccio, resum, tema, elec, elTipus: elTipus ? elTipus[0] : null, blocs, ind, inds, conds, alt, dubte, minPob, maxPob, qs, ignora, cands };
+    return { broma, grafs, tk, muns, coms, fora, prov, nuclis, parcials, dir, ranqParaula, nTop, any, evol, ultAnys, compte, font, perque, seccio, resum, tema, elec, elTipus: elTipus ? elTipus[0] : null, blocs, ind, inds, conds, alt, dubte, minPob, maxPob, qs, ignora, cands, canvi };
   }
 
   // ---------------------------------------------------------------- Dades d'un indicador
@@ -827,6 +847,16 @@
   const esPct = (i) => /%/.test(i.f(12.3));
   function valFn(i, a) { return a ? (m) => { try { return SER(i).mun(m, a); } catch (e) { return null; } } : (m) => { try { return i.v ? i.v(m) : null; } catch (e) { return null; } }; }
   function valors(i, a) { const f = valFn(i, a); return D.municipios.map((m) => ({ m, v: f(m) })).filter((o) => num(o.v)); }
+  // Recompte: valors enters que no són taxes, preus, edats ni mesures. No es compara amb la província ni amb Espanya
+  const cacheRec = {};
+  function esRecompte(i) {
+    if (i.sumable === true) return true;
+    if (i.sumable === false || i.virtual || esTaxa(i)) return false;
+    if (cacheRec[i.id] !== undefined) return cacheRec[i.id];
+    const nom = norm(`${i.es[0]} ${i.es[1] || ""}`);
+    const vs = valors(i);
+    return (cacheRec[i.id] = vs.length > 0 && !/€|euro|edad|media|medio|mediana|indice|ano |anos|m2|m²|km|minut|hora|kwh|°|db|litro|grado|precio|valor|superficie|hectare/.test(nom) && vs.every((o) => Number.isInteger(o.v)));
+  }
   function refs(i) {
     let r = {};
     try {
@@ -834,6 +864,8 @@
     } catch (e) { r = {}; }
     let gi = null;
     try { gi = i.id === "pob" ? D.provincia && D.provincia.poblacion : valorProvincia(i); } catch (e) { gi = null; }
+    // Un recompte (gasolineres, docents…): la província és la suma, no la mitjana dels municipis
+    if (i.id !== "pob" && esRecompte(i) && !(i.ref && num((i.ref() || {}).gi))) gi = D.lazy ? null : valors(i).reduce((t, o) => t + o.v, 0) || null;
     // Al web de Catalunya l'àmbit ja és Catalunya: una sola referència (la dada oficial si n'hi ha)
     if (window.TERR && num(r.cat)) { gi = r.cat; r = { ...r, cat: null }; }
     return { gi: num(gi) ? gi : null, cat: num(r.cat) ? r.cat : null, esp: num(r.esp) ? r.esp : null };
@@ -1017,7 +1049,7 @@
     if (a && a !== serie(i).slice(-1)[0]) { const vu = valFn(i)(m); if (num(vu)) extra += `<p class="pq-nota">${tx("ultim", periode(i), i.f(vu))}</p>`; }
     return cap(sobre, nomCurt(i)) + avis +
       `<p class="pq-valor"><span class="pq-num">${esc(i.f(mv.v))}</span><span class="pq-unitat">${esc(nomLlarg(i))}${periode(i, a) ? ` · ${esc(periode(i, a))}` : ""}</span></p>` +
-      `<p class="pq-pos">${tx("posicio", pos, vals.length)}</p>` + (i.virtual || i.id === "pob" ? "" : frasesVs(i, mv.v, r, esc(nomMun(m)))) + extra + refsHtml(i, r) + tira(i, vals, m, r) + peuFont(i, !!a) + botons(i, m);
+      `<p class="pq-pos">${tx("posicio", pos, vals.length)}</p>` + (i.virtual || i.id === "pob" || esRecompte(i) ? "" : frasesVs(i, mv.v, r, esc(nomMun(m)))) + extra + refsHtml(i, r) + tira(i, vals, m, r) + peuFont(i, !!a) + botons(i, m);
   }
 
   // Dada per àrea (salut, policia, jutjats, agents rurals, comarca) o per estació (aire, meteorologia)
@@ -1422,15 +1454,18 @@
     const q = analitza(raw, forcat);
     if (ineForcat) { const m = D.municipios.find((x) => x.ine === ineForcat); if (m && !q.muns.includes(m)) q.muns = [m]; }
     const { tipus } = planifica(q, forcat);
-    const i = q.ind;
+    let i = q.ind;
     const pinta = (html) => { if (meu !== torn) return; out.innerHTML = `<div class="pq-cos">${html}</div>`; out.hidden = false; out.dataset.tipus = tipus; out.dataset.indicador = q.inds.map((x) => x.id).join("+"); };
     // Web de España (datos partidos): se bajan los indicadores y los municipios de la pregunta
     if (D.lazy) {
       const ids = new Set([...q.inds, i].filter(Boolean).map((x) => x.id));
       if (tipus === "tema" && q.tema) window.mapaApi.IND.forEach((x) => { if (x.tema === q.tema) ids.add(x.id); });
       if (tipus === "comp" && !i) ["pob", "renda", "lloguer", "cj_atur"].forEach((x) => ids.add(x));
+      // Un sol municipi: també les dades semblants, per si la triada no en té
+      if (tipus === "mun" && i && !forcat) q.cands.slice(1, 6).forEach((c) => ids.add(c.x.i.id));
       await Promise.all([...[...ids].map((x) => window.mapaApi.carrega(x)), ...q.muns.map((m) => window.carregaMun(m.ine))]);
       if (meu !== torn) return;
+      if (tipus === "mun" && i && !forcat) { const t = ambDada(q); if (t) { q.canvi = i; q.ind = i = t.ind; q.inds = [i]; q.cands = t.cands; } }
     }
     let html = "";
     const capM = (x) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -1476,6 +1511,7 @@
     const parc = q.parcials.map((p) => `<div class="pq-alt pq-parcial"><p>${tx("parcial", esc(q.tk.slice(p.s, p.s + p.n).join(" ")), esc(p.homo ? `${nomMun(p.m)} (${p.m.comarca})` : nomMun(p.m)))}</p>${p.altres.slice(0, 5).map((m) => { const n = p.homo ? `${nomMun(m)} (${m.comarca})` : nomMun(m); return `<button type="button" class="pq-xip" data-q="${esc([...q.tk.slice(0, p.s), n, ...q.tk.slice(p.s + p.n)].join(" "))}">${esc(n)}</button>`; }).join("")}</div>`).join("");
     if (parc) html = /<\/h3>/.test(html) ? html.replace(/(<\/h3>)/, `$1${parc}`) : parc + html;
     if (i && !forcat && q.ignora.length && !i.especial && !["resum", "no", "fora", "elec"].includes(tipus)) html = html.replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("no_tinc", esc(q.ignora.join(" ")))}</p>`);
+    if (q.canvi && i && i !== q.canvi && tipus === "mun") html = html.replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("canvi_dada", esc(nomLlarg(q.canvi)), esc(nomMun(q.muns[0])))}</p>`);
     if (q.perque && i) html = html.replace(/(<\/h3>)/, `$1<p class="pq-avis">${tx("perque")}</p>`);
     if (i && !i.especial && q.alt.length && !q.altFet && !["multi", "tema", "elec", "font", "graf"].includes(tipus)) html += chips(q.alt.slice(0, q.dubte ? 4 : 3), q.dubte ? tx("semblants") : tx("altres"), q.muns.length === 1 ? q.muns[0].ine : null);
     pinta(html);
