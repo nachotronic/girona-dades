@@ -654,7 +654,9 @@
     if (!ind || muns.length !== 1 || ind.especial || zonaDe(ind) || num(valFn(ind)(muns[0])) || !cands.length || cands[0].x.i !== ind) return null;
     // Només de la mateixa família (prefix de l'id) o, amb una puntuació molt propera, del mateix tema
     const fam = (x) => x.id.split("_")[0];
-    const o = cands.slice(1, 6).find((c) => ((fam(c.x.i) === fam(ind) && c.sc >= cands[0].sc * 0.5) || (c.x.i.tema === ind.tema && c.sc >= cands[0].sc * 0.75)) && !c.x.i.especial && !zonaDe(c.x.i) && num(valFn(c.x.i)(muns[0])));
+    // …o amb el mateix nom (q_afil i ss_n: «Afiliados a la Seguridad Social»)
+    const nom = (x) => norm(x.es[0]);
+    const o = cands.slice(1, 6).find((c) => (nom(c.x.i) === nom(ind) || (fam(c.x.i) === fam(ind) && c.sc >= cands[0].sc * 0.5) || (c.x.i.tema === ind.tema && c.sc >= cands[0].sc * 0.75)) && !c.x.i.especial && !zonaDe(c.x.i) && num(valFn(c.x.i)(muns[0])));
     return o ? { ind: o.x.i, cands: [o, ...cands.filter((c) => c !== o)] } : null;
   }
   function analitza(raw, forcat) {
