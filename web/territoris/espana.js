@@ -107,6 +107,8 @@ window.TERR = {
   },
   // Buscador «Pregunta a los datos»
   pregunta: {
+    // Rankings de tasas: solo municipios de más de 5.000 habitantes si la pregunta no dice otra cosa
+    min_rank: 5000,
     // Nombres en castellano, antiguos o abreviados de municipios con nombre oficial en otra lengua o con artículo
     alies: {
       "Castelló de la Plana/Castellón de la Plana": "castellon|castello de la plana|castellon de la plana|castello",
