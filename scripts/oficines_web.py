@@ -22,7 +22,7 @@ import pandas as pd
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from fuentes.ambito import AMBITO  # noqa: E402
+from fuentes.ambito import AMBITO, ESPANA  # noqa: E402
 
 P = RAIZ / "data" / "processed"
 CAT = {"08": "bcn", "17": "gi", "25": "lle", "43": "tar"}
@@ -102,6 +102,8 @@ def construir(ines: list[str]) -> dict:
     fpp = P / "imv" / "poblacio.csv"
     multi = len(AMBITO) > 1
     zones = {"gi": "cat", "bcn": "bcn", "lle": "lle", "tar": "tar", "esp": "esp"} if multi else {"gi": "gi", "cat": "cat", "esp": "esp"}
+    if ESPANA:  # en la web de España «gi» es España (como en conjuntura_web)
+        zones = {"gi": "esp", "esp": "esp"}
     pv["zona"] = pv["prov"].map(CAT)
     t = pd.concat([pv[pv["zona"].notna()][["data", "zona", "oficines"]],
                    pv[pv["zona"].notna()].groupby("data", as_index=False)["oficines"].sum().assign(zona="cat"),
@@ -131,7 +133,7 @@ def construir(ines: list[str]) -> dict:
                                     "abs": {"n": int(g["oficines"].iloc[-1]), "n0": int(g["oficines"].iloc[0]), "t0": _et(g["data"].iloc[0])}}
             # Referencias del mapa (indicador «bancs»): Cataluña y España en la última fecha
             res["ref"]["bancs"] = {k: ser[k][-1][2] for k in ("cat", "esp") if k in ser}
-            if multi:
+            if multi and "gi" in ser:
                 res["ref"]["bancs"]["cat"] = ser["gi"][-1][2]
 
     # % de la población que vive en un municipio sin oficina (municipios del ámbito, padrón de cada año)
