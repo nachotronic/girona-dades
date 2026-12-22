@@ -127,3 +127,7 @@ número de farmacias en Getafe	sdm_farmacia_n	Getafe	mun
 pueblos con más farmacias	sdm_farmacia		rank
 compraventa inmuebles	compra		prov
 municipios con más compraventas	compra		rank
+Afiliados a la Seguridad Social en València	ss_n|q_afil	València	mun
+Edificios de antes de 1980 en Sevilla	cad_ant_80	Sevilla	mun
+cuánto tarda en llegar a un hospital desde Soria	sdm_hosp	Soria	mun
+65 años o más en Palma	majors65	Palma	mun
