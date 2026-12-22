@@ -131,9 +131,10 @@ def _preu12(s: dict, per: list[str]) -> dict:
     return out
 
 
-def _compraventes_trim(nombres):
+def _compraventes_trim(municipios):
     """Tabla municipal del Ministerio: columnas por año y trimestre."""
     from fuentes.ambito import filas_mitma
+    from fuentes.comun import normaliza
     fs = glob.glob(str(P / "mitma" / "34010210_*"))
     if not fs:
         return {}
@@ -146,9 +147,10 @@ def _compraventes_trim(nombres):
             y = int(a.split()[1])
             q = sum(1 for k in range(1, j) if str(anys.iloc[k]) == a) + 1
             cols[j] = f"{y}T{q}"
+    # Por provincia: los homónimos (Sada en A Coruña y en Navarra) no se pisan
     noms = {}
-    for n, i in nombres.items():
-        noms.setdefault(i[:2], {})[n] = i
+    for m in municipios:
+        noms.setdefault(m["ine"][:2], {})[normaliza(m["nom"]) or m["nom"].lower()] = m["ine"]
     res = {}
     for ine, f in filas_mitma(df, noms):
         res[ine] = {p: v for j, p in cols.items() if not pd.isna(v := pd.to_numeric(f[j], errors="coerce"))}
@@ -280,7 +282,7 @@ def construir(municipios: list[dict], pob1564: dict) -> dict:
     contr, contr_t = _sepe("contratos")
     dtes, dtes_t = _sepe("dtes")
     llq = _lloguer_trim()
-    cvq = _compraventes_trim(nombres)
+    cvq = _compraventes_trim(municipios)
     ini, aca = _iniciats()
     ine = _ine()
     afi = _afiliacio()
