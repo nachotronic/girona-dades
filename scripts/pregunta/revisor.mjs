@@ -30,7 +30,7 @@ const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf("--" + k); return i >= 0 ? argv[i + 1] : d; };
 const posicionals = argv.filter((a, k) => !a.startsWith("--") && !(k > 0 && argv[k - 1].startsWith("--")));
 const web = posicionals[0] || join(aqui, "../../web");
-const MAX = +opt("max", 0) || Infinity;
+const MAX = opt("max", null) !== null ? +opt("max") : Infinity;
 const SOLO = opt("solo", "") ? new Set(opt("solo").split(",")) : null;
 const SALIDA = resolve(opt("salida", "revisor-salida"));
 const fPreg = opt("preguntas", "");
@@ -54,6 +54,8 @@ const p = await nav.newPage({ viewport: { width: 1280, height: 900 } });
 if (process.env.MAPLIBRE) await p.route(/unpkg\.com\/maplibre-gl.*\.js$/, (r) => r.fulfill({ path: process.env.MAPLIBRE, contentType: "text/javascript" }));
 const host = new URL(base).host;
 await p.route(/^https?:\/\//, (r) => (new URL(r.request().url()).host === host || /unpkg\.com\/maplibre-gl.*\.js$/.test(r.request().url()) && process.env.MAPLIBRE ? r.fallback() : r.abort()));
+// LOCAL_JS=carpeta: la web publicada con los .js del buscador de esa carpeta (para probar arreglos sin publicar)
+if (process.env.LOCAL_JS) await p.route(/\/(pregunta|pregunta-dic)\.js(\?|$)/, (r) => r.fulfill({ path: join(process.env.LOCAL_JS, new URL(r.request().url()).pathname.split("/").pop()), contentType: "text/javascript" }));
 let errorsJS = [];
 p.on("pageerror", (e) => errorsJS.push(e.message));
 p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|net::ERR/.test(m.text())) errorsJS.push(m.text()); });
@@ -171,7 +173,7 @@ const REGLAS = [
   { id: "error", gravedad: 1, titulo: "Error de JavaScript o respuesta rota",
     f: (c, r) => r.error || r.errorsJS.length || /\bundefined\b|\bNaN\b|Infinity|\[object /.test(r.text) || (!r.text.trim() && r.tipus !== "elec") ? (r.error || r.errorsJS[0] || "texto con undefined/NaN o vacío") : null },
   { id: "no_dato_falso", gravedad: 1, titulo: "Dice que no hay dato, pero el municipio sí lo tiene",
-    f: (c, r) => /No hay dato de|No hi ha dada de|no tengo datos de|no tinc dades de/.test(r.text) && (r.teDada || r.existents.length) ? `el dato existe: ${r.teDada ? r.inds[0] : r.existents.join(", ")}` : null },
+    f: (c, r) => /No hay dato de|No hi ha dada de|no tengo datos de|no tinc dades de/.test(r.text.replace(/No hay dato de «[^»]*» para [^;]*; este es el más parecido|No hi ha dada de «[^»]*» per a [^;]*; aquesta és la més semblant/g, "")) && (r.teDada || r.existents.length) ? `el dato existe: ${r.teDada ? r.inds[0] : r.existents.join(", ")}` : null },
   { id: "cifra_distinta", gravedad: 1, titulo: "La cifra de la respuesta no es la del mapa",
     f: (c, r) => r.tipus === "mun" && !/\b(19|20)\d\d\b/.test(c.q) && r.num && r.esperat && r.num.trim() !== r.esperat.trim() ? `respuesta ${r.num} · mapa ${r.esperat}` : null },
   { id: "pct_imposible", gravedad: 1, titulo: "Porcentaje imposible (más de 100 % o negativo en un recuento)",
