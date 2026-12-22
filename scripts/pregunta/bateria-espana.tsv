@@ -121,3 +121,7 @@ empleados públicos en Jaén	ap_tot	Jaén	area
 funcionarios municipales en Soria	ap_loc	Soria	area
 policía autonómica en Bilbao	ap_pa	Bilbao	area
 provincias con más guardias civiles	ap_gc		rank
+Cuantas farmacias hay en soria	sdm_farmacia_n	Soria	mun
+farmacias en Soria	sdm_farmacia	Soria	mun
+número de farmacias en Getafe	sdm_farmacia_n	Getafe	mun
+pueblos con más farmacias	sdm_farmacia		rank

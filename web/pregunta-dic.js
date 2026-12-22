@@ -455,6 +455,7 @@ window.PREGUNTA_DIC = {
     sdm_optica: "opticas, optiques, optica, optica, opticos, optics, gafas, ulleres, optometrista",
     sdm_dental: "dentistas, dentistes, clinicas dentales, cliniques dentals, dentista, clinica dental, odontologos, odontolegs",
     sdm_farmacia: "farmacias, farmacies, farmacia, oficinas de farmacia, oficines de farmacia",
+    sdm_farmacia_n: "numero de farmacias, nombre de farmacies, cuantas farmacias, quantes farmacies",
     cs_med: "medicos, metges, medicos por habitante, metges per habitant, medicos colegiados, metges col legiats, doctores, doctors, falta de medicos, falten metges, faltan medicos, medicos por cada mil habitantes",
     cs_med_n: "numero de medicos, nombre de metges, cuantos medicos, quants metges, cuantos medicos hay, quants metges hi ha, total de medicos, total de metges",
     cs_inf: "enfermeras, infermeres, enfermeros, infermers, enfermeria, infermeria, cuantas enfermeras, quantes infermeres",
