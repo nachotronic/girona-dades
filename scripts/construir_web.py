@@ -335,6 +335,7 @@ def xifra_indicadores(pob, viv):
     per = lambda v, p, k=100: None if v is None or not p else v / p * k  # noqa: E731
     res, anys = {}, {}
     def pon(clave, dades, f, dec=1, any_=None):
+        hi_ha = False
         for ine, vs in dades.items():
             try:
                 v = f(ine, vs)
@@ -342,7 +343,9 @@ def xifra_indicadores(pob, viv):
                 v = None
             if v is not None:
                 res.setdefault(ine, {})[clave] = r(v, dec)
-        if any_:
+                hi_ha = True
+        # Sin datos (Xifra solo existe en Cataluña) no hay año: si no, sdm_farmacia y otros creen que el dato existe
+        if any_ and hi_ha:
             anys[clave] = any_
     pon("deute_hab", _xifra("030704", [2]), lambda i, v: per(v[0], pob.get(i), 1), 0, 2025)
     pon("atur", _xifra("030606", [2]), lambda i, v: per(v[0], pob.get(i)), 1, 2026)
@@ -1057,6 +1060,7 @@ def complements_indicadores(pob):
     res, anys, refs, fitxa = {}, {}, {}, {}
 
     def pon(clave, dades, f, dec=1, any_=None):
+        hi_ha = False
         for ine, vs in dades.items():
             try:
                 v = f(ine, vs)
@@ -1064,7 +1068,8 @@ def complements_indicadores(pob):
                 v = None
             if v is not None and math.isfinite(v):
                 res.setdefault(ine, {})[clave] = r(v, dec)
-        if any_:
+                hi_ha = True
+        if any_ and hi_ha:
             anys[clave] = any_
 
     # Servicios (Xifra). El comercio viene del CECC (comerc())

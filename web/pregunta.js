@@ -729,7 +729,7 @@
     // «mes a mes», «cada mes»: les dades mensuals són als gràfics de les seccions, no al mapa (anual)
     if (/ (mes a mes|cada mes|mes per mes|mes por mes|mensual|mensuales|mensuals) /.test(txt)) { grafs.forEach((o) => { if (o.fr) o.sc *= 1.5; }); grafs.sort((a, b) => b.sc - a.sc); }
     if (compte && cands.length) {
-      const pref = { cj_atur: "cj_atur_n", atur: "cj_atur_n", cj_afil: "q_afil", ocupats: "q_afil", cj_reta: "q_reta", autonoms: "q_reta", tur_hut_c: "tur_hut_n", hut: "tur_hut_n", sol_h: "sol_n", tur_mov_rec_h: "tur_mov_rec", veh_total_h: "veh_n", veh_tur_h: "veh_n", com_est_h: "com_n", tur_pl_hotel_h: "tur_hotels" };
+      const pref = { cj_atur: "cj_atur_n", atur: "cj_atur_n", cj_afil: "q_afil", ocupats: "q_afil", cj_reta: "q_reta", autonoms: "q_reta", tur_hut_c: "tur_hut_n", hut: "tur_hut_n", sol_h: "sol_n", tur_mov_rec_h: "tur_mov_rec", veh_total_h: "veh_n", veh_tur_h: "veh_n", com_est_h: "com_n", tur_pl_hotel_h: "tur_hotels", sdm_farmacia: "sdm_farmacia_n" };
       const p = pref[cands[0].x.i.id];
       if (p && BYID[p]) cands = [{ x: BYID[p], sc: cands[0].sc + 1 }, ...cands.filter((c) => c.x.i.id !== p)];
     }
