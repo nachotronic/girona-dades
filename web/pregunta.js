@@ -40,6 +40,8 @@
       rank_frase: (m, v, asc) => `El valor més ${asc ? "baix" : "alt"} és el de <b>${m}</b>: <b>${v}</b>.`,
       rank_filtre: (f) => `Només ${f}.`,
       rank_nota: "Els municipis petits poden tenir valors extrems. Pots afinar-ho: «de més de 5.000 habitants».",
+      rank_min_nota: (n) => `Els pobles més petits donen valors extrems i no hi surten. Per veure'ls, pregunta-ho «de menys de ${n} habitants».`,
+      prov_min_nota: (n) => `Els més alts i més baixos són de municipis de més de ${n} habitants: els pobles més petits donen valors extrems.`,
       mes_de: (n) => `municipis de més de ${n} habitants`, menys_de: (n) => `municipis de menys de ${n} habitants`, a_comarca: (c) => `municipis de la comarca ${c}`,
       cap_rank: "Cap municipi compleix aquestes condicions.",
       cmp_tot: (a, b) => `${a} i ${b}, cara a cara en totes les dades`, cmp_boto: "Obre el comparador",
@@ -131,6 +133,8 @@
       rank_frase: (m, v, asc) => `El valor más ${asc ? "bajo" : "alto"} es el de <b>${m}</b>: <b>${v}</b>.`,
       rank_filtre: (f) => `Solo ${f}.`,
       rank_nota: "Los municipios pequeños pueden tener valores extremos. Puedes afinarlo: «de más de 5.000 habitantes».",
+      rank_min_nota: (n) => `Los pueblos más pequeños dan valores extremos y no salen. Para verlos, pregúntalo «de menos de ${n} habitantes».`,
+      prov_min_nota: (n) => `Los más altos y más bajos son de municipios de más de ${n} habitantes: los pueblos más pequeños dan valores extremos.`,
       mes_de: (n) => `municipios de más de ${n} habitantes`, menys_de: (n) => `municipios de menos de ${n} habitantes`, a_comarca: (c) => `municipios de la comarca ${c}`,
       cap_rank: "Ningún municipio cumple estas condiciones.",
       cmp_tot: (a, b) => `${a} y ${b}, cara a cara en todos los datos`, cmp_boto: "Abre el comparador",
@@ -1038,7 +1042,18 @@
       refsHtml(i, r) + peuFont(i) + botons(i);
   }
 
-  function filtra(q, vals, filtres) {
+  // Rànquing d'una taxa (per 1.000 habitants, %…): sense mínim, els pobles de 20 habitants surten a dalt
+  // amb valors extrems. Als webs amb molts municipis (TERR.pregunta.min_rank) s'aplica un mínim si la pregunta no en diu cap.
+  const MIN_RANK = (window.TERR && window.TERR.pregunta && window.TERR.pregunta.min_rank) || 0;
+  const esTaxa = (i) => i.id !== "pob" && (esPct(i) || / (per|por) (cada )?(1\.000|10\.000|100\.000|100|mil) |(per|por) habitant/.test(` ${i.es[1]} ${i.ca[1]} `));
+  function minAuto(q, i, vals) {
+    if (!MIN_RANK || q.minPob || q.maxPob || !i || !esTaxa(i)) return null;
+    const v2 = vals.filter((o) => (o.m.poblacion || 0) > MIN_RANK);
+    return v2.length >= 10 ? v2 : null;
+  }
+  function filtra(q, vals, filtres, i) {
+    const auto = minAuto(q, i, vals);
+    if (auto) { vals = auto; filtres.push(tx("mes_de", fmt(MIN_RANK))); filtres.auto = true; }
     if (q.minPob) { vals = vals.filter((o) => (o.m.poblacion || 0) > q.minPob); filtres.push(tx("mes_de", fmt(q.minPob))); }
     if (q.maxPob) { vals = vals.filter((o) => (o.m.poblacion || 0) < q.maxPob); filtres.push(tx("menys_de", fmt(q.maxPob))); }
     if (q.coms.length) { vals = vals.filter((o) => q.coms.includes(o.m.comarca)); filtres.push(tx("a_comarca", q.coms.join(", "))); }
@@ -1051,7 +1066,7 @@
     const a = clauAny(i, q.any);
     const asc = q.dir === "asc";
     const filtres = [];
-    let vals = filtra(q, valors(i, a), filtres);
+    let vals = filtra(q, valors(i, a), filtres, i);
     const tot = vals.length;
     vals.sort((x, y) => (asc ? x.v - y.v : y.v - x.v) || (y.m.poblacion || 0) - (x.m.poblacion || 0));
     const top = vals.slice(0, q.nTop);
@@ -1061,7 +1076,7 @@
     const r = a ? {} : refs(i);
     return cap(sobre, nomCurt(i)) +
       `<p class="pq-frase">${tx("rank_frase", esc(nomMun(top[0].m)), esc(i.f(top[0].v)), asc)} <span class="pq-sub">${esc(nomLlarg(i))}.</span>${filtres.length ? " " + tx("rank_filtre", filtres.join(", ")) : ""}</p>` +
-      `<ol class="pq-ranquing">${top.map((o, k) => filaMun(o, k, i, max)).join("")}</ol>` + (!q.minPob && !q.maxPob && tot > 60 ? `<p class="pq-nota">${tx("rank_nota")}</p>` : "") +
+      `<ol class="pq-ranquing">${top.map((o, k) => filaMun(o, k, i, max)).join("")}</ol>` + (filtres.auto ? `<p class="pq-nota">${tx("rank_min_nota", fmt(MIN_RANK))}</p>` : !q.minPob && !q.maxPob && tot > 60 ? `<p class="pq-nota">${tx("rank_nota")}</p>` : "") +
       refsHtml(i, r) + peuFont(i) + botons(i);
   }
 
@@ -1148,13 +1163,15 @@
   function respProvincia(q, i) {
     if (i.especial) return null;
     const a = clauAny(i, q.any);
-    const vals = valors(i, a).sort((x, y) => y.v - x.v);
+    const tots = valors(i, a), auto = minAuto(q, i, tots);
+    const vals = (auto || tots).sort((x, y) => y.v - x.v);
     const r = a ? { gi: SER(i).prov(a) } : refs(i);
     const llista = (arr) => `<ol class="pq-mini">${arr.map((o) => `<li><button type="button" data-fitxa="${o.m.ine}">${esc(nomMun(o.m))}</button><span>${esc(i.f(o.v))}</span></li>`).join("")}</ol>`;
     return cap(`${tx("prov")}${periode(i, a) ? " · " + esc(periode(i, a)) : ""}`, nomCurt(i)) +
       (num(r.gi) ? `<p class="pq-valor"><span class="pq-num">${esc(i.f(r.gi))}</span><span class="pq-unitat">${esc(nomLlarg(i))}</span></p>` + frasesVs(i, r.gi, { cat: r.cat }, esc(tx("prov"))) : `<p class="pq-frase">${tx("sense_prov")}</p><p class="pq-sub">${esc(nomLlarg(i))}</p>`) +
       refsHtml(i, { cat: r.cat, esp: r.esp }) + (vals.length ? tira(i, vals, null, r) : "") +
       (vals.length >= 6 ? `<div class="pq-dalt-baix"><div><h4>${tx("dalt")}</h4>${llista(vals.slice(0, 3))}</div><div><h4>${tx("baix")}</h4>${llista(vals.slice(-3).reverse())}</div></div>` : "") +
+      (auto ? `<p class="pq-nota">${tx("prov_min_nota", fmt(MIN_RANK))}</p>` : "") +
       peuFont(i) + botons(i);
   }
 

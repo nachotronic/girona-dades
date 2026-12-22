@@ -108,6 +108,8 @@ window.TERR = {
   },
   // Buscador «Pregunta a les dades»: textos que a Girona parlen de la província
   pregunta: {
+    // Rankings de tasas: solo municipios de más de 2.000 habitantes si la pregunta no dice otra cosa
+    min_rank: 2000,
     ambit: ["catalunya", "cataluna", "tot catalunya", "toda cataluna", "el conjunt de catalunya", "el conjunto de cataluna"],
     ca: {
       exemples: ["Quants assalariats hi ha a Tremp?", "Quin municipi té més atur?", "Lloguer a Reus vs Tarragona", "Compara Lleida i Tarragona", "Atur i lloguer a Badalona", "Pobles amb el lloguer per sota de 600 €", "Com ha canviat la població de Lleida?", "Qui va guanyar les eleccions a Vic?", "Secció més rica de Barcelona", "Desnonaments a Manresa", "Dades d'habitatge de Sitges"],

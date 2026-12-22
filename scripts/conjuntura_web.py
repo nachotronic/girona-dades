@@ -515,8 +515,8 @@ def construir(municipios: list[dict], pob1564: dict) -> dict:
             prov[k].pop("cat", None)
             if esp and any(v is not None for v in esp):
                 prov[k]["gi"] = esp
-            elif k not in ("atur", "contr", "dtes", "indef"):
-                prov.pop(k)  # series del INE con la etiqueta de Girona
+            elif k not in ("atur", "contr", "dtes", "indef", "cvq"):
+                prov.pop(k)  # series del INE con la etiqueta de Girona (las otras son sumas de los municipios)
     elif len(AMBITO) > 1:
         # Web de Catalunya: el territorio es Catalunya. Donde hay serie de Catalunya, esa es la buena
         # (las de «gi» de fuentes provinciales serían Girona); se quita la comparación consigo misma.
