@@ -171,44 +171,72 @@ def _get_ine(url: str, **kw):
 CENS_NAC = "Población por sexo y país de nacionalidad (principales países)"
 
 
-def _cens_seccio(sal) -> str:
-    """Censo anual de población (INE, operación 463): población por país de nacionalidad (principales países y resto
-    de cada continente) por municipio y sección censal. Una tabla por provincia; se localiza por el primer valor
-    territorial. Se guarda en largo: codi (5 cifras municipio, 10 sección), nac, any, valor."""
+def _cens_taules(sal) -> dict[str, int]:
+    """Id de la tabla del censo por nacionalidad de cada provincia del ámbito (con caché: no cambian al añadir años).
+    Se localiza por el primer valor territorial de la tabla."""
     from .ambito import AMBITO as AMB
-    taules = get(f"{API}/TABLAS_OPERACION/463", timeout=120).json()
-    ids = {}
-    for t in taules:
-        if t["Nombre"].strip() != CENS_NAC:
+    cache = sal / "cens_taules.json"
+    ids = json.loads(cache.read_text()) if cache.exists() else {}
+    if all(p in ids for p in AMB):
+        return {p: ids[p] for p in AMB}
+    for t in get(f"{API}/TABLAS_OPERACION/463", timeout=120).json():
+        if t["Nombre"].strip() != CENS_NAC or t["Id"] in ids.values():
             continue
         try:
             g = get(f"{API}/GRUPOS_TABLA/{t['Id']}", pausa=0.1).json()
             v = get(f"{API}/VALORES_GRUPOSTABLA/{t['Id']}/{g[0]['Id']}", pausa=0.1).json()
         except Exception:  # noqa: BLE001
             continue
-        prov = next((x["Codigo"] for x in v if x.get("FK_Variable") == 115), None)
-        if prov in AMB:
-            ids[prov] = t["Id"]
-        if len(ids) == len(AMB):
+        provs = [x["Codigo"] for x in v if x.get("FK_Variable") == 115]
+        if len(provs) == 1:
+            ids[provs[0]] = t["Id"]
+        if all(p in ids for p in AMB):
             break
-    files = []
+    cache.write_text(json.dumps(ids, indent=1, sort_keys=True))
+    return {p: ids[p] for p in AMB if p in ids}
+
+
+def _cens_seccio(sal) -> str:
+    """Censo anual de población (INE, operación 463): población por país de nacionalidad (principales países y resto
+    de cada continente) por municipio y sección censal. Una tabla por provincia; se baja el CSV completo (la API
+    Tempus rechaza la de Barcelona «por restricciones de volumen»). Se guarda en largo: codi (2 cifras provincia,
+    5 municipio, 10 sección), nac, any, valor. Con toda España solo se guarda el último año (es lo que usa la web).
+    Una provincia que falla conserva lo que había."""
+    from .ambito import AMBITO as AMB, ESPANA
+    ids = _cens_taules(sal)
+    parts, errs = [], []
     for prov, ident in ids.items():
-        d = get(f"{API}/DATOS_TABLA/{ident}", params={"tip": "AM", "nult": 6, "tv": "18:451"}, timeout=900).json()
-        for sr in d:
-            md = {m.get("T3_Variable"): m for m in sr.get("MetaData") or []}
-            terr = next((m for k, m in md.items() if k in ("Secciones", "Municipios", "Provincias")), None)
-            nac = (md.get("Nacionalidad") or md.get("País de nacionalidad") or {}).get("Nombre")
-            if not terr or not nac:
-                continue
-            for x in sr.get("Data") or []:
-                if x.get("Valor") is not None:
-                    files.append((terr["Codigo"], nac, int(x["Anyo"]), x["Valor"]))
-    df = pd.DataFrame(files, columns=["codi", "nac", "any", "valor"])
-    if df.empty:
-        raise ValueError(f"cens per secció: sense dades (taules {ids})")
-    df.to_csv(sal / "cens_seccio.csv.gz", index=False)
-    return (f"cens anual per secció ({ids}): {len(df)} files, anys {df['any'].min()}-{df['any'].max()}, "
-            f"{df[df['codi'].str.len() == 10]['codi'].nunique()} seccions, {df[df['codi'].str.len() == 5]['codi'].nunique()} municipis")
+        try:
+            r = _get_ine(CSV.format(id=ident), params={"nocab": 1}, timeout=900)
+            df = pd.read_csv(io.BytesIO(r.content), sep=";", dtype=str, encoding="utf-8-sig")
+            df.columns = ["prov", "mun", "secc", "sexe", "nac", "any", "valor"]
+            df = df[df["sexe"].str.strip() == "Total"]
+            df["nac"] = df["nac"].str.strip().replace({"España": "Española"})  # el CSV dice «España»; la API, «Española»
+            df["codi"] = df["secc"].fillna(df["mun"]).fillna(df["prov"]).str.split(" ").str[0]
+            df["valor"] = pd.to_numeric(df["valor"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+            df["any"] = pd.to_numeric(df["any"].str[:4], errors="coerce")
+            df = df.dropna(subset=["valor", "any"])
+            if ESPANA:
+                df = df[df["any"] == df["any"].max()]
+            parts.append(df[["codi", "nac", "any", "valor"]].astype({"any": int}))
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{prov} ({ident}): {type(e).__name__}: {str(e)[:150]}")
+    falten = [p for p in AMB if p not in ids]
+    if not parts:
+        raise ValueError(f"cens per secció: sense dades (taules {ids}; {errs or falten})")
+    df = pd.concat(parts, ignore_index=True)
+    ant = sal / "cens_seccio.csv.gz"
+    if (errs or falten) and ant.exists():
+        vell = pd.read_csv(ant, dtype={"codi": str})
+        df = pd.concat([df, vell[~vell["codi"].str[:2].isin(set(df["codi"].str[:2]))]], ignore_index=True)
+    df.to_csv(ant, index=False)
+    txt = (f"cens anual per secció ({len(ids)} taules): {len(df)} files, anys {df['any'].min()}-{df['any'].max()}, "
+           f"{df[df['codi'].str.len() == 10]['codi'].nunique()} seccions, {df[df['codi'].str.len() == 5]['codi'].nunique()} municipis")
+    if falten:
+        txt += f"; ERROR sense taula: {falten}"
+    if errs:
+        txt += "; ERROR " + "; ".join(errs)
+    return txt
 
 
 def ejecutar() -> str:
