@@ -1,0 +1,48 @@
+# Preguntas escritas como las haría la gente (web de España). Columnas opcionales: indicador, municipios, tipo.
+# Las primeras salen de fallos reales ya arreglados (PR #144, #147, #149, #150): sirven para que no vuelvan.
+cuántas farmacias hay en Soria	sdm_farmacia_n	Soria
+farmacias en Soria
+médicos en Jaén	cs_med|cs_med_n	Jaén
+cuántos médicos hay en Jaén	cs_med_n	Jaén
+enfermeras en Jaén
+compraventa inmuebles
+compraventa de viviendas en Madrid
+dónde se venden más pisos
+precio de la vivienda en Barcelona
+qué pueblo tiene la renta más alta
+renta por persona en Sevilla	renda	Sevilla
+dónde es más caro el alquiler
+alquiler en Valencia	av_alq|lloguer	València
+paro en Cádiz
+municipios con más paro
+cuánta gente vive en Getafe
+habitantes de Soria	pob	Soria
+pueblos de menos de 100 habitantes	pob		rank
+extranjeros en Torrevieja
+dónde hay más extranjeros
+marroquíes en El Ejido
+rumanos en Castellón de la Plana
+población de Lugo en 2010
+evolución del paro en Vigo
+Madrid o Barcelona
+Bilbao vs San Sebastián
+cuántos coches hay en Zaragoza
+edad media en Ourense
+pueblo más envejecido
+dónde nacen más niños	natalitat		rank
+cuántos funcionarios hay en Madrid
+guardias civiles en Jaén
+policías en Jaén
+militares en Cádiz
+bancos en Teruel	ofb_n|bancs	Teruel
+oficinas bancarias en Soria	ofb_n|bancs	Soria
+estudios universitarios en Pozuelo de Alarcón
+viviendas vacías en Zamora
+pisos turísticos en Málaga
+pensión media en Bilbao
+impuesto de circulación en Madrid
+IBI en Sevilla
+votos del PP en Murcia
+quién ganó las elecciones en Toledo
+distancia al hospital en Albarracín	sdm_hosp	Albarracín
+cuánto tarda en llegar a un hospital desde Soria	sdm_hosp	Soria
