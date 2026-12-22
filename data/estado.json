@@ -36,13 +36,13 @@
   "resum": "223 ámbitos, meses 2012-03-2026-11, 0 errores"
  },
  "afiliats_ss": {
-  "estat": "avís",
-  "intent": "2026-12-21T13:33:58Z",
-  "ok": "2026-12-14T21:39:18Z",
-  "falla": 1,
-  "falla_des": "2026-12-21T13:33:58Z",
-  "durada": 30,
-  "resum": "35 ficheros municipales en la web\n2026-11: 8124 municipios\n14 meses guardados (2024-12 a 2026-11), 3094 filas\nsectores: ERROR KeyError: 'COD CNAE'\n\nNovetat: periode (2026-10 -> 2026-11)"
+  "estat": "ok",
+  "intent": "2026-12-21T21:31:19Z",
+  "ok": "2026-12-21T21:31:19Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 36,
+  "resum": "35 ficheros municipales en la web\nsectores 2026-11: 222 municipios\n\nNovetat: periode (2026-10 -> 2026-11)"
  },
  "aigua": {
   "estat": "ok",
@@ -64,12 +64,12 @@
  },
  "antifrau": {
   "estat": "ok",
-  "intent": "2026-12-16T02:34:07Z",
-  "ok": "2026-12-16T02:34:07Z",
+  "intent": "2026-12-21T21:36:49Z",
+  "ok": "2026-12-21T21:36:49Z",
   "falla": 0,
   "falla_des": null,
-  "durada": 7,
-  "resum": "Antifrau (REO del CEO): 9 estudios de corrupción, 8 con microdatos: 620, 708, 759, 837, 909, 1042, 1116, 1175\nREO1043: sin microdatos\nREO1175 (sav): SIN provincia; columnas: PONDERA;ORDRE;REGISTRO;FECHAINI;HORAINI;FECHAFIN;HORAFIN;DURACION;IDIOMA;F1;CPROV;CMUNI;QUOTA_HABI_1_6;F2;Q1;Q2;EDAD_COD;Q3;EST_COD;P1_1;P1_2;P1_3;P1_4;P1_5;P1_6;P1_7;P2_1;P2_2;P2_3;P2_4;P2_5;P2_6;P2_7;P2_8;P2_9;P2_10;P2_11;P3_1;P3_2;P3_3;P3_4;P3_5;P3_6;P3_7;P3_8;P4;P5;P6;P7;P8;P9_1;P9_2;P9_3;P10_1;"
+  "durada": 2,
+  "resum": "Antifrau (REO del CEO): 9 estudios de corrupción, 8 con microdatos: 620, 708, 759, 837, 909, 1042, 1116, 1175\nREO1043: sin microdatos\n\nNovetat: revisio"
  },
  "anuari_aeat": {
   "estat": "ok",
@@ -144,13 +144,13 @@
   "resum": "Traceback (most recent call last):\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/comun.py\", line 58, in get\n    r.raise_for_status()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: https://censcomerc.empresa.gencat.cat/api/sector/filtre/municipi?municipi=la+Tallada+d%27Empord%C3%A0&year=2021\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py\", line 290, in main\n    res = str(importlib.import_module(f\"fuentes.{n}\").ejecutar())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/comerc.py\", line 80, in ejecutar\n    res.append(_sectors_api(sal, df))\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/comerc.py\", line 161, in _sectors_api\n    if not consulta(x):\n           ^^^^^^^^^^^\nTempsEsgotat: la fuente ha superado su tiempo máximo y se ha cortado\n"
  },
  "comparativa": {
-  "estat": "avís",
-  "intent": "2026-12-21T13:33:14Z",
-  "ok": "2026-12-14T21:38:16Z",
-  "falla": 1,
-  "falla_des": "2026-12-21T13:33:14Z",
-  "durada": 45,
-  "resum": "INE 76847 (ecv_arope): 96 valores, 2014–2025\nINE 76846 (ecv_desig): 144 valores, 2008–2025\nINE 9972 (ecv_carencia): 380 valores, 2004–2025\nINE 9990 (ecv_finmes): 291 valores, 2004–2025\nINE 28191 (eaes): 612 valores, 2008–2024\nINE 79662 (etcl): 1050 valores, 2008T1–2026T3\nINE 75808 (icm): 2360 valores, 2000-01–2026-10\nINE 59589 (ecp): 620 valores, último 2026-10-01\nBdE deuda de las CCAA: 490 valores, último 2026-09\nSISLE por comunidad: ERROR HTTPError: 404 Client Error: Not Found for url: https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/ListaEspe\n\nNovetat: periode (2026-06 -> 2026-09)"
+  "estat": "ok",
+  "intent": "2026-12-21T21:31:55Z",
+  "ok": "2026-12-21T21:31:55Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 39,
+  "resum": "INE 76847 (ecv_arope): 96 valores, 2014–2025\nINE 76846 (ecv_desig): 144 valores, 2008–2025\nINE 9972 (ecv_carencia): 380 valores, 2004–2025\nINE 9990 (ecv_finmes): 291 valores, 2004–2025\nINE 28191 (eaes): 612 valores, 2008–2024\nINE 79662 (etcl): 1050 valores, 2008T1–2026T3\nINE 75808 (icm): 2360 valores, 2000-01–2026-10\nINE 59589 (ecp): 620 valores, último 2026-10-01\nBdE deuda de las CCAA: 490 valores, último 2026-09\nSISLE por comunidad: 20 semestres, 2016-12–2026-06\n\nNovetat: revisio"
  },
  "condemnats": {
   "estat": "ok",
@@ -216,13 +216,13 @@
   "resum": "subvenciones: 4605 filas comarcales (3,440 M€), 70 ayuntamientos que conceden, hasta 2026 (año 2026)\ncontratos: registro 181 ayuntamientos de Girona (3454 filas), ejercicios 2010-2028; plataforma 87713 publicaciones\n\nNovetat: revisio"
  },
  "educacio": {
-  "estat": "avís",
-  "intent": "2026-12-15T22:23:01Z",
-  "ok": "2026-11-30T15:22:42Z",
-  "falla": 1,
-  "falla_des": "2026-12-15T22:23:01Z",
-  "durada": 32,
-  "resum": "censo: ERROR HTTPError: 404 Client Error: Not Found for url: https://www.ine.es/censos2021/C2021_Indicadores.csv\nmatrícula 2025/2026: 15261 filas (2683 de Girona); histórico 9713 filas\ncentros 2026/2027: 635 en Girona\npreinscripción: 76479 filas, cursos ['2024-2025', '2025-2026', '2026-2027']\nevaluación 6e: 165 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', \"Consorci d'Educació de Barcelona\", 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona', \"Terres de l'Ebre\"]\nevaluación 4eso: 147 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', \"Consorci d'Educació de Barcelona\", 'Garraf', 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona']\nuniversitarios: 221 municipios, 43 comarcas; columnas ['Codi', 'Nom', 'Estudien al mateix municipi', 'Estudien a la resta de la comarca', 'Estudien a la resta de Catalunya', 'Total alumnes residents']\nestadística de l'ensenyament 2025/2026: alumnos de Girona por etapa: llar 7714, inf 19018, pri 47406, eso 36603, batx 9467, fp 16642\npersonal docente 2025/2026: 12439 en Girona\nresultados ESO 2024/2025: 36833 alumnos evaluados en Girona"
+  "estat": "ok",
+  "intent": "2026-12-21T21:30:56Z",
+  "ok": "2026-12-21T21:30:56Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 23,
+  "resum": "censo 2021: copia guardada (el INE retiró C2021_Indicadores.csv)\nmatrícula 2025/2026: 15261 filas (2683 de Girona); histórico 9713 filas\ncentros 2026/2027: 635 en Girona\npreinscripción: 76479 filas, cursos ['2024-2025', '2025-2026', '2026-2027']\nevaluación 6e: 165 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', \"Consorci d'Educació de Barcelona\", 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona', \"Terres de l'Ebre\"]\nevaluación 4eso: 147 filas, áreas ['Alt Pirineu i Aran', 'Baix Llobregat', 'Barcelona Comarques', 'Barcelonès', 'Catalunya Central', \"Consorci d'Educació de Barcelona\", 'Garraf', 'Girona', 'Lleida', 'Maresme - Vallès Oriental', 'Penedès', 'Tarragona']\nuniversitarios: 221 municipios, 43 comarcas; columnas ['Codi', 'Nom', 'Estudien al mateix municipi', 'Estudien a la resta de la comarca', 'Estudien a la resta de Catalunya', 'Total alumnes residents']\nestadística de l'ensenyament 2025/2026: alumnos de Girona por etapa: llar 7714, inf 19018, pri 47406, eso 36603, batx 9467, fp 16642\npersonal docente 2025/2026: 12439 en Girona\nresultados ESO 2024/2025: 36833 alumnos evaluados en Girona\n\nNovetat: revisio"
  },
  "eleccions": {
   "estat": "ok",
@@ -306,13 +306,13 @@
   "resum": "sin cambios: última descarga completa el 2026-12-03 (se repite cada 25 días; GBIF_FORCAR=1 para forzarla)"
  },
  "generalitat": {
-  "estat": "avís",
-  "intent": "2026-12-21T10:55:11Z",
-  "ok": "2026-11-30T14:44:48Z",
-  "falla": 2,
-  "falla_des": "2026-12-14T19:43:07Z",
-  "durada": 103,
-  "resum": "Type=DOWNL\n2b4s-skfm: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/2b4s-skfm/rows.csv?accessType=DOWNL\n8aaj-ypcb: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/8aaj-ypcb/rows.csv?accessType=DOWNL\nyqwd-vj5e: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/yqwd-vj5e/rows.csv?accessType=DOWNL\nqnyt-emjc: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/qnyt-emjc/rows.csv?accessType=DOWNL\nj8h8-vxug: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/j8h8-vxug/rows.csv?accessType=DOWNL\nnm3n-3vbj: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/nm3n-3vbj/rows.csv?accessType=DOWNL\nvevv-8fvw: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/vevv-8fvw/rows.csv?accessType=DOWNL\n2v2p-vu4h: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/2v2p-vu4h/rows.csv?accessType=DOWNL\nvq27-2ky2: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/vq27-2ky2/rows.csv?accessType=DOWNL\nques-gd6z: ERROR HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/ques-gd6z/rows.csv?accessType=DOWNL"
+  "estat": "ok",
+  "intent": "2026-12-21T21:35:39Z",
+  "ok": "2026-12-21T21:35:39Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 36,
+  "resum": "qww9-bvhh: 11753/47541 filas, filtrado por Codi territorial (codigo)\nt2h3-cgys: 47563/112059 filas, filtrado por Codi Municipi (IDESCAT) (codigo)\nq4sr-68c3: 382/1378 filas, filtrado por Municipi (nombre)\nu5i2-b24m: 6020/26778 filas, filtrado por Codi municipi (codigo)\n69zu-w48s: 5525/23687 filas, filtrado por Codi municipi (codigo)\n8idm-becu: 12803/54611 filas, filtrado por CDMUN (codigo)\n2b4s-skfm: ya no es público en el portal (pide iniciar sesión); se conserva la copia anterior\n8aaj-ypcb: 442/1896 filas, filtrado por Codi municipi (codigo)\nyqwd-vj5e: 47/245 filas, filtrado por CODI_MUNICIPI (codigo)\nqnyt-emjc: 47867/341982 filas, filtrado por Regió Policial (RP)=Girona/Gerona\nj8h8-vxug: 5967/25569 filas, filtrado por Codi IDESCAT (codigo)\nnm3n-3vbj: 1963/10591 filas, filtrado por CODI_10 (codigo)\nvevv-8fvw: 221/947 filas, filtrado por CODI_ENS (codigo)\n2v2p-vu4h: 2729/11873 filas, filtrado por CODI_10 (codigo)\nvq27-2ky2: 7125/36748 filas, filtrado por CODI_ENS (codigo)\nques-gd6z: 2649/11368 filas, filtrado por CODI_ENS (codigo)\n\nNovetat: revisio"
  },
  "geometria": {
   "estat": "ok",
@@ -495,13 +495,13 @@
   "resum": "202612: 51 entradas del ámbito (411 s); total 1955\n\nNovetat: revisio"
  },
  "policia": {
-  "estat": "error",
-  "intent": "2026-12-21T11:42:55Z",
-  "ok": "2026-12-14T20:03:35Z",
-  "falla": 1,
-  "falla_des": "2026-12-21T11:42:55Z",
-  "durada": 7,
-  "resum": "Traceback (most recent call last):\n  File \"/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py\", line 302, in main\n    res = str(importlib.import_module(f\"fuentes.{n}\").ejecutar())\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/policia.py\", line 96, in ejecutar\n    rel = _csv(\"dtpq-6fvw\")\n          ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/girona-dades/girona-dades/fuentes/policia.py\", line 25, in _csv\n    r = get(f\"{DOMINIO}/api/views/{ident}/rows.csv?accessType=DOWNLOAD\", timeout=900)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: 410 Client Error: Gone for url: https://analisi.transparenciacatalunya.cat/api/views/dtpq-6fvw/rows.csv?accessType=DOWNLOAD\n"
+  "estat": "ok",
+  "intent": "2026-12-21T21:36:15Z",
+  "ok": "2026-12-21T21:36:15Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 34,
+  "resum": "relación municipio-ABP: 956 filas, columnas ['OBJECTID', 'CODI_MUNICIPI', 'CODI_ABP_MOSSOS', 'CODI_DISTRICTE', 'NOM_DISTRICTE']\npoblación ABP (año 2026): total 8,204,407\n11 ABP en la provincia (de 60): Alt Empordà-Figueres, Alt Empordà-Roses, Baix Empordà-la Bisbal, Baix Empordà-Sant Feliu, Garrotxa, Gironès-Pla de l'Estany, Ripollès, Selva Interior, Selva Litoral, Cerdanya, Osona\nodio: 4457 hechos 2020-2025, Girona 470 (2020: 46, 2021: 55, 2022: 57, 2023: 73, 2024: 93, 2025: 146)\nseries mensuales: 10 regiones, 14 tipos, hasta 2026-11; 12 meses por ABP: 62 ABP\n12 meses por ABP y título: 62 ABP, 2025-12 a 2026-11\nhechos penales: años completos [2023, 2024, 2025], 62 ABP; ABP de Girona sin datos: []\n\nNovetat: periode (2026-10 -> 2026-11)"
  },
  "pressupostos": {
   "estat": "ok",
@@ -513,13 +513,13 @@
   "resum": "102311 filas, 221 municipios, años 2011-2025"
  },
  "provincia": {
-  "estat": "avís",
-  "intent": "2026-12-21T11:43:02Z",
-  "ok": "2026-12-14T20:04:41Z",
-  "falla": 1,
-  "falla_des": "2026-12-21T11:43:02Z",
-  "durada": 862,
-  "resum": " y número e importe. : 180 series\n3237 HPT: Hipotecas anuales por naturaleza de la finca (rústicas), provincias, tramos de extensión y número e importe. : 60 series\n3238 HPT: Hipotecas anuales por naturaleza de la finca (urbanas), provincias, tramos de extensión y número e importe. : 80 series\n3239 HPT: Hipotecas anuales por naturaleza de la finca, provincias, entidad que concede el préstamo y número e importe.: 180 series\n3240 HPT: Hipotecas anuales por naturaleza de la finca, provincias, duración en años y número e importe.: 180 series\n3241 HPT: Resumen anual de hipotecas por provincias, naturaleza de la finca y número e importe.: 24 series\n3242 HPT: Resumen anual de hipotecas por provincias, bienes muebles y número e importe.: 12 series\n3222 HPT: Hipotecas canceladas registralmente por provincias, naturaleza de la finca y entidad prestamista: 18 series\n73035 ECM: Defunciones por causas (capítulos) por sexo y provincia: ERROR AttributeError: 'str' object has no attribute 'get'\n2063 EOAP: Viajeros y pernoctaciones por provincias: 4 series\n2061 EOAP: Estancia media por provincias: 1 series\n2072 EOAP: Plazas, apartamentos, grados de ocupación y personal empleado por provincias: 6 series\n49380 EOTR: Viajeros y pernoctaciones por provincias: 4 series\n2073 EOTR: Viajeros y pernoctaciones por provincias: 4 series\n2067 EOTR: Estancia media por provincias: 1 series\n2070 EOTR: Establecimientos, plazas, grados de ocupación y personal empleado por provincias: 6 series\n\nNovetat: revisio"
+  "estat": "ok",
+  "intent": "2026-12-21T21:15:59Z",
+  "ok": "2026-12-21T21:15:59Z",
+  "falla": 0,
+  "falla_des": null,
+  "durada": 897,
+  "resum": "a de la finca, provincias, interés del préstamo y número e importe. : 180 series\n3237 HPT: Hipotecas anuales por naturaleza de la finca (rústicas), provincias, tramos de extensión y número e importe. : 60 series\n3238 HPT: Hipotecas anuales por naturaleza de la finca (urbanas), provincias, tramos de extensión y número e importe. : 80 series\n3239 HPT: Hipotecas anuales por naturaleza de la finca, provincias, entidad que concede el préstamo y número e importe.: 180 series\n3240 HPT: Hipotecas anuales por naturaleza de la finca, provincias, duración en años y número e importe.: 180 series\n3241 HPT: Resumen anual de hipotecas por provincias, naturaleza de la finca y número e importe.: 24 series\n3242 HPT: Resumen anual de hipotecas por provincias, bienes muebles y número e importe.: 12 series\n3222 HPT: Hipotecas canceladas registralmente por provincias, naturaleza de la finca y entidad prestamista: 18 series\n73035 ECM: Defunciones por causas (capítulos) por sexo y provincia: 108 series\n2063 EOAP: Viajeros y pernoctaciones por provincias: 4 series\n2061 EOAP: Estancia media por provincias: 1 series\n2072 EOAP: Plazas, apartamentos, grados de ocupación y personal empleado por provincias: 6 series\n49380 EOTR: Viajeros y pernoctaciones por provincias: 4 series\n2073 EOTR: Viajeros y pernoctaciones por provincias: 4 series\n2067 EOTR: Estancia media por provincias: 1 series\n2070 EOTR: Establecimientos, plazas, grados de ocupación y personal empleado por provincias: 6 series\n\nNovetat: revisio"
  },
  "referencies": {
   "estat": "ok",

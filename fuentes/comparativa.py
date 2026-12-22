@@ -281,11 +281,23 @@ def _sisle_esp(d: dict) -> dict:
     return d
 
 
-def _sisle() -> tuple[list[tuple], list[str]]:
+def _sesion_head(u: str) -> bool:
+    import requests
+    r = requests.head(u, timeout=60, allow_redirects=True)
+    return r.ok and "pdf" in r.headers.get("content-type", "")
+
+
+def _sisle(fets: set[str] = frozenset()) -> tuple[list[tuple], list[str]]:
+    """Semestres de SISLE. Las páginas con la lista de PDF desaparecieron en dic-2026 (404), pero los PDF siguen en
+    SAN/docs/: si no hay lista, se prueban los nombres habituales de los semestres que aún no están en `fets`."""
+    import datetime as dt
     import urllib.parse
     enllacos = {}
     for pag in ("ListaEsperaInfAntCCAA.htm", "listaEspera.htm"):
-        h = get(SAN + pag, timeout=120).text
+        try:
+            h = get(SAN + pag, timeout=120, reintentos=1).text
+        except Exception:  # noqa: BLE001 - página retirada
+            continue
         for href in re.findall(r'href="([^"]+\.pdf)"', h, flags=re.I):
             u = urllib.parse.urljoin(SAN + pag, href.strip())
             n = u.rsplit("/", 1)[-1].lower()
@@ -296,6 +308,20 @@ def _sisle() -> tuple[list[tuple], list[str]]:
                 continue
             a = int(m.group(2)) + (2000 if len(m.group(2)) == 2 else 0)
             enllacos[f"{a}-{MESOS_SISLE[m.group(1)]:02d}"] = u
+    avui = dt.date.today()
+    for a in range(avui.year - 1, avui.year + 1):
+        for m, mm in (("jun", 6), ("dic", 12)):
+            per = f"{a}-{mm:02d}"
+            if per in enllacos or per in fets or (a, mm) > (avui.year, avui.month):
+                continue
+            for nom in (f"Datos_ccaa_{m}{a}", f"Datos_ccaa_{m}{a}_", f"Datos_ccaa_{m}{a % 100}", f"Datos_ccaa_{m}{a}_rectificado"):
+                u = f"{SAN}docs/{nom}.pdf"
+                try:
+                    if _sesion_head(u):
+                        enllacos[per] = u
+                        break
+                except Exception:  # noqa: BLE001
+                    pass
     out, lin = [], []
     for per, u in sorted(enllacos.items()):
         try:
@@ -333,9 +359,14 @@ def ejecutar() -> str:
     except Exception as e:  # noqa: BLE001
         lin.append(f"BdE deuda de las CCAA: ERROR {type(e).__name__}: {str(e)[:120]}")
     try:
-        sl, err = _sisle()
-        if sl:
-            pd.DataFrame(sl, columns=["serie", "zona", "periodo", "valor"]).to_csv(d / "sisle.csv", index=False)
+        f_sl = d / "sisle.csv"
+        vell = pd.read_csv(f_sl, dtype={"periodo": str}) if f_sl.exists() else pd.DataFrame(columns=["serie", "zona", "periodo", "valor"])
+        sl, err = _sisle(set(vell["periodo"]))
+        nou = pd.DataFrame(sl, columns=["serie", "zona", "periodo", "valor"])
+        tot = pd.concat([vell[~vell["periodo"].isin(set(nou["periodo"]))], nou]).sort_values(["periodo", "serie", "zona"])
+        if len(tot):
+            tot.to_csv(f_sl, index=False)
+        sl = list(tot.itertuples(index=False, name=None))
         pers = sorted({x[2] for x in sl})
         lin.append(f"SISLE por comunidad: {len(pers)} semestres, {pers[0] if pers else '-'}–{pers[-1] if pers else '-'}")
         lin += err

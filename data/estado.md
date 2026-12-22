@@ -1,22 +1,22 @@
 # Estado de las fuentes
 
-Última ejecución: 2026-12-21 15:52 UTC
+Última ejecución: 2026-12-21 21:36 UTC
 
 | Font | Estat | Última descàrrega correcta | Últim intent | Publica |
 |---|---|---|---|---|
 | territorio — Municipis i comarques (Idescat) | ok | 2026-12-15 22:11 | 2026-12-15 22:11 | fix |
-| generalitat — Dades obertes de la Generalitat: lloguer, turisme, habitatges iniciats, ens locals… | avís | 2026-11-30 14:44 | 2026-12-21 10:55 | mensual/trimestral |
+| generalitat — Dades obertes de la Generalitat: lloguer, turisme, habitatges iniciats, ens locals… | ok | 2026-12-21 21:35 | 2026-12-21 21:35 | mensual/trimestral |
 | ine — INE, Atlas de distribució de renda | ok | 2026-12-15 22:12 | 2026-12-15 22:12 | anual |
 | mitma — Ministerio de Transportes y Vivienda, Boletín Online | ok | 2026-12-21 10:56 | 2026-12-21 10:56 | trimestral |
 | xifra — Xifra, Diputació de Girona | ok | 2026-12-15 22:13 | 2026-12-15 22:13 | anual |
 | catastro — Catastro INSPIRE, edificis | ok | 2026-12-15 22:16 | 2026-12-15 22:16 | semestral |
 | geometria — INE, seccionat censal 2024 | ok | 2026-12-15 22:11 | 2026-12-15 22:11 | fix |
 | salut — CatSalut: àrees bàsiques de salut, receptes, infeccions i centres | avís | 2026-12-14 19:45 | 2026-12-21 10:57 | setmanal/mensual |
-| policia — Mossos d'Esquadra, fets penals i delictes d'odi | error | 2026-12-14 20:03 | 2026-12-21 11:42 | mensual |
+| policia — Mossos d'Esquadra, fets penals i delictes d'odi | ok | 2026-12-21 21:36 | 2026-12-21 21:36 | mensual |
 | referencies — Valors de referència de Catalunya i Espanya | ok | 2026-12-15 22:21 | 2026-12-15 22:21 | anual |
-| provincia — INE, sèries de la província | avís | 2026-12-14 20:04 | 2026-12-21 11:43 | mensual |
+| provincia — INE, sèries de la província | ok | 2026-12-21 21:15 | 2026-12-21 21:15 | mensual |
 | emex — Idescat, El municipi en xifres | ok | 2026-12-15 22:21 | 2026-12-15 22:21 | anual |
-| educacio — Departament d'Educació i INE, cens 2021 | avís | 2026-11-30 15:22 | 2026-12-15 22:23 | anual |
+| educacio — Departament d'Educació i INE, cens 2021 | ok | 2026-12-21 21:30 | 2026-12-21 21:30 | anual |
 | nacionalitat — INE i Idescat, població per nacionalitat | ok | 2026-12-15 22:23 | 2026-12-15 22:23 | anual |
 | universitaris — Idescat, mobilitat universitària | ok | 2026-12-15 22:26 | 2026-12-15 22:26 | anual |
 | conjuntura — SEPE, atur i contractes | ok | 2026-12-21 11:57 | 2026-12-21 11:57 | mensual |
@@ -72,12 +72,12 @@
 | pensions — Seguridad Social: pensions contributives en vigor per província, classe, sexe i import | ok | 2026-12-21 13:33 | 2026-12-21 13:33 | mensual |
 | hospitals — Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | anual |
 | sinistralitat — Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | anual |
-| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | avís | 2026-12-14 21:38 | 2026-12-21 13:33 | mensual/trimestral/semestral |
+| comparativa — Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE) | ok | 2026-12-21 21:31 | 2026-12-21 21:31 | mensual/trimestral/semestral |
 | subastes — BOE, Portal de Subastas: subhastes judicials, de l'AEAT, de la Seguretat Social i notarials | ok | 2026-12-21 13:37 | 2026-12-21 13:37 | setmanal |
 | placsp — Plataforma de Contractació del Sector Públic: licitacions que s'executen a la província | ok | 2026-12-21 13:37 | 2026-12-21 13:37 | setmanal |
-| antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | biennal |
+| antifrau — Oficina Antifrau de Catalunya, baròmetre de la corrupció (microdades del CEO) | ok | 2026-12-21 21:36 | 2026-12-21 21:36 | biennal |
 | aeat_vivienda — Agencia Tributaria, habitatges declarats a l'IRPF: lloguer als municipis de més de 20.000 habitants | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | anual |
-| afiliats_ss — Seguretat Social, afiliats a l'últim dia del mes per municipi, règim i sector | avís | 2026-12-14 21:39 | 2026-12-21 13:33 | mensual |
+| afiliats_ss — Seguretat Social, afiliats a l'últim dia del mes per municipi, règim i sector | ok | 2026-12-21 21:31 | 2026-12-21 21:31 | mensual |
 | centres_es — Ministeri d'Educació, Registre estatal de centres docents no universitaris | ok | 2026-12-16 02:34 | 2026-12-16 02:34 | mensual |
 | estudis_cens — INE, cens anual de població: nivell d'estudis per municipi i secció censal | ok | 2026-12-16 10:29 | 2026-12-16 10:29 | anual |
 | oficines_banc — Banco de España, registre d'oficines: oficines bancàries per municipi | ok | 2026-12-21 13:34 | 2026-12-21 13:34 | trimestral |
@@ -87,25 +87,48 @@
 
 ## Detalle de la última ejecución
 
-### Datos cambiados fuera del Action
-
-caixabank, colegiats, sidamun
-
-### carburants: error (2380 s)
+### generalitat: ok (36 s)
 
 ```
-Traceback (most recent call last):
-  File "/home/runner/work/girona-dades/girona-dades/scripts/actualizar.py", line 305, in main
-    res = str(importlib.import_module(f"fuentes.{n}").ejecutar())
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 137, in ejecutar
-    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/girona-dades/girona-dades/fuentes/carburants.py", line 82, in _json
-    return _json_sede(url, intents)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: requests: HTTPError 503 Server Error: Service Unavailable for url: https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosC; tls12: JSONDecodeError Expecting value: line 1 column 1 (char 0); curl: RuntimeError curl 22: curl: (22) The requested URL returned error: 503
-curl: (22) The requested URL returned error: 503
-curl: (22) Th
+qww9-bvhh: 11753/47541 filas, filtrado por Codi territorial (codigo)
+t2h3-cgys: 47563/112059 filas, filtrado por Codi Municipi (IDESCAT) (codigo)
+q4sr-68c3: 382/1378 filas, filtrado por Municipi (nombre)
+u5i2-b24m: 6020/26778 filas, filtrado por Codi municipi (codigo)
+69zu-w48s: 5525/23687 filas, filtrado por Codi municipi (codigo)
+8idm-becu: 12803/54611 filas, filtrado por CDMUN (codigo)
+2b4s-skfm: ya no es público en el portal (pide iniciar sesión); se conserva la copia anterior
+8aaj-ypcb: 442/1896 filas, filtrado por Codi municipi (codigo)
+yqwd-vj5e: 47/245 filas, filtrado por CODI_MUNICIPI (codigo)
+qnyt-emjc: 47867/341982 filas, filtrado por Regió Policial (RP)=Girona/Gerona
+j8h8-vxug: 5967/25569 filas, filtrado por Codi IDESCAT (codigo)
+nm3n-3vbj: 1963/10591 filas, filtrado por CODI_10 (codigo)
+vevv-8fvw: 221/947 filas, filtrado por CODI_ENS (codigo)
+2v2p-vu4h: 2729/11873 filas, filtrado por CODI_10 (codigo)
+vq27-2ky2: 7125/36748 filas, filtrado por CODI_ENS (codigo)
+ques-gd6z: 2649/11368 filas, filtrado por CODI_ENS (codigo)
 
+Novetat: revisio
+```
+
+### policia: ok (34 s)
+
+```
+relación municipio-ABP: 956 filas, columnas ['OBJECTID', 'CODI_MUNICIPI', 'CODI_ABP_MOSSOS', 'CODI_DISTRICTE', 'NOM_DISTRICTE']
+población ABP (año 2026): total 8,204,407
+11 ABP en la provincia (de 60): Alt Empordà-Figueres, Alt Empordà-Roses, Baix Empordà-la Bisbal, Baix Empordà-Sant Feliu, Garrotxa, Gironès-Pla de l'Estany, Ripollès, Selva Interior, Selva Litoral, Cerdanya, Osona
+odio: 4457 hechos 2020-2025, Girona 470 (2020: 46, 2021: 55, 2022: 57, 2023: 73, 2024: 93, 2025: 146)
+series mensuales: 10 regiones, 14 tipos, hasta 2026-11; 12 meses por ABP: 62 ABP
+12 meses por ABP y título: 62 ABP, 2025-12 a 2026-11
+hechos penales: años completos [2023, 2024, 2025], 62 ABP; ABP de Girona sin datos: []
+
+Novetat: periode (2026-10 -> 2026-11)
+```
+
+### antifrau: ok (2 s)
+
+```
+Antifrau (REO del CEO): 9 estudios de corrupción, 8 con microdatos: 620, 708, 759, 837, 909, 1042, 1116, 1175
+REO1043: sin microdatos
+
+Novetat: revisio
 ```

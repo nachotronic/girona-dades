@@ -50,7 +50,15 @@ ZONAS = ("Girona", "Gerona", "Cataluña", "Catalunya", "Total Nacional", "Nacion
 
 
 def _tabla(ident: str, nult: int = 400, zonas=ZONAS) -> list[dict]:
-    d = get(f"{API}/DATOS_TABLA/{ident}?nult={nult}", timeout=600).json()
+    # Si la tabla supera el límite de volumen, el INE responde con un diccionario de estado: se piden menos periodos
+    for n in (nult, 100, 40, 15):
+        if n > nult:
+            continue
+        d = get(f"{API}/DATOS_TABLA/{ident}?nult={n}", timeout=600).json()
+        if isinstance(d, list):
+            break
+    else:
+        raise RuntimeError(f"el INE no da la tabla ni con 15 periodos: {str(d)[:100]}")
     res = []
     for s in d:
         nom = s.get("Nombre", "")
@@ -74,6 +82,10 @@ def ejecutar() -> str:
             lineas.append(f"{op} (lista de tablas): ERROR {e}")
     from .territorio import municipios
     destinos = tuple(municipios()["nom"].tolist()) + ("Costa Brava", "Pirineu", "Girona", "Platja d", "Escala", "Tossa", "Sant Feliu", "Palam", "Calonge", "Torroella", "Empuriabrava", "Castell")
+    try:  # lo que ya había: si una tabla falla, se conserva su serie anterior
+        abans = json.loads((sal / "ine_series.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        abans = {}
     for ident, nom in tablas.items():
         try:
             s = _tabla(ident, zonas=destinos if ident in DESTINOS else ZONAS)
@@ -81,5 +93,9 @@ def ejecutar() -> str:
             lineas.append(f"{ident} {nom}: {len(s)} series")
         except Exception as e:  # noqa: BLE001
             lineas.append(f"{ident} {nom}: ERROR {type(e).__name__}: {str(e)[:120]}")
+            if ident in abans:
+                tot[ident] = abans[ident]
+    for ident, v in abans.items():  # tablas que ya no salen en la lista de la operación
+        tot.setdefault(ident, v)
     (sal / "ine_series.json").write_text(json.dumps(tot, ensure_ascii=False), encoding="utf-8")
     return "\n".join(lineas)

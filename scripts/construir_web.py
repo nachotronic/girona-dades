@@ -3233,11 +3233,14 @@ def solar():
         return {}, {}, None, None, {}
     a = pd.read_csv(fs[0], dtype=str)
     a = a[a["Tecnologia"].astype(str).str.upper().str.contains("FOTOVOLT", na=False)].copy()
-    a["data"] = pd.to_datetime(a["Data de posada en servei"], dayfirst=True, errors="coerce")
+    # Columnas del formato antiguo («Data de posada en servei», «Codi IDESCAT municipi») o del de dic-2026
+    # («Data d’autorització d’explotació», «Codi Municipi»)
+    col = lambda *pats: next(c for p in pats for c in a.columns if re.search(p, c, re.I))  # noqa: E731
+    a["data"] = pd.to_datetime(a[col(r"posada en servei", r"autoritzaci.*explotaci", r"inscripci")], dayfirst=True, errors="coerce")
     a = a.dropna(subset=["data"])
     a["any"] = a["data"].dt.year
-    a["kw"] = pd.to_numeric(a["Potència"], errors="coerce").fillna(0)
-    a["ine"] = a["Codi IDESCAT municipi"].str.zfill(6).str[:5]
+    a["kw"] = pd.to_numeric(a[col(r"^Pot[eè]ncia")], errors="coerce").fillna(0)
+    a["ine"] = a[col(r"Codi IDESCAT municipi", r"^Codi Municipi$")].str.zfill(6).str[:5]
     a = a[en_ambito(a["ine"])]
     if a.empty:
         return {}, {}, None, None, {}

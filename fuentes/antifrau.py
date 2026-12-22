@@ -19,14 +19,14 @@ import gzip
 import io
 import re
 
-from .comun import carpeta, get
+from .comun import carpeta, get, socrata_csv
 
-CATALEG = "https://analisi.transparenciacatalunya.cat/api/views/m5mb-xt5e/rows.csv?accessType=DOWNLOAD"
+CATALEG = "m5mb-xt5e"  # catálogo de estudios del CEO (Socrata)
 DOCS = "https://documents.dadesobertes.gencat.cat/ceo/docs/REO{n}_{f}"
 
 
 def _estudis() -> list[dict]:
-    t = get(CATALEG, timeout=300).content.decode("utf-8-sig")
+    t = socrata_csv(CATALEG, timeout=300).decode("utf-8-sig")
     files = list(csv.DictReader(io.StringIO(t)))
     out = []
     for f in files:

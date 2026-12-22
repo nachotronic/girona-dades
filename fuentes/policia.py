@@ -16,14 +16,13 @@ import io
 
 import pandas as pd
 
-from .comun import PROC, carpeta, get, normaliza, retalla_ambit
+from .comun import PROC, carpeta, get, normaliza, retalla_ambit, socrata_csv
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
 
 
 def _csv(ident: str) -> pd.DataFrame:
-    r = get(f"{DOMINIO}/api/views/{ident}/rows.csv?accessType=DOWNLOAD", timeout=900)
-    return pd.read_csv(io.BytesIO(r.content), dtype=str, low_memory=False)
+    return pd.read_csv(io.BytesIO(socrata_csv(ident, timeout=900, dominio=DOMINIO)), dtype=str, low_memory=False)
 
 
 def clau_abp(nom: str) -> str:

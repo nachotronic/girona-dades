@@ -16,8 +16,8 @@
 },
 "afiliats_ss/sectors.csv": {
 "files": 222,
-"h": "10e2a30291c953fded4394ce09cc9fcf",
-"p": "2026-10"
+"h": "1fa8f0860119e7272e0359710d5d9627",
+"p": "2026-11"
 },
 "aigua/preus.csv": {
 "files": 9471,
@@ -99,7 +99,7 @@
 },
 "antifrau/estudis.csv": {
 "files": 9,
-"h": "2c045806b7ea39f642e1e6914be9d63a"
+"h": "1a52ef8192d1e2d49ddff78be604bd98"
 },
 "anuari_aeat/codis.csv": {
 "files": 3123,
@@ -321,7 +321,7 @@
 },
 "comparativa/sisle.csv": {
 "files": 2654,
-"h": "52ea31cf781705fae569603504d4c5a0",
+"h": "84404672922c9124eba976d38fdf5715",
 "p": "2026-06"
 },
 "compravendes/compravendes.csv.gz": {
@@ -2308,7 +2308,7 @@
 "h": "3e535add00bced795ee36b2df4c8ebba"
 },
 "educacio/estat.json": {
-"h": "9bb1ff2d1c04ef1fce48567e0d19c0fd"
+"h": "1898c81c17b35c30db5e29e848d26c7d"
 },
 "educacio/matricula.csv.gz": {
 "files": 15261,
@@ -2320,7 +2320,7 @@
 },
 "educacio/preinscripcio.csv.gz": {
 "files": 76479,
-"h": "17fe9973629792cdccd6dc1262fe373d"
+"h": "3016c22e25a5b0fd5028d0dd1c80877c"
 },
 "educacio/univ_cat_desti.csv": {
 "files": 14,
@@ -2837,12 +2837,12 @@
 },
 "generalitat/69zu-w48s_estadistiques-de-residus-municipals.csv": {
 "files": 5525,
-"h": "8afffc190b776585d1df775a347fca6f",
+"h": "d4efc100aee83c2934e9f8252ee30909",
 "p": "2024"
 },
 "generalitat/8aaj-ypcb_indicadors-territorials-de-l-observatori-del-terri.csv": {
 "files": 442,
-"h": "69896c459391c02e210654f0d4ab80f3",
+"h": "e93e2b280b1d438e1c781462daaf5624",
 "p": "2024"
 },
 "generalitat/8idm-becu_consum-d-energia-electrica-per-municipis-i-sectors.csv": {
@@ -2862,7 +2862,7 @@
 },
 "generalitat/j8h8-vxug_habitatges-iniciats-i-acabats-trimestral.csv": {
 "files": 5967,
-"h": "67c2cb29ef983a4a68400f8d87412d49",
+"h": "63aa1107d0ac3bc3328812325a5a3c2e",
 "p": "2026"
 },
 "generalitat/nm3n-3vbj_composicio-dels-plens-d-ajuntaments.csv": {
@@ -2874,13 +2874,13 @@
 "h": "f164039bb603b27153a27d8b5cf5f57b"
 },
 "generalitat/qnyt-emjc_fets-penals-coneguts-resolts-i-detencions.csv": {
-"files": 47600,
-"h": "84fa4b131294adc965ba1144e409f8f8",
-"p": "2026-10"
+"files": 47867,
+"h": "79185a3965bb85874b870918e7f6fe2e",
+"p": "2026-11"
 },
 "generalitat/ques-gd6z_eleccions-municipals-participacio.csv": {
 "files": 2649,
-"h": "7847bd07da20d2bb944e5d35c88f73ef"
+"h": "779626ed1c8305d1ea62ece72353feb2"
 },
 "generalitat/qww9-bvhh_preu-mitja-del-lloguer-d-habitatges-per-municipi.csv": {
 "files": 11753,
@@ -2888,17 +2888,17 @@
 "p": "2026"
 },
 "generalitat/t2h3-cgys_establiments-d-allotjament-turistic-registre-de-tu.csv": {
-"files": 47561,
-"h": "0fcb316b8ccf3774a69ce1a1a8aacb0f"
+"files": 47563,
+"h": "301217445f7e3fc8cf6747e9b4cf9976"
 },
 "generalitat/u5i2-b24m_renda-garantida-de-ciutadania-per-municipis.csv": {
 "files": 6020,
-"h": "8702203a32a73bc1bab9934a5a967a6d",
+"h": "2a2eb9981cb3dd3afd7643d86da41e25",
 "p": "2026"
 },
 "generalitat/vevv-8fvw_dades-d-ens-locals-ajuntaments.csv": {
 "files": 221,
-"h": "82d2217f17f5d1e2ffd195d597cad8c4"
+"h": "908985da55c57bc5bb18ca7c67de65e2"
 },
 "generalitat/vq27-2ky2_eleccions-municipals-vots.csv": {
 "files": 7125,
@@ -2906,7 +2906,7 @@
 },
 "generalitat/yqwd-vj5e_metadades-estacions-meteorologiques-automatiques-x.csv": {
 "files": 47,
-"h": "d028374ef6b3ffc54db2975226d05927"
+"h": "1e833f49212343591a26c2c361843ddb"
 },
 "geo/municipis.geojson": {
 "h": "81b28bb0ced0b687f91f1251ba9f45fe"
@@ -6162,18 +6162,18 @@
 },
 "policia/fets_12m_abp.csv": {
 "files": 860,
-"h": "d85ba372f1162553e1e3d398e10e22d3",
-"p": "2026-10"
+"h": "f1b89c24d75a81b2015c108ca2ccc1d9",
+"p": "2026-11"
 },
 "policia/fets_12m_titol_abp.csv": {
-"files": 1117,
-"h": "d37b7ad53af29e4548490dbbe8868aa2",
-"p": "2026-10"
+"files": 1123,
+"h": "3cd8ec15a88ac27d5796dd0931c0dec0",
+"p": "2026-11"
 },
 "policia/fets_mensuals_rp.csv.gz": {
-"files": 24760,
-"h": "94c8657f10e5ea388d3a10b2274f908b",
-"p": "2026-10"
+"files": 24891,
+"h": "09c5fab8d6f8eff4da155950cedd587a",
+"p": "2026-11"
 },
 "policia/fets_penals_abp.csv.gz": {
 "files": 17014,
@@ -6199,7 +6199,7 @@
 "p": "2025"
 },
 "provincia/ine_series.json": {
-"h": "d1ddae1e3a042453038fb571ac866436"
+"h": "47b03743200a4d12200a2f11ca53c52b"
 },
 "referencies/emex_catalunya.json": {
 "h": "d9f1b6c76278f7e57dad548f1f87b947"

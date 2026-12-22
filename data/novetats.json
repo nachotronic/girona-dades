@@ -1,5 +1,58 @@
 [
  {
+  "d": "2026-12-21T21:36:52Z",
+  "font": "antifrau",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-21T21:36:49Z",
+  "font": "policia",
+  "n": 3,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 137
+ },
+ {
+  "d": "2026-12-21T21:36:15Z",
+  "font": "generalitat",
+  "n": 15,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 269
+ },
+ {
+  "d": "2026-12-21T21:32:34Z",
+  "font": "comparativa",
+  "n": 3,
+  "p": "2026-09",
+  "p_ant": "2026-06",
+  "tipus": "periode",
+  "files": 18
+ },
+ {
+  "d": "2026-12-21T21:31:55Z",
+  "font": "afiliats_ss",
+  "n": 1,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode"
+ },
+ {
+  "d": "2026-12-21T21:31:19Z",
+  "font": "educacio",
+  "n": 2,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-21T21:30:56Z",
+  "font": "provincia",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
   "d": "2026-12-21T15:12:36Z",
   "font": "caixabank",
   "n": 4,
@@ -36,23 +89,6 @@
   "n": 1,
   "tipus": "revisio",
   "files": 7
- },
- {
-  "d": "2026-12-21T13:34:29Z",
-  "font": "afiliats_ss",
-  "n": 1,
-  "p": "2026-11",
-  "p_ant": "2026-10",
-  "tipus": "periode"
- },
- {
-  "d": "2026-12-21T13:33:58Z",
-  "font": "comparativa",
-  "n": 2,
-  "p": "2026-09",
-  "p_ant": "2026-06",
-  "tipus": "periode",
-  "files": 18
  },
  {
   "d": "2026-12-21T13:31:03Z",
@@ -131,12 +167,6 @@
   "n": 1,
   "tipus": "revisio",
   "p": "2026-08"
- },
- {
-  "d": "2026-12-21T11:57:24Z",
-  "font": "provincia",
-  "n": 1,
-  "tipus": "revisio"
  },
  {
   "d": "2026-12-21T11:42:55Z",
