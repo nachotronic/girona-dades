@@ -14,7 +14,7 @@ import time
 
 import pandas as pd
 
-from .comun import carpeta, get
+from .comun import carpeta, get, num_ine
 from .ambito import AMBITO, nombres_provincia
 
 API = "https://servicios.ine.es/wstempus/js/ES"
@@ -52,7 +52,7 @@ def _llegeix(ident: int) -> pd.DataFrame:
     mun = next(c for c in df.columns if c.startswith("Municipios"))
     df = df[df[mun].notna() & df[mun].str.match(r"^(" + "|".join(AMBITO) + r")\d{3}")].copy()
     df["ine"] = df[mun].str[:5]
-    df["valor"] = pd.to_numeric(df["Total"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+    df["valor"] = num_ine(df["Total"])
     df["any"] = df["Periodo"].str[-4:]
     sexe = next((c for c in df.columns if c.startswith("Sexo")), None)
     if sexe:
@@ -213,7 +213,7 @@ def _cens_seccio(sal) -> str:
             df = df[df["sexe"].str.strip() == "Total"]
             df["nac"] = df["nac"].str.strip().replace({"España": "Española"})  # el CSV dice «España»; la API, «Española»
             df["codi"] = df["secc"].fillna(df["mun"]).fillna(df["prov"]).str.split(" ").str[0]
-            df["valor"] = pd.to_numeric(df["valor"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+            df["valor"] = num_ine(df["valor"])
             df["any"] = pd.to_numeric(df["any"].str[:4], errors="coerce")
             df = df.dropna(subset=["valor", "any"])
             if ESPANA:

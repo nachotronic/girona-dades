@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from .comun import carpeta, get
+from .comun import carpeta, get, num_ine
 from .ambito import AMBITO, PROVINCIAS, nombres_provincia
 
 API = "https://servicios.ine.es/wstempus/js/ES"
@@ -124,7 +124,7 @@ def ejecutar() -> str:
         trozos.append(pd.DataFrame({
             "ine": df[mun].str[:5],
             "any": df["Periodo"].str[-4:],
-            "valor": pd.to_numeric(df["Total"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce"),
+            "valor": num_ine(df["Total"]),
         }).dropna())
     if not trozos:
         return "\n".join(lineas)

@@ -46,7 +46,7 @@ from datetime import date
 import pandas as pd
 
 from .ambito import AMBITO, CCAA, ESPANA
-from .comun import carpeta, get
+from .comun import carpeta, get, num_ine
 
 _MOSTRA: list = []
 API = "https://servicios.ine.es/wstempus/js/ES"
@@ -287,7 +287,7 @@ def _csv_naix(ident: int) -> pd.DataFrame:
     df.columns = ["prov", "mun", "secc", "sexe", "cat", "any", "valor"]
     df = df[df["sexe"] == "Total"]
     df["codi"] = df["secc"].fillna(df["mun"]).fillna(df["prov"]).str.split(" ").str[0]
-    df["valor"] = pd.to_numeric(df["valor"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+    df["valor"] = num_ine(df["valor"])
     df["any"] = df["any"].astype(int)
     df = df.dropna(subset=["valor"])
     # Fora de l'àmbit només la fila de la província (referències)

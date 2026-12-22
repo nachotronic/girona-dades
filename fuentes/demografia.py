@@ -29,7 +29,7 @@ import re
 import pandas as pd
 
 from .ambito import AMBITO, nombres_provincia
-from .comun import carpeta, get
+from .comun import carpeta, get, num_ine
 
 INE = "https://servicios.ine.es/wstempus/js/ES"
 CSV = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/{}.csv"
@@ -100,7 +100,7 @@ def _tabla_csv(ident, zonas):
     dims = [c for c in df.columns if c not in ("Periodo", "Total")]
     df["nom"] = df[dims].fillna("").agg(". ".join, axis=1)
     df = df[df["nom"].map(lambda n: _toca(n, zonas) and not FUERA.search(n))]
-    df["v"] = pd.to_numeric(df["Total"].str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
+    df["v"] = num_ine(df["Total"])
     res = []
     for nom, g in df.groupby("nom", sort=False):
         pts = []

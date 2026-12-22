@@ -191,3 +191,26 @@ def retalla_ambit(g, crs: int = 25831):
     dins = g[tall.area > 0.05 * g.area].copy()
     dins["geometry"] = tall[dins.index].simplify(40, preserve_topology=True).map(poligons)
     return dins[dins.geometry.notna()]
+
+
+_MILERS_ES = re.compile(r"\d\.\d{3}(?:[.,]|$)")  # 1.234 / 1.234,5
+_DEC_ES = re.compile(r",\d{1,2}$")  # 12,5
+_MILERS_EN = re.compile(r"\d,\d{3}(?:[.,]|$)")  # 21,023 / 1,234.5
+_DEC_EN = re.compile(r"\.\d{1,2}$")  # 12.5
+
+
+def num_ine(s):
+    """Columna de texto de un CSV del INE (jaxiT3 csv_bdsc) a números. Casi todas las tablas vienen en formato
+    español (1.234,5), pero alguna sale en formato inglés (cabecera «Period», 21,023 = 21.023 personas; p. ej. la
+    tabla 66475 del censo anual de Almería). Se decide por el conjunto de valores de la columna: si solo hay
+    indicios del formato inglés, la coma es separador de miles."""
+    import pandas as pd
+
+    t = s.astype(str).str.strip()
+    es = t.str.contains(_MILERS_ES).any() or t.str.contains(_DEC_ES).any()
+    en = t.str.contains(_MILERS_EN).any() or t.str.contains(_DEC_EN).any()
+    if en and not es:
+        t = t.str.replace(",", "", regex=False)
+    else:
+        t = t.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
+    return pd.to_numeric(t, errors="coerce")
