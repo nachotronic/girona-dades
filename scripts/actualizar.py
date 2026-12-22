@@ -58,7 +58,7 @@ MARGE_S = 5 * 60  # lo que se deja al final de cada tramo para escribir ficheros
 DIES_CADUCAT = 15  # fuentes que se ejecutan cada semana: dos semanas sin éxito es un problema
 DIES_CADUCAT_MENSUAL = 40  # las del grupo mensual: un mes y pico sin éxito
 
-TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp", "antifrau", "aeat_vivienda", "afiliats_ss", "centres_es", "estudis_cens", "oficines_banc", "sidamun", "caixabank", "colegiats"]
+TODAS = ["territorio", "generalitat", "ine", "mitma", "xifra", "catastro", "geometria", "salut", "policia", "referencies", "provincia", "emex", "educacio", "nacionalitat", "universitaris", "conjuntura", "emergencies", "afiliacio", "dgt", "transferencias", "aena", "eleccions", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs", "llistes_espera", "cgpj", "interior", "condemnats", "comerc", "turisme", "cadastre", "habitatge", "emq", "exportacions", "demografia", "transit", "cultura", "medi_ambient", "zqa", "energia", "carburants", "diners_publics", "culte", "social", "urbans", "notariado", "xifra_treball", "xifra_municipal", "insolacio", "inundacio", "risc_incendi", "soroll", "aigua_bany", "aigua", "liquidacions", "ine_cens", "gbif", "imv", "eurostat", "banca", "pensions", "hospitals", "sinistralitat", "comparativa", "subastes", "placsp", "antifrau", "aeat_vivienda", "afiliats_ss", "centres_es", "estudis_cens", "oficines_banc", "sidamun", "caixabank", "colegiats", "rcp"]
 
 # Nombre de cada fuente (para estado.md, la issue y la web) y cada cuánto publica el organismo
 FONTS = {
@@ -110,7 +110,7 @@ FONTS = {
     "cadastre": ("Catastro, estadístiques per municipi i districte censal", "anual"),
     "medi_ambient": ("Medi ambient: qualitat de l'aire (XVPCA), clima (Meteocat), embassaments, sequera i consum d'aigua (ACA), platges, nitrats i espais protegits (MITECO)", "diari/anual"),
     "insolacio": ("Sol i potencial fotovoltaic: hores de sol, irradiació i producció d'una placa (PVGIS, Comissió Europea) i irradiació mesurada (Meteocat)", "fix (mitjanes climàtiques)"),
-    "liquidacions": ("Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries (Ministerio de Hacienda, CONPREL)", "anual"),
+    "liquidacions": ("Liquidació dels pressupostos dels ajuntaments: taxes d'aigua, clavegueram i escombraries i despesa en seguretat i policia local (Ministerio de Hacienda, CONPREL)", "anual"),
     "aigua": ("Preu de l'aigua per municipi: subministrament, clavegueram i cànon (Agència Catalana de l'Aigua)", "anual"),
     "aigua_bany": ("Qualitat de les aigües de bany: classificació de cada platja i zona de bany interior des del 2008 i anàlisis de cada temporada (Agència Catalana de l'Aigua, PlatgesCat)", "anual (anàlisis quinzenals a l'estiu)"),
     "inundacio": ("Zones inundables (10, 100 i 500 anys), zona de flux preferent, àrees de risc i inundacions històriques (Agència Catalana de l'Aigua), creuades amb els habitatges del Cadastre", "anual"),
@@ -131,6 +131,7 @@ FONTS = {
     "sinistralitat": ("Idescat (Departament d'Empresa i Treball): accidents de treball amb baixa per comarca i província", "anual"),
     "comparativa": ("Catalunya davant d'Espanya: pobresa i desigualtat (INE, ECV), salaris (EAES), cost laboral (ETCL), comerç al detall (ICM), població trimestral per província (ECP), deute de la Generalitat (Banco de España) i llistes d'espera per comunitat (Ministerio de Sanidad, SISLE)", "mensual/trimestral/semestral"),
     "colegiats": ("INE, professionals sanitaris col·legiats (metges, infermers, farmacèutics i dentistes) per província", "anual"),
+    "rcp": ("Registre Central de Personal: empleats públics, Guardia Civil, Policia Nacional i militars per província", "semestral"),
     "hospitals": ("Ministerio de Sanidad, Catàleg Nacional d'Hospitals: llits, gestió i equips per hospital", "anual"),
     "imv": ("Seguridad Social (INSS), Ingrés Mínim Vital: dossier mensual per comunitat i província", "mensual"),
     "caixabank": ("CaixaBank Research, Economia en temps real: despesa amb targeta, habitatge, salaris i turisme", "mensual"),
@@ -160,7 +161,7 @@ MENSUAL = ["territorio", "geometria", "ine", "xifra", "catastro", "referencies",
            "universitaris", "mapaelectoral", "vehicles", "aeat", "anuari_aeat", "padro", "pressupostos", "tributs",
            "condemnats", "comerc", "cadastre", "emq", "cultura", "zqa", "culte", "urbans", "insolacio", "inundacio",
            "risc_incendi", "soroll", "aigua", "liquidacions", "ine_cens", "gbif", "eurostat", "hospitals", "sinistralitat",
-           "xifra_treball", "antifrau", "aeat_vivienda", "centres_es", "estudis_cens", "sidamun", "colegiats"]  # trimestral, pero tarda de 30 min a 2 h: basta con mirar una vez al mes
+           "xifra_treball", "antifrau", "aeat_vivienda", "centres_es", "estudis_cens", "sidamun", "colegiats", "rcp"]  # trimestral, pero tarda de 30 min a 2 h: basta con mirar una vez al mes
 
 
 def grup(g: str) -> list[str]:
