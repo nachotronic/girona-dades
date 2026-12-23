@@ -1,0 +1,80 @@
+name: Dato de la semana
+
+# Cada lunes elige un dato de la provincia y prepara la imagen (castellano y catalán) y el texto para redes.
+# No publica nada: deja el borrador en la rama «dada-setmana» (carpeta con la fecha) y abre una issue con todo
+# para revisarlo. El historial de esa rama evita repetir datos y temas.
+# A mano: Actions → Dato de la semana → Run workflow (se puede forzar un dato, p. ej. «atur»).
+on:
+  schedule:
+    - cron: "7 15 * * 1"  # lunes por la tarde: después de la actualización semanal de los datos
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Forzar un dato (atur, afil, contr, cv, ipc, pern...). Vacío = el mejor de la semana"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dada-setmana
+
+jobs:
+  dada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rama dada-setmana
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin dada-setmana; then
+            git worktree add dada FETCH_HEAD && git -C dada checkout -B dada-setmana
+          else
+            git worktree add --detach dada && git -C dada checkout --orphan dada-setmana && git -C dada rm -rfq .
+            printf '# Dato de la semana\n\nBorradores para redes que prepara cada lunes la Action «Dato de la semana» (scripts/dada en main).\nUna carpeta por semana: es.png, ca.png, post.md (textos) y dada.json.\n' > dada/README.md
+          fi
+      # Los mismos datos que la web publicada
+      - name: Datos de la web
+        run: |
+          URL=$(grep '^url:' lloc.yml | awk '{print $2}')
+          mkdir -p build/datos && curl -sSfL -o build/datos/conjuntura.json "${URL}datos/conjuntura.json"
+          echo "URL_WEB=$URL" >> "$GITHUB_ENV"
+      - name: Imagen y textos
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+          DATA=$(TZ=Europe/Madrid date +%F)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"
+          node scripts/dada/dada.mjs --dades build/datos --web web --sortida dada --historial dada/historial.json \
+            --data "$DATA" --url "$URL_WEB" ${{ inputs.id && format('--id {0}', inputs.id) || '' }}
+      - name: Guardar el borrador
+        run: |
+          cd dada && git add -A && git commit -qm "Dato de la semana $DATA" && git push -q origin dada-setmana
+      - name: Issue para revisarlo
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RAW="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/dada-setmana/$DATA"
+          COS="$RUNNER_TEMP/cos.md"
+          {
+            echo "Borrador para redes. No se ha publicado nada."
+            echo
+            echo "| Castellano | Català |"
+            echo "|---|---|"
+            echo "| ![es]($RAW/es.png) | ![ca]($RAW/ca.png) |"
+            echo
+            echo "Imágenes a tamaño completo: [es.png]($RAW/es.png) · [ca.png]($RAW/ca.png)"
+            echo
+            sed -n '/^## Castellano/,$p' "dada/$DATA/post.md"
+            echo
+            echo "Otro dato: Actions → Dato de la semana → Run workflow, con el nombre del dato."
+          } > "$COS"
+          gh label create "dada-setmana" --color 0f1113 --description "Dato de la semana para redes" 2>/dev/null || true
+          gh issue list --label dada-setmana --state open --json number -q '.[].number' | while read -r n; do gh issue close "$n" -c "Sustituida por la de $DATA."; done
+          gh issue create --title "Dato de la semana · $DATA" --label dada-setmana --body-file "$COS"
