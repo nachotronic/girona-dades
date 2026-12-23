@@ -1756,15 +1756,18 @@
     if (!D.lazy || !i || COL[i.id] || !D.lazy.fitxer[i.id]) return Promise.resolve();
     if (!COLP[i.id]) COLP[i.id] = fetch(`datos/ind/${D.lazy.fitxer[i.id]}.json`).then((r) => r.json()).then((o) => {
       const c = {}; o.a.forEach((a, k) => { c[a] = o.v[k]; }); if (o.u) c[""] = o.u; COL[i.id] = c;
+      // Categorías con texto en el otro idioma (compila.js, «l»)
+      if (o.l) Object.entries(o.l).forEach(([l, x]) => { if (!x) return; const cl = {}; o.a.forEach((a, k) => { cl[a] = x.v[k]; }); if (x.u) cl[""] = x.u; COL[i.id + "\u0000" + l] = cl; });
     }).catch(() => { delete COLP[i.id]; });
     return COLP[i.id];
   }
   function lazyInd(i) {
     if (i.el || !(i.t || i.v) || i._lazy) return i;
     const t0 = i.t, v0 = i.v, as = D.lazy.anys[i.id] || [];
-    const col = (m, a) => { const c = COL[i.id]; if (!c) return undefined; const x = c[a]; return x ? x[POS[m.ine]] : null; };
+    const colL = () => COL[i.id + "\u0000" + LANG] || COL[i.id];
+    const col = (m, a) => { const c = colL(); if (!c) return undefined; const x = c[a]; return x ? x[POS[m.ine]] : null; };
     if (t0) i.t = (m, a) => { const v = col(m, String(a)); return v !== undefined ? v : m._full ? t0(m, a) : null; };
-    const v = (m) => { const c = COL[i.id]; if (!c) return m._full && v0 ? v0(m) : null; const x = c[""] || c[as[as.length - 1]]; return x ? x[POS[m.ine]] : null; };
+    const v = (m) => { const c = colL(); if (!c) return m._full && v0 ? v0(m) : null; const x = c[""] || c[as[as.length - 1]]; return x ? x[POS[m.ine]] : null; };
     Object.defineProperty(i, "v", { value: v, writable: true, configurable: true, enumerable: true });
     i._lazy = true;
     return i;
@@ -1785,6 +1788,37 @@
     const ap = (i.per || i.xt) && !a && D.cj ? anysDe(i).slice(-1)[0] : a;
     return ap ? `${txt} · ${etPer(String(ap))}` : txt;
   };
+  // Periodo del último dato de un indicador (sin contar el año elegido en el mapa) y años que han pasado si es antiguo
+  // (4 o más). Sale en el panel del mapa y en la ficha, para que nadie tome por actual un dato del censo de 2021.
+  const ANYS_ANTIC = 4;
+  function periodeUltim(i) {
+    if (!i || i.el || SENSE_ANTIC.test(i.id)) return null;
+    let a = null;
+    try {
+      a = i.uk ? anysDe(i).slice(-1)[0] : typeof i.a === "number" ? i.a : i.a && D.anys ? D.anys[i.a] : null;
+      if (a == null && (i.per || i.xt || i.t)) a = anysDe(i).slice(-1)[0];
+    } catch (e) { a = null; }
+    return a != null && a !== "" ? String(a) : null;
+  }
+  // Datos que no envejecen (altitud, distancias a servicios): sin aviso
+  const SENSE_ANTIC = /^(altitud|sdm_(hosp|autov|t\d+))$/;
+  function anysAntic(p) {
+    const ys = (String(p || "").match(/\d{4}/g) || []).map(Number).filter((y) => y > 1900 && y < 2100);
+    if (!ys.length) return 0;
+    const d = new Date().getFullYear() - Math.max(...ys);
+    return d >= ANYS_ANTIC ? d : 0;
+  }
+  // Periodo para leer: «2026-09-25» → «25 sept 2026»; el resto como etPer (meses y trimestres)
+  const etPerDia = (p) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG === "ca" ? "ca-ES" : "es-ES", { day: "numeric", month: "short", year: "numeric" }) : etPer(p); };
+  window.anysAntic = anysAntic;
+  window.dadaAntiga = (i) => { const p = periodeUltim(i), d = anysAntic(p); return d ? { p: etPerDia(p), d } : null; };
+  function pintaAntic() {
+    const e = document.getElementById("ind-antic");
+    if (!e) return;
+    const x = ind && window.dadaAntiga(ind);
+    e.hidden = !x;
+    e.innerHTML = x ? `<b>${t("antic")}</b> ${t("antic_txt", x.p, x.d)}` : "";
+  }
   let tema = "ren";
   // Municipios que se rotulan en el mapa (capitales de comarca y grandes poblaciones)
   const ROTULS = (window.TERR && TERR.rotuls) || ["Girona", "Figueres", "Olot", "Ripoll", "Puigcerdà", "Banyoles", "la Bisbal d'Empordà", "Santa Coloma de Farners", "Blanes", "Lloret de Mar", "Palamós", "Roses", "Sant Feliu de Guíxols"];
@@ -2002,6 +2036,7 @@
     src.setData(geo);
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" && !(nivell === "com" && window.TERR && TERR.id === "esp") ? "visible" : "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
+    pintaAntic();
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : !disponible(ind, "sec") && !esArea(nivell) ? t("nomes_mun") : "";
     if (nivell === "sec" && SECP() && secRetall) document.getElementById("mapa-desc").textContent += (LANG === "es" ? " Acerca el mapa para ver las secciones de otras provincias." : " Apropa el mapa per veure les seccions d'altres províncies.");
     controlAnys(); llegenda(); referencies(); ranquing(); info(fixat); capaInu();
@@ -2044,6 +2079,7 @@
     mapa.setLayoutProperty("limits-mun", "visibility", nivell !== "mun" && !(nivell === "com" && window.TERR && TERR.id === "esp") ? "visible" : "none");
     if (mapa.getLayer("inu-fill")) mapa.setLayoutProperty("inu-fill", "visibility", "none");
     document.getElementById("ind-titol").textContent = nomInd(ind);
+    pintaAntic();
     document.getElementById("mapa-desc").textContent = ind.nota ? ind.nota[LANG] + (ind.el && nivell === "sec" ? " " + tel("seccions") : "") + (ind.el && elInfo() && elInfo().sec === false ? " " + tel("nomes_mun") : "") : t("nomes_mun");
     const max = recompte.length ? recompte[0][1] : 1;
     // Con muchas categorías (nacionalidades) solo se ven las primeras; el resto, desplegable
@@ -2226,8 +2262,10 @@
   // y los temas que se quedan vacíos. En Girona no se calcula nada: solo cuenta i.buit().
   const cacheBuit = {};
   function buitI(i) {
+    // Datos partidos (scripts/partir/compila.js): vale lo que se calculó con todos los datos, porque i.buit() y los valores
+    // de los municipios pueden usar campos que ya no están en el índice
+    if (D && D.lazy && !i.el && (D.lazy.buit_tots || i.t || i.v)) return D.lazy.buit_tots ? D.lazy.buit.includes(i.id) : !(i.id in D.lazy.fitxer) || (D.lazy.buit || []).includes(i.id);
     if (i.buit && i.buit()) return true;
-    if (D && D.lazy && !i.el && (i.t || i.v)) return !(i.id in D.lazy.fitxer) || (D.lazy.buit || []).includes(i.id);
     if (!window.TERR || i.el) return false;
     // Categóricos solo por zonas (playas, etc.): no se pueden comprobar por municipio
     if (i.cat && !i.v) return false;
@@ -2628,7 +2666,9 @@
         const X = (x) => (mx > mn ? 3 + ((x - mn) / (mx - mn)) * 94 : 50);
         const marca = (x, cls, tit) => (x != null && isFinite(x) ? `<i class="${cls}" style="left:${X(x).toFixed(1)}%" title="${tit}: ${i.f(x)}"></i>` : "");
         const area = !i.v ? `<span class="fi-area">${an}</span>` : "";
-        return `<div class="fi-fila"><span class="fi-nom">${nomInd(i, true)}<small>${i[LANG][1]}${area ? " · " : ""}${area}</small></span>
+        const per = periodeUltim(i), ant = anysAntic(per);
+        const perTxt = per ? ` · <span class="fi-per${ant ? " fi-antic" : ""}"${ant ? ` title="${t("antic")}: ${t("antic_curt", ant)}"` : ""}>${etPerDia(per)}${ant ? ` (${t("antic_curt", ant)})` : ""}</span>` : "";
+        return `<div class="fi-fila"><span class="fi-nom">${nomInd(i, true)}<small>${i[LANG][1]}${perTxt}${area ? " · " : ""}${area}</small></span>
           <span class="fi-strip" aria-hidden="true"><b></b>${marca(esp, "m-esp", t("ref_esp"))}${marca(cat, "m-cat", t("ref_cat"))}${marca(gi, "m-gi", t("ref_gi"))}${marca(v, "m-mun", m.nom)}</span>
           <span class="fi-v">${i.f(v)}${i.v && !i.cat ? `<small>${t("posicio_curt", pos, nv)}</small>` : ""}</span>
           <span class="fi-r fi-gi">${gi != null ? i.f(gi) : "–"}</span><span class="fi-r">${cat != null ? i.f(cat) : "–"}</span><span class="fi-r">${esp != null ? i.f(esp) : "–"}</span></div>`;

@@ -157,6 +157,11 @@ h2 { font: 500 clamp(30px, 3.6vw, 42px)/1.1 var(--serif); letter-spacing: -0.02e
 .ind-titol { font: 500 22px/1.2 var(--serif); letter-spacing: -0.01em; color: var(--tinta); margin: 0; text-wrap: balance; }
 .ind-desc { font-size: 13px; color: var(--text-3); margin: -14px 0 0; }
 .ind-desc:empty { display: none; }
+/* Dato antiguo (4 años o más): aviso bajo el título del mapa y año marcado en la ficha */
+.ind-antic { margin: 6px 0 14px; font-size: 13px; line-height: 1.4; color: var(--text-2, #3a3f45); border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+.ind-antic[hidden] { display: none; }
+.ind-antic b { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.fi-per.fi-antic { color: var(--accent); }
 
 .llegenda-mapa .escala { display: flex; height: 10px; border-radius: 0; overflow: hidden; }
 .llegenda-mapa .escala i { flex: 1; }

@@ -163,7 +163,7 @@
     const files = CLAU.map((id) => IM.IND.find((x) => x.id === id)).filter((i) => i && i.v && i.v(m) != null && isFinite(i.v(m))).map((i) => {
       const v = i.v(m), pv = IM.valorProvincia(i), p = posicio(i, m), f = FONTS[i.id];
       return `<tr><th scope="row">${i[LANG][0]}<small>${i[LANG][1]}</small></th><td class="rt-v">${i.f(v)}</td><td data-l="${tx("c_prov")}">${pv != null && i.id !== "pob" ? i.f(pv) : "–"}</td>
-        <td data-l="${tx("c_pos")}">${p ? `${ord(p.alt)} <span>${tx("de", p.n)}</span>` : "–"}</td><td data-l="${tx("c_any")}">${anyDe(i) || "–"}</td><td class="rt-f" data-l="${tx("c_font")}">${f ? f[LANG] : ""}</td></tr>`;
+        <td data-l="${tx("c_pos")}">${p ? `${ord(p.alt)} <span>${tx("de", p.n)}</span>` : "–"}</td><td data-l="${tx("c_any")}">${anyDe(i) || "–"}${(() => { const d = window.anysAntic ? window.anysAntic(anyDe(i)) : 0; return d ? ` <span class="fi-per fi-antic">(${t("antic_curt", d)})</span>` : ""; })()}</td><td class="rt-f" data-l="${tx("c_font")}">${f ? f[LANG] : ""}</td></tr>`;
     }).join("");
     return `<div class="rt-caixa"><table class="rt"><caption>${tx("taula")}</caption>
       <thead><tr><th scope="col">${tx("c_ind")}</th><th scope="col">${tx("c_val")}</th><th scope="col">${tx("c_prov")}</th><th scope="col">${tx("c_pos")}</th><th scope="col">${tx("c_any")}</th><th scope="col">${tx("c_font")}</th></tr></thead>

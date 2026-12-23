@@ -3,7 +3,7 @@ name: Publicar web
 on:
   push:
     branches: [main]
-    paths: ["web/**", "scripts/construir_web.py", "scripts/pimec_web.py", "data/processed/pimec/**", "scripts/referencia/**", "lloc.yml", ".github/workflows/web.yml"]
+    paths: ["web/**", "scripts/construir_web.py", "scripts/partir/**", "scripts/pimec_web.py", "data/processed/pimec/**", "scripts/referencia/**", "lloc.yml", ".github/workflows/web.yml"]
   workflow_run:
     workflows: ["Actualizar datos"]
     types: [completed]
@@ -52,6 +52,16 @@ jobs:
           echo "## Buscador: baterías de prueba" >> "$GITHUB_STEP_SUMMARY"
           for b in bateria bateria2 bateria3 bateria4 bateria5 bateria6 bateria-incendi bateria7 bateria-inundacio bateria-bany bateria-gbif bateria_aigua bateria_ine bateria-imv bateria-eurostat bateria-banca bateria-hospitals bateria-sinistralitat bateria-nac bateria-comparativa bateria-bromes bateria-subastes bateria-licitacions bateria-corrupcio bateria-compara bateria-ine-mes bateria-nuclis bateria-llars bateria-estudes bateria-sidamun bateria-caixabank bateria-revisor bateria-naix; do echo "- $b: $(node scripts/pregunta/prova.mjs web scripts/pregunta/$b.tsv | tail -1)" >> "$GITHUB_STEP_SUMMARY"; done
           node scripts/pregunta/cobertura.mjs web --md "$GITHUB_STEP_SUMMARY"
+      # Datos a trozos: la portada baja un índice de 1,5 MB en vez de los 13 MB de municipios.json, y cada indicador
+      # (datos/ind) o municipio entero (datos/mun) se baja al elegirlo. Va después de las páginas de referencia y del buscador,
+      # que usan los datos enteros. Si falla, se publica la web con los datos enteros, como antes.
+      - name: Partir los datos
+        continue-on-error: true
+        run: |
+          if [ -d "$RUNNER_TEMP/package/dist" ]; then export MAPLIBRE_DIST="$RUNNER_TEMP/package/dist"; fi
+          [ -d node_modules/playwright ] || { npm install --no-save --no-audit --no-fund playwright@1.48.2 && npx playwright install --with-deps chromium; }
+          node scripts/partir/compila.js web
+          du -sh web/datos web/datos/ind web/datos/mun
       # Versiona CSS y JS en cada publicación para que el navegador no mezcle un index.html nuevo con estilos viejos en caché
       - run: sed -i -E "s/(href|src)=\"([a-z0-9-]+\.(css|js))\"/\1=\"\2?v=${GITHUB_SHA::8}\"/g" web/index.html web/qui-som.html web/avis-legal.html web/privacitat.html && grep -E "estilos|mapa\.js" web/index.html
       # Igual con los datos: sin versión, el navegador puede usar 10 minutos un municipios.json viejo con un mapa.js nuevo
