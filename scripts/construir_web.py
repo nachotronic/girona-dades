@@ -2563,7 +2563,7 @@ CAD_DEC = {"n": 0, "vm": 0, "vviv": 0, "vhab": 0, "sol": 1, "ih": 1, "res": 1, "
            "rc_bosc": 1, "rc_past": 1, "rc_sec": 1, "rc_reg": 1, "rc_fru": 1, "rc_vin": 1, "rc_oli": 1,
            "bice_n": 0, "bice_v": 0,
            "pis_n": 0, "pis_c": 0, "pis_h": 1, "pis_cas": 1,
-           "inm_viv": 0, "inm_vuni": 1, "inm_apa": 1, "inm_com": 1, "inm_ind": 1, "inm_ofi": 1,
+           "inm_viv": 0, "inm_vuni": 1, "inm_vcol": 1, "inm_apa": 1, "inm_com": 1, "inm_ind": 1, "inm_ofi": 1,
            "vmu_vcol": 0, "vmu_vuni": 0, "vmu_apa": 0, "vmu_com": 0, "vmu_ind": 0, "vmu_ofi": 0,
            "vm2": 0, "sm2": 0, "ibi_hab": 0, "ibi_rec": 0, "ibi_base": 0, "ibi_bon": 1, "ibi_tot": 0, "ibi_desoc": 0}
 
@@ -2843,8 +2843,8 @@ INM_USOS = {"inm_apa": "inm_apa", "inm_com": "inm_com", "inm_ind": "inm_ind", "i
 
 
 def _inm_ind(viv, uni, x):
-    """Inmuebles por uso: viviendas, % de casas y otros usos por 100 viviendas."""
-    o = {"inm_viv": viv, "inm_vuni": (uni / viv * 100) if viv else None}
+    """Inmuebles por uso: viviendas, % de casas, % de pisos y otros usos por 100 viviendas."""
+    o = {"inm_viv": viv, "inm_vuni": (uni / viv * 100) if viv else None, "inm_vcol": ((viv - uni) / viv * 100) if viv else None}
     for k, c in INM_USOS.items():
         o[k] = (x[c] / viv * 100) if viv and x.get(c) is not None and x[c] == x[c] else None
     return o

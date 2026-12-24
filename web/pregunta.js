@@ -43,7 +43,8 @@
       rank_nota: "Els municipis petits poden tenir valors extrems. Pots afinar-ho: «de més de 5.000 habitants».",
       rank_min_nota: (n) => `Els pobles més petits donen valors extrems i no hi surten. Per veure'ls, pregunta-ho «de menys de ${n} habitants».`,
       prov_min_nota: (n) => `Els més alts i més baixos són de municipis de més de ${n} habitants: els pobles més petits donen valors extrems.`,
-      mes_de: (n) => `municipis de més de ${n} habitants`, menys_de: (n) => `municipis de menys de ${n} habitants`, a_comarca: (c) => `municipis de la comarca ${c}`,
+      mes_de: (n) => `municipis de més de ${n} habitants`, menys_de: (n) => `municipis de menys de ${n} habitants`, a_comarca: (c) => `municipis de la comarca ${c}`, a_zona: (z) => `municipis de la ${z}`,
+      zona_conjunt: (z, n) => `conjunt de la ${z} (${n} municipis)`, zona_pes: (p) => `Mitjana ponderada per ${p}.`,
       cap_rank: "Cap municipi compleix aquestes condicions.",
       cmp_tot: (a, b) => `${a} i ${b}, cara a cara en totes les dades`, cmp_boto: "Obre el comparador",
       comp_tit: "Comparació", evol_tit: "Evolució", pos_curt: (p, n) => `posició ${p} de ${n}`, sense_curt: "sense dada",
@@ -139,7 +140,8 @@
       rank_nota: "Los municipios pequeños pueden tener valores extremos. Puedes afinarlo: «de más de 5.000 habitantes».",
       rank_min_nota: (n) => `Los pueblos más pequeños dan valores extremos y no salen. Para verlos, pregúntalo «de menos de ${n} habitantes».`,
       prov_min_nota: (n) => `Los más altos y más bajos son de municipios de más de ${n} habitantes: los pueblos más pequeños dan valores extremos.`,
-      mes_de: (n) => `municipios de más de ${n} habitantes`, menys_de: (n) => `municipios de menos de ${n} habitantes`, a_comarca: (c) => `municipios de la comarca ${c}`,
+      mes_de: (n) => `municipios de más de ${n} habitantes`, menys_de: (n) => `municipios de menos de ${n} habitantes`, a_comarca: (c) => `municipios de la comarca ${c}`, a_zona: (z) => `municipios de la ${z}`,
+      zona_conjunt: (z, n) => `conjunto de la ${z} (${n} municipios)`, zona_pes: (p) => `Media ponderada por ${p}.`,
       cap_rank: "Ningún municipio cumple estas condiciones.",
       cmp_tot: (a, b) => `${a} y ${b}, cara a cara en todos los datos`, cmp_boto: "Abre el comparador",
       comp_tit: "Comparación", evol_tit: "Evolución", pos_curt: (p, n) => `puesto ${p} de ${n}`, sense_curt: "sin dato",
@@ -208,7 +210,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------------------------------------------------------------- Normalització
-  const norm = (s) => String(s).toLowerCase().replace(/l·l|l\.l/g, "ll").normalize("NFD").replace(/[̀-ͯ]/g, "")
+  const norm = (s) => String(s).replace(/(?<!\d\s?)%/g, " porcentaje ").toLowerCase().replace(/l·l|l\.l/g, "ll").normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/(\d)[.\s](?=\d{3}\b)/g, "$1").replace(/(\d),(\d)/g, "$1.$2").replace(/[^a-z0-9.]+/g, " ").replace(/\.(?!\d)|(?<!\d)\./g, " ").replace(/\s+/g, " ").trim();
   const toks = (s) => norm(s).split(" ").filter(Boolean);
   const stem = (w) => {
@@ -385,6 +387,9 @@
       Object.values(vist).forEach((l) => { if (l.length === 1 && norm(l[0][0]) !== norm(l[0][1].nom)) add(l[0][0], { tipus: "mun", m: l[0][1], nucli: l[0][0], auto: true }); });
     }
     const coms = [...new Set(D.municipios.map((m) => m.comarca))];
+    // Zones de diverses comarques (Costa Brava): només amb els municipis que són al web
+    const INE_W = new Set(D.municipios.map((m) => m.ine));
+    Object.entries(DIC.ZONES || {}).forEach(([z, d]) => { const ines = d.ines.filter((x) => INE_W.has(x)); if (ines.length) [z, ...(d.alies || "").split("|")].filter(Boolean).forEach((a) => add(a, { tipus: "zona", z, ines })); });
     coms.forEach((c) => { add(c, { tipus: "com", c }); (DIC.COM_ALIES[c] || "").split("|").filter(Boolean).forEach((a) => add(a, { tipus: "com", c })); });
     ((window.TERR && window.TERR.pregunta && window.TERR.pregunta.ambit) || ["provincia de girona", "provincia de gerona", "la provincia", "provincia", "comarques gironines", "comarcas gerundenses", "toda la provincia", "tota la provincia", "conjunto de la provincia"]).forEach((p) => add(p, { tipus: "prov" }));
     // Llocs de fora: només si no són ja un municipi del web (a la de Catalunya, Barcelona o Lleida sí que hi són)
@@ -667,7 +672,7 @@
     const txt = " " + tk.join(" ") + " ";
     const has = (...w) => w.some((x) => tk.includes(x));
     const hasF = (re) => re.test(txt);
-    const muns = [], coms = [], fora = [], nuclis = [], parcials = [];
+    const muns = [], coms = [], zones = [], fora = [], nuclis = [], parcials = [];
     let prov = false;
     // Un municipi amb nom de paraula de les dades no compta si n'hi ha un altre («Recibo del IBI en Bilbao»)
     if (res.some((c) => c.e.tipus === "mun" && !c.e.vocab)) res = res.filter((c) => { if (!c.e.vocab) return true; for (let k = c.s; k < c.s + c.n; k++) usat[k] = false; return false; });
@@ -677,6 +682,7 @@
     res.forEach((c) => {
       if (c.e.tipus === "mun") { if (!muns.includes(c.e.m)) muns.push(c.e.m); if (c.e.nucli) nuclis.push([c.e.nucli, c.e.m]); if (c.e.parcial && c.e.altres.length) parcials.push({ s: c.s, n: c.n, m: c.e.m, altres: c.e.altres, homo: c.e.homo }); }
       else if (c.e.tipus === "com") { if (!coms.includes(c.e.c)) coms.push(c.e.c); }
+      else if (c.e.tipus === "zona") { if (!zones.some((z) => z.z === c.e.z)) zones.push({ z: c.e.z, ines: new Set(c.e.ines) }); }
       else if (c.e.tipus === "prov") prov = true;
       else if (c.e.tipus === "fora") fora.push(c.e.nom);
     });
@@ -811,7 +817,9 @@
     const alt = cands.filter((c) => !inds.includes(c.x.i)).slice(0, 4).map((c) => c.x.i);
     const dubte = !forcat && cands.length > 1 && ind && inds.length === 1 && cands[1].sc >= cands[0].sc * 0.85;
     const ignora = qs.filter(({ w }) => w.length >= 4 && !VOCAB.has(w) && !ADJ.some((a) => a.w.has(w)) && !/^(evoluc|cambi|canvi|pujat|subid|crecid|cresc|bajad|baixat|caid|caigut|compar|seccio|seccion|debajo|encima|sota|superior|inferior|supera|llega|arriba|habitant|vecin|veins|person|barri|censal|mitjan|medi|promed|respect|frente|davant|tant|tanto|tanta)/.test(w)).map((o) => o.w);
-    return { broma, grafs, tk, muns, coms, fora, prov, nuclis, parcials, dir, ranqParaula, nTop, any, evol, ultAnys, compte, font, perque, seccio, resum, tema, elec, elTipus: elTipus ? elTipus[0] : null, blocs, ind, inds, conds, alt, dubte, minPob, maxPob, qs, ignora, cands, canvi };
+    // Una zona sencera: tots els seus municipis al rànquing (si la pregunta no en diu quants)
+    if (zones.length && !mn) nTop = Math.max(nTop, ...zones.map((z) => z.ines.size));
+    return { broma, grafs, tk, muns, coms, zones, fora, prov, nuclis, parcials, dir, ranqParaula, nTop, any, evol, ultAnys, compte, font, perque, seccio, resum, tema, elec, elTipus: elTipus ? elTipus[0] : null, blocs, ind, inds, conds, alt, dubte, minPob, maxPob, qs, ignora, cands, canvi };
   }
 
   // ---------------------------------------------------------------- Dades d'un indicador
@@ -1104,10 +1112,26 @@
     if (q.minPob) { vals = vals.filter((o) => (o.m.poblacion || 0) > q.minPob); filtres.push(tx("mes_de", fmt(q.minPob))); }
     if (q.maxPob) { vals = vals.filter((o) => (o.m.poblacion || 0) < q.maxPob); filtres.push(tx("menys_de", fmt(q.maxPob))); }
     if (q.coms.length) { vals = vals.filter((o) => q.coms.includes(o.m.comarca)); filtres.push(tx("a_comarca", q.coms.join(", "))); }
+    if ((q.zones || []).length) { vals = vals.filter((o) => q.zones.some((z) => z.ines.has(o.m.ine))); filtres.push(tx("a_zona", q.zones.map((z) => nomZona(z.z)).join(", "))); }
     return vals;
   }
   function filaMun(o, k, i, max) {
     return `<li><span class="pq-r-n">${k + 1}</span><button type="button" class="pq-r-nom" data-fitxa="${o.m.ine}">${esc(nomMun(o.m))}<small>${esc(o.m.comarca)}${i.id === "pob" ? "" : ` · ${fmt(o.m.poblacion)} ${tx("habitants")}`}</small></button>${barra(o.v, max)}<span class="pq-r-v">${esc(i.f(o.v))}</span></li>`;
+  }
+  const nomZona = (z) => ((DIC.ZONES || {})[z] || {})[LANG] || z;
+  // Total d'una zona: suma si és un recompte; mitjana ponderada si l'indicador en diu el pes (i.pes: % d'habitatges → habitatges)
+  function totalZona(q, i, a) {
+    if ((q.zones || []).length !== 1 || q.coms.length || q.minPob || q.maxPob) return null;
+    const z = q.zones[0], ms = D.municipios.filter((m) => z.ines.has(m.ine));
+    const f = valFn(i, a), vs = ms.map((m) => ({ m, v: f(m) })).filter((o) => num(o.v));
+    if (!vs.length) return null;
+    if (esRecompte(i)) return { v: vs.reduce((t, o) => t + o.v, 0), n: vs.length, de: ms.length };
+    const P = i.pes && BYID[i.pes] && BYID[i.pes].i;
+    if (!P) return null;
+    const fp = valFn(P, a && SER(P) ? a : null);
+    let sv = 0, sp = 0;
+    vs.forEach((o) => { const p = fp(o.m); if (num(p) && p > 0) { sv += o.v * p; sp += p; } });
+    return sp ? { v: sv / sp, n: vs.length, de: ms.length, pes: P } : null;
   }
   function respRanquing(q, i) {
     const a = clauAny(i, q.any);
@@ -1121,6 +1145,16 @@
     if (!top.length) return cap(sobre, nomCurt(i)) + `<p class="pq-frase">${tx("cap_rank")}</p>` + botons(i);
     const max = Math.max(...top.map((o) => Math.abs(o.v))) || 1;
     const r = a ? {} : refs(i);
+    const tz = totalZona(q, i, a);
+    if (tz) {
+      const nz = esc(nomZona(q.zones[0].z));
+      return cap(`${nz}${periode(i, a) ? " · " + esc(periode(i, a)) : ""}`, nomCurt(i)) +
+        `<p class="pq-valor"><span class="pq-num">${esc(i.f(tz.v))}</span><span class="pq-unitat">${esc(nomLlarg(i))} · ${tx("zona_conjunt", nz, tz.n)}</span></p>` +
+        (tz.pes ? frasesVs(i, tz.v, a ? {} : { gi: r.gi }, "La " + nz) : "") +
+        (tz.pes ? `<p class="pq-sub">${tx("zona_pes", esc(nomLlarg(tz.pes).toLowerCase()))}</p>` : "") +
+        `<p class="pq-frase">${tx("rank_frase", esc(nomMun(top[0].m)), esc(i.f(top[0].v)), asc)}</p>` +
+        `<ol class="pq-ranquing">${top.map((o, k) => filaMun(o, k, i, max)).join("")}</ol>` + refsHtml(i, r) + peuFont(i) + botons(i);
+    }
     return cap(sobre, nomCurt(i)) +
       `<p class="pq-frase">${tx("rank_frase", esc(nomMun(top[0].m)), esc(i.f(top[0].v)), asc)} <span class="pq-sub">${esc(nomLlarg(i))}.</span>${filtres.length ? " " + tx("rank_filtre", filtres.join(", ")) : ""}</p>` +
       `<ol class="pq-ranquing">${top.map((o, k) => filaMun(o, k, i, max)).join("")}</ol>` + (filtres.auto ? `<p class="pq-nota">${tx("rank_min_nota", fmt(MIN_RANK))}</p>` : !q.minPob && !q.maxPob && tot > 60 ? `<p class="pq-nota">${tx("rank_nota")}</p>` : "") +
@@ -1440,7 +1474,7 @@
     if (q.evol && serie(i).length > 1) return { tipus: "evol" };
     if (q.muns.length > 1) return { tipus: "comp" };
     if (q.muns.length === 1) return { tipus: "mun" };
-    if (q.dir || q.ranqParaula || q.minPob || q.maxPob || q.coms.length) return { tipus: "rank" };
+    if (q.dir || q.ranqParaula || q.minPob || q.maxPob || q.coms.length || (q.zones || []).length) return { tipus: "rank" };
     if (q.evol) return { tipus: "evol" };
     return { tipus: "prov" };
   }

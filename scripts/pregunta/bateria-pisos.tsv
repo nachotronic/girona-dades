@@ -1,0 +1,19 @@
+# Percentatge de pisos (Cadastre per districte) i zona «Costa Brava» (22 municipis amb costa)
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+% de pisos en los municipios de la costa brava	cad_inm_vcol		rank
+Sabes decirme el % de pisos en los municipios de la costa brava?	cad_inm_vcol		rank
+porcentaje de pisos en Blanes	cad_inm_vcol	Blanes	mun
+% de pisos en Girona	cad_inm_vcol	Girona	mun
+percentatge de pisos a Roses	cad_inm_vcol	Roses	mun
+porcentaje de casas en la costa brava	cad_inm_vuni		rank
+percentatge de cases als municipis de costa	cad_inm_vuni		rank
+pisos o casas en Begur	cad_inm_vcol	Begur	mun
+donde hay mas pisos que casas	cad_inm_vcol		rank|prov
+porcentaje de pisos en la provincia	cad_inm_vcol		prov
+porcentaje de pisos turisticos en Blanes	hut|tur_vte_pct	Blanes	mun
+pisos turisticos en la costa brava	hut|tur_vte_pct		rank
+renta en la costa brava	renta|renda|rdm|irpf_rbm|rfdb		rank
+tasa de paro en los pueblos de costa	xt_taxa|taxa_atur|atur|cj_atur		rank
+precio del alquiler en la Costa Brava	lloguer|av_alq		rank
+poblacion de la costa brava	pob		rank
+cuanto cuesta la basura en Palafrugell	xm_ces_res	Palafrugell	mun
