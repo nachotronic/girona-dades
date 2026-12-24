@@ -1463,6 +1463,8 @@
       const ids = new Set([...q.inds, i].filter(Boolean).map((x) => x.id));
       if (tipus === "tema" && q.tema) window.mapaApi.IND.forEach((x) => { if (x.tema === q.tema) ids.add(x.id); });
       if (tipus === "comp" && !i) ["pob", "renda", "lloguer", "cj_atur"].forEach((x) => ids.add(x));
+      // Broma: la dada real que l'acompanya (sense baixar-la, la resposta sortia sense dada)
+      if (tipus === "broma" && q.broma) q.broma.b.ids.forEach((x) => ids.add(x));
       // Un sol municipi: també les dades semblants, per si la triada no en té
       if (tipus === "mun" && i && !forcat) q.cands.slice(1, 6).forEach((c) => ids.add(c.x.i.id));
       await Promise.all([...[...ids].map((x) => window.mapaApi.carrega(x)), ...q.muns.map((m) => window.carregaMun(m.ine))]);
@@ -1679,7 +1681,10 @@
       let inds = q.inds.map((i) => i.id);
       if (p.tipus === "elec") inds = q.blocs.length ? q.blocs.map((b) => "el_" + b.toLowerCase().replace("ç", "c").replace("í", "i")) : / (participacion|participacio|abstencion|abstencio) /.test(" " + q.tk.join(" ") + " ") ? ["el_part"] : ["el_guany"];
       if (p.tipus === "graf") inds = ["graf:" + q.grafs[0].g.id];
-      if (p.tipus === "broma") { const b = triaBroma(q); inds = b.i ? [b.i.id] : []; }
+      if (p.tipus === "broma") {
+        if (D.lazy) await Promise.all([...q.broma.b.ids.map((x) => window.mapaApi.carrega(x)), ...q.muns.map((m) => window.carregaMun(m.ine))]);
+        const b = triaBroma(q); inds = b.i ? [b.i.id] : [];
+      }
       return { tipus: p.tipus, inds, muns: q.muns.map((m) => m.nom) };
     },
     suggeriments: (s) => (prepara() ? suggeriments(s).s : []),

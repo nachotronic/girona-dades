@@ -16,5 +16,8 @@ const A=__dirname, WEB=path.join(A,'..','..','web'), B=path.join(A,'build');
   await p.setViewportSize({width:1200,height:630});
   await p.goto('file://'+path.join(A,'og.html')); await p.waitForTimeout(400);
   await p.screenshot({path:path.join(WEB,'og.png')});
+  // España en cifras: la Action de Espana-datos la copia como og.png
+  await p.goto('file://'+path.join(A,'og-espana.html')); await p.waitForTimeout(400);
+  await p.screenshot({path:path.join(WEB,'territoris','og-espana.png')});
   await b.close(); console.log('ok');
 })();

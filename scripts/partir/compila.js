@@ -1,4 +1,4 @@
-/* Parte los datos de la web en trozos que se cargan cuando hacen falta (web de España).
+/* Parte los datos de la web en trozos que se cargan cuando hacen falta (webs de Girona y de España).
  *
  * Abre la web ya construida (web/datos con todos los municipios) en un navegador sin ventana,
  * evalúa cada indicador del mapa para todos los municipios y años, y escribe:
@@ -78,6 +78,15 @@ function servidor() {
       }
       if (!fets.length && !u) continue;
       ind[i.id] = u ? { a: fets, v: cols, u } : { a: fets, v: cols };
+      // Valores de texto (categorías) que cambian con el idioma: se guardan también en el otro idioma (l)
+      if ([...cols, u || []].some((c) => c.some((x) => typeof x === "string"))) {
+        const L0 = LANG;
+        LANG = L0 === "ca" ? "es" : "ca";
+        const ev = (f) => M.map((m) => { let v = null; try { v = net(f(m)); } catch (e) {} return v; });
+        const alt = { v: fets.map((a) => ev((m) => i.t(m, a))), ...(u ? { u: ev((m) => i.v(m)) } : {}) };
+        LANG = L0;
+        if (JSON.stringify(alt.v) !== JSON.stringify(cols) || (u && JSON.stringify(alt.u) !== JSON.stringify(u))) ind[i.id].l = { [L0 === "ca" ? "es" : "ca"]: alt, [L0]: null };
+      }
       anys[i.id] = fets;
     }
     // Lo que la web normal esconde (sin datos en alguna provincia, etc.), para esconder lo mismo
@@ -148,7 +157,7 @@ function servidor() {
     fs.rmSync(gsF); fs.rmSync(sjF);
     log(`secciones partidas en ${secp.length} provincias`);
   } else if (fs.existsSync(secD)) secp = fs.readdirSync(secD).filter((f) => f.endsWith(".geojson")).map((f) => f.slice(0, 2)).sort();
-  D.lazy = { anys: r.anys, buit: r.buit, vp: r.vp, mm, fitxer: Object.fromEntries(Object.keys(r.ind).map((id) => [id, id.replace(/[^\w-]/g, "_")])), ...(secp ? { secp } : {}) };
+  D.lazy = { anys: r.anys, buit: r.buit, buit_tots: true, vp: r.vp, mm, fitxer: Object.fromEntries(Object.keys(r.ind).map((id) => [id, id.replace(/[^\w-]/g, "_")])), ...(secp ? { secp } : {}) };
   fs.writeFileSync(path.join(DATOS, "municipios.json"), JSON.stringify(D));
   if (cj) {
     cj.mun = Object.fromEntries(Object.entries(cj.mun || {}).map(([k, o]) => [k, sub(o, CJ_CORE)]).filter(([, o]) => o));
