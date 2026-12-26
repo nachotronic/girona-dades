@@ -27,7 +27,7 @@ peso del turismo extranjero en Roses	tur_mov_ext_p	Roses	mun
 noches de camping en Torroella de Montgrí	tur_pern_camp_h	Torroella de Montgrí	mun
 ocupación de los campings en Sant Pere Pescador	tur_ocup_camp	Sant Pere Pescador	mun
 hoteles mes a mes en la provincia	graf:al_anys		graf
-campings de la Costa Brava	graf:al_anys		graf
+campings de la Costa Brava	graf:al_anys|tur_pl_camp_h|tur_pl_camp		graf|rank
 ocupación hotelera en Lloret de Mar	tur_ocup	Lloret de Mar	mun
 turistas extranjeros en La Jonquera	tur_mov_rec	Jonquera, la	mun
 turistes estrangers a Figueres	tur_mov_rec	Figueres	mun

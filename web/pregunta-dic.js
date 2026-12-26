@@ -444,6 +444,7 @@ window.PREGUNTA_DIC = {
     cad_pis_n: "numero de piscinas, nombre de piscines, total de piscinas, piscinas catastro, piscines cadastre",
     cad_pis_c: "piscinas cubiertas, piscines cobertes, piscina cubierta, piscina coberta, piscinas climatizadas, piscines climatitzades",
     cad_inm_viv: "viviendas por distrito, habitatges per districte, numero de viviendas catastro, nombre d habitatges cadastre",
+    cad_inm_vcol: "porcentaje de pisos, percentatge de pisos, proporcion de pisos, proporcio de pisos, cuota de pisos, viviendas en pisos, habitatges en pisos, viviendas en edificios de pisos, habitatges en edificis de pisos, edificios de pisos, edificis de pisos, viviendas colectivas, habitatges col lectius, vivienda colectiva, habitatge col lectiu, viviendas plurifamiliares, habitatges plurifamiliars, bloques de pisos, blocs de pisos, pisos o casas, pisos o cases, pisos y casas, pisos i cases, pisos frente a casas, pisos respecte a cases, cuantos son pisos, quants son pisos, mas pisos que casas, mes pisos que cases",
     cad_inm_vuni: "porcentaje de casas, percentatge de cases, viviendas unifamiliares, habitatges unifamiliars, chalets, xalets, proporcion de casas",
     cad_inm_apa: "aparcamientos por vivienda, aparcaments per habitatge, garajes por vivienda, garatges per habitatge, plazas de garaje catastro",
     cad_inm_com: "locales por vivienda, locals per habitatge, locales comerciales por distrito, bajos comerciales",
@@ -917,6 +918,15 @@ window.PREGUNTA_DIC = {
     "Alt Empordà": "alto ampurdan|alt emporda|alto emporda", "Baix Empordà": "bajo ampurdan|baix emporda|bajo emporda", "Gironès": "girones",
     "Ripollès": "ripolles", "Cerdanya": "cerdana|cerdanya|baixa cerdanya", "Garrotxa": "garrocha|garrotxa|la garrotxa",
     "Pla de l'Estany": "pla de l estany|pla de estany|plana del lago", "Selva": "la selva|comarca de la selva", "Osona": "osona",
+  },
+  // Zones de més d'una comarca: llista de municipis (codi INE). Filtren els rànquings i, si l'indicador ho permet, en donen el total
+  ZONES: {
+    "Costa Brava": {
+      ca: "Costa Brava", es: "Costa Brava",
+      alies: "costa brava|la costa brava|costa gironina|costa de girona|costa de gerona|litoral gironi|litoral de girona|municipios costeros|municipis costaners|municipios de costa|municipis de costa|municipios con costa|municipis amb costa|municipios con mar|municipis amb mar|pueblos de costa|pobles de costa|pueblos costeros|pobles costaners|pueblos de la costa|pobles de la costa|municipios de la costa|municipis de la costa|poblaciones costeras|poblacions costaneres|municipios del litoral|municipis del litoral",
+      // Els 22 municipis amb costa, de Portbou a Blanes
+      ines: ["17138", "17054", "17092", "17140", "17032", "17152", "17047", "17178", "17062", "17199", "17124", "17013", "17117", "17110", "17118", "17034", "17048", "17160", "17181", "17202", "17095", "17023"],
+    },
   },
   // Llocs de fora de la província pels quals es pregunta sovint
   // Si un indicador queda buit al web d'un territori (fonts només de Girona), les seves frases passen a aquest altre
