@@ -1499,6 +1499,8 @@
       if (tipus === "comp" && !i) ["pob", "renda", "lloguer", "cj_atur"].forEach((x) => ids.add(x));
       // Broma: la dada real que l'acompanya (sense baixar-la, la resposta sortia sense dada)
       if (tipus === "broma" && q.broma) q.broma.b.ids.forEach((x) => ids.add(x));
+      // Total d'una zona amb mitjana ponderada: també cal el pes (habitatges)
+      if ((q.zones || []).length) [...q.inds, i].filter(Boolean).forEach((x) => { if (x.pes) ids.add(x.pes); });
       // Un sol municipi: també les dades semblants, per si la triada no en té
       if (tipus === "mun" && i && !forcat) q.cands.slice(1, 6).forEach((c) => ids.add(c.x.i.id));
       await Promise.all([...[...ids].map((x) => window.mapaApi.carrega(x)), ...q.muns.map((m) => window.carregaMun(m.ine))]);
