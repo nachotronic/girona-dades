@@ -1999,9 +1999,14 @@
 
   // Cortes por cuantiles, redondeados a una cifra "limpia" para que la leyenda se lea bien
   function quantils(valors) {
-    const v = valors.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
-    if (v.length < 2) return [];
-    const k = RAMPA_CLAR.length;
+    const v0 = valors.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
+    if (v0.length < 2) return [];
+    // Muchos municipios con el valor mínimo (casi siempre 0: sin puntos de recarga, sin incendios…): el mínimo va aparte,
+    // en el color más claro, y los cortes se calculan con el resto; si no, la escala se queda en dos colores
+    const nMin = v0.filter((x) => x === v0[0]).length;
+    const apart = nMin > v0.length / 3 && v0.length - nMin >= 10;
+    const v = apart ? v0.filter((x) => x > v0[0]) : v0;
+    const k = RAMPA_CLAR.length - (apart ? 1 : 0);
     const crus = Array.from({ length: k - 1 }, (_, i) => v[Math.floor(((i + 1) / k) * (v.length - 1))]);
     // Paso de redondeo según la dispersión de los cortes (no del rango, que distorsionan los extremos)
     const rang = crus[crus.length - 1] - crus[0] || v[v.length - 1] - v[0];
@@ -2011,6 +2016,7 @@
       const q = +(Math.round(crus[i - 1] / pas) * pas).toPrecision(12);
       if (q > v[0] && q <= v[v.length - 1] && !res.includes(q)) res.push(q);
     }
+    if (apart) res.unshift(v[0]);
     return res;
   }
   const colorClasse = (c, n) => rampa()[Math.round((c * (rampa().length - 1)) / Math.max(1, n - 1))];

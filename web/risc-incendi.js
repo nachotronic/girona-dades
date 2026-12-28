@@ -51,6 +51,26 @@
       tip: (a, m, h) => `<b>${m}</b> · ${a}<br>${h} ha quemadas`,
     },
   };
+  // España: perímetros del EFFIS (satélite) desde 2016, sin mapa de peligro ni edificios
+  const ESP_RI = window.TERR && TERR.id === "esp";
+  if (ESP_RI) {
+    Object.assign(TX.ca, {
+      s_tit: "Incendis forestals: què ha cremat",
+      s_sub: (p) => `Zones cremades del ${p.replace("-", " al ")} vistes pel satèl·lit (EFFIS, Copernicus), sobretot incendis d'unes 30 hectàrees o més. Al mapa, el tema «Emergències» ho baixa a cada municipi i secció censal, i amb la superfície cremada dibuixa els perímetres.`,
+      x_crem: "Superfície cremada des del 2016", xn_crem: (p, a, h) => `d'Espanya ha cremat almenys un cop; el pitjor any, el ${a}, amb ${h} ha`,
+      k_crem: "Terme cremat des del 2016", cap: "No hi consta cap incendi gran des del 2016.",
+      sub: (p) => `Què ha cremat des del ${p.split("-")[0]} (incendis d'unes 30 hectàrees o més vistos pel satèl·lit).`,
+      font: "Font: EFFIS (Copernicus, Comissió Europea), zones cremades vistes pel satèl·lit MODIS des del 2016.",
+    });
+    Object.assign(TX.es, {
+      s_tit: "Incendios forestales: qué ha ardido",
+      s_sub: (p) => `Zonas quemadas de ${p.replace("-", " a ")} vistas por satélite (EFFIS, Copernicus), sobre todo incendios de unas 30 hectáreas o más. En el mapa, el tema «Emergencias» lo baja a cada municipio y sección censal, y con la superficie quemada dibuja los perímetros.`,
+      x_crem: "Superficie quemada desde 2016", xn_crem: (p, a, h) => `de España ha ardido al menos una vez; el peor año, ${a}, con ${h} ha`,
+      k_crem: "Término quemado desde 2016", cap: "No consta ningún incendio grande desde 2016.",
+      sub: (p) => `Qué ha ardido desde ${p.split("-")[0]} (incendios de unas 30 hectáreas o más vistos por satélite).`,
+      font: "Fuente: EFFIS (Copernicus, Comisión Europea), zonas quemadas vistas por el satélite MODIS desde 2016.",
+    });
+  }
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   const ref = (k) => { const r = D.ref && D.ref["inc_" + k]; return r ? r.gi : null; };
   const pc = (v) => (v == null ? "–" : pct(v, v < 1 && v > 0 ? 2 : v < 10 ? 1 : 0));
@@ -150,6 +170,13 @@
     h_inc_perill_cl: (p, ha) => `El <b>${p}</b> del bosque de la provincia está en las clases de más peligro de incendio (7 a 10 de 10): ${ha} hectáreas. La escala es relativa.`,
     font_ri: "Fuente: Departament d'Agricultura (perímetros de los incendios, Agents Rurals; mapa de peligro básico 2024) y Catastro",
   };
+  if (window.TERR && TERR.id === "esp") {
+    ca.font_ri = "Font: EFFIS (Copernicus, Comissió Europea)"; es.font_ri = "Fuente: EFFIS (Copernicus, Comisión Europea)";
+    ca.inc_grans = ["Els incendis més grans", "Hectàrees cremades (municipi que dona l'EFFIS i any)"];
+    es.inc_grans = ["Los incendios más grandes", "Hectáreas quemadas (municipio que da el EFFIS y año)"];
+    ca.h_inc_grans = (m, a, h) => `L'incendi més gran va ser el de ${m}, el ${a}: <b>${h} hectàrees</b> cremades.`;
+    es.h_inc_grans = (m, a, h) => `El incendio más grande fue el de ${m}, en ${a}: <b>${h} hectáreas</b> quemadas.`;
+  }
   window.PG.textos(ca, es);
   window.PG.grup((g, c) => (c && c.startsWith("inc_cl:") ? (LANG === "ca" ? "Classe " : "Clase ") + c.slice(7) : null));
   const T = () => (LANG === "es" ? es : ca);
