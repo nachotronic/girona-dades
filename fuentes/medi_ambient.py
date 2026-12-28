@@ -149,6 +149,14 @@ MAGNITUDS = {1: "SO2", 6: "CO", 8: "NO2", 9: "PM2.5", 10: "PM10", 14: "O3"}
 TIPUS_ES = {"TRAFICO": "traffic", "FONDO": "background", "INDUSTRIAL": "industrial"}
 
 
+def _titol(s: pd.Series) -> pd.Series:
+    """«AVENIDA JUAN XXIII» -> «Avenida Juan XXIII»; artículos y preposiciones en minúscula."""
+    t = s.astype(str).str.strip().str.title()
+    t = t.str.replace(r"\b([IVXivx]{1,5})\b", lambda m: m.group(1).upper(), regex=True)
+    t = t.str.replace(r"(?<=\s)(De|Del|La|Las|Los|El|Y|I|En|A|D'|L')(?=\s|$)", lambda m: m.group(1).lower(), regex=True)
+    return t
+
+
 def _aire_miteco(d) -> str:
     """Toda España: datos oficiales de calidad del aire del MITECO, año a año (horarios y, para partículas, diarios)."""
     import datetime as dt
@@ -242,8 +250,8 @@ def _aire_miteco(d) -> str:
            .agg(d0=("d0", "min"), d1=("d1", "max"), contaminants=("contaminants", lambda s: " ".join(sorted(set(" ".join(s).split())))))
            .reset_index())
     est = fet.merge(meta, on="codi_eoi", how="left")
-    est = pd.DataFrame({"codi_eoi": est["codi_eoi"], "nom": est["NOMBRE"].astype(str).str.strip().str.title(),
-                        "municipi": est["N_MUNICIPIO"].astype(str).str.strip().str.title(), "ine": est["codi_eoi"].str[:5],
+    est = pd.DataFrame({"codi_eoi": est["codi_eoi"], "nom": _titol(est["NOMBRE"]),
+                        "municipi": _titol(est["N_MUNICIPIO"]), "ine": est["codi_eoi"].str[:5],
                         "tipus": est["TIPO_ESTACION"].astype(str).str.strip().str.upper().map(TIPUS_ES),
                         "area": est["TIPO_AREA"].astype(str).str.strip().str.lower(), "lat": _num(est["LATITUD_G"]), "lon": _num(est["LONGITUD_G"]),
                         "d0": est["d0"].dt.date, "d1": est["d1"].dt.date, "contaminants": est["contaminants"], "xarxa": est["N_RED"]})

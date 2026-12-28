@@ -273,7 +273,7 @@ def _aire():
         else:
             tipus = {"traffic": "trànsit", "background": "fons", "industrial": "industrial"}.get(str(e["tipus"]), str(e["tipus"]))
             munis = f"Estació de {tipus} · {e['municipi']} · dades del {any_}"
-        feats.append({"type": "Feature", "geometry": _cercle(float(e["lon"]), float(e["lat"]), 2.6),
+        feats.append({"type": "Feature", "geometry": _cercle(float(e["lon"]), float(e["lat"]), 5 if ESPANA else 2.6),
                       "properties": {"id": e["codi_eoi"], "nom": str(e["nom"]), "munis": munis}})
     # Serie anual por estación para el gráfico
     noms = {c: str(n) for c, n in zip(est["codi_eoi"], est["nom"])}
@@ -284,10 +284,10 @@ def _aire():
         top = x.groupby("codi_eoi")["any"].agg(["max", "count"]).sort_values(["max", "count"], ascending=False)
         top = [c for c in top.index if top.loc[c, "max"] >= any_ - 1][:3]
         if ESPANA:
-            # Con 600 estaciones: las tres con el valor más alto el último año (y al menos 4 años de serie)
+            # Con 600 estaciones: las tres con el valor más alto el último año (con la serie entera, hasta 4 años)
             v = "dies120" if cont == "O3" else "mitjana"
             ok = x.groupby("codi_eoi")["any"].count()
-            u = x[(x["any"] == any_) & x["codi_eoi"].isin(ok[ok >= 4].index)].sort_values(v, ascending=False)
+            u = x[(x["any"] == any_) & x["codi_eoi"].isin(ok[ok >= min(4, x["any"].nunique())].index)].sort_values(v, ascending=False)
             top = list(u["codi_eoi"].head(3))
         if not top:
             continue

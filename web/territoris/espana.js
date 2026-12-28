@@ -22,6 +22,13 @@ window.TERR = {
   amaga: [".sec-xifres", "#s-tre", "#s-tur", "#s-mob", "#s-salut", "#s-dp", "#s-soc", "#proposa"],
   t: {
     ca: {
+      h_ene: "Cotxe elèctric i fibra",
+      lead_ene: "On es pot carregar un cotxe elèctric i quantes cases tenen fibra i 5G. Al mapa, el tema «Energia» ho baixa a cada municipi.",
+      h_amb: "L'aire i els incendis",
+      lead_amb: "Com és l'aire que es respira a les estacions de mesura i quant bosc ha cremat des del 2016 a cada municipi. Al mapa, el tema «Medi ambient» ho baixa a cada estació, i «Emergències», a cada municipi i secció censal.",
+      f_ri_per: "zones cremades vistes per satèl·lit des del 2016 (EFFIS, Copernicus)",
+      f_amb_aire: "qualitat de l'aire de totes les estacions de mesura",
+      f_ene_rec: "estacions de recàrrega per a vehicles elèctrics (Punt d'Accés Nacional de la DGT)",
       f_urbans: "indicadors anuals dels municipis de més de 20.000 habitants, des del 2010",
       marca: "Espanya en xifres",
       nivell_com: "Províncies", area_com: "Província",
@@ -53,6 +60,13 @@ window.TERR = {
       lead_not: "Quantes herències, testaments, donacions, poders, hipoteques i societats noves passen per les notaries de cada província. El Notariat només dona aquestes dades per província.",
     },
     es: {
+      h_ene: "Coche eléctrico y fibra",
+      lead_ene: "Dónde se puede cargar un coche eléctrico y cuántas casas tienen fibra y 5G. En el mapa, el tema «Energía» lo baja a cada municipio.",
+      h_amb: "El aire y los incendios",
+      lead_amb: "Cómo es el aire que se respira en las estaciones de medición y cuánto monte ha ardido desde 2016 en cada municipio. En el mapa, el tema «Medio ambiente» lo baja a cada estación y «Emergencias», a cada municipio y sección censal.",
+      f_ri_per: "zonas quemadas vistas por satélite desde 2016 (EFFIS, Copernicus)",
+      f_amb_aire: "calidad del aire de todas las estaciones de medición",
+      f_ene_rec: "estaciones de recarga para vehículos eléctricos (Punto de Acceso Nacional de la DGT)",
       f_urbans: "indicadores anuales de los municipios de más de 20.000 habitantes, desde 2010",
       marca: "España en cifras",
       nivell_com: "Provincias", area_com: "Provincia",
