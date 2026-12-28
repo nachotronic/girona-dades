@@ -4,6 +4,8 @@ Los precios de las gasolineras van aparte, en fuentes/carburants.py, porque se d
 
 - j6ii-t3w2  certificados de eficiencia energética de edificios (ICAEN), con coordenadas UTM -> sección censal
 - tb2m-m33b  estaciones de recarga para vehículo eléctrico (Generalitat)
+- España: puntos de recarga del Punto de Acceso Nacional de la DGT (DATEX II, los que los operadores
+  comunican al Ministerio para la Transición Ecológica; se actualiza cada día) -> municipio por coordenadas
 - Ministerio para la Transformación Digital, cobertura de banda ancha por municipio (Excel anual, 2013-)
 
 Escribe en data/processed/energia/.
@@ -68,6 +70,67 @@ def _recarrega(d) -> str:
     return f"recarga: {len(r)} puntos"
 
 
+NAP_RECARGA = "https://nap.dgt.es/datex2/v3/miterd/EnergyInfrastructureTablePublication/electrolineras.xml"
+
+
+def _recarrega_nap(d) -> str:
+    """Estaciones de recarga de toda España (DGT/MITECO): una fila por ubicación, con su potencia máxima y sus puntos de carga."""
+    import xml.etree.ElementTree as ET
+
+    x = descargar(NAP_RECARGA, RAW / "energia" / "electrolineras.xml", timeout=900)
+    loc = lambda t: t.rsplit("}", 1)[-1]  # noqa: E731
+    files = []
+    for _, el in ET.iterparse(x, events=("end",)):
+        if loc(el.tag) != "energyInfrastructureSite":
+            continue
+        o = {"id": el.get("id"), "nom": None, "operador": None, "municipi": None, "provincia": None, "lat": None, "lon": None,
+             "kw": None, "punts": 0, "tipus": None}
+        for c in el.iter():
+            t = loc(c.tag)
+            if t == "name" and o["nom"] is None:
+                v = c.find(".//{*}value")
+                o["nom"] = v.text.strip() if v is not None and v.text else None
+            elif t == "value" and c.text:
+                tx = c.text.strip()
+                if tx.startswith("Municipio:"):
+                    o["municipi"] = tx[10:].strip()
+                elif tx.startswith("Provincia:"):
+                    o["provincia"] = tx[10:].strip()
+            elif t == "latitude":
+                o["lat"] = c.text
+            elif t == "longitude":
+                o["lon"] = c.text
+            elif t == "typeOfSite":
+                o["tipus"] = c.text
+            elif t == "refillPoint":
+                o["punts"] += 1
+            elif t == "maxPowerAtSocket" and c.text:
+                try:
+                    o["kw"] = max(o["kw"] or 0, float(c.text) / 1000)
+                except ValueError:
+                    pass
+        op = el.find("./{*}operator//{*}value")
+        o["operador"] = op.text.strip() if op is not None and op.text else None
+        files.append(o)
+        el.clear()
+    r = pd.DataFrame(files)
+    if not len(r):
+        raise RuntimeError("el fichero de la DGT no trae ninguna estación")
+    r["lat"], r["lon"] = pd.to_numeric(r["lat"], errors="coerce"), pd.to_numeric(r["lon"], errors="coerce")
+    import geopandas as gpd
+    mun = gpd.read_file(PROC / "geo" / "municipis.geojson")[["ine", "geometry"]].to_crs(4326)
+    ok = r["lat"].between(27, 44.5) & r["lon"].between(-19, 5)
+    pts = gpd.GeoDataFrame(r[ok], geometry=gpd.points_from_xy(r.loc[ok, "lon"], r.loc[ok, "lat"]), crs=4326)
+    j = gpd.sjoin(pts, mun, predicate="within", how="left")
+    j = j[~j.index.duplicated()]
+    r["ine"] = None
+    r.loc[j.index, "ine"] = j["ine"].astype(str).str.zfill(5).where(j["ine"].notna()).to_numpy()
+    r["kw"] = r["kw"].round(1)
+    r.to_csv(d / "recarrega.csv", index=False)
+    return (f"recarga (DGT): {len(r)} estaciones, {int(r['punts'].sum())} puntos de carga, {r['ine'].notna().mean():.1%} con municipio, "
+            f"{int((r['kw'] >= 50).sum())} de 50 kW o más")
+
+
 def _cobertura(d) -> str:
     """Cobertura de banda ancha por municipio, en formato largo: ine, fitxer, base (llars/habitatges), tecnologia, data, pct."""
     html = get(COB_PAGINA).text
@@ -128,8 +191,8 @@ def _cobertura(d) -> str:
 def ejecutar() -> str:
     d = carpeta("energia")
     lineas = []
-    # Certificados y puntos de recarga son de la Generalitat: en la web de España solo saldría Cataluña
-    for f in ((_cobertura,) if ESPANA else (_certificats, _recarrega, _cobertura)):
+    # Los certificados son de la Generalitat; en España, los puntos de recarga salen de la DGT
+    for f in ((_recarrega_nap, _cobertura) if ESPANA else (_certificats, _recarrega, _cobertura)):
         try:
             lineas.append(f(d))
         except Exception as e:  # noqa: BLE001

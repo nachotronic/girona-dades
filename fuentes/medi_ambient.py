@@ -9,6 +9,10 @@ Dades obertes de la Generalitat (Socrata, analisi.transparenciacatalunya.cat):
 - 2gws-ubmt  consumo de agua por comarca (anual)
 - 83qv-sib8  playas de Cataluña por municipio
 
+España (AMBITO=todas): calidad del aire del Ministerio para la Transición Ecológica, datos oficiales de cada
+año (todas las redes de las comunidades y ayuntamientos): ficheros horarios y diarios por estación y metadatos de
+las estaciones (Metainformacion*.xlsx). Mismo formato de salida que la XVPCA.
+
 MITECO (cartografía, se cruza con los términos municipales):
 - zonas vulnerables por contaminación de nitratos de origen agrario (se toma el último fichero publicado)
 - Red Natura 2000 y espacios naturales protegidos (ENP)
@@ -24,7 +28,7 @@ import zipfile
 
 import pandas as pd
 
-from .ambito import AMBITO, socrata_prefijos
+from .ambito import AMBITO, ESPANA, socrata_prefijos
 from .comun import PROC, RAW, carpeta, descargar, get
 
 DOMINIO = "https://analisi.transparenciacatalunya.cat"
@@ -136,6 +140,121 @@ def _aire(d) -> str:
     pd.concat(mens, ignore_index=True).to_csv(d / "aire_mensual.csv", index=False)
     actives = est[est["d1"] >= (pd.Timestamp.today() - pd.Timedelta(days=60)).date()]
     return f"aire: {len(est)} estaciones ({len(actives)} activas), {len(an)} filas anuales, hasta {ult.date() if ult is not None else '-'}"
+
+
+MITECO_AIRE = "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/atmosfera-y-calidad-del-aire/evaluacion-y-datos-de-calidad-del-aire/datos/datos-oficiales-{}.html"
+MITECO_ANY0 = 2019
+# Códigos de magnitud del Ministerio
+MAGNITUDS = {1: "SO2", 6: "CO", 8: "NO2", 9: "PM2.5", 10: "PM10", 14: "O3"}
+TIPUS_ES = {"TRAFICO": "traffic", "FONDO": "background", "INDUSTRIAL": "industrial"}
+
+
+def _aire_miteco(d) -> str:
+    """Toda España: datos oficiales de calidad del aire del MITECO, año a año (horarios y, para partículas, diarios)."""
+    import datetime as dt
+    hores = [f"h{i:02d}" for i in range(1, 25)]
+    files, mens, metas, falten = [], [], [], []
+    ult = None
+    for any_ in range(MITECO_ANY0, dt.date.today().year + 1):
+        try:
+            html = get(MITECO_AIRE.format(any_), timeout=120).text
+        except Exception as e:  # noqa: BLE001
+            falten.append(f"{any_} ({type(e).__name__})")
+            continue
+        enl = [urllib.parse.urljoin("https://www.miteco.gob.es/", h) for h in re.findall(r'href="([^"]+\.(?:zip|xlsx))"', html)]
+        hh = [u for u in enl if re.search(r"(?i)(_HH_|horari)", u)]
+        dd = [u for u in enl if re.search(r"(?i)(_DD_|diari)", u)]
+        mt = [u for u in enl if re.search(r"(?i)metainfo", u)]
+        if not hh:
+            falten.append(f"{any_} (sin fichero horario)")
+            continue
+        if mt:
+            try:
+                x = pd.read_excel(io.BytesIO(get(mt[0], timeout=300).content), sheet_name=None)
+                fu = next((v for k, v in x.items() if re.match(r"(?i)estacion", k)), None)
+                if fu is not None:
+                    fu = fu.assign(any_meta=any_)
+                    metas.append(fu)
+            except Exception as e:  # noqa: BLE001
+                falten.append(f"metadatos {any_} ({type(e).__name__})")
+        trossos = []
+        for url, diari in [(u, False) for u in hh[:1]] + [(u, True) for u in dd[:1]]:
+            z = zipfile.ZipFile(descargar(url, RAW / "medi_ambient" / f"aire_{any_}_{'dd' if diari else 'hh'}.zip", timeout=1800))
+            for nom in z.namelist():
+                if not nom.lower().endswith(".csv"):
+                    continue
+                df = pd.read_csv(z.open(nom), sep=";", dtype=str, encoding="latin-1")
+                df.columns = [c.strip().upper() for c in df.columns]
+                if "MAGNITUD" not in df:
+                    continue
+                df["contaminant"] = _num(df["MAGNITUD"]).map(MAGNITUDS)
+                df = df[df["contaminant"].notna()]
+                if diari:
+                    df = df[df["contaminant"].isin(["PM10", "PM2.5"])]
+                if not len(df):
+                    continue
+                df["codi_eoi"] = (df["PROVINCIA"].str.zfill(2) + df["MUNICIPIO"].str.zfill(3) + df["ESTACION"].str.zfill(3))
+                if diari:
+                    # Un valor por día: se repite en las 24 horas para usar el mismo cálculo
+                    dies = [c for c in df.columns if re.fullmatch(r"D\d\d", c)]
+                    llarg = df.melt(id_vars=["codi_eoi", "contaminant", "ANNO", "MES"], value_vars=dies, var_name="dia", value_name="v")
+                    llarg["v"] = _num(llarg["v"])
+                    llarg = llarg.dropna(subset=["v"])
+                    llarg["data"] = pd.to_datetime(dict(year=_num(llarg["ANNO"]), month=_num(llarg["MES"]), day=_num(llarg["dia"].str[1:])), errors="coerce")
+                    for h in hores:
+                        llarg[h] = llarg["v"]
+                    t = llarg[["codi_eoi", "contaminant", "data"] + hores].assign(_diari=1)
+                else:
+                    hc = [c for c in df.columns if re.fullmatch(r"H\d\d", c)]
+                    t = df[["codi_eoi", "contaminant"]].copy()
+                    t["data"] = pd.to_datetime(dict(year=_num(df["ANNO"]), month=_num(df["MES"]), day=_num(df["DIA"])), errors="coerce")
+                    for c in hc:
+                        t[c.lower()] = _num(df[c])
+                    t["_diari"] = 0
+                trossos.append(t.dropna(subset=["data"]))
+        if not trossos:
+            falten.append(f"{any_} (ficheros vacíos)")
+            continue
+        df = pd.concat(trossos, ignore_index=True)
+        # Una estación puede medir lo mismo con dos técnicas: primero el automático horario, después la que tenga más datos
+        df["_n"] = df[hores].notna().sum(axis=1)
+        df = df.sort_values(["_diari", "_n"], ascending=[False, True]).drop_duplicates(["codi_eoi", "data", "contaminant"], keep="last")
+        # Partículas: el gravimétrico diario solo si la estación no tiene horario de ese contaminante
+        auto = set(map(tuple, df.loc[df["_diari"] == 0, ["codi_eoi", "contaminant"]].drop_duplicates().to_numpy()))
+        df = df[(df["_diari"] == 0) | ~pd.Series(list(zip(df["codi_eoi"], df["contaminant"])), index=df.index).isin(auto)]
+        df["any"] = df["data"].dt.year
+        df = df.drop(columns=["_n", "_diari"])
+        f, m = _aire_any(df, hores)
+        files += f
+        mens.append(m)
+        ult = df["data"].max() if ult is None else max(ult, df["data"].max())
+        metas.append(df.groupby("codi_eoi").agg(d0=("data", "min"), d1=("data", "max"),
+                                                 contaminants=("contaminant", lambda s: " ".join(sorted(set(s))))).reset_index())
+    if not files:
+        raise RuntimeError(f"sin datos de calidad del aire; {falten}")
+    # Estaciones: metadatos del Ministerio (el último año que sale cada una) + fechas y contaminantes medidos
+    xl = [m for m in metas if "COD_LOCAL" in m.columns]
+    dades = [m for m in metas if "COD_LOCAL" not in m.columns]
+    meta = pd.concat(xl, ignore_index=True)
+    meta["codi_eoi"] = meta["COD_LOCAL"].astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(8)
+    meta = meta.sort_values("any_meta").drop_duplicates("codi_eoi", keep="last")
+    fet = (pd.concat(dades, ignore_index=True).groupby("codi_eoi")
+           .agg(d0=("d0", "min"), d1=("d1", "max"), contaminants=("contaminants", lambda s: " ".join(sorted(set(" ".join(s).split())))))
+           .reset_index())
+    est = fet.merge(meta, on="codi_eoi", how="left")
+    est = pd.DataFrame({"codi_eoi": est["codi_eoi"], "nom": est["NOMBRE"].astype(str).str.strip().str.title(),
+                        "municipi": est["N_MUNICIPIO"].astype(str).str.strip().str.title(), "ine": est["codi_eoi"].str[:5],
+                        "tipus": est["TIPO_ESTACION"].astype(str).str.strip().str.upper().map(TIPUS_ES),
+                        "area": est["TIPO_AREA"].astype(str).str.strip().str.lower(), "lat": _num(est["LATITUD_G"]), "lon": _num(est["LONGITUD_G"]),
+                        "d0": est["d0"].dt.date, "d1": est["d1"].dt.date, "contaminants": est["contaminants"], "xarxa": est["N_RED"]})
+    est = est.dropna(subset=["lat", "lon"])
+    est.to_csv(d / "aire_estacions.csv", index=False)
+    an = pd.DataFrame(files)
+    an = an[an["codi_eoi"].isin(est["codi_eoi"])]
+    an.to_csv(d / "aire_anual.csv", index=False)
+    pd.concat(mens, ignore_index=True).to_csv(d / "aire_mensual.csv", index=False)
+    return (f"aire (MITECO): {len(est)} estaciones, {len(an)} filas anuales {an['any'].min()}-{an['any'].max()}, "
+            f"hasta {ult.date() if ult is not None else '-'}; sin datos: {falten or 'ninguno'}")
 
 
 # ---------------------------------------------------------------------------
@@ -264,7 +383,8 @@ def _territori(d) -> str:
 def ejecutar() -> str:
     d = carpeta("medi_ambient")
     lineas = []
-    for f in (_aire, _meteo, _aigua, _territori):
+    # En España solo el aire (del Ministerio); el resto son fuentes de la Generalitat
+    for f in ((_aire_miteco,) if ESPANA else (_aire, _meteo, _aigua, _territori)):
         try:
             lineas.append(f(d))
         except Exception as e:  # noqa: BLE001

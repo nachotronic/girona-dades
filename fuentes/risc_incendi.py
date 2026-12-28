@@ -33,7 +33,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .ambito import en_ambito
+from .ambito import ESPANA, en_ambito
 from .comun import PROC, carpeta, get, normaliza
 
 BASES = "https://www.gencat.cat/agricultura/sig/bases/"
@@ -144,6 +144,62 @@ def _perimetres(tmp: Path, mun, sec, d: Path, lineas: list) -> None:
     u["ha_ambit"] = [round(sup.get((a, c), 0), 1) for a, c in zip(u["ambit"], u["codi"])]
     u.to_csv(d / "cremat_unio.csv", index=False)
     lineas.append(f"quemado al menos una vez desde {ANY0}: {u[u.ambit == 'prov'].iloc[0]['ha_unio']:,.0f} ha; "
+                  f"{(u.ambit == 'mun').sum()} municipios y {(u.ambit == 'sec').sum()} secciones con algún incendio")
+
+
+EFFIS = "https://forest-fire.emergency.copernicus.eu/downloads/data.request.form/effis_layer.zip"
+CRS_ES = 3035  # equivalente (áreas) para toda España, Canarias incluida
+
+
+def _perimetres_effis(tmp: Path, d: Path, lineas: list) -> None:
+    """España: áreas quemadas del EFFIS (Copernicus, satélite MODIS a 250 m; incendios de unas 30 ha o más) desde 2016."""
+    import geopandas as gpd
+    from .comun import descargar
+    z = descargar(EFFIS, tmp / "effis_layer.zip", timeout=1800)
+    p = gpd.read_file(f"/vsizip/{z}/effis_layer/modis.ba.poly.shp")
+    p = p[(p["COUNTRY"] == "ES") & p.geometry.notna()].copy()
+    p["any"] = pd.to_numeric(p["FIREDATE"].astype(str).str[:4], errors="coerce")
+    p = p.dropna(subset=["any"])
+    p["any"] = p["any"].astype(int)
+    p["codi"] = p["id"].astype(str)
+    p["data"] = p["FIREDATE"].astype(str).str[:10]
+    p["municipi"] = p["COMMUNE"].astype(str).str.strip()
+    p = p.to_crs(CRS_ES)
+    p["geometry"] = p.geometry.buffer(0)
+    p = gpd.GeoDataFrame(p[["codi", "any", "data", "municipi", "geometry"]], geometry="geometry", crs=CRS_ES)
+    mun = gpd.read_file(PROC / "geo" / "municipis.geojson").to_crs(CRS_ES)[["ine", "geometry"]]
+    sec = gpd.read_file(PROC / "geo" / "seccions.geojson").to_crs(CRS_ES)[["cusec", "ine", "geometry"]]
+    mun["geometry"] = mun.geometry.buffer(0)
+    sec["geometry"] = sec.geometry.buffer(0)
+    p["ha"] = (p.geometry.area / 10_000).round(2)
+    p["ha_gi"] = p["ha"]
+    pa = p[["any", "geometry"]].dissolve(by="any", as_index=False)
+    s = p.copy()
+    s["geometry"] = s.geometry.simplify(120)
+    s = s[~s.geometry.is_empty].to_crs(4326)
+    s["geometry"] = s.geometry.set_precision(1e-4)
+    s.sort_values(["any", "ha"], ascending=[True, False]).to_file(d / "perimetres.geojson", driver="GeoJSON")
+    lineas.append(f"EFFIS: {len(p)} incendios {p['any'].min()}-{p['any'].max()}, {p['ha'].sum():,.0f} ha")
+    files, unio = [], []
+    for ambit, g, codi in (("mun", mun, "ine"), ("sec", sec, "cusec")):
+        x = gpd.overlay(pa, g[[codi, "geometry"]], how="intersection", keep_geom_type=True)
+        x["ha"] = x.geometry.area / 10_000
+        t = x.groupby([codi, "any"])["ha"].sum().reset_index()
+        files += [{"ambit": ambit, "codi": r[codi], "any": int(r["any"]), "ha": round(r["ha"], 2)} for _, r in t.iterrows()]
+        for codi_v, grup in x.groupby(codi):
+            u = grup.geometry.union_all().area / 10_000
+            unio.append({"ambit": ambit, "codi": codi_v, "ha_unio": round(u, 2), "ha_unio_2000": round(u, 2)})
+    files += [{"ambit": "prov", "codi": "es", "any": int(r["any"]), "ha": round(r.geometry.area / 10_000, 2)} for r in pa.itertuples()]
+    tot = mun.geometry.area.sum() / 10_000
+    unio.append({"ambit": "prov", "codi": "es", "ha_unio": round(pa.geometry.union_all().area / 10_000, 2),
+                 "ha_unio_2000": round(pa.geometry.union_all().area / 10_000, 2)})
+    pd.DataFrame(files).to_csv(d / "cremat.csv", index=False)
+    u = pd.DataFrame(unio)
+    sup = {**{("mun", r.ine): r.geometry.area / 10_000 for r in mun.itertuples()},
+           **{("sec", r.cusec): r.geometry.area / 10_000 for r in sec.itertuples()}, ("prov", "es"): tot}
+    u["ha_ambit"] = [round(sup.get((a, c), 0), 1) for a, c in zip(u["ambit"], u["codi"])]
+    u.to_csv(d / "cremat_unio.csv", index=False)
+    lineas.append(f"quemado al menos una vez: {u[u.ambit == 'prov'].iloc[0]['ha_unio']:,.0f} ha; "
                   f"{(u.ambit == 'mun').sum()} municipios y {(u.ambit == 'sec').sum()} secciones con algún incendio")
 
 
@@ -272,8 +328,13 @@ def _ppp(tmp: Path, mun, d: Path, lineas: list) -> None:
 
 def ejecutar() -> str:
     d = carpeta("incendis")
-    mun, sec = _ambits()
     lineas = []
+    if ESPANA:
+        # Las bases del Departament d'Agricultura son solo de Cataluña: en España, los perímetros del EFFIS
+        with tempfile.TemporaryDirectory() as t:
+            _perimetres_effis(Path(t), d, lineas)
+        return "\n".join(lineas)
+    mun, sec = _ambits()
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         for nom, f in (("perímetros", lambda: _perimetres(tmp, mun, sec, d, lineas)),

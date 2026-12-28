@@ -23,7 +23,7 @@ import requests
 
 import pandas as pd
 
-from .ambito import AMBITO
+from .ambito import AMBITO, ESPANA
 from .comun import carpeta, get
 
 CARB = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"
@@ -44,6 +44,8 @@ PREUS = {
 # Los que entran en las series (mensual y diaria) y en las referencias
 SERIE = ["g95", "diesel", "g98", "glp"]
 DIES_ENRERE = 400
+# España: una sola llamada por día (todas las estaciones, ~12.000) en vez de una por provincia
+DIES_ENRERE_ES = 120
 
 
 class _TLSLegacy(requests.adapters.HTTPAdapter):
@@ -126,6 +128,8 @@ def _medianes(x: pd.DataFrame) -> dict:
 
 
 def _hist(dia: dt.date) -> pd.DataFrame:
+    if ESPANA:
+        return _df(_json(f"{CARB}/EstacionesTerrestresHist/{dia.strftime('%d-%m-%Y')}"), dia.isoformat())
     return pd.concat([_df(_json(f"{CARB}/EstacionesTerrestresHist/FiltroProvincia/{dia.strftime('%d-%m-%Y')}/{p}"), dia.isoformat())
                       for p in AMBITO], ignore_index=True)
 
@@ -134,7 +138,10 @@ def ejecutar() -> str:
     d = carpeta("energia")
     avui = dt.date.today()
     lineas = []
-    ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
+    if ESPANA:
+        ara = _df(_json(f"{CARB}/EstacionesTerrestres/"), avui.isoformat())
+    else:
+        ara = pd.concat([_df(_json(f"{CARB}/EstacionesTerrestres/FiltroProvincia/{p}"), avui.isoformat()) for p in AMBITO], ignore_index=True)
     if not len(ara):
         raise RuntimeError("la API no ha devuelto ninguna gasolinera")
     ara.to_csv(d / "gasolineres.csv", index=False)
@@ -142,7 +149,7 @@ def ejecutar() -> str:
 
     # Referencias de hoy: Cataluña y España (medianas)
     refs = {"gi": _medianes(ara)}
-    for clau, url in (("cat", f"{CARB}/EstacionesTerrestres/FiltroCCAA/09"), ("esp", f"{CARB}/EstacionesTerrestres/")):
+    for clau, url in (() if ESPANA else (("cat", f"{CARB}/EstacionesTerrestres/FiltroCCAA/09"), ("esp", f"{CARB}/EstacionesTerrestres/"))):
         try:
             refs[clau] = _medianes(_df(_json(url), avui.isoformat()))
         except Exception as e:  # noqa: BLE001
@@ -156,9 +163,11 @@ def ejecutar() -> str:
     noves = [{"dia": avui.isoformat(), "zona": z, **({"n": int(len(ara))} if z == "gi" else {}), **o} for z, o in refs.items() if o]
     fets = set(diari.loc[diari["zona"] == "gi", "dia"].astype(str))
     errors, n_hist = 0, 0
-    for k in range(DIES_ENRERE, 0, -1):
+    # Con toda España cada día del histórico son ~10 MB: el relleno se reparte entre ejecuciones
+    limit = time.time() + (45 * 60 if ESPANA else 10**9)
+    for k in range(DIES_ENRERE_ES if ESPANA else DIES_ENRERE, 0, -1):
         dia = avui - dt.timedelta(days=k)
-        if dia.isoformat() in fets or errors >= 5:
+        if dia.isoformat() in fets or errors >= 5 or time.time() > limit:
             continue
         try:
             x = _hist(dia)
@@ -179,7 +188,7 @@ def ejecutar() -> str:
     m = dt.date(2010, 1, 1)
     while m <= avui:
         mes = m.strftime("%Y-%m")
-        if mes not in fets and errors < 5:
+        if mes not in fets and errors < 5 and time.time() < limit + (45 * 60 if ESPANA else 0):
             try:
                 x = _hist(m)
                 if len(x):
