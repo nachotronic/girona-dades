@@ -30,7 +30,7 @@
 "p": "2026"
 },
 "aigua_bany/detall_mostra.json": {
-"h": "23d80ee80b643f6201cd2cadb13a4f36"
+"h": "2359467606871981c5be6278dcea5fca"
 },
 "aigua_bany/mostres.csv": {
 "files": 4199,
@@ -126,9 +126,9 @@
 "p": "2025"
 },
 "banca/credit_diposit.csv": {
-"files": 70765,
-"h": "aed3e93cfc0113e26eaf3733710e4349",
-"p": "2026-06"
+"files": 71251,
+"h": "83fb8ab98d1bfa7542c9abb70a9e193f",
+"p": "2026-09"
 },
 "banca/euribor.csv": {
 "files": 395,
@@ -2218,51 +2218,51 @@
 "h": "a7824d4c0d2b1a7c63da00631f276c87"
 },
 "demografia/defuncions_abs.csv": {
-"files": 44701,
-"h": "b57a7430f5aa1a94470a7483b51e29a6",
-"p": "2026-11"
+"files": 45074,
+"h": "c589278d2068c03ff8b6964a48a35533",
+"p": "2026-12"
 },
 "demografia/defuncions_dia.csv": {
-"files": 7192,
-"h": "e85e4929c4c820e58470f9fdf9aed22d",
-"p": "2026-11-20"
+"files": 7238,
+"h": "6fdb3af084c664eaa2eb03e02bdb5087",
+"p": "2026-12-18"
 },
 "demografia/defuncions_edat.csv": {
-"files": 2849,
-"h": "38cd7f606643085ead5276ca3c1f9d62",
+"files": 2870,
+"h": "4f155965b3b42e44f082414286b6c9c7",
 "p": "2026-11"
 },
 "demografia/ine.json": {
-"h": "9cfc3a5a68b022eca8f3f23895ae9cdc"
+"h": "20f430ddabaa1e15624c37ffbee46f72"
 },
 "demografia/noms.json": {
 "h": "c9fe13b9b011402fae60bbb75ecfc6b6"
 },
 "diners_publics/contractes_plataforma.csv.gz": {
-"files": 87714,
-"h": "b301c27ea67ab2e5bb36abc1bcbf5fad"
+"files": 87788,
+"h": "dc320acd3c577beb9906a2cd4cc8f626"
 },
 "diners_publics/contractes_registre.csv": {
-"files": 3454,
-"h": "00163de8c83b0d5d133aa09a14978841"
+"files": 3400,
+"h": "a5bc528e74bbd79cad9393d5482ea0ab"
 },
 "diners_publics/contractes_registre_cat.csv": {
-"files": 127,
-"h": "7c45db76977a1112537990b9f17a0b07"
+"files": 135,
+"h": "2ae0480e305b514751526b5ee50ec2dd"
 },
 "diners_publics/subv_ajuntaments.csv": {
-"files": 987,
-"h": "3595d255d3a09971c61553dbdf78e9e5",
+"files": 991,
+"h": "3428322cdb99a119d3bfc08428ba8c7f",
 "p": "2026"
 },
 "diners_publics/subv_catalunya.csv": {
 "files": 70,
-"h": "ac131e3cae0f5c84ffc9e957c6c701cb",
+"h": "d0901a6fe855ac7abf3627bbb5d3f76d",
 "p": "2026"
 },
 "diners_publics/subv_comarques.csv.gz": {
-"files": 4605,
-"h": "e8cd175384a5563608fb1eaf29f11caa",
+"files": 4608,
+"h": "55826585ee33b77ea4466ff6999958d8",
 "p": "2026"
 },
 "educacio/avaluacio_4eso.csv": {
@@ -2521,7 +2521,7 @@
 },
 "emergencies/actuacions_bombers_mes.csv.gz": {
 "files": 82548,
-"h": "788a72ebd2f0e6067a5fd071a4aeddd2",
+"h": "7663dc4c9134a564010f43d4caf00d85",
 "p": "2026-08"
 },
 "emergencies/incendis_forestals.csv.gz": {
@@ -2745,7 +2745,7 @@
 },
 "energia/recarrega.csv": {
 "files": 350,
-"h": "d817c775a03617abb55e4596ab8b3f65"
+"h": "3e624c44e5c1ed6b6b72dfc9a65f4e01"
 },
 "esca/esca_evolucio.csv": {
 "files": 464,
@@ -2792,11 +2792,11 @@
 "h": "65e5fca17b041b58317c9114251e15ce"
 },
 "exportacions/agregats.csv.gz": {
-"files": 956439,
-"h": "f5cebdd836872d2a4ed03492c8744e81"
+"files": 966483,
+"h": "90a8826bb9f91fd28137d97a94b0f2ad"
 },
 "exportacions/manifest.json": {
-"h": "12c0e35330810dc57d03b7470128bbb9"
+"h": "b31b758a867a70a86e46c8069330c674"
 },
 "exportacions/mon.geojson": {
 "h": "a4abf9504583ae68e5139cc5249b82ad"
@@ -2829,7 +2829,7 @@
 },
 "generalitat/2b4s-skfm_installacions-d-autoconsum-electric.csv": {
 "files": 24343,
-"h": "84dcba623fc37dbd54f9f1cec33373ea"
+"h": "811e365212327c06188b6a404c3a7c0d"
 },
 "generalitat/2v2p-vu4h_historial-d-alcaldes.csv": {
 "files": 2729,
@@ -2846,9 +2846,9 @@
 "p": "2024"
 },
 "generalitat/8idm-becu_consum-d-energia-electrica-per-municipis-i-sectors.csv": {
-"files": 12803,
-"h": "e9c85bb00bbe6a610919dfc8387d884d",
-"p": "2024"
+"files": 13923,
+"h": "779f6f63c0a6a31a251f164ea72dcf52",
+"p": "2025"
 },
 "generalitat/autoconsum_agregats.csv": {
 "files": 239,
@@ -2925,12 +2925,12 @@
 },
 "habitatge/cedules.csv.gz": {
 "files": 8067,
-"h": "6403ece288c3f44e48b508b72c73e257",
+"h": "29ce1f21d693140e7d3ead6ce0e30da5",
 "p": "2026"
 },
 "habitatge/cedules_seccions.csv.gz": {
 "files": 3196,
-"h": "9fe7db80d570ac572500692a91f5451f",
+"h": "82220cffe6d553e66965d44851bce37b",
 "p": "2026"
 },
 "habitatge/construccio.csv.gz": {
@@ -3473,22 +3473,22 @@
 },
 "medi_ambient/aire_anual.csv": {
 "files": 321,
-"h": "570b31f2b2e642dfe7f59e83efe6c068",
+"h": "262d7c2a39edacf3b8d9b3906778e925",
 "p": "2026"
 },
 "medi_ambient/aire_estacions.csv": {
 "files": 8,
-"h": "d33f3fdbc3ef9338908a1c1ca4619da8"
+"h": "078d172efdf7bea10ef3e81b01721643"
 },
 "medi_ambient/aire_mensual.csv": {
 "files": 3685,
-"h": "9d98a879d8868a7914d8441ae4c1d0ee",
+"h": "417ed2800513801fa867482995f1258e",
 "p": "2026-12"
 },
 "medi_ambient/embassaments.csv": {
-"files": 29551,
-"h": "b0bec27357e85c8d8377f87790630a8b",
-"p": "2026-12-20"
+"files": 29575,
+"h": "586b87c702dd9c7432737c2c03e2707c",
+"p": "2026-12-28"
 },
 "medi_ambient/espais_municipis.csv": {
 "files": 742,
@@ -3496,12 +3496,12 @@
 },
 "medi_ambient/meteo_anual.csv": {
 "files": 3823,
-"h": "23b610740f4147d30daaa210389968f8",
+"h": "60653beeb3dddc001c86087a875eec55",
 "p": "2026"
 },
 "medi_ambient/meteo_dies.csv": {
 "files": 998,
-"h": "f76069b86a7eb907d507bc692578663a",
+"h": "0c938f3a3798e083632f1900cf980624",
 "p": "2026"
 },
 "medi_ambient/meteo_estacions.csv": {
@@ -3510,7 +3510,7 @@
 },
 "medi_ambient/meteo_mensual.csv": {
 "files": 22453,
-"h": "96b236cde44e9639c8ebc5f9893f3a29",
+"h": "6bb0ae2b95715c802e5d604fdd350bcc",
 "p": "2026-12"
 },
 "medi_ambient/platges.csv": {
@@ -3523,7 +3523,7 @@
 },
 "medi_ambient/territori_protegit.csv": {
 "files": 221,
-"h": "0911d8d849db77aa7b1ffee603fe5f21"
+"h": "9a1e326f18b0f5e2fe096b792d37752f"
 },
 "medi_ambient/zqa_municipis.csv": {
 "files": 947,
@@ -5974,83 +5974,83 @@
 },
 "mitma/36100500_tabla-1.csv": {
 "files": 70,
-"h": "bb0cbe580df8802b9d149a681b025b43"
+"h": "a9b4a3a41960f013e7a5bde3ba5bfbc6"
 },
 "mitma/36101000_tablas-1-1.csv": {
 "files": 71,
-"h": "6e7671018e5fb9daaa3aaeb64456e23b"
+"h": "99c9b1b296c32b2b2ff2181f8606cc08"
 },
 "mitma/36101500_tablas-1-2.csv": {
 "files": 71,
-"h": "d831ddea6280c15e40c333e93f55d757"
+"h": "e76d1b3be7b27a9295a61fb81fbefba8"
 },
 "mitma/36102000_tabla-1-3.csv": {
 "files": 8,
-"h": "5651794130e57c460acd1747f9faef3e"
+"h": "91381879cd59edcf750820efa9f5c3a2"
 },
 "mitma/36102500_tabla-1-4.csv": {
 "files": 8,
-"h": "96603b1c40c42adb1839b3ec4bd482a3"
+"h": "cf7359110288949154d7c3088df40909"
 },
 "mitma/36103000_tabla-1-5.csv": {
 "files": 8,
-"h": "743ddce9bd1eb998e44f2abf5c6f8617"
+"h": "221f84cafbe9da2a803fc5d6a27cd70d"
 },
 "mitma/36103500_tabla-1-6.csv": {
 "files": 8,
-"h": "b2cd993d74c893c606c96369d2b12510"
+"h": "f01cc093598a4122ba74ddb640cff29d"
 },
 "mitma/36104000_tabla-1-7.csv": {
 "files": 8,
-"h": "ae1f857f6b9d25d4c2bc60ed8046e6a6"
+"h": "8cd20f2ba49c094d9d994f8f81949dac"
 },
 "mitma/36200500_tabla-2.csv": {
 "files": 71,
-"h": "7d37aab9677432d72a09eec31c63bfba"
+"h": "cfe161b720fcbfc8f9744eaf782683c8"
 },
 "mitma/36201000_tabla-2-1.csv": {
 "files": 72,
-"h": "e1715555da0df0a25fc98096be15acd8"
+"h": "134e6b589bfb744befc85ab9fecc68a8"
 },
 "mitma/36201500_tabla-2-2.csv": {
 "files": 72,
-"h": "e7c882896dee6d048116e240aea1c0f0"
+"h": "83d4f3b55f24fa9b08b9218cd3e57739"
 },
 "mitma/36300500_tablas-3.csv": {
 "files": 71,
-"h": "7c78436d50c2a9d8c67a96fcbaf6ee35"
+"h": "579ac53649e1c2133e88d9af41fbceb0"
 },
 "mitma/36301000_tabla-3-1.csv": {
 "files": 72,
-"h": "ddffef73844b0062073bcc44b4f4fd14"
+"h": "b12fd37f0a7f6bc65c4a7cfe061486ab"
 },
 "mitma/36301500_tabla-3-2.csv": {
 "files": 72,
-"h": "b6b0395ead98baf2c672237b4582a3e1"
+"h": "2d8c2d773a8d9efafb19096261b84198"
 },
 "mitma/36400500_tabla-4.csv": {
 "files": 69,
-"h": "6969816d1eca406021e3ea3f8952c174"
+"h": "a3607c4fd622601b9e2b1272197ca5d4"
 },
 "mitma/36401000_tabla-4-1.csv": {
 "files": 8,
-"h": "94d35f4e2e1909943273372550e6efa1"
+"h": "3782b8bc4863b78c5a853e7be8d5ea37"
 },
 "mitma/36401500_tabla-4-2.csv": {
 "files": 8,
-"h": "26c9e165c044381364c45931e55a982a"
+"h": "15d7b500ee8b0c9896849665e8fbf090"
 },
 "mitma/36402000_tabla-4-3.csv": {
 "files": 8,
-"h": "28766a04f83b9f69f2f6cd2623e928a3"
+"h": "b67f642a381715b9af8479b9cc788f73"
 },
 "mitma/36402500_tabla-4-4.csv": {
 "files": 8,
-"h": "c73191c4d380a0769c31b85eb8924320"
+"h": "8c70dedcf79097bbd1f498175db136b5"
 },
 "mitma/36403000_tabla-4-5.csv": {
 "files": 8,
-"h": "0554c40b49d8baf13e3e2679d34a9c0f"
+"h": "6a8b1d44749c3356f2b5433288742548"
 },
 "mortalitat/mortalitat.csv": {
 "files": 3050,
@@ -6154,8 +6154,8 @@
 "p": "2024"
 },
 "placsp/contractes.csv": {
-"files": 1977,
-"h": "d2f07de53b4afd895ec3e41c9a057dda"
+"files": 1987,
+"h": "93db925fc2638ca3cb22e5f75c4a9ffd"
 },
 "policia/abp.geojson": {
 "h": "bb77a15080e0d30e67496f560c97b15c"
@@ -6199,7 +6199,7 @@
 "p": "2025"
 },
 "provincia/ine_series.json": {
-"h": "47b03743200a4d12200a2f11ca53c52b"
+"h": "0e0bf195ad1807e55cb8185b4330a11e"
 },
 "referencies/emex_catalunya.json": {
 "h": "d9f1b6c76278f7e57dad548f1f87b947"
@@ -6211,15 +6211,15 @@
 "h": "1f967cc61cee5a492f067ffe3637a9a2"
 },
 "salut/centres.geojson": {
-"h": "2d9b476638e67e0679895e0fc2f273a4"
+"h": "82eccb8f0af549f4944810b6159155ed"
 },
 "salut/infeccions_abs.csv": {
-"files": 2270,
-"h": "004a4b7bfd2e71e3928bfda46f7bf54b"
+"files": 2278,
+"h": "04c6e7c19613f0e2492200dd892f43c9"
 },
 "salut/infeccions_rs.csv": {
-"files": 15490,
-"h": "f2c17bb76a0d427398a8a6db559526d3"
+"files": 15489,
+"h": "fd220fa497b3476e014a3a329c8a083e"
 },
 "salut/llistes_espera_centres.csv.gz": {
 "files": 58778,
@@ -6233,7 +6233,7 @@
 },
 "salut/mortalitat_abs.csv": {
 "files": 41,
-"h": "14a308c30d122a5d455af2e4efa7771b"
+"h": "5ebbfb8fcd68e1f8af67c4ad133ae948"
 },
 "salut/poblacio_abs.csv": {
 "files": 377,
@@ -6341,7 +6341,7 @@
 },
 "social/reses.csv": {
 "files": 737,
-"h": "8927f3199a33e9272da4316f75c1bbf6"
+"h": "cf9bac3a86dd290c71cd5375bf770ae7"
 },
 "social/ssb_ateses.csv": {
 "files": 744,
@@ -6381,8 +6381,8 @@
 "h": "e1ad87810d2dc7c523669d0b8d8a5873"
 },
 "subastes/subastes.csv": {
-"files": 6461,
-"h": "44a2036b1bbf73d639b130cab0985529"
+"files": 6463,
+"h": "2464f014bd7d4a67c918dbb63ac9564d"
 },
 "territorio/municipios.csv": {
 "files": 221,
@@ -6431,7 +6431,7 @@
 "h": "351349b9bef9a37a5287598984a537bd"
 },
 "turisme/ine_turisme.json": {
-"h": "4372c968e687540409612c7cada15af0"
+"h": "4a946fb7292623d9bebfd72913a6cc58"
 },
 "turisme/moviles.csv.gz": {
 "files": 74584,

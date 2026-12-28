@@ -1,5 +1,127 @@
 [
  {
+  "d": "2026-12-28T14:50:28Z",
+  "font": "placsp",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 10
+ },
+ {
+  "d": "2026-12-28T14:35:44Z",
+  "font": "subastes",
+  "n": 1,
+  "tipus": "revisio",
+  "files": 2
+ },
+ {
+  "d": "2026-12-28T14:31:29Z",
+  "font": "banca",
+  "n": 1,
+  "p": "2026-09",
+  "p_ant": "2026-06",
+  "tipus": "periode",
+  "files": 486
+ },
+ {
+  "d": "2026-12-28T14:30:18Z",
+  "font": "aigua_bany",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-28T14:22:02Z",
+  "font": "social",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-28T14:21:58Z",
+  "font": "diners_publics",
+  "n": 6,
+  "tipus": "revisio",
+  "p": "2026",
+  "files": 89
+ },
+ {
+  "d": "2026-12-28T14:20:42Z",
+  "font": "energia",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-28T14:20:06Z",
+  "font": "medi_ambient",
+  "n": 8,
+  "p": "2026-12-28",
+  "p_ant": "2026-12-20",
+  "tipus": "periode",
+  "files": 24
+ },
+ {
+  "d": "2026-12-28T14:16:22Z",
+  "font": "demografia",
+  "n": 4,
+  "p": "2026-12",
+  "p_ant": "2026-11",
+  "tipus": "periode",
+  "files": 440
+ },
+ {
+  "d": "2026-12-28T14:10:52Z",
+  "font": "exportacions",
+  "n": 2,
+  "tipus": "revisio",
+  "files": 10044
+ },
+ {
+  "d": "2026-12-28T14:08:18Z",
+  "font": "habitatge",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026"
+ },
+ {
+  "d": "2026-12-28T14:06:42Z",
+  "font": "turisme",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-28T12:19:47Z",
+  "font": "emergencies",
+  "n": 1,
+  "tipus": "revisio",
+  "p": "2026-08"
+ },
+ {
+  "d": "2026-12-28T12:19:13Z",
+  "font": "provincia",
+  "n": 1,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-28T11:59:18Z",
+  "font": "salut",
+  "n": 4,
+  "tipus": "revisio",
+  "files": 8
+ },
+ {
+  "d": "2026-12-28T11:58:13Z",
+  "font": "mitma",
+  "n": 20,
+  "tipus": "revisio"
+ },
+ {
+  "d": "2026-12-28T11:57:49Z",
+  "font": "generalitat",
+  "n": 2,
+  "p": "2025",
+  "p_ant": "2024",
+  "tipus": "periode",
+  "files": 1120
+ },
+ {
   "d": "2026-12-21T21:36:52Z",
   "font": "antifrau",
   "n": 1,
