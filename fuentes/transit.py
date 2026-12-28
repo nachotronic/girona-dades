@@ -94,8 +94,15 @@ def _xlsx(contingut: bytes) -> pd.DataFrame:
     return pd.DataFrame([[f.get(c) for c in cols] for f in files[1:]], columns=[cap.get(c, c) for c in cols])
 
 
+class SenseExcel(Exception):
+    pass
+
+
 def _dgt_any(a: int) -> pd.DataFrame:
     r = get(DGT.format(a=a), timeout=300)
+    if not r.content.startswith(b"PK"):
+        # Desde dic-2026 la web de la DGT responde con una página HTML (200) en lugar del Excel
+        raise SenseExcel(r.headers.get("content-type", ""))
     d = _xlsx(r.content)
     d = d.rename(columns={"Código INE": "ine", "Municipio": "municipi", "Provincia": "provincia", "Comunidad Autónoma": "ccaa"})
     d["ine"] = d["ine"].astype(str).str.strip().str.replace(r"\.0$", "", regex=True).str.zfill(5)
@@ -116,6 +123,11 @@ def dgt(sal) -> list[str]:
             continue
         try:
             d = _dgt_any(a)
+        except SenseExcel:
+            # No es un fallo nuestro ni un dato roto: se conserva lo ya descargado. Si el año falta, habrá que cargarlo a mano
+            res.append(f"DGT {a}: la web de la DGT da una página en vez del Excel; "
+                       + ("se conserva lo descargado" if a in fets else "año aún sin datos"))
+            continue
         except Exception as e:  # noqa: BLE001
             if "404" in str(e):
                 res.append(f"DGT {a}: todavía no publicado")
