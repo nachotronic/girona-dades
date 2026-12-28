@@ -153,7 +153,7 @@ def _titol(s: pd.Series) -> pd.Series:
     """«AVENIDA JUAN XXIII» -> «Avenida Juan XXIII»; artículos y preposiciones en minúscula."""
     t = s.astype(str).str.strip().str.title()
     t = t.str.replace(r"\b([IVXivx]{1,5})\b", lambda m: m.group(1).upper(), regex=True)
-    t = t.str.replace(r"(?<=\s)(De|Del|La|Las|Los|El|Y|I|En|A|D'|L')(?=\s|$)", lambda m: m.group(1).lower(), regex=True)
+    t = t.str.replace(r"(?<=\s)(De|Del|La|Las|Los|El|Y|I|O|U|En|A|D'|L')(?=\s|$)", lambda m: m.group(1).lower(), regex=True)
     return t
 
 
