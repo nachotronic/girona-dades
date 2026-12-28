@@ -16,6 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import os
 import re
 import pathlib
 import sys
@@ -38,6 +39,7 @@ GRAU = {"NORMALITAT": 0, "PREALERTA": 1, "ALERTA": 2, "EXCEPCIONALITAT": 3, "EME
         "EMERGÈNCIA I": 4, "EMERGÈNCIA II": 5, "EMERGÈNCIA III": 6}
 CONT = {"NO2": "no2", "PM10": "pm10", "PM2.5": "pm25", "O3": "o3", "SO2": "so2", "CO": "co"}
 REF_CLIMA = (1991, 2020)
+ESPANA = os.environ.get("AMBITO", "").strip().lower() in ("todas", "es", "esp", "espana")
 MIN_DIES = 330
 
 
@@ -265,16 +267,28 @@ def _aire():
         if not o:
             continue
         res[e["codi_eoi"]] = o
-        tipus = {"traffic": "trànsit", "background": "fons", "industrial": "industrial"}.get(str(e["tipus"]), str(e["tipus"]))
-        feats.append({"type": "Feature", "geometry": _cercle(float(e["lon"]), float(e["lat"]), 2.6),
-                      "properties": {"id": e["codi_eoi"], "nom": str(e["nom"]), "munis": f"Estació de {tipus} · {e['municipi']} · dades del {any_}"}})
+        if ESPANA:
+            tipus = {"traffic": "tráfico", "background": "fondo", "industrial": "industrial"}.get(str(e["tipus"]), "")
+            munis = f"Estación{' de ' + tipus if tipus else ''} · {e['municipi']} · datos de {any_}"
+        else:
+            tipus = {"traffic": "trànsit", "background": "fons", "industrial": "industrial"}.get(str(e["tipus"]), str(e["tipus"]))
+            munis = f"Estació de {tipus} · {e['municipi']} · dades del {any_}"
+        feats.append({"type": "Feature", "geometry": _cercle(float(e["lon"]), float(e["lat"]), 5 if ESPANA else 2.6),
+                      "properties": {"id": e["codi_eoi"], "nom": str(e["nom"]), "munis": munis}})
     # Serie anual por estación para el gráfico
     noms = {c: str(n) for c, n in zip(est["codi_eoi"], est["nom"])}
+    mun_est = {c: str(n) for c, n in zip(est["codi_eoi"], est["municipi"])}
     prov = {}
     for cont, clau in (("NO2", "amb_no2"), ("O3", "amb_o3"), ("PM10", "amb_pm10")):
         x = an[an["contaminant"] == cont]
         top = x.groupby("codi_eoi")["any"].agg(["max", "count"]).sort_values(["max", "count"], ascending=False)
         top = [c for c in top.index if top.loc[c, "max"] >= any_ - 1][:3]
+        if ESPANA:
+            # Con 600 estaciones: las tres con el valor más alto el último año (con la serie entera, hasta 4 años)
+            v = "dies120" if cont == "O3" else "mitjana"
+            ok = x.groupby("codi_eoi")["any"].count()
+            u = x[(x["any"] == any_) & x["codi_eoi"].isin(ok[ok >= min(4, x["any"].nunique())].index)].sort_values(v, ascending=False)
+            top = list(u["codi_eoi"].head(3))
         if not top:
             continue
         claus = ["gi", "cat", "esp"]
@@ -283,7 +297,7 @@ def _aire():
             s = x[x["codi_eoi"] == c].sort_values("any")
             v = "dies120" if cont == "O3" else "mitjana"
             ser[k] = [[int(a), str(int(a)), _r(val, 0 if cont == "O3" else 1)] for a, val in zip(s["any"], s[v]) if pd.notna(val)]
-            nm[k] = noms.get(c, c)
+            nm[k] = noms.get(c, c) + (f" ({mun_est.get(c)})" if ESPANA and mun_est.get(c) and mun_est.get(c).lower() not in noms.get(c, c).lower() else "")
         prov[clau] = {"tipus": "linia", "u": "", "dec": 0 if cont == "O3" else 1, "noms": clau, "series": ser, "noms_ext": nm, "zero": True}
     return res, any_, prov, feats
 

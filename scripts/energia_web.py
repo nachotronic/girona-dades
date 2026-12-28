@@ -120,7 +120,9 @@ def _recarrega(municipios):
     if not f.exists():
         return {}, None, {}, {}
     r = pd.read_csv(f, dtype=str)
-    r["ine"] = r["codimun"].astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(6).str[:5]
+    if "codimun" in r:
+        r["ine"] = r["codimun"].astype(str).str.replace(r"\.0$", "", regex=True).str.zfill(6).str[:5]
+    # España (DGT): el INE ya viene por coordenadas
     r["kw"] = _num(r["kw"])
     r["rapid"] = r["kw"] >= 50
     any_ = dt.date.today().year

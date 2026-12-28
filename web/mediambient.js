@@ -152,6 +152,16 @@
     font_amb_met: "Fuente: Meteocat, XEMA",
     font_amb_aire: "Fuente: Generalitat, XVPCA",
   };
+  if (window.TERR && TERR.id === "esp") {
+    ca.font_amb_aire = "Font: Ministeri per a la Transició Ecològica";
+    es.font_amb_aire = "Fuente: Ministerio para la Transición Ecológica";
+    ca.amb_no2 = ["Diòxid de nitrogen", "NO₂, mitjana anual a les tres estacions amb més (µg/m³)"];
+    es.amb_no2 = ["Dióxido de nitrógeno", "NO₂, media anual en las tres estaciones con más (µg/m³)"];
+    ca.amb_o3 = ["Dies amb massa ozó", "Dies amb la mitjana de 8 hores per sobre de 120 µg/m³, a les tres estacions amb més"];
+    es.amb_o3 = ["Días con demasiado ozono", "Días con la media de 8 horas por encima de 120 µg/m³, en las tres estaciones con más"];
+    ca.amb_pm10 = ["Partícules PM10", "PM10, mitjana anual a les tres estacions amb més (µg/m³)"];
+    es.amb_pm10 = ["Partículas PM10", "PM10, media anual en las tres estaciones con más (µg/m³)"];
+  }
   window.PG.textos(ca, es);
   const T = () => (LANG === "es" ? es : ca);
   const tp = (k, ...a) => { const v = T()[k]; return typeof v === "function" ? v(...a) : v; };

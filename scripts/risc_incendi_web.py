@@ -24,6 +24,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 D = pathlib.Path(os.environ.get("INCENDIS_DIR", RAIZ / "data" / "processed" / "incendis"))
 # Clases del mapa de peligro básico 2024 (1-10) que cuentan como peligro alto o más
 ALT = 7
+ESPANA = os.environ.get("AMBITO", "").strip().lower() in ("todas", "es", "esp", "espana")
 CL = [f"c{c}" for c in range(1, 11)]
 
 
@@ -74,10 +75,13 @@ def construir(municipios) -> dict:
         for r in u.itertuples():
             put(r.ambit, r.codi, "crem", _pct(r.ha_unio, r.ha_ambit, 2))
             put(r.ambit, r.codi, "crem_ha", _r(r.ha_unio, 0))
-            put(r.ambit, r.codi, "crem00", _pct(r.ha_unio_2000, r.ha_ambit, 2))
+            if not ESPANA:  # España (EFFIS) empieza en 2016
+                put(r.ambit, r.codi, "crem00", _pct(r.ha_unio_2000, r.ha_ambit, 2))
         # Los que no han tenido ningún incendio: 0
         for i in mun:
-            mun[i].setdefault("crem", 0.0); mun[i].setdefault("crem_ha", 0); mun[i].setdefault("crem00", 0.0)
+            mun[i].setdefault("crem", 0.0); mun[i].setdefault("crem_ha", 0)
+            if not ESPANA:
+                mun[i].setdefault("crem00", 0.0)
 
     # Terreno forestal y peligro (ráster de 100 m)
     fp = D / "perill.csv"

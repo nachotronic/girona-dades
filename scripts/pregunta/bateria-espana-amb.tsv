@@ -1,0 +1,15 @@
+# Medio ambiente y energía en España (recarga DGT, incendios EFFIS, aire MITECO): node scripts/pregunta/prova.mjs <web de España> scripts/pregunta/bateria-espana-amb.tsv
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+Puntos de recarga en Valladolid	en_rec_n	Valladolid	mun
+Cargadores para coches eléctricos en Getafe	en_rec_n	Getafe	mun
+Electrolineras en Burgos	en_rec_n	Burgos	mun
+Municipios con más puntos de recarga	en_rec_n		rank
+Recarga rápida en Zaragoza	en_rec_rapid	Zaragoza	mun
+Puntos de recarga por habitante en Soria	en_rec_10k	Soria	mun
+Hectáreas quemadas en Tábara	inc_crem_ha	Tábara	mun
+Superficie quemada en Ourense	inc_crem	Ourense	mun
+Municipios con más hectáreas quemadas	inc_crem_ha		rank
+Calidad del aire en Madrid	amb_a_no2	Madrid	area
+Contaminación en Sevilla	amb_a_no2	Sevilla	area
+Partículas PM10 en Bilbao	amb_a_pm10	Bilbao	area
+Ozono en Puertollano	amb_a_o3|amb_a_o3d	Puertollano	area
