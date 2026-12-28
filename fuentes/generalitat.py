@@ -7,6 +7,7 @@ y se indica en el resultado.
 from __future__ import annotations
 
 import io
+import re
 
 import pandas as pd
 
@@ -84,9 +85,13 @@ def _agregats_autoconsum(df: pd.DataFrame, salida) -> str:
     """Instal·lacions fotovoltaiques noves per mes (posada en servei) a Catalunya i a Girona,
     amb el conjunt complet abans de filtrar: serveix de referència per al mapa."""
     d = df[df["Tecnologia"].astype(str).str.upper().str.contains("FOTOVOLT", na=False)].copy()
-    d["mes"] = pd.to_datetime(d["Data de posada en servei"], dayfirst=True, errors="coerce").dt.strftime("%Y-%m")
-    d["kw"] = pd.to_numeric(d["Potència"], errors="coerce")
-    d["prov"] = d["Codi IDESCAT municipi"].astype(str).str[:2]
+    # Formato antiguo («Data de posada en servei», «Codi IDESCAT municipi») o el de dic-2026
+    # («Data d’autorització d’explotació», «Codi Municipi»): el mismo criterio que construir_web.solar()
+    col = lambda *pats: next(c for p in pats for c in d.columns if re.search(p, c, re.I))  # noqa: E731
+    d["mes"] = pd.to_datetime(d[col(r"posada en servei", r"autoritzaci.*explotaci", r"inscripci")], dayfirst=True,
+                              errors="coerce").dt.strftime("%Y-%m")
+    d["kw"] = pd.to_numeric(d[col(r"^Pot[eè]ncia")], errors="coerce")
+    d["prov"] = d[col(r"Codi IDESCAT municipi", r"^Codi Municipi$")].astype(str).str.zfill(6).str[:2]
     d = d.dropna(subset=["mes"])
     files = []
     for ambit, g in (("cat", d), ("gi", d[d["prov"].isin(AMBITO)])):
