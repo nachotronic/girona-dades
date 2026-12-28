@@ -189,7 +189,7 @@ def _perimetres_effis(tmp: Path, d: Path, lineas: list) -> None:
         for codi_v, grup in x.groupby(codi):
             u = grup.geometry.union_all().area / 10_000
             unio.append({"ambit": ambit, "codi": codi_v, "ha_unio": round(u, 2), "ha_unio_2000": round(u, 2)})
-    files += [{"ambit": "prov", "codi": "es", "any": int(r["any"]), "ha": round(r.geometry.area / 10_000, 2)} for r in pa.itertuples()]
+    files += [{"ambit": "prov", "codi": "es", "any": int(a), "ha": round(g.area / 10_000, 2)} for a, g in zip(pa["any"], pa.geometry)]
     tot = mun.geometry.area.sum() / 10_000
     unio.append({"ambit": "prov", "codi": "es", "ha_unio": round(pa.geometry.union_all().area / 10_000, 2),
                  "ha_unio_2000": round(pa.geometry.union_all().area / 10_000, 2)})
