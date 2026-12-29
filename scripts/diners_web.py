@@ -213,8 +213,31 @@ def _subvencions(municipios, pobs, zon, ult):
     return res
 
 
+def _espanya(municipios, pobs, ult, ines, res) -> dict:
+    """Web de España: contratos de cada ayuntamiento (y sus organismos) en la Plataforma de Contratación y en las
+    plataformas autonómicas agregadas (scripts/placsp_web.py); por provincia, todo lo que se ejecuta en ella."""
+    import placsp_web
+    d = placsp_web.carrega_es()
+    if d is None:
+        res["resum"] = "sin datos (placsp)"
+        return res
+    o = placsp_web.municipal_es(d, pobs, ult)
+    res["mun"] = {k: v for k, v in o["mun"].items() if k in ines}
+    res["fitxa"] = {k: v for k, v in o["fitxa"].items() if k in ines}
+    res["com"], res["prov"], res["xifres"], res["anys"] = o["com"], o["prov"], o["x"], o["anys"]
+    res["resum"] = f"licitaciones: {len(res['mun'])} ayuntamientos, {len(res['com'])} provincias"
+    return res
+
+
 def construir(municipios) -> dict:
     res = {"mun": {}, "com": {}, "anys": {}, "fitxa": {}, "prov": {}, "refs": {}, "xifres": {}, "resum": ""}
+    try:
+        from fuentes.ambito import ESPANA
+    except Exception:  # noqa: BLE001
+        ESPANA = False
+    if ESPANA:
+        pobs, _ = _pobs()
+        return _espanya(municipios, pobs, dt.date.today().year - 1, {m["ine"] for m in municipios}, res)
     if not D.exists():
         res["resum"] = "sin datos"
         return res

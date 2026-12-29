@@ -34,6 +34,32 @@
       x_1of: "Concursos con una sola oferta", xn_1of: (n, a, b) => `de ${n} contratos de los entes locales con ofertas publicadas, ${a}-${b}`,
     },
   };
+  // Web de España: solo licitaciones (Plataforma de Contratación del Sector Público y plataformas autonómicas)
+  const ESP = !!(window.TERR && TERR.id === "esp");
+  if (ESP) {
+    Object.assign(TX.ca, {
+      h: "Licitacions de l'ajuntament",
+      sub: "Quant adjudica l'ajuntament (i els seus organismes) en licitacions i quanta competència hi ha, segons la Plataforma de Contractació del Sector Públic i les plataformes autonòmiques. Sense contractes menors.",
+      contr_txt: (a, imp, hab, n, nd) => `El ${a}, l'ajuntament va adjudicar <b>${imp}</b> (${hab} per habitant) en ${n} licitacions${nd ? `; ${nd} per procediment negociat sense publicitat o per emergència` : ""}.`,
+      of_txt: (n, u) => `De les ${n} licitacions adjudicades des del 2023 amb les ofertes publicades, <b>${u}</b> només en van rebre una.`,
+      grans: "Les licitacions més grans dels dos últims anys",
+      font: "Fonts: Plataforma de Contractació del Sector Públic (Ministeri d'Hisenda) i plataformes autonòmiques agregades.",
+      x_lic: (a) => `Licitacions adjudicades a Espanya, ${a}`, xn_lic: (n, h) => `en ${n} contractes de totes les administracions${h ? `, ${h} per habitant` : ""}`,
+      x_aj: (a) => `Licitacions dels ajuntaments, ${a}`, xn_aj: (n) => `adjudicades per ${n} ajuntaments i els seus organismes`,
+      xn_1of: (n, a, b) => `de ${n} licitacions dels ajuntaments amb ofertes publicades, ${a}-${b}`,
+    });
+    Object.assign(TX.es, {
+      h: "Licitaciones del ayuntamiento",
+      sub: "Cuánto adjudica el ayuntamiento (y sus organismos) en licitaciones y cuánta competencia hay, según la Plataforma de Contratación del Sector Público y las plataformas autonómicas. Sin contratos menores.",
+      contr_txt: (a, imp, hab, n, nd) => `En ${a}, el ayuntamiento adjudicó <b>${imp}</b> (${hab} por habitante) en ${n} licitaciones${nd ? `; ${nd} por procedimiento negociado sin publicidad o por emergencia` : ""}.`,
+      of_txt: (n, u) => `De las ${n} licitaciones adjudicadas desde 2023 con las ofertas publicadas, <b>${u}</b> solo recibieron una.`,
+      grans: "Las licitaciones más grandes de los dos últimos años",
+      font: "Fuentes: Plataforma de Contratación del Sector Público (Ministerio de Hacienda) y plataformas autonómicas agregadas.",
+      x_lic: (a) => `Licitaciones adjudicadas en España, ${a}`, xn_lic: (n, h) => `en ${n} contratos de todas las administraciones${h ? `, ${h} por habitante` : ""}`,
+      x_aj: (a) => `Licitaciones de los ayuntamientos, ${a}`, xn_aj: (n) => `adjudicadas por ${n} ayuntamientos y sus organismos`,
+      xn_1of: (n, a, b) => `de ${n} licitaciones de los ayuntamientos con ofertas publicadas, ${a}-${b}`,
+    });
+  }
   const tx = (k, ...a) => { const v = TX[LANG][k]; return typeof v === "function" ? v(...a) : v; };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const eur = (v) => {
@@ -49,11 +75,13 @@
     const c = f.contr, p = f.plat, s = f.subv, a = D.anys && D.anys.dp_contr, as = D.anys && D.anys.dp_subv;
     const hab = m.dp && m.dp.dp_contr_hab && m.dp.dp_contr_hab[a], pm = m.dp && m.dp.dp_menor && m.dp.dp_menor[a];
     let ctr = "";
-    if (c) ctr += `<p class="fx-dada">${tx("contr_txt", a, eur(c.imp), hab != null ? `${fmt(hab)} €` : "–", fmt(c.n), fmt(c.n_menor), pm != null ? pct(pm, 0) : "–")}</p>`;
+    if (c && ESP) ctr += `<p class="fx-dada">${tx("contr_txt", a, eur(c.imp), hab != null ? `${fmt(hab)} €` : "–", fmt(c.n), c.n_dir ? fmt(c.n_dir) : "")}</p>`;
+    else if (c) ctr += `<p class="fx-dada">${tx("contr_txt", a, eur(c.imp), hab != null ? `${fmt(hab)} €` : "–", fmt(c.n), fmt(c.n_menor), pm != null ? pct(pm, 0) : "–")}</p>`;
     if (p && p.n_of >= 5) ctr += `<p class="fx-dada">${tx("of_txt", fmt(p.n_of), fmt(p.u))}</p>`;
     if (p && p.grans && p.grans.length) ctr += `<p class="fx-sub2">${tx("grans")}</p><ul class="cu-bib dp-grans">${p.grans.map((g) => `<li><span>${esc(g.t)} <small>(${g.a}${g.of ? ", " + tx("ofertes", g.of) : ""})</small></span><span>${eur(g.imp)}</span></li>`).join("")}</ul>`;
     const sub = s ? `<p class="fx-dada">${tx("subv_txt", as, eur(s.imp), fmt(s.n))}</p>${s.fin && s.fin.length ? `<ul class="cu-bib">${s.fin.map(([k, v]) => `<li><span>${esc(k)}</span><span>${eur(v)}</span></li>`).join("")}</ul>` : ""}` : `<p class="fx-dada">${tx("subv_no")}</p>`;
     if (!ctr && !s) return "";
+    if (ESP) return `<section class="fitxa-bloc fx-dp"><h3>${tx("h")}</h3><p class="fb-sub">${tx("sub")}</p>${ctr}<p class="fb-font">${tx("font")}</p></section>`;
     return `<section class="fitxa-bloc fx-dp"><h3>${tx("h")}</h3><p class="fb-sub">${tx("sub")}</p>
       <div class="fx-dues"><div><p class="fx-sub2">${tx("contr")}</p>${ctr || "–"}</div><div><p class="fx-sub2">${tx("subv")}</p>${sub}</div></div>
       <p class="fb-font">${tx("font")}</p></section>`;
@@ -108,6 +136,18 @@
       xn_menor: (c, imp) => `del importe adjudicado; ${imp} adjudicados en total`,
     });
   }
+  if (ESP) {
+    Object.assign(ca, {
+      dp_1of: ["Una sola oferta als ajuntaments", "Licitacions dels ajuntaments adjudicades amb una sola oferta (%)"], dp_1of_noms: { gi: "Ajuntaments d'Espanya" },
+      h_dp_1of: (v, a) => `El ${a}, el <b>${v}</b> de les licitacions dels ajuntaments d'Espanya i els seus organismes van tenir una sola oferta.`,
+      font_dp_plat: "Font: Plataforma de Contractació del Sector Públic i plataformes autonòmiques agregades",
+    });
+    Object.assign(es, {
+      dp_1of: ["Una sola oferta en los ayuntamientos", "Licitaciones de los ayuntamientos adjudicadas con una sola oferta (%)"], dp_1of_noms: { gi: "Ayuntamientos de España" },
+      h_dp_1of: (v, a) => `En ${a}, el <b>${v}</b> de las licitaciones de los ayuntamientos de España y sus organismos tuvieron una sola oferta.`,
+      font_dp_plat: "Fuente: Plataforma de Contratación del Sector Público y plataformas autonómicas agregadas",
+    });
+  }
   window.PG.textos(ca, es);
   const T = () => (LANG === "es" ? es : ca);
   const tp = (k, ...a) => { const v = T()[k]; return typeof v === "function" ? v(...a) : v; };
@@ -130,7 +170,15 @@
     window.PG.pintaGrafics(document.getElementById("dp-grafics"), A, ids, font);
     const x = document.getElementById("dp-xifres"), X = D.dp.x || {};
     if (!x) return;
-    const s = X.subv, c = X.contr, p = X.plat;
+    const s = X.subv, c = X.contr, p = X.plat, l = X.lic;
+    if (ESP) {
+      x.innerHTML = [
+        l ? tile(tx("x_lic", l.any), `${fmt(l.imp)} <small>M€</small>`, tx("xn_lic", fmt(l.n), l.hab != null ? `${fmt(l.hab)} €` : "")) : "",
+        l && l.aj ? tile(tx("x_aj", l.any), `${fmt(l.aj)} <small>M€</small>`, tx("xn_aj", fmt(l.n_aj))) : "",
+        p && p.u != null ? tile(tx("x_1of"), pct(p.u, 0), tx("xn_1of", fmt(p.n), p.des, p.fins)) : "",
+      ].join("");
+      return;
+    }
     x.innerHTML = [
       s ? tile(tx("x_subv", s.any), `${fmt(s.imp)} <small>M€</small>`, tx("xn_subv", `${fmt(s.hab)} €`, `${fmt(s.cat)} €`, pct(s.gen, 0))) : "",
       c ? tile(tx("x_menor", c.any), pct(c.menor, 0), tx("xn_menor", pct(c.menor_cat, 0), `${fmt(c.imp, 0)} M€`)) : "",

@@ -501,13 +501,13 @@ europa:
     estado: comprobada
     nota: Solo inmuebles situados en la provincia, desde octubre de 2015; búsqueda mes a mes.
   - id: placsp
-    nombre: Licitaciones que se ejecutan en la provincia (casi todas del Estado)
+    nombre: Licitaciones que se ejecutan en la provincia (casi todas del Estado); en la web de España, todas las licitaciones por ayuntamiento y provincia
     organismo: Ministerio de Hacienda (Plataforma de Contratación del Sector Público)
     url: https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx
-    nivel: [provincia]
+    nivel: [municipio, provincia]
     frecuencia: semanal
     estado: comprobada
-    nota: Ficheros ATOM de toda España filtrados por lugar de ejecución (NUTS 3); desde 2018.
+    nota: Ficheros ATOM desde 2018. Girona y Cataluña, filtrados por lugar de ejecución (NUTS 3). España, todos, más las plataformas autonómicas agregadas (sindicación 1044); el ayuntamiento que contrata, por la jerarquía del órgano o su nombre y su código postal.
   - id: sinistralitat
     nombre: Accidentes de trabajo con baja por provincia, comarca, sector y gravedad
     organismo: Departament d'Empresa i Treball (Anuari estadístic de Catalunya, Idescat)
