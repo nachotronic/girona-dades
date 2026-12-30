@@ -1,0 +1,9 @@
+# Licitaciones públicas en España (Plataforma de Contratación + plataformas autonómicas): node scripts/pregunta/prova.mjs <web de España> scripts/pregunta/bateria-espana-lic.tsv
+# pregunta	indicador esperat (alternatives amb |, - cap)	municipis (separats per ;)	tipus
+Licitaciones del ayuntamiento de Sevilla	dp_contr_hab	Sevilla	mun
+Contratos del ayuntamiento de Zaragoza	dp_contr_hab	Zaragoza	mun
+Licitaciones con una sola oferta en Madrid	dp_1of	Madrid	mun
+Adjudicación directa en Valencia	dp_directe	València	mun
+Ofertas por concurso en Málaga	dp_of	Málaga	mun
+Licitaciones en la provincia de Jaén	dp_c_lic	Jaén	area
+Provincias con más licitaciones	dp_c_lic		

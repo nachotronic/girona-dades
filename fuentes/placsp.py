@@ -13,6 +13,13 @@ Salida en data/processed/placsp/:
                   2 suministros, 3 servicios...), procediment, objecte, nuts, municipi, pressupost (sin IVA), resultat,
                   ofertes, adjudicatari, import_adjudicacio (sin IVA), data_adjudicacio, cpv
   fets.txt        periodos (AAAA o AAAAMM) ya procesados; los meses del año en curso se vuelven a leer
+
+Web de toda España (AMBITO=todas): todas las licitaciones con resultado, también las de las plataformas autonómicas
+agregadas (sindicación 1044: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra, La Rioja), con el órgano, su
+jerarquía y su código postal para localizar el ayuntamiento que contrata (scripts/placsp_web.py). Los lotes de una
+licitación se suman. Salida en data/processed/placsp/:
+  es_AAAA.csv.gz  (año de adjudicación; es_x sin fecha) columnas COLS_ES
+  fets_es.txt     periodos hechos, «643:AAAA» y «1044:AAAA»
 """
 from __future__ import annotations
 
@@ -25,10 +32,12 @@ import zipfile
 import pandas as pd
 from lxml import etree
 
-from .ambito import AMBITO
+from .ambito import AMBITO, ESPANA
 from .comun import carpeta, fi_font, get
 
 BASE = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_{}.zip"
+# Plataformas autonómicas agregadas, sin contratos menores (solo para la web de España)
+BASE_AGR = "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_{}.zip"
 NUTS = {"08": "ES511", "17": "ES512", "25": "ES513", "43": "ES514"}
 DES = 2018
 LIMIT_S = 100 * 60  # por ejecución; los años que falten se leen en las siguientes
@@ -69,10 +78,65 @@ def _entrada(e, nuts: set[str]) -> tuple | None:
     )
 
 
-def _periode(p: str, nuts: set[str]) -> list[tuple]:
+COLS_ES = ["id", "actualitzat", "estat", "font", "organ", "pare", "cp", "ciutat", "nuts", "tipus", "procediment", "urgencia", "sistema",
+           "objecte", "pressupost", "resultat", "ofertes", "lots", "adjudicatari", "import_adjudicacio", "data_adjudicacio", "cpv"]
+ADJ = {"8", "9"}
+
+
+def _num(t):
+    try:
+        return float(t)
+    except (TypeError, ValueError):
+        return None
+
+
+def _entrada_es(e, font: str) -> tuple | None:
+    """Licitación de cualquier lugar de España, con todos sus lotes: importe = suma de los lotes adjudicados."""
+    estat = _l(e, "ContractFolderStatusCode")
+    res = list(e.iterfind(".//{*}TenderResult"))
+    if not res and estat != "ANUL":
+        return None
+    codis, imps, ofs, data, guany = [], [], [], None, None
+    for r in res:
+        c = _l(r, "ResultCode")
+        codis.append(c)
+        if c in ADJ:
+            v = _num(_l(r, "AwardedTenderedProject", "LegalMonetaryTotal", "TaxExclusiveAmount"))
+            if v is not None:
+                imps.append(v)
+            o = _num(_l(r, "ReceivedTenderQuantity"))
+            if o is not None:
+                ofs.append(o)
+            # Las plataformas agregadas no dan la fecha de adjudicación: la del contrato
+            data = data or _l(r, "AwardDate") or _l(r, "Contract", "IssueDate")
+            guany = guany or _l(r, "WinningParty", "PartyName", "Name")
+    resultat = next((c for c in codis if c in ADJ), codis[0] if codis else None)
+    # Algunos órganos repiten en cada lote el importe total: entonces cuenta una vez
+    imp = imps[0] if len(imps) > 1 and len(set(imps)) == 1 else sum(imps)
+    party = next(e.iterfind(".//{*}LocatedContractingParty"), None)
+    pares = [x.text or "" for x in party.iterfind(".//{*}ParentLocatedParty/{*}PartyName/{*}Name")] if party is not None else []
+    nuts = [x.text for x in e.iterfind(".//{*}ProcurementProject/{*}RealizedLocation/{*}CountrySubentityCode") if x.text]
+    return (
+        _l(e, "id"), _l(e, "updated"), estat, font,
+        _l(party, "Party", "PartyName", "Name") if party is not None else None, " | ".join(reversed(pares)),
+        _l(party, "Party", "PostalAddress", "PostalZone") if party is not None else None,
+        _l(party, "Party", "PostalAddress", "CityName") if party is not None else None,
+        max(nuts, key=len) if nuts else None,
+        _l(e, "ProcurementProject", "TypeCode"), _l(e, "TenderingProcess", "ProcedureCode"), _l(e, "TenderingProcess", "UrgencyCode"),
+        _l(e, "TenderingProcess", "ContractingSystemCode"),
+        # el objeto, solo de los contratos de 100.000 € o más (los que salen en la ficha): el fichero ocupa la mitad
+        (_l(e, "ProcurementProject", "Name") or "")[:100] if imp >= 1e5 else None,
+        _l(e, "ProcurementProject", "BudgetAmount", "TaxExclusiveAmount"),
+        resultat, (int(ofs[0]) if len(ofs) == 1 else round(sum(ofs) / len(ofs), 1)) if ofs else None, len(res) or None,
+        (guany or "")[:80] or None, round(imp, 2) if resultat in ADJ else None, data,
+        (_l(e, "RequiredCommodityClassification", "ItemClassificationCode") or "")[:2] or None,
+    )
+
+
+def _periode(p: str, nuts: set[str] | None, base: str = BASE, font: str = "643") -> list[tuple]:
     out = []
     with tempfile.TemporaryFile() as tmp:
-        r = get(BASE.format(p), timeout=1800, stream=True)
+        r = get(base.format(p), timeout=1800, stream=True)
         for b in r.iter_content(1 << 20):
             tmp.write(b)
         tmp.seek(0)
@@ -82,7 +146,7 @@ def _periode(p: str, nuts: set[str]) -> list[tuple]:
                 continue
             with z.open(n) as f:
                 for _, e in etree.iterparse(io.BufferedReader(f), events=("end",), tag="{*}entry", huge_tree=True):
-                    fila = _entrada(e, nuts)
+                    fila = _entrada(e, nuts) if nuts is not None else _entrada_es(e, font)
                     if fila:
                         out.append(fila)
                     e.clear()
@@ -91,16 +155,69 @@ def _periode(p: str, nuts: set[str]) -> list[tuple]:
     return out
 
 
+def _periodes(avui: dt.date) -> list[str]:
+    periodes = [str(a) for a in range(DES, avui.year)] + [f"{avui.year}{m:02d}" for m in range(1, avui.month + 1)]
+    if avui.month == 1:  # el año anterior quizá aún no tiene el fichero anual: sus meses
+        periodes += [f"{avui.year - 1}{m:02d}" for m in range(1, 13)]
+    return periodes
+
+
+def _llegeix_es(d) -> pd.DataFrame:
+    fs = sorted(d.glob("es_*.csv.gz"))
+    if not fs:
+        return pd.DataFrame(columns=COLS_ES)
+    return pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False) for f in fs], ignore_index=True)
+
+
+def _escriu_es(d, tot: pd.DataFrame) -> None:
+    a = tot["data_adjudicacio"].str[:4]
+    a = a.where(a.str.fullmatch(r"\d{4}"), "x")
+    for f in d.glob("es_*.csv.gz"):
+        f.unlink()
+    for y, g in tot.groupby(a):
+        g.sort_values("id").to_csv(d / f"es_{y}.csv.gz", index=False, compression={"method": "gzip", "compresslevel": 6, "mtime": 0})
+
+
+def ejecutar_es() -> str:
+    """Toda España: perfiles de la Plataforma (643) y plataformas autonómicas agregadas (1044)."""
+    d = carpeta("placsp")
+    avui = dt.date.today()
+    fets_f = d / "fets_es.txt"
+    fets = set(fets_f.read_text().split()) if fets_f.exists() else set()
+    actual = f"{avui.year}{avui.month:02d}"
+    pend = [(f, b, p) for p in sorted(_periodes(avui), reverse=True) for f, b in (("643", BASE), ("1044", BASE_AGR))
+            if f"{f}:{p}" not in fets or p == actual]
+    tot = _llegeix_es(d)
+    lin, t0 = [], time.monotonic()
+    fi = fi_font(LIMIT_S)
+    for i, (font, base, p) in enumerate(pend):
+        if time.time() > fi:
+            lin.append(f"tiempo agotado: quedan {len(pend) - i} periodos para la próxima vez")
+            break
+        try:
+            files = _periode(p, None, base, font)
+        except Exception as x:  # noqa: BLE001 - un periodo que falta no debe parar los demás
+            lin.append(f"ERROR {font}:{p}: {type(x).__name__}: {str(x)[:120]}")
+            continue
+        nou = pd.DataFrame(files, columns=COLS_ES).astype(str).replace({"None": "", "nan": ""})
+        tot = pd.concat([tot, nou], ignore_index=True).sort_values("actualitzat").drop_duplicates("id", keep="last")
+        _escriu_es(d, tot)
+        fets.add(f"{font}:{p}")
+        fets_f.write_text("\n".join(sorted(fets)) + "\n")
+        lin.append(f"{font}:{p}: {len(files)} entradas ({time.monotonic() - t0:.0f} s); total {len(tot)}")
+    return "\n".join(lin) or "PLACSP España: nada nuevo"
+
+
 def ejecutar(periodes: list[str] | None = None) -> str:
+    if ESPANA:
+        return ejecutar_es()
     d = carpeta("placsp")
     nuts = {NUTS[p] for p in AMBITO if p in NUTS}
     avui = dt.date.today()
     fets_f = d / "fets.txt"
     fets = set(fets_f.read_text().split()) if fets_f.exists() else set()
     if periodes is None:
-        periodes = [str(a) for a in range(DES, avui.year)] + [f"{avui.year}{m:02d}" for m in range(1, avui.month + 1)]
-        if avui.month == 1:  # el año anterior quizá aún no tiene el fichero anual: sus meses
-            periodes += [f"{avui.year - 1}{m:02d}" for m in range(1, 13)]
+        periodes = _periodes(avui)
     # Los años cerrados y los meses ya pasados se leen una vez; el mes en curso, siempre
     actual = f"{avui.year}{avui.month:02d}"
     pend = sorted((p for p in periodes if p not in fets or p == actual), reverse=True)  # lo más reciente primero

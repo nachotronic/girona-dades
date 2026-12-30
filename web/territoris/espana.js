@@ -19,9 +19,12 @@ window.TERR = {
     "Vitoria-Gasteiz", "Huesca", "Teruel", "Soria", "Segovia", "Ávila", "Cuenca", "Guadalajara", "Ciudad Real", "Zamora", "Palencia", "Castelló de la Plana", "Ceuta", "Melilla"],
   rotuls_mobil: ["Madrid", "Barcelona", "València", "Sevilla", "Zaragoza", "Bilbao", "Coruña, A", "Valladolid", "Palma", "Málaga", "Murcia", "Badajoz"],
   // Secciones de Girona en xifres que se nutren de fuentes catalanas
-  amaga: [".sec-xifres", "#s-tre", "#s-tur", "#s-mob", "#s-salut", "#s-dp", "#s-soc", "#proposa"],
+  amaga: [".sec-xifres", "#s-tre", "#s-tur", "#s-mob", "#s-salut", "#s-soc", "#proposa"],
   t: {
     ca: {
+      h_dp: "Licitacions públiques",
+      lead_dp: "Quant adjudiquen cada any l'Estat, les comunitats, els ajuntaments i les seves empreses en licitacions, qui contracta, qui s'emporta els contractes i quants concursos tenen una sola oferta. Al mapa, el tema «Diners públics» ho baixa a cada ajuntament i a cada província.",
+      f_placsp: "licitacions adjudicades per totes les administracions, des del 2018: Plataforma de Contractació del Sector Públic i plataformes autonòmiques agregades (Catalunya, País Basc, Andalusia, Madrid, Galícia, Navarra i La Rioja)",
       h_ene: "Cotxe elèctric i fibra",
       lead_ene: "On es pot carregar un cotxe elèctric i quantes cases tenen fibra i 5G. Al mapa, el tema «Energia» ho baixa a cada municipi.",
       h_amb: "L'aire i els incendis",
@@ -60,6 +63,9 @@ window.TERR = {
       lead_not: "Quantes herències, testaments, donacions, poders, hipoteques i societats noves passen per les notaries de cada província. El Notariat només dona aquestes dades per província.",
     },
     es: {
+      h_dp: "Licitaciones públicas",
+      lead_dp: "Cuánto adjudican cada año el Estado, las comunidades, los ayuntamientos y sus empresas en licitaciones, quién contrata, quién se lleva los contratos y cuántos concursos tienen una sola oferta. En el mapa, el tema «Dinero público» lo baja a cada ayuntamiento y a cada provincia.",
+      f_placsp: "licitaciones adjudicadas por todas las administraciones, desde 2018: Plataforma de Contratación del Sector Público y plataformas autonómicas agregadas (Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja)",
       h_ene: "Coche eléctrico y fibra",
       lead_ene: "Dónde se puede cargar un coche eléctrico y cuántas casas tienen fibra y 5G. En el mapa, el tema «Energía» lo baja a cada municipio.",
       h_amb: "El aire y los incendios",

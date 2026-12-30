@@ -30,6 +30,31 @@
     contr: "contratos", contr_1: "contrato",
     font_lic: "Fuente: Plataforma de Contratación del Sector Público (Ministerio de Hacienda): licitaciones adjudicadas que se ejecutan en la provincia, sobre todo del Estado. La Generalitat y los ayuntamientos publican en la plataforma catalana. El último año, provisional",
   };
+  // Web de España: todas las administraciones, en todo el país
+  if (window.TERR && TERR.id === "esp") {
+    Object.assign(ca, {
+      lic_evol: ["Licitacions adjudicades a Espanya", "Import adjudicat cada any per totes les administracions (milions d'euros, sense IVA)"],
+      h_lic_evol: (v, a, n) => `L'Estat, les comunitats, els ajuntaments i les seves empreses van adjudicar <b>${v} milions d'euros</b> en ${n} licitacions el ${a}.`,
+      lic_qui: ["Qui contracta", "Import adjudicat per tipus d'administració (milions d'euros)"],
+      h_lic_qui: (q, v, t, a0, a1) => `<b>${q}</b>: ${v} dels ${t} milions adjudicats del ${a0} al ${a1}.`,
+      lic_oferta: ["Licitacions amb una sola oferta", "Licitacions de totes les administracions amb una sola empresa presentada (%)"],
+      h_lic_oferta: (p, m, a0, a1) => `En el <b>${p}</b> de les licitacions del ${a0} al ${a1} només s'hi va presentar una empresa. De mitjana, ${m} ofertes per contracte.`,
+      font_lic: "Font: Plataforma de Contractació del Sector Públic (Ministeri d'Hisenda) i plataformes autonòmiques agregades. Sense contractes menors; els acords marc no sumen. L'últim any, provisional",
+    });
+    Object.assign(ca.lic, { n_est: "Estat (ministeris i organismes)", n_ccaa: "Comunitats autònomes", n_ajt: "Ajuntaments i els seus organismes", n_loc: "Diputacions i altres ens locals",
+      n_emp: "Empreses i fundacions públiques", n_uni: "Universitats", n_mut: "Mútues", n_alt: "Altres" });
+    Object.assign(es, {
+      lic_evol: ["Licitaciones adjudicadas en España", "Importe adjudicado cada año por todas las administraciones (millones de euros, sin IVA)"],
+      h_lic_evol: (v, a, n) => `El Estado, las comunidades, los ayuntamientos y sus empresas adjudicaron <b>${v} millones de euros</b> en ${n} licitaciones en ${a}.`,
+      lic_qui: ["Quién contrata", "Importe adjudicado por tipo de administración (millones de euros)"],
+      h_lic_qui: (q, v, t, a0, a1) => `<b>${q}</b>: ${v} de los ${t} millones adjudicados de ${a0} a ${a1}.`,
+      lic_oferta: ["Licitaciones con una sola oferta", "Licitaciones de todas las administraciones con una sola empresa presentada (%)"],
+      h_lic_oferta: (p, m, a0, a1) => `En el <b>${p}</b> de las licitaciones de ${a0} a ${a1} solo se presentó una empresa. De media, ${m} ofertas por contrato.`,
+      font_lic: "Fuente: Plataforma de Contratación del Sector Público (Ministerio de Hacienda) y plataformas autonómicas agregadas. Sin contratos menores; los acuerdos marco no suman. El último año, provisional",
+    });
+    Object.assign(es.lic, { n_est: "Estado (ministerios y organismos)", n_ccaa: "Comunidades autónomas", n_ajt: "Ayuntamientos y sus organismos", n_loc: "Diputaciones y otros entes locales",
+      n_emp: "Empresas y fundaciones públicas", n_uni: "Universidades", n_mut: "Mutuas", n_alt: "Otros" });
+  }
   window.PG.textos(ca, es);
   const T = () => (LANG === "es" ? es : ca);
   const tp = (k, ...a) => { const v = T()[k]; return typeof v === "function" ? v(...a) : v; };
