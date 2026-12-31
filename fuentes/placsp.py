@@ -186,7 +186,8 @@ def _llegeix_es(d) -> pd.DataFrame:
 
 def _escriu_es(d, tot: pd.DataFrame) -> None:
     a = tot["data_adjudicacio"].str[:4]
-    a = a.where(a.str.fullmatch(r"\d{4}"), "x")
+    # Fechas imposibles («0025», «2034»): al fichero sin año
+    a = a.where(a.str.fullmatch(r"\d{4}") & a.between("2000", str(dt.date.today().year + 1)), "x")
     for f in d.glob("es_*.csv.gz"):
         f.unlink()
     for y, g in tot.groupby(a):
