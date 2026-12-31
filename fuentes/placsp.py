@@ -162,6 +162,21 @@ def _periodes(avui: dt.date) -> list[str]:
     return periodes
 
 
+LIMIT_ES = 300 * 60  # España: lo pone en práctica LIMIT_FONT_MIN de scripts/actualizar.py
+
+
+def periodes_es(avui: dt.date) -> list[str]:
+    """Todos los meses desde DES hasta el actual (AAAAMM)."""
+    return [f"{a}{m:02d}" for a in range(DES, avui.year + 1) for m in range(1, 13) if (a, m) <= (avui.year, avui.month)]
+
+
+def pendents_es() -> int:
+    """Meses (de 643 o 1044) que aún no se han leído nunca: para que la Action de relleno sepa si hace falta."""
+    f = carpeta("placsp") / "fets_es.txt"
+    fets = set(f.read_text().split()) if f.exists() else set()
+    return sum(f"{x}:{p}" not in fets for p in periodes_es(dt.date.today()) for x in ("643", "1044"))
+
+
 def _llegeix_es(d) -> pd.DataFrame:
     fs = sorted(d.glob("es_*.csv.gz"))
     if not fs:
@@ -184,16 +199,22 @@ def ejecutar_es() -> str:
     avui = dt.date.today()
     fets_f = d / "fets_es.txt"
     fets = set(fets_f.read_text().split()) if fets_f.exists() else set()
-    actual = f"{avui.year}{avui.month:02d}"
-    pend = [(f, b, p) for p in sorted(_periodes(avui), reverse=True) for f, b in (("643", BASE), ("1044", BASE_AGR))
-            if f"{f}:{p}" not in fets or p == actual]
+    # Mes a mes también los años cerrados: el fichero anual de la Plataforma pesa más de 1 GB y desde el runner baja a
+    # unos 100 kB/s (un mes de 643 tarda ~40 min). Lo más reciente primero; el mes en curso y el anterior, siempre
+    meses = periodes_es(avui)
+    recents = set(meses[-2:])
+    pend = [(f, b, p) for p in sorted(meses, reverse=True) for f, b in (("643", BASE), ("1044", BASE_AGR))
+            if f"{f}:{p}" not in fets or p in recents]
     tot = _llegeix_es(d)
     lin, t0 = [], time.monotonic()
-    fi = fi_font(LIMIT_S)
+    fi = fi_font(LIMIT_ES)
+    # Lo que tarda un mes (bajada y lectura): no se empieza uno que no vaya a caber
+    durada = {"643": 45 * 60, "1044": 6 * 60}
     for i, (font, base, p) in enumerate(pend):
-        if time.time() > fi:
+        if time.time() + durada[font] > fi:
             lin.append(f"tiempo agotado: quedan {len(pend) - i} periodos para la próxima vez")
             break
+        t1 = time.monotonic()
         try:
             files = _periode(p, None, base, font)
         except Exception as x:  # noqa: BLE001 - un periodo que falta no debe parar los demás
@@ -202,6 +223,7 @@ def ejecutar_es() -> str:
         nou = pd.DataFrame(files, columns=COLS_ES).astype(str).replace({"None": "", "nan": ""})
         tot = pd.concat([tot, nou], ignore_index=True).sort_values("actualitzat").drop_duplicates("id", keep="last")
         _escriu_es(d, tot)
+        durada[font] = max(durada[font], time.monotonic() - t1)
         fets.add(f"{font}:{p}")
         fets_f.write_text("\n".join(sorted(fets)) + "\n")
         lin.append(f"{font}:{p}: {len(files)} entradas ({time.monotonic() - t0:.0f} s); total {len(tot)}")
@@ -247,4 +269,7 @@ def ejecutar(periodes: list[str] | None = None) -> str:
 
 if __name__ == "__main__":
     import sys
-    print(ejecutar(sys.argv[1:] or None))
+    if sys.argv[1:] == ["pendents"]:
+        print(pendents_es())
+    else:
+        print(ejecutar(sys.argv[1:] or None))
