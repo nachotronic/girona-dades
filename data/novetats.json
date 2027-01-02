@@ -1,5 +1,39 @@
 [
  {
+  "d": "2027-01-02T15:06:00Z",
+  "font": "comparativa",
+  "n": 1,
+  "p": "2026-11",
+  "p_ant": "2026-10",
+  "tipus": "periode",
+  "files": 8
+ },
+ {
+  "d": "2027-01-02T15:05:20Z",
+  "font": "demografia",
+  "n": 2,
+  "tipus": "revisio",
+  "p": "2026-12"
+ },
+ {
+  "d": "2027-01-02T14:55:54Z",
+  "font": "banca",
+  "n": 1,
+  "p": "2026-12",
+  "p_ant": "2026-11",
+  "tipus": "periode",
+  "files": 1
+ },
+ {
+  "d": "2027-01-02T14:55:46Z",
+  "font": "pensions",
+  "n": 2,
+  "p": "2026-12",
+  "p_ant": "2026-11",
+  "tipus": "periode",
+  "files": 3392
+ },
+ {
   "d": "2026-12-28T14:50:28Z",
   "font": "placsp",
   "n": 1,

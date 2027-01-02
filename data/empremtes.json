@@ -131,9 +131,9 @@
 "p": "2026-09"
 },
 "banca/euribor.csv": {
-"files": 395,
-"h": "5b080cd642a4cf80a1312a11777aa563",
-"p": "2026-11"
+"files": 396,
+"h": "6cf7cfd6e3c6be63102646fdffa42ea0",
+"p": "2026-12"
 },
 "cadastre/altes.csv.gz": {
 "files": 3003,
@@ -315,9 +315,9 @@
 "p": "2026-09"
 },
 "comparativa/ine.csv": {
-"files": 5553,
-"h": "ee8bc1f70ec62048cd975b7a185b455a",
-"p": "2026-10"
+"files": 5561,
+"h": "43d9f78fa5ac7e1fc2ad41f990161e3f",
+"p": "2026-11"
 },
 "comparativa/sisle.csv": {
 "files": 2654,
@@ -2219,12 +2219,12 @@
 },
 "demografia/defuncions_abs.csv": {
 "files": 45074,
-"h": "c589278d2068c03ff8b6964a48a35533",
+"h": "8a4c463c33bf4c049ce91744f7724fa5",
 "p": "2026-12"
 },
 "demografia/defuncions_dia.csv": {
 "files": 7238,
-"h": "6fdb3af084c664eaa2eb03e02bdb5087",
+"h": "8042c8c61501baac1564f3269a164884",
 "p": "2026-12-18"
 },
 "demografia/defuncions_edat.csv": {
@@ -6139,14 +6139,14 @@
 "h": "e5f356b89d043e09e7724312221bd4ea"
 },
 "pensions/classes.csv": {
-"files": 954,
-"h": "1bb7ae43fda74fff5503e5d711f562fc",
-"p": "2026-11"
+"files": 1908,
+"h": "b90d2fb9c29667ca938bfec92fb526b9",
+"p": "2026-12"
 },
 "pensions/trams.csv": {
-"files": 2438,
-"h": "3b850711703cc190d35c41ef6bcf9b8c",
-"p": "2026-11"
+"files": 4876,
+"h": "0fce3f743f8e9d6443d8618dfd9eb583",
+"p": "2026-12"
 },
 "pimec/anuari_pime.csv": {
 "files": 1888,
